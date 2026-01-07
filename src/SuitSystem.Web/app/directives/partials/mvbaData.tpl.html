@@ -1,0 +1,100 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <span data-toggle="collapse" data-target="#div_mvba" ng-click="isMvbaCollapsed = !isMvbaCollapsed"><collapse-horizontal is-collapsed="isMvbaCollapsed"></collapse-horizontal></span>
+         <span class="pull-right">
+             <btn id="'edit_mvbaData'" ng-hide="edit_mvba_data || !CanChangeLookupData" fn="editMvbaForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+             <btn id="'close_mvbaData'" ng-show="edit_mvba_data && !is_new" fn="closeMvbaForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+        </span>
+        <h3 class="panel-title">MVBA</h3>
+    </div>
+    <div id="div_mvba" class="panel-body collapse in">
+        <div class="panel-padding panel-side-padding">
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="branchOffice" class="control-label" ng-class="{'bold': !edit_mvba_data}">Branch Office: </label>
+                </div>
+                <div ng-show="edit_mvba_data" class="form-field">
+                    <select id="branchOffice" ng-options="item.Value for item in item.BranchOffice.Values track by item.Key" ng-model="item.BranchOffice.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_mvba_data" class="form-field display-text">{{ item.BranchOffice.SelectedValue.Value }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="fieldOffice" class="control-label" ng-class="{'bold': !edit_mvba_data}">Field Office: </label>
+                </div>
+                <div ng-show="edit_mvba_data" class="form-field">
+                    <select id="fieldOffice" ng-options="item.Value for item in item.FieldOffice.Values track by item.Key" ng-model="item.FieldOffice.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_mvba_data" class="form-field display-text">{{ item.FieldOffice.SelectedValue.Value }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="signingAttorney" class="control-label" ng-class="{'bold': !edit_mvba_data}">Signing Attorney: </label>
+                </div>
+                <div ng-show="edit_mvba_data" class="form-field">
+                    <select id="signingAttorney" ng-options="item.Value for item in item.SigningAttorney.Values track by item.Key" ng-model="item.SigningAttorney.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_mvba_data" class="form-field display-text">{{ item.SigningAttorney.SelectedValue.Value }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="secondaryAttorney" class="control-label" ng-class="{'bold': !edit_mvba_data}">Secondary Attorney: </label>
+                </div>
+                <div ng-show="edit_mvba_data" class="form-field">
+                    <select id="secondaryAttorney" ng-options="item.Value for item in item.SecondaryAttorney.Values track by item.Key" ng-model="item.SecondaryAttorney.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_mvba_data" class="form-field display-text">{{ item.SecondaryAttorney.SelectedValue.Value }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="legalAssistant" class="control-label" ng-class="{'bold': !edit_mvba_data}">Legal Assistant: </label>
+                </div>
+                <div ng-show="edit_mvba_data" class="form-field">
+                    <select id="legalAssistant" ng-options="item.Value for item in item.LegalAssistant.Values track by item.Key" ng-model="item.LegalAssistant.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_mvba_data" class="form-field display-text">{{ item.LegalAssistant.SelectedValue.Value }}</div>
+            </div>
+
+            <div ng-show="edit_mvba_data">
+                <mvba-multi-select id="'dataloadNotificationRecipients'" label="'Dataload Notification Recipients'" all-options="item.DataloadNotificationRecipients.Values" selected-options="item.DataloadNotificationRecipients.SelectedValues" value="'Id'" display-value="'Value'"></mvba-multi-select>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" ng-hide="edit_mvba_data">
+                <div class="form-label">
+                    <label class="control-label" ng-class="{'bold': !edit_mvba_data}">Dataload Notification Recipients: </label>
+                </div>
+                <div class="form-field display-text">
+                    <span>{{ getSelectedValues(item.DataloadNotificationRecipients.SelectedValues) }}</span>
+                </div>
+            </div>
+
+            <div ng-show="edit_mvba_data">
+                <mvba-multi-select id="'summaryReportRecipients'" label="'Summary Report Recipients'" all-options="item.SummaryReportRecipients.Values" selected-options="item.SummaryReportRecipients.SelectedValues" value="'Id'" display-value="'Value'"></mvba-multi-select>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" ng-hide="edit_mvba_data">
+                <div class="form-label">
+                    <label class="control-label" ng-class="{'bold': !edit_mvba_data}">Summary Report Recipients: </label>
+                </div>
+                <div class="form-field display-text">
+                    <span>{{ getSelectedValues(item.SummaryReportRecipients.SelectedValues) }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

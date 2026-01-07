@@ -1,0 +1,291 @@
+<form name="jurisdictionForm" class="mvba_form">
+    <track-changes item="item" except="['SelectedBucketPriorities']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'jurisdictions'" title-1="'Jurisdiction List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <jurisdiction-data></jurisdiction-data>
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <span data-toggle="collapse" data-target="#div_contract" ng-click="isContractCollapsed = !isContractCollapsed"><collapse-horizontal is-collapsed="isContractCollapsed"></collapse-horizontal></span>
+                <span class="pull-right">
+                    <btn id="'edit_contractData'" ng-hide="edit_contract_data || !CanChangeLookupData" fn="editContractForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                    <btn id="'close_contractData'" ng-show="edit_contract_data && !is_new" fn="closeContractForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+                </span>
+                <h3 class="panel-title">Contract</h3>
+            </div>
+            <div id="div_contract" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="isTaxCollectionJurisdiction" class="control-label" ng-class="{'bold': !edit_contract_data}">Tax Collection Client: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <input id="isTaxCollectionJurisdiction" type="checkbox" ng-model="item.IsTaxCollectionJurisdiction" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.IsTaxCollectionJurisdiction ? 'Yes' : 'No' }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="isLitigationJurisdiction" class="control-label" ng-class="{'bold': !edit_contract_data}">Litigation Jurisdiction: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <input id="isLitigationJurisdiction" type="checkbox" ng-model="item.IsLitigationJurisdiction" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.IsLitigationJurisdiction ? 'Yes' : 'No' }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsTaxCollectionJurisdiction">
+                        <div class="form-label">
+                            <label for="client3311" class="control-label" ng-class="{'bold': !edit_contract_data}">3311 Client: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <input id="client3311" type="checkbox" ng-model="item.Client3311" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.Client3311 ? 'Yes' : 'No' }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="inactive" class="control-label" ng-class="{'bold': !edit_contract_data}">Inactive: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <input id="inactive" type="checkbox" ng-model="item.Inactive" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.Inactive ? 'Yes' : 'No' }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsTaxCollectionJurisdiction">
+                        <div ng-hide="edit_contract_data" class="form-label">
+                            <label for="contractDate" class="control-label" ng-class="{'bold': !edit_contract_data}">Tax Contract Date: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <date-input label="'Tax Contract Date'" input-id="'contractDate'" ng-model="item.ContractDate"></date-input>
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.ContractDate }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsLitigationJurisdiction">
+                        <div ng-hide="edit_contract_data" class="form-label">
+                            <label for="litigationContractDate" class="control-label" ng-class="{'bold': !edit_contract_data}">Litigation Contract Date: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <date-input label="'Litigation Contract Date'" input-id="'litigationContractDate'" ng-model="item.AppraisalLitigationContractDate"></date-input>
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.AppraisalLitigationContractDate }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsLitigationJurisdiction">
+                        <div class="form-label" ng-show="item.Name !== item.LitigationClientName">
+                            <label for="litigationClientName" class="control-label" ng-class="{'bold': !edit_contract_data}">Litigation Client Name: </label>
+                        </div>
+                        <div ng-show="edit_contract_data && item.Name !== item.LitigationClientName" class="form-field">
+                            <input type="text" id="litigationClientName" ng-model="item.LitigationClientName" class="form-control textbox_100px" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.LitigationClientName }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsLitigationJurisdiction">
+                        <div class="form-label" ng-show="item.Name !== item.LitigationClientAcronym">
+                            <label for="litigationClientAcronym" class="control-label" ng-class="{'bold': !edit_contract_data}">Litigation Client Acronym: </label>
+                        </div>
+                        <div ng-show="edit_contract_data && item.Name !== item.LitigationClientAcronym" class="form-field">
+                            <input type="text" id="litigationClientAcronym" ng-model="item.LitigationClientAcronym" class="form-control textbox_100px" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.LitigationClientAcronym }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsLitigationJurisdiction">
+                        <div class="form-label">
+                            <label for="litigationOfficerName" class="control-label" ng-class="{'bold': !edit_contract_data}">Appraisal Officer: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <input type="text" id="litigationOfficerName" ng-model="item.LitigationOfficerName" class="form-control textbox_100px" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.LitigationOfficerName }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsLitigationJurisdiction">
+                        <div class="form-label">
+                            <label for="litigationARBName" class="control-label" ng-class="{'bold': !edit_contract_data}">ARB Name: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <input type="text" id="litigationARBName" ng-model="item.LitigationARBName" class="form-control textbox_100px" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.LitigationARBName }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsLitigationJurisdiction">
+                        <div class="form-label">
+                            <label for="litigationJudgmentVersion" class="control-label" ng-class="{'bold': !edit_contract_data}">Judgment Version: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <input type="text" id="litigationJudgmentVersion" ng-model="item.LitigationJudgmentVersion" class="form-control textbox_100px" number maxlength="1" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.LitigationJudgmentVersion }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation" ng-show="item.IsLitigationJurisdiction">
+                        <div class="form-label">
+                            <label for="litigationPropertyTableVersion" class="control-label" ng-class="{'bold': !edit_contract_data}">Property Table Version: </label>
+                        </div>
+                        <div ng-show="edit_contract_data" class="form-field">
+                            <input type="text" id="litigationPropertyTableVersion" ng-model="item.LitigationPropertyTableVersion" class="form-control textbox_100px" number maxlength="1" />
+                            <span class="error-block control-label"></span>
+                            <span>1 = account number and situs address; 2 = account number and geo number; 3 = account number and legal description; 4 = just account number</span>
+                        </div>
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.LitigationPropertyTableVersion }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="entityType_taxOffice" class="control-label" ng-class="{'bold': !edit_contract_data}">Entity Type: </label>
+                        </div>
+                        <div ng-show="edit_contract_data && item.IsTaxCollectionJurisdiction">
+                            <input type="radio" id="entityType_taxOffice" ng-model="item.EntityTypeKey" value="tax-office" ng-checked="item.EntityTypeKey === 'tax-office'" name="entityType" /><label class="no-width left-padding-10">Tax Office&nbsp;&nbsp;</label>
+                        </div>
+                        <div ng-show="edit_contract_data">
+                            <input type="radio" id="entityType_appraisalDistrict" ng-model="item.EntityTypeKey" value="appraisal-district" ng-checked="item.EntityTypeKey === 'appraisal-district'" name="entityType" /><label class="no-width left-padding-10">Appraisal District&nbsp;&nbsp;</label>
+                        </div>
+                        <div ng-show="edit_contract_data && item.IsLitigationJurisdiction">
+                            <input type="radio" id="entityType_appraisalReviewBoard" ng-model="item.EntityTypeKey" value="appraisal-review-board" ng-checked="item.EntityTypeKey === 'appraisal-review-board'" name="entityType" /><label class="no-width left-padding-10">Appraisal Review Board</label>
+                        </div>
+
+                        <div ng-hide="edit_contract_data" class="form-field display-text">{{ item.EntityTypeDescription }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <calculation-data ng-show="item.IsTaxCollectionJurisdiction"></calculation-data>
+        <mvba-data ng-show="item.IsTaxCollectionJurisdiction"></mvba-data>
+        <suit-data ng-show="item.IsTaxCollectionJurisdiction"></suit-data>
+        <div class="panel panel-info" ng-show="item.Id != 0">
+            <div class="panel-heading">
+                <span data-toggle="collapse" data-target="#div_subjurisdictions" ng-click="isSubjurisdictionCollapsed = !isSubjurisdictionCollapsed"><collapse-horizontal is-collapsed="isSubjurisdictionCollapsed"></collapse-horizontal></span>
+                <span class="pull-right right-padding-5" ng-if="item.Subjurisdictions.length > 1">
+                    <btn button-size="'small'" link="'subjurisdictions/' + item.Key + '/deactivate'" id="'lnkDeactivateSubjurisdictions'" display-text="'Deactivate Subjurisdictions'"></btn>
+                    <btn button-size="'small'" link="'subjurisdictions/' + item.Key + '/sort'" id="'lnkSortSubjurisdictions'" display-text="'Sort Subjurisdictions'"></btn>
+                </span>
+                <h3 class="panel-title">Subjurisdictions</h3>
+            </div>
+            <div id="div_subjurisdictions" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <subjurisdiction-listing items="item.Subjurisdictions" key="item.Key" can-change-lookup-data="CanChangeLookupData"></subjurisdiction-listing>
+                    <div ng-show="item.InactiveSubjurisdictions.length > 0">
+                        <legend>Inactive Subjurisdictions</legend>
+                        <subjurisdiction-listing items="item.InactiveSubjurisdictions" key="item.Key" can-change-lookup-data="CanChangeLookupData"></subjurisdiction-listing>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-info" ng-show="item.IsTaxCollectionJurisdiction">
+            <div class="panel-heading">
+                <span data-toggle="collapse" data-target="#div_dataload" ng-click="isDataloadCollapsed = !isDataloadCollapsed"><collapse-horizontal is-collapsed="isDataloadCollapsed"></collapse-horizontal></span>
+                <span class="pull-right">
+                    <btn id="'edit_dataloadData'" ng-hide="edit_dataload_data || !CanChangeLookupData" fn="editDataloadForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                    <btn id="'close_dataloadData'" ng-show="edit_dataload_data && !is_new" fn="closeDataloadForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+                </span>
+                <h3 class="panel-title">Dataload</h3>
+            </div>
+            <div id="div_dataload" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="clientSoftware" class="control-label" ng-class="{'bold': !edit_dataload_data}">Client Software: </label>
+                        </div>
+                        <div class="form-field">
+                            <select ng-show="edit_dataload_data" id="clientSoftware" class="form-control" ng-options="item.Value for item in item.ClientSoftware.Values track by item.Key" ng-model="item.ClientSoftware.SelectedValue">
+                                <option value="">None</option>
+                            </select>
+                            <span ng-hide="edit_dataload_data" class="display-text">{{ item.ClientSoftware.SelectedValue.Value }}</span>
+                            <span class="left-padding-20" ng-show="item.SavedClientSoftware !== ''"><a href="/#/jurisdictionCodeMappers/{{ item.Key}}/{{ item.SavedClientSoftware }}/{{ item.DefaultDataloadCodeMappingCode}}/list" id="lnkJurisdictionMapper" target="_blank" class="btn btn-default btn-xs">Jurisdiction Mapping Codes</a></span>
+                        </div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="jurisdictionDataloadComment" class="control-label" ng-class="{'bold': !edit_dataload_data}">Comments: </label>
+                        </div>
+                        <div ng-show="edit_dataload_data" class="form-field">
+                            <textarea id="jurisdictionDataloadComment" class="form-control textbox_800px" ng-model="item.JurisdictionDataloadComment" rows="5"></textarea>
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_dataload_data">
+                            {{item.JurisdictionDataloadComment}}
+                        </div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="ignoreClientSuitCauseNumber" class="control-label" ng-class="{'bold': !edit_dataload_data}">Ignore Client Suit Cause Number: </label>
+                        </div>
+                        <div ng-show="edit_dataload_data" class="form-field">
+                            <input id="ignoreClientSuitCauseNumber" type="checkbox" ng-model="item.IgnoreClientSuitCauseNumber" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_dataload_data" class="form-field display-text">{{ item.IgnoreClientSuitCauseNumber ? 'Yes' : 'No' }}</div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="ignoreClientBankruptcyCodes" class="control-label" ng-class="{'bold': !edit_dataload_data}">Ignore Client Bankruptcy Codes: </label>
+                        </div>
+                        <div ng-show="edit_dataload_data" class="form-field">
+                            <input id="ignoreClientBankruptcyCodes" type="checkbox" ng-model="item.IgnoreClientBankruptcyCodes" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_dataload_data" class="form-field display-text">{{ item.IgnoreClientBankruptcyCodes ? 'Yes' : 'No' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <mass-mail-data ng-show="item.IsTaxCollectionJurisdiction"></mass-mail-data>
+        <div class="panel panel-info" ng-show="item.IsTaxCollectionJurisdiction">
+            <div class="panel-heading">
+                <span data-toggle="collapse" data-target="#div_system" ng-click="isSystemCollapsed = !isSystemCollapsed"><collapse-horizontal is-collapsed="isSystemCollapsed"></collapse-horizontal></span>
+                <span class="pull-right">
+                    <btn id="'edit_systemData'" ng-hide="edit_system_data || !CanChangeLookupData" fn="editSystemForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                    <btn id="'close_systemData'" ng-show="edit_system_data && !is_new" fn="closeSystemForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+                </span>
+                <h3 class="panel-title">System</h3>
+            </div>
+            <div id="div_system" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="sendSummaryReportQuarterly" class="control-label" ng-class="{'bold': !edit_suit_data}">Summary Report Mailing Frequency: </label>
+                        </div>
+                        <div ng-show="edit_system_data" class="form-field">
+                            <span><input id="sendSummaryReportQuarterly" type="radio" name="sendSummaryReportQuarterly" ng-model="item.SendSummaryReportQuarterly" ng-value="true" /><label class="radio-btn-label-right no-width">Quarterly</label></span><span class="left-padding-20"></span>
+                            <span><input id="sendSummaryReportMonthly" type="radio" name="sendSummaryReportQuarterly" ng-model="item.SendSummaryReportQuarterly" ng-value="false" /><label class="radio-btn-label-right no-width">Monthly</label></span>
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div ng-hide="edit_system_data" class="form-field display-text">{{ item.SendSummaryReportQuarterly ? 'Quarterly' : 'Monthly' }}</div>
+                    </div>
+                    <fieldset ng-show="item.Id != 0">
+                        <h3 class="mvba-header">B-Totals Report Priorities</h3>
+                        <ul class='sortable' ng-show="edit_system_data">
+                            <li data-id="{{ item.Key }}" class='ui-state-default animate-hide' ng-hide="item.hide" ng-repeat="item in item.SelectedBucketPriorities">
+                                <div class='container-text'>
+                                    <sortable sort-order="$index" items="itemKeys" update-url="sortUrl" id="itemId"></sortable>
+                                    {{ item.Value }}
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="row bottom-padding-10" ng-repeat="subItem in item.SelectedBucketPriorities" ng-hide="edit_system_data">
+                            <div class="col-md-1 width-2">
+                                <span class="badge">{{ $index + 1 }}</span>
+                            </div>
+                            <div class="col-md-11">{{ subItem.Value }}</div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div class="listings"></div>
+        <div id="buttons" class="buttons" ng-show="CanChangeLookupData">
+            <btn fn="saveJurisdiction()" button-type="'save'" class="'track'"></btn>
+            <btn link="'subjurisdiction/' +item.Id + '/new'" button-type="'new'" display-text="'Add Subjurisdiction'"></btn>
+            <btn button-type="'upload'" link="'jurisdictions/'+ item.Key +'/uploadFiles'" display-text="'Files'"></btn>
+        </div>
+    </fieldset>
+</form>

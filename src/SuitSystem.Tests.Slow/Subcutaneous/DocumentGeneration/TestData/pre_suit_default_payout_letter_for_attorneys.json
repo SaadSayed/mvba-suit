@@ -1,0 +1,274 @@
+{
+-- $type removed --
+  "CertifiedMailForInSets": {
+-- $type removed --
+    "$values": []
+  },
+  "CertifiedMailFor": {
+-- $type removed --
+    "$values": []
+  },
+-- create date removed --
+  "HasSelectedAttorneys": true,
+  "SelectedAttorneys": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "AddPageBreak": false,
+        "Address": {
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": null,
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "CaseDetails": {
+-- $type removed --
+          "CauseNumber": null,
+          "Court": "______ Judicial District",
+          "DefendantStyling": null,
+          "FilingCounty": "--id removed--",
+          "PlaintiffStyling": null,
+          "TrialCourt": null,
+          "OtherLocation": true
+        },
+        "CoPlaintiffs": {
+-- $type removed --
+          "$values": []
+        },
+-- control number removed --
+        "CourtCosts": 0.0,
+        "DefendantsRepresented": {
+-- $type removed --
+          "$values": [
+            "--id removed--"
+          ]
+        },
+        "DistrictClerkMailingAddress": "",
+        "DistrictClerkPhoneNumber": "",
+        "Jurisdictions": {
+-- $type removed --
+          "$values": [
+            {
+-- $type removed --
+              "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+              "Name": "LongName-L--id removed--",
+              "TotalAmountDue": 186.62
+            }
+          ]
+        },
+        "LetterHeadOfficeAddress": "",
+        "MvbaContact": {
+-- $type removed --
+          "BranchOfficeContactPhone": "",
+          "ContactOfficeName": "Round Rock",
+          "ContactPerson": null,
+          "ContactPhone": "",
+          "HasContactPerson": false
+        },
+        "Name": "Bob, Attorney at Law",
+        "NeedSeparatePage": false,
+        "TitleResearchFeeSummary": {
+-- $type removed --
+          "HasValue": false,
+          "MailingAddress": "P.O. Box 1269, Round Rock, TX 78680-1269",
+          "Name": "McCreary, Veselka, Bragg & Allen, P.C.",
+          "Paid": false,
+          "TotalAmountDue": 0.0
+        },
+        "Tracts": {
+-- $type removed --
+          "$values": [
+            {
+-- $type removed --
+              "AccountNumber": "--guid removed--",
+              "AllIntervenorsHaveTaxesDue": true,
+              "AssessedName": null,
+-- cause number removed --
+              "CoPlaintiffAmountSummaries": {
+-- $type removed --
+                "$values": []
+              },
+              "DeedReference": null,
+              "DefendantStyling": null,
+              "Description": null,
+              "DisplayCoPlaintiffAmounts": false,
+              "HasDeedReference": false,
+              "HasSitusAddress": false,
+              "IntervenorTaxSummaries": {
+-- $type removed --
+                "$values": []
+              },
+              "MarketValue": 0.0,
+              "PlaintiffStyling": null,
+              "PropertyAccountNumbers": {
+-- $type removed --
+                "$values": [
+                  "--guid removed--"
+                ]
+              },
+              "PropertyAccounts": {
+-- $type removed --
+                "$values": [
+                  {
+-- $type removed --
+                    "AccountNumber": "--guid removed--",
+                    "GeoNumber": null,
+                    "AssessedName": null,
+                    "TaxRecordSummaries": {
+-- $type removed --
+                      "$values": [
+                        {
+-- $type removed --
+                          "Address": {
+-- $type removed --
+                            "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+                            "Name": "Plaintiff"
+                          },
+                          "AllIntervenorsHaveTaxesDue": false,
+                          "Name": "SuitName---id removed--",
+                          "TaxCollectorName": null,
+                          "TaxCollectorTitle": null,
+                          "TotalAmountDue": 186.62,
+                          "TotalNextAmountDue": 188.09,
+                          "AmountNotProvided": false,
+                          "NoTaxesDue": false,
+                          "TotalThirdMonthAmountDue": 189.54,
+                          "TotalFourthMonthAmountDue": 191.0,
+                          "YearsDue": "2009"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "SitusAddress": "",
+              "TaxRecordSummaries": {
+-- $type removed --
+                "$values": [
+                  {
+-- $type removed --
+                    "Address": {
+-- $type removed --
+                      "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+                      "Name": "Plaintiff"
+                    },
+                    "AllIntervenorsHaveTaxesDue": false,
+                    "Name": "SuitName---id removed--",
+                    "TaxCollectorName": null,
+                    "TaxCollectorTitle": null,
+                    "TotalAmountDue": 186.62,
+                    "TotalNextAmountDue": 188.09,
+                    "AmountNotProvided": false,
+                    "NoTaxesDue": false,
+                    "TotalThirdMonthAmountDue": 189.54,
+                    "TotalFourthMonthAmountDue": 191.0,
+                    "YearsDue": "2009"
+                  }
+                ]
+              },
+              "TotalDue": 186.62,
+              "TotalDueNext": 188.09,
+              "TractNumber": 1,
+              "YearsDue": "2009"
+            }
+          ]
+        }
+      }
+    ]
+  },
+-- letter date removed --
+  "DeadlineDate": null,
+  "HasSelectedDefendants": false,
+  "SelectedDefendants": {
+-- $type removed --
+    "$values": []
+  },
+  "Reference": null,
+  "SetDate": null,
+  "SetTime": null,
+  "SigningAttorney": {
+-- $type removed --
+    "Address": {
+-- $type removed --
+      "CareOf": null,
+      "City": "Round Rock",
+      "County": null,
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+-- $type removed --
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "700 Jeffrey Way",
+      "ZipCode": "78665",
+      "ZipPlus": null,
+      "CountryName": null,
+      "PostalCode": null,
+      "IsForeign": false
+    },
+    "BarNumber": "--guid removed--",
+    "EmailAddress": "--guid removed--@mvbalaw.com",
+    "FirmName": "McCreary, Veselka, Bragg & Allen, P.C.",
+    "HasSignatureFont": true,
+    "IncludeSignatureFont": false,
+    "Initials": "mvb",
+    "Name": "--id removed--",
+    "PartiesRepresented": {
+-- $type removed --
+      "Defendants": {
+-- $type removed --
+        "$values": []
+      },
+      "DefendantsServedByPosting": {
+-- $type removed --
+        "$values": []
+      },
+      "DefendantsServedByPublication": {
+-- $type removed --
+        "$values": []
+      }
+    },
+    "SignatureClientsRepresented": "",
+    "SignatureClientsRepresentedExcludingPotentialIntervenors": null,
+    "PhoneNumber": "",
+    "FaxNumber": "",
+    "SignatureFont": "z",
+    "SignatureName": "--guid removed--",
+    "Email": "--guid removed--@mvbalaw.com",
+    "SignatureEmail": null,
+    "ServiceContactEmail": null,
+    "HasServiceContactEmail": false,
+    "HasAddress": true,
+    "Gender": "her",
+    "PartiesRepresentedAsSentence": "",
+    "PartiesRepresentedWithIntervenorsAsSentence": "",
+    "PartiesRepresentedWithIntervenorsExcludingPotentialIntervenorsAsSentence": null,
+    "AttorneysForText": "",
+    "PhoneNumberExtension": null
+  },
+  "TaxCalculationMonthYear": "05/2011",
+  "UserInitials": null,
+  "TemplateClassName": "SuitSystem_DefaultPayoutLetter",
+  "TemplateDllPath": "SuitSystem_DefaultPayoutLetter.dll",
+-- output path removed --
+  "LegalAssistant": {
+-- $type removed --
+    "Name": "--id removed--",
+    "Phone": ""
+  }
+}

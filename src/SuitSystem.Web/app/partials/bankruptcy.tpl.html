@@ -1,0 +1,288 @@
+<fieldset>
+    <breadcrumbs current-page-title="title" link-1="'bankruptcySearch'" title-1="'Search Cases'" history-title="'Case History'" history-link="'bankruptcyCaseHistory/'+item.Id+'/edit'"></breadcrumbs>
+    <div>
+        <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+    </div>
+    <div class="panel panel-info" id="caseDetails">
+        <div class="panel-heading">
+            <span class="pull-right">
+                <btn id="'edit_case'" link="'bankruptcyCase/'+item.Id+'/edit'" button-size="'small'" button-type="'edit'" display-text="''"></btn>  
+                <a class="btn btn-default btn-sm" id='switch_to_new_UI' ng-show="IsAdmin || CanChangeBankruptcies && LoginName!=='vickie'" href="/UI/bankruptcy/{{ item.Id }}">Switch to new UI</a>
+            </span>
+            <h3 class="panel-title">Case Details</h3>
+        </div>
+        <!--- ---------------------- this version is so the user can print the page -------------------- -->
+        <div class="bankruptcy-print">
+            <table width="100%" class="no-border">
+                <tr>
+                    <td width="80%" class="no-border">
+                        <table style="border-collapse: collapse; border-color: white">
+                            <tr>
+                                <td class="no-border"><label class='control-label bold'>Case Number:</label></td>
+                                <td class="no-border">&nbsp;{{ item.CaseNumber }}</td>
+                            </tr>
+                            <tr>
+                                <td class="no-border"><label class='control-label bold'>Court: </label></td>
+                                <td class="no-border">&nbsp;{{ item.Court }}</td>
+                            </tr>
+                            <tr>
+                                <td class="no-border"><label class='control-label bold'>Date Filed: </label></td>
+                                <td class="no-border"><date-input ng-model="item.DateFiled" display="true"></date-input></td>
+                            </tr>
+                            <tr>
+                                <td class="no-border"><label class='control-label bold'>Signing Attorney: </label></td>
+                                <td class="no-border">&nbsp;{{ item.SigningAttorney }}</td>
+                            </tr>
+                            <tr>
+                                <td class="no-border"><label class='control-label bold'>Chapter: </label></td>
+                                <td class="no-border">&nbsp;{{ item.ChapterType }}</td>
+                            </tr>
+                            <tr>
+                                <td class="no-border"><label class='control-label bold'>Judge: </label></td>
+                                <td class="no-border">&nbsp;{{ item.Judge }}</td>
+                            </tr>
+                            <tr>
+                                <td class="no-border"><label class='control-label bold'>Asset Indicator: </label></td>
+                                <td class="no-border">&nbsp;{{ item.Asset }}</td>
+                            </tr>
+                            <tr ng-if="item.HasClaimAmount">
+                                <td class="no-border"><label class='control-label bold'>Total Amount Claimed: </label></td>
+                                <td class="no-border">&nbsp;{{ item.TotalAmountClaimed }}</td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td valign="top" width="20%" class="no-border">
+                        <table class="no-border">
+                            <tr>
+                                <td class="no-border">{{ item.ClaimantJurisdiction }}</td>
+                            </tr>
+                            <tr>
+                                <td class="no-border"><span class="bold">{{ item.Status }}</span><span class="left-padding-5"><date-input ng-model="item.StatusDate" display="true"></date-input></span></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <!--- ---------------------- this version is so the user can view the page in the browser -------------------- -->
+        <div class="panel-body collapse in bankruptcy-display">
+            <div class="panel-padding panel-side-padding">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Case Number:</label>
+                            </div>
+                            <div class="form-field"><span id="caseNumber">{{ item.CaseNumber }}</span></div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Court: </label>
+                            </div>
+                            <div class="form-field">{{ item.Court }}</div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Date Filed: </label>
+                            </div>
+                            <div class="form-field">
+                                <date-input ng-model="item.DateFiled" display="true"></date-input>
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Signing Attorney: </label>
+                            </div>
+                            <div class="form-field">{{ item.SigningAttorney }}</div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Chapter: </label>
+                            </div>
+                            <div class="form-field">{{ item.ChapterType }}</div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Judge: </label>
+                            </div>
+                            <div class="form-field">{{ item.Judge }}</div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Asset Indicator: </label>
+                            </div>
+                            <div class="form-field">{{ item.Asset }}</div>
+                        </div>
+                        <div class="form-container" ng-if="item.CaseAlert">
+                            <div class="form-label">
+                                <label class='control-label bold'>Case Alert: </label>
+                            </div>
+                            <div class="form-field font-red">{{ item.CaseAlert }}</div>
+                        </div>
+                        <div class="form-container top-padding-20" ng-if="item.HasClaimAmount">
+                            <div class="form-label">
+                                <label class='control-label bold'>Total Amount Claimed: </label>
+                            </div>
+                            <div class="form-field">{{ item.TotalAmountClaimed }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="right">
+                            <div ng-if="item.HasFiles"><a ng-href="/#/bankruptcyCase/{{item.Id}}/uploadFiles"><i class="fa fa-paperclip fa-2x"></i></a></div>
+                            <div class="form-field">{{ item.ClaimantJurisdiction }}</div>
+                            <div class="form-field"><span class="bold">{{ item.Status }}</span><span class="left-padding-5"><date-input ng-model="item.StatusDate" display="true"></date-input></span></div>
+                            <div class="form-field" ng-class="{ 'font-red' : item.SuitsLastChecked.MessageType === 'danger'}">{{ item.SuitsLastChecked.Message }}</div>
+                            <div class="form-field" ng-class="{ 'font-red' : item.TaxesLastChecked.MessageType === 'danger'}">{{ item.TaxesLastChecked.Message }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--- ---------------------- end display version -------------------- -->
+    </div>
+    <participants id="'debtors'" title="'Debtors'" bankruptcy-case-id="item.Id" ng-model="item.Debtors" can-add-new="true" entity="'debtor'"></participants>
+    <!--- ---------------------- this version is so the user can print the page, entire section is hidden if empty -------------------- -->
+    <div class="panel panel-info bankruptcy-print" ng-show="item.OtherBusinessNames.length > 0">
+        <div class="panel-heading">
+            <h3 class="panel-title">Other Business Names</h3>
+        </div>
+        <div>
+            <table class="no-border" ng-repeat="business in item.OtherBusinessNames">
+                <tr>
+                    <td class="no-border"><span class="bold">{{ business.Name }}</span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <!--- ---------------------- this version is so the user can view the page in the browser -------------------- -->
+    <div id="otherBusinessNames" class="panel panel-info bankruptcy-display">
+        <div class="panel-heading">
+            <span data-toggle="collapse" data-target="#divOtherBusinessNames" ng-click="isCollapsed = !isCollapsed"><collapse-horizontal is-collapsed="isCollapsed"></collapse-horizontal></span>
+            <span class="pull-right">
+                <btn button-size="'small'" link="'debtorOtherBusinessNames/' + item.Id + '/edit'" id="'lnkEditOtherBusinessNames'" display-text="'Edit'"></btn>
+            </span>
+            <h3 class="panel-title">Other Business Names</h3>
+        </div>
+        <div id="divOtherBusinessNames" class="panel-body collapse in">
+            <div class="panel-top-padding panel-side-padding">
+                <div class="row bottom-padding-5" ng-repeat="business in item.OtherBusinessNames">
+                    <div class="col-md-12" goto="'debtorOtherBusinessNames/'+ item.Id + '/edit'">
+                        <div class="bold">{{ business.Name }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--- ---------------------- end display version -------------------- -->
+    <participants id="'trustees'" title="'Trustee'" bankruptcy-case-id="item.Id" ng-model="item.Trustees" can-add-new="item.HasTrustee" entity="'trustee'"></participants>
+    <participants id="'usTrustees'" title="'U.S. Trustee'" bankruptcy-case-id="item.Id" ng-model="item.UsTrustees" can-add-new="item.HasUSTrustee" entity="'ustrustee'"></participants>
+    <participants id="'otherParticipants'" title="'Other Participants'" bankruptcy-case-id="item.Id" ng-model="item.OtherParticipants" can-add-new="true" entity="'custom'"></participants>
+    <bankruptcy-entities show-buttons="true" id="'claimants'" title="'Claimants'" bankruptcy-case-id="item.Id" ng-model="item.ActiveClaimants" can-add-new="false" entity="'claimant'"></bankruptcy-entities>
+    <bankruptcy-entities show-buttons="false" id="'inactiveClaimants'" title="'Inactive Claimants'" bankruptcy-case-id="item.Id" ng-model="item.InactiveClaimants" ng-show="item.InactiveClaimants.lenght > 0" can-add-new="false" entity="'claimant'"></bankruptcy-entities>
+    <bankruptcy-entities show-buttons="true" id="'potentialClaimants'" title="'Potential Claimants'" bankruptcy-case-id="item.Id" ng-model="item.PotentialClaimants" can-add-new="true" entity="'claimant'"></bankruptcy-entities>
+    <bankruptcy-tracts case-id="item.Id" entity-id="'activeTracts'" ng-model="item.ActiveTracts" sort-order="item.TractOrder.SortOrder" order-direction="item.TractOrder.OrderDirection" title="'Tracts'" show-buttons="true"></bankruptcy-tracts>
+    <bankruptcy-tracts case-id="item.Id" entity-id="'inactiveTracts'" ng-model="item.InactiveTracts" title="'Inactive Tracts'" ng-show="item.InactiveTracts.length > 0"></bankruptcy-tracts>
+    <bankruptcy-entities show-buttons="true" id="'bankruptcyAttorneys'" title="'Attorneys'" bankruptcy-case-id="item.Id" ng-model="item.Attorneys" can-add-new="true" entity="'bankruptcyAttorney'"></bankruptcy-entities>
+
+    <div class="panel panel-info" id="suits" ng-if="item.Suits.length > 0">
+        <div class="panel-heading cursor">
+            <span class="pull-right">
+                <span class="left-padding-32" data-toggle="collapse" data-target="#divSuits" ng-click="isCollapsed = !isCollapsed"><collapse is-collapsed="isCollapsed"></collapse></span>
+            </span>
+            <h3 class="panel-title panel-title-size">Suits</h3>
+        </div>
+        <div id="divSuits" class="panel-body collapse in">
+            <div class="panel-top-padding panel-side-padding">
+                <div class="row bottom-padding-5" ng-repeat="item in item.Suits">
+                    <div class="col-md-11">
+                        <div class="bold"><a href="/#/suitCase/{{item.Id}}" target="_blank">{{ item.Value }}</a></div>
+                    </div>
+                    <div class="col-md-1">
+                        <span class="pull-right"><btn ng-show="IsAdmin || CanChangeBankruptcies" id="'btnModalRemoveSuit'" class="'btnRemoveSuit'" button-size="'small'" ng-click="updateCaseId(item.Id)" modal-target="'removeSuit'" display-text="''" button-type="'delete'"></btn></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="listings"></div>
+    <div id="buttons" class="buttons">
+        <btn display-text="'Select Documents'" fn="selectDocuments()"></btn>
+        <btn ng-if="item.ShouldSearchSuits" id="'btnModalSearchSuits'" class="'btn-error-border btnSearchPropertyAccounts'" modal-target="'searchSuits'" display-text="'Search Suits'" button-type="'search'"></btn>
+        <btn ng-if="!item.ShouldSearchSuits" id="'btnModalSearchSuits'" class="'btnSearchPropertyAccounts'" modal-target="'searchSuits'" display-text="'Search Suits'" button-type="'search'"></btn>
+        <btn button-type="'upload'" link="'bankruptcyCase/'+ item.Id+'/uploadFiles'" display-text="'Files'"></btn>
+        <delete-button ng-show="item.CanBeDeleted" fn="deleteBankruptcyCase()" entity-name="'bankruptcy case'"></delete-button>
+        <button class="btn btn-default" ng-click="sendLastAction()" ng-show="CanSendLastAction || IsAdmin">Send Last Action</button>
+    </div>
+</fieldset>
+
+<div class="modal fade" id="searchSuits" data-backdrop="static">
+    <div class="modal-dialog modal-scroll-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h3 class="modal-title">Refine debtor terms to search</h3>
+            </div>
+            <div class="modal-body modal-scroll-body">
+                <div class="form-container">
+                    <textarea id="debtors" type="text" class="form-control textbox_600px" ng-model="item.DebtorSearchTerms" rows="6"></textarea>
+                </div>
+                <div style="padding-top: 10px;" class="clear center">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <btn id="'btnSearchSuits'" button-type="'search'" class="'btn-primary'" fn="searchSuits()"></btn>
+                    <button id="btnAddSuits" class="btn btn-primary" ng-click="addSuits()" ng-show="selectAction['suits']">Add Suits</button>
+                </div>
+                <div class="search-results-header">
+                    <span class="left-padding-32"></span><span class="bold" ng-show="suitSearchResults.ReturnResultsMessage" ng-bind-html="suitSearchResults.ReturnResultsMessage | asRawHtml"></span>
+                </div>
+                <p>&nbsp;</p>
+                <page page-url="pageUrl" list="suitSearchResults" post="true" show="true"></page>
+
+                <div class="row search-results-select-all" ng-show="suitSearchResults.PropertyAccounts.length > 0 && suitSearchResults.HasSuitsToSelect">
+                    <div class="col-md-1 md-1-half-width">
+                        <input ng-model="selectAll" type="checkbox" select-all ="suitSearchResults.PropertyAccounts.Selected" select-action="suits" id="selectAllSuits"/>
+                    </div>
+                    <div class="col-md-11">Select All</div>
+                </div>
+                <ul id="lstPropertyAccounts" class='sortable listings' style="font-weight: normal" ng-show="suitSearchResults.PropertyAccounts.length > 0">
+                    <li data-id="{{ record.CaseId }}" ng-repeat="record in suitSearchResults.PropertyAccounts" style="padding: 10px;">
+                        <div class="row bottom-padding-5">
+                            <div class="col-md-1 md-1-half-width">
+                                <input type='checkbox' name='suits' ng-model='record.Selected' data-id="{{ record.CaseId }}" ng-hide="record.AlreadyInBankruptcy" />
+                            </div>
+                            <div class="col-md-11">
+                                <span class="bold">Case#: </span><span><a target="_blank" href="/#/suitCase/{{record.CaseId}}">{{record.CaseNumber}}</a></span>
+                            </div>
+                        </div>
+                        <div class="row bottom-padding-5">
+                            <div class="col-md-1 md-1-half-width"></div>
+                            <div class="col-md-11">
+                                <span class="bold">Case Status: </span><span>{{record.CaseStatus}}</span>
+                            </div>
+                        </div>
+                        <div class="row bottom-padding-5" ng-show="record.Defendants">
+                            <div class="col-md-1 md-1-half-width"></div>
+                            <div class="col-md-11">
+                                <span class="bold">Defendant(s): </span><span>{{ record.Defendants}}</span>
+                            </div>
+                        </div>
+                        <div class="row bottom-padding-5" ng-show="record.PropertyAccountDetails">
+                            <div class="col-md-1 md-1-half-width"></div>
+                            <div class="col-md-11">
+                                <span class="bold">Property Account(s): </span><span>{{ record.PropertyAccountDetails}}</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <page page-url="pageUrl" list="suitSearchResults" post="true" show="true"></page>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <btn button-type="'search'" class="'btn-primary'" fn="searchSuits()"></btn>
+                <button class="btn btn-primary" ng-click="addSuits()" ng-show="selectAction['suits']">Add Suits</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<modal title="'Remove Suit from Bankruptcy'" body="'Are you sure?'" confirm-fn="removeSuit()" modal-id="'removeSuit'" controls="controls"></modal>

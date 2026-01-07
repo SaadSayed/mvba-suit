@@ -1,0 +1,40 @@
+<fieldset>
+    <breadcrumbs current-page-title="title" link-1="entity + '/'+ itemId +'/edit'" title-1="'Edit '+entityDisplay"></breadcrumbs>
+    <div>
+        <div class="top-padding-20">
+            <span id="returnResultsMessage" class="bold" ng-show="item.CasesCount > 0">{{ item.CasesCount }} case(s) in your working set</span>
+        </div>
+        <div class="row search-results-select-all" ng-show="item.Cases.length > 0">
+            <hr />
+            <div class="col-md-1 md-1-quarter-width">
+                <input id="selectAll_cases" ng-model="selectAll" type="checkbox" select-all="item.Cases.Selected" select-action="cases" />
+            </div>
+            <div class="col-md-11">Select All Cases</div>
+        </div>
+        <ul id="lstCases" class='sortable listings' ng-show="item.Cases.length > 0">
+            <li data-id="{{ record.Id }}" class='ui-state-default animate-hide' ng-repeat="record in item.Cases" style="padding: 10px;">
+                <div class="row">
+                    <div class="col-md-1 md-1-quarter-width">
+                        <input type='checkbox' name='cases' ng-model='record.Selected' data-id="{{ record.Id }}" />
+                    </div>
+                    <div class="col-md-9">
+                        <a href="/#/suitCase/{{record.Id}}" target="_blank">
+                            <span ng-if="record.Value">{{ record.Value }}</span>
+                        </a>
+                        <a href="/#/suitCase/{{record.Id}}" target="_blank">
+                            <span ng-if="record.CauseNumber" ng-show="record.CauseNumber">{{ record.CauseNumber }}</span><span ng-hide="record.CauseNumber">{{ record.ControlNumber }}</span><span>: {{ record.PlaintiffStyling }} vs. {{ record.DefendantStyling }}
+                        </span><br /></a>
+                    </div>
+                    <div class="col-md-2">
+                        <sortable sort-order="$index" items="itemIds" update-url="sortUrl" id="itemId"></sortable>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="buttons" class="buttons">
+        <add-cases-to-another-working-set></add-cases-to-another-working-set>
+        <delete-button id="'btnRemoveMultipleFromWorkingSet'" ng-show="selectAction['cases']" fn="removeCasesFromWorkingSet()" entity-name="'selected case(s)'" custom-confirm-message="'Are you sure you want to remove selected cases from this '+entity+'?'" selected-items="true" button-type="'remove'" display-text="'Remove Cases'"></delete-button>
+        <btn button-type="'back'" class="'track-alert'" display-text="entityDisplay" link="entity+'/'+ itemId +'/edit'"></btn>
+    </div>
+</fieldset>

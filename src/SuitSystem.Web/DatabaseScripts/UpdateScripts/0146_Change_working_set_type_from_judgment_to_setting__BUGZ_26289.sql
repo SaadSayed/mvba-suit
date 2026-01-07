@@ -1,0 +1,1 @@
+ Update [dbo].[WorkingSet] Set WorkingSetType = 'setting' Where WorkingSetType = 'judgment'

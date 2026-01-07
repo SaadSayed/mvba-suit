@@ -1,0 +1,450 @@
+<script runat="template">
+	/*
+	Title    : NHibernate.class.cst
+	Author   : Scott Beeler  (Modified from version provided by Simon Green (simon@intesoft.net) http://www.intesoft.net/nhibernate)
+
+	Summary  : Codesmith template to generate the C# class file for use with NHibernate
+	Notes    : Will recognise & Handle (most) many-to-many linking tables, both sides of self-joins, one-to-one joins and polymorphism
+	*/
+</script>
+<%@ CodeTemplate Language="C#" TargetLanguage="C#" Description="Generates a C# class for use with NHibnate" %>
+<%@ Property Name="SourceTable" Type="SchemaExplorer.TableSchema" Category="Context" Description="Table that the mapping file is based on" %>
+<%@ Property Name="Namespace" Type="System.String" Default="Mvba.Enterprise.Business" Category="Object" Description="The class namespace that the mapping file should use" %>
+<%@ Property Name="Assembly" Type="System.String" Default="Mvba.Enterprise.Business" Category="Object" Description="The assembly that the class will be used in" %>
+<%@ Property Name="RemoveTablePrefix" Type="System.String" Default="MVPROD_2" Category="Object" Description="The prefix to remove from table names" %>
+<%@ Property Name="ForceId" Type="System.Boolean" Default="false" Category="Object" Description="Force Id for identity column" %>
+<%@ Assembly Name="SchemaExplorer" %>
+<%@ Assembly Name="System.Data" %>
+<%@ Import Namespace="SchemaExplorer" %>
+<%@ Import Namespace="System.Data" %>
+<%@ Import Namespace="System.Text.RegularExpressions" %>
+using System;
+using System.Collections;
+<%if(IsNullablesRequired(SourceTable)){%>
+using Nullables;
+<%}%> 
+using Iesi.Collections;
+
+<%TableSchemaCollection Many2ManyTableCollection = GetMany2ManyTableCollection(SourceTable);%>
+
+namespace <%= Namespace %>
+{
+
+	#region <%= ClassName(SourceTable) %>
+
+	/// <summary>
+	/// <%= ClassName(SourceTable) %> object for NHibernate mapped table '<%= ClassTable(SourceTable) %>'.
+	/// </summary>
+	public class <%= ClassName(SourceTable) %>
+		{
+		#region Member Variables
+		private BrokenRules _BrokenRules = new BrokenRules();
+		<% if (SourceTable.PrimaryKey.MemberColumns.Count == 1) {%>
+		private <%= IdMemberType(SourceTable) %> <%= IdMemberName(SourceTable) %>;
+		<% } %>		
+		<% foreach(ColumnSchema column in SourceTable.NonKeyColumns) { %>
+		<%if(column.AllowDBNull){%>
+		private <%= MemberType(column) %> <%= MemberName(column) %> = null;
+		<%}else{%>
+		private <%= MemberType(column) %> <%= MemberName(column) %>;
+		<% } %>
+		<% } %>
+		<% foreach (TableKeySchema foreignKey in SourceTable.ForeignKeys) { %>
+		private <%= ManyToOneClass(foreignKey) %> <%= ManyToOneMemberName(foreignKey) %>;
+		<% if ((foreignKey.ForeignKeyTable == SourceTable) && (foreignKey.PrimaryKeyTable == SourceTable)) { %>
+		//private <%= CollectionType(foreignKey)%> <%= CollectionMemberName(foreignKey)%>;
+		<% } %>
+		<% } %>
+		<% foreach(TableKeySchema primaryKey in SourceTable.PrimaryKeys) { %>
+		<% if (IsManyToManyTable(primaryKey.ForeignKeyTable)) { %>
+		private <%= CollectionType(primaryKey)%> <%= CollectionManyToManyMemberName(primaryKey)%>;
+		<% } else if (IsOneToOneTable(primaryKey)) { %>
+		private <%= OneToOneClass(primaryKey) %> <%= OneToOneMemberName(primaryKey) %>;
+		<% } else if (IsSubClassTable(primaryKey)) { %>
+		<% } else { %>
+		private <%= CollectionType(primaryKey)%> <%= CollectionMemberName(primaryKey)%>;
+		<% } %>
+		<% } %>
+		<%foreach(TableSchema Many2ManyTableSchema in Many2ManyTableCollection) {%>
+			<%foreach(TableKeySchema foreignKey in Many2ManyTableSchema.ForeignKeys) {%>
+					<% if (foreignKey.PrimaryKeyTable.Name != SourceTable.Name) { %>
+		private <%= CollectionType(foreignKey.PrimaryKey) %> <%= CollectionManyToManyMemberName(foreignKey.PrimaryKey) %>;
+				<% } %>
+			<% } %>
+		<% } %>
+
+		#endregion
+
+		#region Constructors
+
+		public <%= ClassName(SourceTable) %>() 
+		{
+			//Set required properties to null
+		<% foreach(ColumnSchema column in SourceTable.NonKeyColumns) { %>
+            <% if (!column.Name.ToUpper().EndsWith("FLAG")) {%>
+		        <% if( !ColumnNullable(column) ){%>
+	    		this.<%= PropertyName(column) %> = null;
+    			<% } %>
+   			<% } %>
+		<% } %>
+		<% foreach(TableKeySchema foreignKey in SourceTable.ForeignKeys) { %>
+			this.<%= ManyToOneName(foreignKey) %> = null;
+		<% } %>
+		}
+
+		public <%= ClassName(SourceTable) %>( <%
+			int count = 0;
+			foreach(ColumnSchema column in SourceTable.NonKeyColumns)
+			{
+				if (count > 0) Response.Write(", ");
+				%><%= MemberType(column) %> <%= ParameterName(column) %><%
+				count ++;
+			}
+			foreach(TableKeySchema foreignKey in SourceTable.ForeignKeys)
+			{
+				if (count > 0) Response.Write(", ");
+				%><%= ManyToOneClass(foreignKey) %> <%= ManyToOneParameterName(foreignKey) %><%
+				count ++;
+			}
+			%> )
+		{
+		<% foreach(ColumnSchema column in SourceTable.NonKeyColumns) { %>
+			this.<%= PropertyName(column) %> = <%= ParameterName(column) %>;
+		<% } %>
+		<% foreach(TableKeySchema foreignKey in SourceTable.ForeignKeys) { %>
+			this.<%= ManyToOneName(foreignKey) %> = <%= ManyToOneParameterName(foreignKey) %>;
+		<% } %>
+		}
+
+		#endregion
+
+		#region Public Properties
+
+		public BrokenRules BrokenRules
+		{
+			get{return _BrokenRules;}
+		}
+
+		<%if(ContainsLastNameColumn(SourceTable)){%>			
+		public string DisplayName
+		{
+			get{
+				return     this.FirstName!=null&&this.FirstName.Length>0 ? 
+					   this.LastName+", "+this.FirstName+" "+this.MiddleName: 
+					   this.MiddleName!=null&&this.MiddleName.Length>0 ?
+					   this.LastName+", "+this.MiddleName:
+					   this.LastName;
+			   }
+		}
+		<%}%>
+
+		<% if (SourceTable.PrimaryKey.MemberColumns.Count == 1) {%>
+		public <%= IdMemberType(SourceTable) %> <%= IdName(SourceTable) %>
+		{
+			get {return <%= IdMemberName(SourceTable) %>;}
+			<% if (IdMemberType(SourceTable) == "string" ) {%>
+			set
+			{
+				//Trim value if not null
+				if ( value != null )
+					value = value.Trim();
+				//If the length is 0 set it to null
+				if ( value!=null && value.Trim().Length==0 )
+					value = null;				
+
+				//Check if value is null
+				BrokenRules.Assert(
+				"<%= IdName(SourceTable) %> Not Set",
+				"<%= IdName(SourceTable) %> Not Set",
+				"<%= IdName(SourceTable) %>", 
+				value==null);
+					
+				//Check to see if the length is exceeded
+				BrokenRules.Assert(
+				"Invalid value for <%= IdName(SourceTable) %>",
+				"<%= IdName(SourceTable)%> is more than <%= ColumnLength(SourceTable.PrimaryKey.MemberColumns[0])%> characters.",
+				"<%= IdName(SourceTable)%>", 
+				value!=null && value.Length > <%= ColumnLength(SourceTable.PrimaryKey.MemberColumns[0])%>);
+
+				<%= IdMemberName(SourceTable) %> = value;
+			}
+			<% } else { %>
+			set {<%= IdMemberName(SourceTable) %> = value;}
+			<% } %>
+		}
+		<% } %>
+
+		<% foreach(ColumnSchema column in SourceTable.NonKeyColumns) { %>
+		public <%= MemberType(column) %> <%= PropertyName(column) %>
+		{
+			get { return <%= MemberName(column) %>; }
+			<% if (MemberType(column) == "string") {%>
+			set
+			{
+				//Trim value if not null
+				if ( value != null)
+					value = value.Trim();
+				//If the length is 0 set it to null
+				if ( value!=null && value.Trim().Length==0 )
+					value = null;				
+
+				<%if(!ColumnNullable(column)){%>
+				//For required properties, Check if value is null
+				BrokenRules.Assert(
+				"<%= PropertyName(column) %> Not Set",
+				"<%= PropertyName(column) %> Not Set",
+				"<%= PropertyName(column) %>", 
+				value==null);
+				<%}%>		
+
+				//Check to see if the length is exceeded
+				BrokenRules.Assert(
+				"Invalid value for <%= PropertyName(column) %>",
+				"<%= PropertyName(column) %> Length is more than <%= ColumnLength(column)%> Characters",
+				"<%= PropertyName(column) %>",
+				value != null && value.Length > <%= ColumnLength(column)%>);
+				
+				<%= MemberName(column) %> = value;				
+			}
+			<%} else if ( (MemberType(column) == "NullableInt32") %>
+			<% || (MemberType(column) == "NullableDecimal") %>
+			<% || (MemberType(column) == "NullableDateTime") ) {%>
+			set
+			{
+				<%if(!ColumnNullable(column)){%>
+				//For required properties, Check if value is null
+				BrokenRules.Assert(
+				"<%= PropertyName(column) %> Not Set",
+				"<%= PropertyName(column) %> Not Set",
+				"<%= PropertyName(column) %>",
+				!value.HasValue);
+				<%}%>
+				
+				<%= MemberName(column) %> = value;				
+			}
+			<% } else { %>
+			set { <%= MemberName(column) %> = value; }
+			<% } %>
+		}
+
+		<% } %>
+		<% foreach(TableKeySchema foreignKey in SourceTable.ForeignKeys) { %>
+		public <%= ManyToOneClass(foreignKey) %> <%= ManyToOneName(foreignKey) %>
+		{
+			get { return <%= ManyToOneMemberName(foreignKey) %>; }
+			set { 			
+				<%foreach(ColumnSchema column in foreignKey.ForeignKeyMemberColumns){%>
+				<%if(!ColumnNullable(column)){%>
+				//For required properties, Check if value is null
+				BrokenRules.Assert(
+				"<%= ManyToOneName(foreignKey) %> Not Set",
+				"<%= ManyToOneName(foreignKey) %> Not Set",
+				"<%= ManyToOneName(foreignKey) %>",value==null);				
+				<%}%>
+				<%}%>
+				<%if((ClassName(SourceTable)!="Court") && (ClassName(SourceTable)!="LegalPersonnel") && (ClassName(SourceTable)!="Code")){%>
+				<%if(ManyToOneClass(foreignKey)=="Code"){%>
+				if(value!=null)
+				{
+					//Check if valid Type
+					BrokenRules.Assert(
+					"Invalid value for <%= ManyToOneName(foreignKey) %>",
+					"<%= ManyToOneName(foreignKey) %> Is Not Valid",
+					"<%= ManyToOneName(foreignKey) %>",
+					!<%= ClassName(SourceTable)%>Factory.IsValid<%= ManyToOneName(foreignKey)%>(value.Type));
+				}
+				<%}%>
+				<%}%>
+						
+				<%= ManyToOneMemberName(foreignKey) %> = value; 			
+			}
+		}
+
+		<% if ((foreignKey.ForeignKeyTable == SourceTable) && (foreignKey.PrimaryKeyTable == SourceTable)) { %>
+		//public <%= CollectionType(foreignKey) %> <%= CollectionName(foreignKey) %>
+		//{
+		//	get { return <%= CollectionMemberName(foreignKey) %>; }
+		//	set { <%= CollectionMemberName(foreignKey) %> = value; }
+		//}
+
+		<% } %>
+		<% } %>
+		<% foreach(TableKeySchema primaryKey in SourceTable.PrimaryKeys) { %>
+		<% if (IsManyToManyTable(primaryKey.ForeignKeyTable)) { %>
+		public <%= CollectionType(primaryKey) %> <%= CollectionManyToManyName(primaryKey) %>
+		{
+			get
+			{
+				if (<%= CollectionManyToManyMemberName(primaryKey) %>==null)
+					{
+					<%= CollectionManyToManyMemberName(primaryKey) %> = <%= NewCollectionType(primaryKey) %>;
+				}
+				return <%= CollectionManyToManyMemberName(primaryKey) %>;
+			}
+			set { <%= CollectionManyToManyMemberName(primaryKey) %> = value; }
+		}
+
+		<% } else if (IsOneToOneTable(primaryKey)) { %>
+		public <%= OneToOneClass(primaryKey) %> <%= OneToOneName(primaryKey) %>
+		{
+			get { return <%= OneToOneMemberName(primaryKey) %>; }
+			set { <%= OneToOneMemberName(primaryKey) %> = value; }
+		}
+
+		<% } else if (IsSubClassTable(primaryKey)) { %>
+		<% } else { %>
+		public <%= CollectionType(primaryKey) %> <%= CollectionName(primaryKey) %>
+		{
+			get
+			{
+				if (<%= CollectionMemberName(primaryKey) %>==null)
+				{
+					<%= CollectionMemberName(primaryKey) %> = <%= NewCollectionType(primaryKey) %>;
+				}
+				return <%= CollectionMemberName(primaryKey) %>;
+			}
+			set { <%= CollectionMemberName(primaryKey) %> = value; }
+		}
+
+		<% } %>
+		<% } %>
+		<%foreach(TableSchema Many2ManyTableSchema in Many2ManyTableCollection) {%>
+			<% foreach (TableKeySchema foreignKey in Many2ManyTableSchema.ForeignKeys) { %>		
+				<% if (foreignKey.PrimaryKeyTable.Name != SourceTable.Name) { %>
+		public <%= CollectionType(foreignKey.PrimaryKey) %> <%= CollectionName(foreignKey.PrimaryKey) %>
+		{
+			get { return <%= CollectionManyToManyMemberName(foreignKey.PrimaryKey) %>; }
+			set { <%= CollectionManyToManyMemberName(foreignKey.PrimaryKey) %> = value; }
+		}
+				<% } %>
+			<% } %>
+		<% } %>
+
+		#endregion
+	}
+
+	#endregion
+		<% foreach(TableKeySchema primaryKey in SourceTable.PrimaryKeys) { %>
+		<% if (IsManyToManyTable(primaryKey.ForeignKeyTable)) { } %>
+		<% else if (IsSubClassTable(primaryKey)) { %>
+
+	#region <%= JoinedSubclassName(primaryKey) %>
+
+	/// <summary>
+	/// <%= JoinedSubclassName(primaryKey) %> object for NHibernate mapped table '<%= JoinedSubclassTable(primaryKey) %>'.
+	/// </summary>
+	public class <%= JoinedSubclassName(primaryKey) %> : <%= ClassName(SourceTable) %>
+	{
+		#region Member Variables
+
+		<% foreach(ColumnSchema column in primaryKey.ForeignKeyTable.NonKeyColumns) { %>
+		private <%= MemberType(column) %> <%= MemberName(column) %>;
+		<% } %>
+		<% foreach (TableKeySchema foreignKey in primaryKey.ForeignKeyTable.ForeignKeys) { %>
+		<% if (foreignKey.PrimaryKeyTable != SourceTable) { %>
+		private <%= ManyToOneClass(foreignKey) %> <%= ManyToOneMemberName(foreignKey) %>;
+		<% } %>
+		<% if ((foreignKey.ForeignKeyTable == primaryKey.ForeignKeyTable) && (foreignKey.PrimaryKeyTable == primaryKey.ForeignKeyTable)) { %>
+		private <%= CollectionType(foreignKey)%> <%= CollectionMemberName(foreignKey)%>;
+		<% } %>
+		<% } %>
+
+		#endregion
+
+		#region Constructors
+
+		public <%= JoinedSubclassName(primaryKey) %>() : base() { }
+
+		public <%= JoinedSubclassName(primaryKey) %>( <%
+			count = 0;
+			foreach(ColumnSchema column in SourceTable.NonKeyColumns)
+			{
+				if (count > 0) Response.Write(", ");
+				%><%= MemberType(column) %> <%= ParameterName(column) %><%
+				count ++;
+			}
+			foreach(TableKeySchema foreignKey in SourceTable.ForeignKeys)
+			{
+				if (count > 0) Response.Write(", ");
+				%><%= ManyToOneClass(foreignKey) %> <%= ManyToOneParameterName(foreignKey) %><%
+				count ++;
+			}
+			foreach(ColumnSchema column in primaryKey.ForeignKeyTable.NonKeyColumns)
+			{
+				if (count > 0) Response.Write(", ");
+				%><%= MemberType(column) %> <%= ParameterName(column) %><%
+				count ++;
+			}
+			foreach(TableKeySchema foreignKey in primaryKey.ForeignKeyTable.ForeignKeys)
+			{
+				if (foreignKey.PrimaryKeyTable != SourceTable)
+				{
+					if (count > 0) Response.Write(", ");
+					%><%= ManyToOneClass(foreignKey) %> <%= ManyToOneParameterName(foreignKey) %><%
+					count ++;
+				}
+			}
+			%> ) : base(<%
+			count = 0;
+			foreach(ColumnSchema column in SourceTable.NonKeyColumns)
+			{
+				if (count > 0) Response.Write(", ");
+				%><%= ParameterName(column) %><%
+				count ++;
+			}
+			foreach(TableKeySchema foreignKey in SourceTable.ForeignKeys)
+			{
+				if (count > 0) Response.Write(", ");
+				%><%= ManyToOneParameterName(foreignKey) %><%
+				count ++;
+			}
+			%>)
+		{
+		<% foreach(ColumnSchema column in primaryKey.ForeignKeyTable.NonKeyColumns) { %>
+			this.<%= MemberName(column) %> = <%= ParameterName(column) %>;
+		<% } %>
+		<% foreach (TableKeySchema foreignKey in primaryKey.ForeignKeyTable.ForeignKeys) { %>
+		<% if (foreignKey.PrimaryKeyTable != SourceTable) { %>
+			this.<%= ManyToOneName(foreignKey) %> = <%= ManyToOneParameterName(foreignKey) %>;
+		<% } %>
+		<% } %>
+		}
+
+		#endregion
+
+		#region Public Properties
+
+		<% foreach(ColumnSchema column in primaryKey.ForeignKeyTable.NonKeyColumns) { %>
+		public <%= MemberType(column) %> <%= PropertyName(column) %>
+		{
+			get { return <%= MemberName(column) %>; }
+			set { <%= MemberName(column) %> = value; }
+		}
+
+		<% } %>
+		<% foreach(TableKeySchema foreignKey in primaryKey.ForeignKeyTable.ForeignKeys) { %>
+		<% if (foreignKey.PrimaryKeyTable != SourceTable) { %>
+		public <%= ManyToOneClass(foreignKey) %> <%= ManyToOneName(foreignKey) %>
+		{
+			get { return <%= ManyToOneMemberName(foreignKey) %>; }
+			set { <%= ManyToOneMemberName(foreignKey) %> = value; }
+		}
+
+		<% } %>
+		<% if ((foreignKey.ForeignKeyTable == primaryKey.ForeignKeyTable) && (foreignKey.PrimaryKeyTable == primaryKey.ForeignKeyTable)) { %>
+		public <%= CollectionType(foreignKey) %> <%= CollectionName(foreignKey) %>
+		{
+			get { return <%= CollectionName(foreignKey) %>; }
+			set { <%= CollectionName(foreignKey) %> = value; }
+		}
+
+		<% } %>
+		<% } %>
+		#endregion
+	}
+
+	#endregion
+		<% } %>
+		<% } %>
+}
+<!-- #include file="NHibernate.inc" -->

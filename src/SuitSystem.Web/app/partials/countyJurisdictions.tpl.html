@@ -1,0 +1,19 @@
+<fieldset>
+    <breadcrumbs current-page-title="title" link-1="'jurisdiction/'+ jurisdictionKey + '/edit'" title-1="jurisdictionName"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Jurisdiction ..."/>
+        </div>
+        <ul class='sortable' ng-show="(items | filter: searchFilter).length > 0">
+            <li ng-repeat="item in filteredItems = (items | filter: searchFilter)"  data-id="{{ item.Key }}" class='ui-state-default animate-hide' ng-hide="item.hide">
+                <div class="container-text">
+                    <a href="/#/jurisdiction/{{item.Key}}/edit" target="_blank">{{ item.JurisdictionCode }}: {{ item.ContractSortName }}</a>
+                    <sortable sort-order="$index" items="itemKeys" update-url="sortUrl" id="itemId"></sortable>
+                </div>
+            </li>
+        </ul>
+    </div>
+</fieldset>
+<div id="buttons" class="buttons">
+    <btn button-type="'back'" id="'btnReturnToJurisdiction'" class="'track-alert'" display-text="jurisdictionName" link="'jurisdiction/'+ jurisdictionKey + '/edit'"></btn>
+</div>

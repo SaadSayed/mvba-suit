@@ -1,0 +1,21 @@
+<div>
+    <div class="form-container" show-errors="item.Validation" ng-if="item.HasSigningAttorney">
+        <div class="form-label">
+            <label for="signingAttorney" class="control-label">Signing Attorney: </label>
+        </div>
+        <div class="form-field">
+            <select id="signingAttorney" ng-options="item.Value for item in item.SigningAttorney.Values track by item.Id" ng-model="item.SigningAttorney.SelectedValue" class="form-control">
+                <option value="">Select</option>
+            </select>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+    <div class="form-container" ng-if="item.HasOptionToIncludeSignature">
+        <div class="form-label">
+            <label for="includeSignature"class="control-label">Include Signature: </label>
+        </div>
+        <div class="form-field">
+            <input type="checkbox" id="includeSignature" ng-model="item.IncludeSignature" class="form-control" />
+        </div>
+    </div>
+</div>

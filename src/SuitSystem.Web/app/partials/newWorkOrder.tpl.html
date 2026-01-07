@@ -1,0 +1,41 @@
+<form name="newWorkOrderForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'workOrders'" title-1="'Work Order Search'"></breadcrumbs>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <select id="jurisdiction" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Id"
+                        ng-model="item.Jurisdiction.SelectedValue" class="form-control" ng-change="updateJurisdictionInfo();">
+                    <option value=''>Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.Jurisdiction.SelectedValue.Id" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="letterTemplate" class="control-label">Letter Template: </label>
+            </div>
+            <div class="form-field">
+                <select id="letterTemplate" ng-options="item.Value for item in item.LetterTemplate.Values track by item.Key" ng-model="item.LetterTemplate.SelectedValue">
+                    <option value=''>Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.Jurisdiction.SelectedValue.Id" show-errors="item.Validation">
+            <div class="form-label">
+                <label class="control-label" for="correctionNotice"></label>
+            </div>
+            <div class="form-field">
+                <input type="checkbox" id="correctionNotice" ng-model="item.CorrectionNotice"><label class="radio-btn-label-right no-width">Correction Notice</label>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn fn="saveWorkOrder()" button-type="'save'" id="'btnSave'" class="'track'"></btn>
+        </div>
+    </fieldset>
+</form>

@@ -1,0 +1,208 @@
+<form name="massMailInstructionForm" class="mvba_form">
+    <breadcrumbs current-page-title="item.JurisdictionDisplayName +' (' + item.JurisdictionKey+')'" link-1="'massMailDefaults'" title-1="'Jurisdiction Defaults'"></breadcrumbs>
+    <track-changes item="item"></track-changes>
+    <div id="divMassMailingContact">
+        <h2>Mass Mailing Contact</h2>
+        <div class="form-container top-padding-10">
+            <div class="form-label">
+                <label class="control-label" for="contactName">Contact Name: </label>
+            </div>
+            <div class="form-field">
+                <span><input type="text" id="contactName" ng-model="item.ContactName" class="form-control textbox_600px" /></span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="contactType">Contact Type: </label>
+            </div>
+            <div class="form-field">
+                <span><input type="text" id="contactType" ng-model="item.ContactType" class="form-control textbox_600px" /></span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="phone_Number">Contact Phone: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="phone_Number" name="phone.Number" class="mask phone_number form-control" maxlength="14" ng-model="item.Phone.Number" ui-mask="(999)999-9999" />
+                <label for="phone_Extension" class="no-width control-label">Extn: </label>
+                <input type="text" id="phone_Extension" class="phone_extension form-control" ng-model="item.Phone.Extension" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="fax_Number">Contact Fax: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="fax_Number" name="fax.Number" class="mask phone_number form-control" maxlength="14" ng-model="item.Fax.Number" ui-mask="(999)999-9999" />
+                <label for="fax_Extension" class="no-width control-label">Extn: </label>
+                <input type="text" id="fax_Extension" class="phone_extension form-control" ng-model="item.Fax.Extension" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="email">Contact Email: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="email" class="textbox_600px form-control"  ng-model="item.Email" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </div>
+    <div id="divProcessingDefaults">
+        <h2>Processing Defaults</h2>
+        <div class="form-container top-padding-10">
+            <div class="form-label">
+                <label class="control-label" for="numberOfLettersPerEnvelope">Number of letters per envelope: </label>
+            </div>
+            <div class="form-field">
+                <select id="numberOfLettersPerEnvelope" ng-options="item.Value for item in item.NumberOfLettersPerEnvelope.Values track by item.Id"
+                        ng-model="item.NumberOfLettersPerEnvelope.SelectedValue">
+                </select>
+            </div>
+        </div>
+        <div show-errors="item.Validation">
+            <span>
+                <label for="numberOfMonths">Number Of Months: </label>
+            </span>
+            <span>
+                <select id="numberOfMonths" ng-options="item.Value for item in item.NumberOfMonths.Values track by item.Id"
+                        ng-model="item.NumberOfMonths.SelectedValue">
+                </select>
+                <span class="error-block control-label"></span>
+            </span>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="minimumAmount">Minimum $ amount: </label>
+            </div>
+            <div class="form-field">
+                <quick-input>
+                    <input type="text" id="minimumAmount" ng-model="item.MinimumTaxAmount" value="item.MinimumTaxAmount" format="currency" style="width: 100px" class="form-control"/>
+                </quick-input>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <h3>Holds</h3>
+        </div>
+        <div>
+            <mvba-multi-select id="'holds'" all-options="item.Holds.Values" selected-options="item.Holds.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Return Address: </label>
+            </div>
+            <div class="form-field">
+                <div ng-repeat="returnAddress in item.ReturnAddresses">
+                    <input type="radio" name="returnAddress" ng-model="returnAddress.Selected" ng-value="true" ng-change="updateReturnAddress(returnAddress)" id="returnAddress_{{ returnAddress.Key }}"><label class="radio-btn-label-right no-width">{{ returnAddress.Value }}</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Letterhead Address: </label>
+            </div>
+            <div class="form-field">
+                <div ng-repeat="letterAddress in item.LetterAddresses">
+                    <input type="radio" name="letterAddress" ng-model="letterAddress.Selected" ng-value="true" ng-change="updateLetterAddress(letterAddress)" id="letterAddress_{{ letterAddress.Key }}"><label class="radio-btn-label-right no-width">{{ letterAddress.Value }}</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Letter Phone Number: </label>
+            </div>
+            <div class="form-field">
+                <div ng-repeat="letterPhoneNumber in item.LetterPhoneNumbers">
+                    <input type="radio" name="letterPhoneNumber" ng-model="letterPhoneNumber.Selected" ng-value="true" ng-change="updateLetterPhoneNumber(letterPhoneNumber)" id="letterPhoneNumber_{{ letterPhoneNumber.Key }}"><label class="radio-btn-label-right no-width">{{ letterPhoneNumber.Value }}</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="letterName">Letter Name: </label>
+            </div>
+            <div class="form-field">
+                <textarea type="text" id="letterName" class="form-control textbox_600px"  ng-model="item.LetterName" rows="2"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="payName">Pay Name: </label>
+            </div>
+            <div class="form-field">
+                <textarea type="text" id="payName" class="form-control textbox_600px"  ng-model="item.PayName" rows="2"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+	    <div class="form-container">
+		    <div class="form-label">
+			    <label class="control-label" for="paymentInfo">Payment Info: </label>
+		    </div>
+		    <div class="form-field">
+			    <textarea type="text" id="paymentInfo" class="form-control textbox_600px"  ng-model="item.PaymentInfo" rows="3"></textarea>
+			    <span class="error-block control-label"></span>
+		    </div>
+	    </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="creditCardStatement">Electronic Payment: </label>
+            </div>
+            <div class="form-field">
+                <textarea type="text" id="creditCardStatement" class="form-control textbox_600px"  ng-model="item.CreditCardStatement" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="payInPersonStatement">In Person Payment: </label>
+            </div>
+            <div class="form-field">
+                <textarea type="text" id="payInPersonStatement" class="form-control textbox_600px"  ng-model="item.PayInPersonStatement" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="specialParagraph1">Special Paragraph 1: </label>
+            </div>
+            <div class="form-field">
+                <textarea type="text" id="specialParagraph1" class="form-control textbox_600px"  ng-model="item.SpecialParagraph1" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label" for="specialParagraph2">Special Paragraph 2: </label>
+            </div>
+            <div class="form-field">
+                <textarea type="text" id="specialParagraph2" class="form-control textbox_600px"  ng-model="item.SpecialParagraph2" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </div>
+    <div id="divOtherInstructions">
+        <h2>Other Instructions</h2>
+        <div class="form-container top-padding-10">
+            <div class="form-label">
+                <label class="control-label" for="comments">Comments: </label>
+            </div>
+            <div class="form-field">
+                <textarea type="text" id="comments" class="form-control textbox_600px"  ng-model="item.Comments" rows="4"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </div>
+    <div><br /><br /><br /></div>
+    <div id="buttons" class="buttons">
+        <btn fn="saveMassMailInstructions()" button-type="'save'" id="'btnSave'" class="'track'"></btn>
+    </div>
+</form>

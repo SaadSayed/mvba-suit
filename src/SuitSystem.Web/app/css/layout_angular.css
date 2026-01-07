@@ -1,0 +1,618 @@
+/*csslint overqualified-elements: false*/
+.accordion-toggle {
+    cursor: pointer;
+}
+
+.form-control {
+    display: inline;
+    width: inherit;
+    font-size: inherit;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    color: #555555;
+    margin-bottom: 1px;
+    padding: 2px;
+    height: 28px;
+}
+
+.mvba_form .form-control {
+    height: inherit;
+}
+
+.ui-match {
+    background-color: #ffff00;
+}
+
+.phone_number {
+    width: 110px;
+}
+
+.phone_extension {
+    width: 60px;
+}
+
+.textbox_400px {
+    width: 400px;
+}
+
+.textbox_600px {
+    width: 600px;
+}
+.textbox_700px {
+    width: 700px;
+}
+
+.page-disabled {
+    color: #9e9e9e;
+}
+
+.summary-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.summary-list li {
+    margin: 0 0 8px 0;
+    width: 100%;
+    display:table;
+    overflow:hidden;
+}
+
+.textbox_800px {
+    width: 800px;
+}
+
+.textbox_100px {
+    width: 100px;
+}
+
+.textbox_150px {
+    width: 150px;
+}
+
+.textbox_200px {
+    width: 200px;
+}
+
+.textbox_250px {
+    width: 250px;
+}
+
+.textbox_300px {
+    width: 300px;
+}
+
+.textbox_60px {
+    width: 60px;
+}
+
+.textbox_25px {
+    width: 25px;
+}
+
+.zip_box {
+    width: 50px;
+}
+
+.address {
+    margin-bottom: 0;
+}
+
+.block {
+    display: block;
+}
+
+.changed {
+    background-color: #FBEC88;
+}
+
+.item-move {
+    position: relative;
+    top: 26px;
+}
+
+.item-move.item-move-active {
+    transition: all 0.5s ease;
+    top: 0;
+}
+
+.item-move + div {
+    /* cannot have transition on this element */
+    /*transition: all 1s ease;*/
+    position: relative;
+    top: -26px;
+}
+
+.item-move.item-move-active + div {
+    transition: all 0.5s ease;
+    position: relative;
+    top: 0;
+}
+
+.item-enter {
+    position: relative;
+    opacity: 0.0;
+    height: 0;
+    left: 100px;
+}
+
+.item-enter.item-enter-active {
+    transition: all 0.5s ease;
+    opacity: 1.0;
+    left: 0;
+    height: 26px;
+}
+
+
+.item-leave {
+    position: relative;
+    opacity: 1.0;
+    left: 0;
+    height: 26px;
+    z-index: -100;
+}
+
+.item-leave.item-leave-active {
+    transition: all 0.5s ease;
+    opacity: 0.0;
+    left: 100px;
+    height: 0;
+    top: -13px;
+}
+
+.show-hide {
+    padding:10px;
+    border:1px solid black;
+    background:white;
+}
+
+.show-hide {
+    -webkit-transition:all linear 0.5s;
+    transition:all linear 0.5s;
+}
+
+.show-hide.ng-hide {
+    opacity:0;
+}
+
+.md-1-half-width {
+    width: 4.33333333%;
+}
+
+.md-1-quarter-width {
+    width: 2.1%;
+}
+
+.animate-hide {
+    transition: all linear 0.5s;
+    opacity: 1;
+    background: white;
+}
+
+.animate-hide.ng-hide {
+    line-height: 0;
+    opacity: 0;
+    padding: 0 10px;
+}
+
+.input-group-addon {
+    padding-top: 2px;
+    padding-bottom: 6px;
+}
+
+.left-date-range {
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+.center-date-range {
+    padding-left: 2px;
+    width: 1px;
+}
+
+.form-control-div {
+    padding-top: 10px;
+}
+
+#pageSpinnerModal {
+    width: 300px;
+    height: 300px;
+    top:0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1300;
+    margin: auto;
+}
+
+#pageSpinnerModal .modal-content {
+    height: 200px;
+    vertical-align: middle;
+}
+
+.angular-footer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 1rem;
+    background-color: #efefef;
+    text-align: center;
+}
+
+.angular-buttons {
+    font-family: Verdana, Arial, Sans-Serif;
+    color: #696969;
+    text-align: left;
+}
+
+.form-container {
+    display: flex;
+    margin-bottom: 5px;
+    clear: both;
+}
+
+.listings {
+    padding-bottom: 50px;
+}
+
+.list-search-box {
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    float: right;
+}
+
+.form-label {
+    width: 200px;
+}
+
+.radio-btn-label-right {
+    padding-left: 3px;
+}
+
+.align-right {
+    text-align: right;
+}
+
+.form-field {
+    flex-grow: 1;
+}
+
+.dual-column-label-width {
+    width: 10em;
+    text-align: right;
+}
+
+.panel-padding {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.panel-top-padding {
+    padding-top: 10px;
+}
+
+.panel-side-padding {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.search-results-header {
+    padding-top: 50px;
+}
+
+.search-results-select-all {
+    padding-left:11px;
+    padding-bottom: 10px;
+}
+
+.py {
+    font-size: x-small;
+    padding-left: 5px;
+}
+
+.tea-dollar {
+    padding: 4px;
+}
+
+.tea-background {
+    background-color: #dedede;
+}
+
+.tea-blank-background {
+    display: inline-block;
+    background-color: #dedede;
+    padding: 4px;
+    width: 140px;
+}
+
+.tea-text {
+    width: 120px;
+    text-align: right;
+}
+
+.error-text-box {
+    outline: solid 2px #ff0000;
+}
+
+.divide {
+    padding-right: 20px;
+}
+
+.modal {
+    z-index: 1200;
+}
+
+.modal-scroll-dialog{
+    overflow-y: initial !important
+}
+
+.modal-scroll-body {
+    height: 350px;
+    overflow-y: auto;
+}
+
+.lb-sm {
+    font-size: 8px;
+}
+
+.mvba-header {
+    font-size: large;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.red-border {
+    border-color: red;
+}
+
+.error-template {
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.error-actions {
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+.error-actions .btn {
+    margin-right:10px;
+}
+
+.error-details {
+    font-size: 24px;
+    padding-top: 50px;
+    padding-bottom: 20px;
+}
+
+.work-order-header {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.mvba-header {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: inherit;
+    color: #737373;
+    border: 0 #737373;
+}
+
+.instructions-box {
+    border: 3px solid red;
+}
+
+.error-block {
+    padding-left: 10px;
+    font-weight: bold;
+}
+
+.warning-block {
+    padding-left: 10px;
+    font-weight: bold;
+}
+
+.multi-select-error {
+    border: #a94442 solid 2px;
+}
+
+.wrapContainer {
+    overflow-x: scroll;
+    white-space: nowrap;
+}
+.wrap {
+    display: inline-block;
+    white-space: normal;
+}
+
+.modal-body span#modalMessage {
+    word-wrap: break-word;
+}
+
+.modal {
+    top: 80px;
+    overflow-y: auto;
+}
+
+.search-box {
+    height:42px;
+    padding:8px;
+    width: 800px;
+}
+
+.dataload-table tr th {
+    text-align: center;
+}
+
+.dataload-table tr td {
+    font-weight: bolder;
+    padding-right: 5px;
+}
+
+pre {
+    border: 0;
+    background-color: transparent;
+    font-family: Verdana, Arial, Sans-Serif;
+}
+
+.case-styling {
+    padding-bottom: 20px;
+    margin: 20px 0 20px;
+    border-bottom: 1px solid #eee;
+    box-sizing: border-box;
+    font-weight: bold;
+    text-align: center;
+}
+
+.font-weight-normal {
+    font-weight: normal;
+}
+
+.error-row {
+    border: 1px solid red;
+}
+
+.inactive {
+    color: rgba(159, 159, 159, 0.57);
+}
+
+.col-width {
+    width: 1%;
+}
+
+.no-pre-padding {
+    padding: 0;
+    color: #333333;
+}
+
+.btn-error-border {
+    border-color: red;
+    border-width: 2px;
+}
+
+.btn-warning-border {
+    border-color: gold;
+    border-width: 2px;
+}
+
+.display-value {
+    padding-left: 10px;
+    font-size: small;
+}
+
+.inactive-row {
+    font-weight: lighter;
+    color: #d9d9d9;
+    background-color: #ffffff;
+}
+
+.update-taxes-warning-2 {
+    background-color: rgb(251, 251, 181);
+    padding: 5px 30px;
+}
+
+.update-taxes-warning-1 {
+    background-color: rgb(253, 224, 224);
+    padding: 5px 30px;
+}
+
+.legend-padding {
+    padding: 5px 30px;
+}
+
+.select-documents-list {
+    margin: auto;
+    width: 50%;
+    padding: 10px;
+}
+
+.select-documents-header {
+    background-color: #d9d9d9;
+}
+
+.modal-textbox {
+    width: 100%;
+}
+
+.control-width {
+    width: 70%;
+}
+
+.font-normal {
+    font-weight: normal;
+}
+
+.cell-label {
+    margin: auto;
+    display: inline-block;
+    min-width: 80px;
+}
+
+.tax-label {
+    margin: auto;
+    display: table-cell;
+    width: 100px;
+    min-width: 100px;
+    text-align: right;
+    vertical-align: top;
+}
+
+.tax-label-left {
+    margin: auto;
+    display: table-cell;
+    width: 100px;
+    min-width: 100px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tax-amount {
+    text-align: right;
+    width: 120px;
+    min-width: 120px;
+    display: table-cell;
+    vertical-align: top;
+}
+
+.tax-filler {
+    width: 5px;
+    min-width: 5px;
+    display: table-cell;
+}
+
+.tax-years {
+    text-align: left;
+    display: table-cell;
+    vertical-align: top;
+}
+
+.table-tax-amounts {
+    display: table;
+}
+
+.table-row-tax-amounts {
+    display: table-row;
+}
+
+.table-col-tax-amounts {
+    display: table-cell;
+}
+
+.display-inline {
+    display: inline-block;
+}
+
+.left-padding-1 {
+    padding-left: 1px;
+}
+
+.grid-checkbox {
+    width: 220px;
+    border:none;
+}

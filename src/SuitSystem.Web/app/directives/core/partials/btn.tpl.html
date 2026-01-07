@@ -1,0 +1,5 @@
+<span class="angular-buttons">
+    <button ng-if="!isLink" ng-attr-id="{{ hasId && id ||  undefined }}" class="btn btn-default {{ buttonStyle }} {{ class }}" ng-click="fun()" ng-disabled="clicked && disableOnClick" ng-attr-data-toggle="{{ modal }}" ng-attr-tabindex="{{ tabindex }}"><i class="{{ icon }}"></i><span ng-if="selectedItems"> <i class="fa fa-check"></i></span> {{ displayText2 }}</button>
+    <a ng-if="isLink && iconBeforeText" ng-attr-id="{{ hasId && id ||  undefined }}" class="btn btn-default {{ buttonStyle }} {{ class }}" href="{{ (link.startsWith('/UI/') || link.startsWith('/#/') ? '' : '/#/') + link }}" ng-attr-tabindex="{{ tabindex }}"><i class="{{ icon }}"></i><span ng-if="selectedItems"> <i class="fa fa-check"></i></span> {{ displayText2 }}</a>
+    <a ng-if="isLink && !iconBeforeText" ng-attr-id="{{ hasId && id ||  undefined }}" class="btn btn-default {{ buttonStyle }} {{ class }}" href="{{ (link.startsWith('/UI/') || link.startsWith('/#/') ? '' : '/#/') + link }}" ng-attr-tabindex="{{ tabindex }}">{{ displayText2 }} <i class="{{ icon }}"></i><span ng-if="selectedItems"> <i class="fa fa-check"></i></span></a>
+</span>

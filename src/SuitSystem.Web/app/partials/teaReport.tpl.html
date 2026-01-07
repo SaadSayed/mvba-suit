@@ -1,0 +1,63 @@
+<form name="teaReportForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <mvba-multi-select id="'counties'" label="'Counties'" all-options="item.County.Values" selected-options="item.County.SelectedValues" value="'Key'" display-value="'Value'" on-change="updateSchoolDistricts()"></mvba-multi-select>
+        <mvba-multi-select id="'schoolDistricts'" on-change="clearErrors()" label="'School Districts'" all-options="item.SchoolDistrict.Values" selected-options="item.SchoolDistrict.SelectedValues" value="'Id'" display-value="'Value'" ng-show="item.County.SelectedValues.length > 0"></mvba-multi-select>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="year" class="control-label">Year:</label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="year" ng-model="item.Year" class="form-control zip_box"  ng-change="clearErrors()"/>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div ng-show="list !== undefined && list.length > 0">
+            <div class="panel-padding">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">TEA entries with errors</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="panel-padding">
+                            <div class="list-search-box">
+                                <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search entries with errors..."/>
+                            </div>
+                            <table id="tbl_listErrors" class="table table-striped table-condensed table-hover" ng-show="(list | filter: searchFilter).length > 0" style="padding-top: 20px;">
+                                <thead>
+                                    <tr>
+                                        <th class="tablesort-sortable align-left" sort="SchoolDistrictName">District Name</th>
+                                        <th class="tablesort-sortable align-left" sort="SchoolDistrictNumber">District Number</th>
+                                        <th class="tablesort-sortable align-left" sort="CountyName">County</th>
+                                        <th class="tablesort-sortable align-left" sort="Year">FY</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="item in filteredItems = (list | filter: searchFilter) | orderBy:sort.column:sort.descending" non-angular="true" class="ui-state-default">
+                                        <td><a href="/#/teaReport/{{ item.Key }}/edit/" target="_blank">{{ item.SchoolDistrictName }}</a></td>
+                                        <td><a href="/#/teaReport/{{ item.Key }}/edit/" target="_blank">{{ item.SchoolDistrictNumber }}</a></td>
+                                        <td><a href="/#/teaReport/{{ item.Key }}/edit/" target="_blank">{{ item.CountyName }}</a></td>
+                                        <td><a href="/#/teaReport/{{ item.Key }}/edit/" target="_blank">{{ item.Year }}</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="buttons" class="buttons" ng-show="item.County.SelectedValues.length > 0">
+            <span ng-show="item.County.SelectedValues.length > 0">
+                <btn button-type="'edit'" ng-show="item.SchoolDistrict.SelectedValues.length === 1 && isValidYear()" link="'teaReport/'+ item.SchoolDistrict.SelectedValues[0].Id +'_' + item.Year +'/edit'"></btn>
+                <btn id="btnListErrors" fn="listErrors()" button-type="'list'" display-text="'List Errors'" ng-show="isValidYear()"></btn>
+                <a class="btn btn-default" ng-show="list !== undefined && list.length > 0" ng-click="reloadRoute()">Reset</a>
+                <btn id="'btnDownloadSummaryReport'" fn="downloadTeaSummaryReport()" display-text="'Summary Report'" ng-show="isValidYear()" button-type="'download'"></btn>
+                <span ng-show="item.SchoolDistrict.SelectedValues.length > 1">
+                    <btn id="'btnLevyCollectionReport'" fn="downloadLevyCollectionReport()" display-text="'Levy Collection Report'" ng-show="isValidYear()" button-type="'download'"></btn>
+                    <btn id="'btnDelinquentCollectionReport'" fn="downloadDelinquentCollectionReport()" display-text="'Delinquent Collection Report'" ng-show="isValidYear()" button-type="'download'"></btn>
+                    <btn id="'btnFirstYearCollectionReport'" fn="downloadFirstYearCollectionReport()" display-text="'First Year Collection Report'" ng-show="isValidYear()" button-type="'download'"></btn>
+                </span>
+            </span>
+        </div>
+    </fieldset>
+</form>

@@ -1,0 +1,87 @@
+<form name="partyForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset ng-disabled="item.IsDeactivated">
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ item.CaseId" title-1="'Case'"></breadcrumbs>
+        <div class="case-styling">{{ item.CaseDetails}}</div>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-hide="item.ShowCollectingFor">
+            <div class="form-label">
+                <label for="client" class="control-label">Client: </label>
+            </div>
+            <div class="form-field">
+                <select id="client" ng-options="item.Value for item in item.MvbaClient.Values track by item.Key" ng-model="item.MvbaClient.SelectedValue" class="form-control textbox_600px" ng-change="updateParty()"></select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.ShowCollectingFor">
+            <pre>{{ item.CollectingFor }}</pre>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="showNonMvbaClientSection">
+            <div class="form-label">
+                <label for="name" class="control-label">Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="name" ng-model="item.Name" class="form-control textbox_600px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.ShowInterventionDate">
+            <div class="form-label">
+                <label for="interventionWasFiled" class="control-label">Intervention Filed: </label>
+            </div>
+            <div class="form-field">
+                <input type="checkbox" id="interventionWasFiled" ng-model="item.InterventionWasFiled" class="form-control" />
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.ShowInterventionDate">
+            <div class="form-label">
+                <label for="interventionDate" class="control-label">Intervention Date: </label>
+            </div>
+            <div class="form-field">
+                <date-input input-id="'interventionDate'" ng-model="item.InterventionDate"></date-input>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-if="item.Id > 0 && item.CanChangePartyType">
+            <div class="form-label">
+                <label class="control-label">Party Type: </label>
+            </div>
+            <div class="form-field">
+                <button type="button" data-target="#changePartyType" data-toggle="modal" id="btnChangePartyType">{{ item.SelectedPartyType }}</button>
+            </div>
+        </div>
+        <non-mvba-attorney ng-model="item.Attorney" prefix="'attorney'" title="'Attorney'" e-filing-enabled-for-case-county="item.EFilingEnabledForCaseCounty" ng-show="showNonMvbaClientSection"></non-mvba-attorney>
+    </fieldset>
+    <div>&nbsp;</div>
+    <div>&nbsp;</div>
+    <div>&nbsp;</div>
+    <div>&nbsp;</div>
+    <div id="buttons" class="buttons">
+        <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Previous.Show" display-text="item.Previous.Value" link="party+'/'+ caseId + '/' + item.Previous.Id +'/edit'"></btn>
+        <btn fn="saveParty()" button-type="'save'" ng-if="!item.IsDeactivated" class="'track'"></btn>
+        <delete-button ng-show="item.Id > 0 && ((item.CanBeDeleted && !item.IsDeactivated) || IsAdmin)" fn="deleteParty()" entity-name="party"></delete-button>
+        <btn ng-show="item.Id > 0 && !item.IsDeactivated" link="party+'/'+caseId+'/new'" button-type="'new'"></btn>
+        <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ caseId"></btn>
+        <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Next.Show" display-text="item.Next.Value" link="party+'/'+ caseId + '/' + item.Next.Id +'/edit'"></btn>
+    </div>
+
+    <div class="modal fade" id="changePartyType" data-backdrop="static">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Change Party Type</h3>
+                </div>
+                <div class="modal-body">
+                    <div ng-repeat="partyType in item.PartyType.Values">
+                        <span><input type="radio" id="partyType_{{ partyType_.Key }}" name="partyType" ng-model="item.PartyType.SelectedKey" ng-value="partyType.Key" ng-change="updatePartyType(partyType)"/><label class="radio-btn-label-right no-width">{{ partyType.Value }}</label></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

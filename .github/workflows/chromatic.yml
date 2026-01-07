@@ -1,0 +1,30 @@
+# .github/workflows/chromatic.yml
+
+name: "Chromatic"
+
+on:  
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  chromatic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: ./src/SuitSystem.UI
+
+      - name: Run Chromatic
+        uses: chromaui/action@latest
+        with:
+          workingDir: ./src/SuitSystem.UI
+          # ⚠️ Make sure to configure a `CHROMATIC_PROJECT_TOKEN` repository secret
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          autoAcceptChanges: 'master'
+          # ignoreLastBuildOnBranch: 'integration'

@@ -1,0 +1,232 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Joplin",
+        "State": "mo",
+        "Street": "5957 E. 20th Street",
+        "ZipCode": "64801",
+        "ZipPlus": null
+      },
+      "Email": "twelch@cwrcave.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "4177821003"
+      },
+      "FirmName": "Collins, Webster & Rouse",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Norman E. Rouse",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "4177822222"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "No asset",
+  "CaseNumber": "16-30273",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "7",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Western",
+    "Division": "Joplin",
+    "State": "mo",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2016-06-03T00:00:00-05:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Joplin",
+        "State": "mo",
+        "Street": "204 S Oliver",
+        "ZipCode": "64801",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Joplin",
+            "State": "mo",
+            "Street": "5957 E. 20th Street",
+            "ZipCode": "64801",
+            "ZipPlus": null
+          },
+          "Email": "twelch@cwrcave.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "4177821003"
+          },
+          "FirmName": "Collins, Webster & Rouse",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Norman E. Rouse",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "4177822222"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Teressa Ann Brockway",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-4245",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Joplin",
+        "State": "mo",
+        "Street": "204 S Oliver",
+        "ZipCode": "64801",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Joplin",
+            "State": "mo",
+            "Street": "5957 E. 20th Street",
+            "ZipCode": "64801",
+            "ZipPlus": null
+          },
+          "Email": "twelch@cwrcave.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "4177821003"
+          },
+          "FirmName": "Collins, Webster & Rouse",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Norman E. Rouse",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "4177822222"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Teressa Ann Brockway",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-4245",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Joplin",
+        "State": "mo",
+        "Street": "P.O.Box 1865 1857 W. Dogwood Dr.",
+        "ZipCode": "64801",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Patricia Ann Brown",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "4172068358"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Joplin",
+      "State": "mo",
+      "Street": "P.O.Box 1865 1857 W. Dogwood Dr.",
+      "ZipCode": "64801",
+      "ZipPlus": null
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Patricia Ann Brown",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "4172068358"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "USTrustee": null,
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Cynthia A. Norton",
+  "Id": 0
+}

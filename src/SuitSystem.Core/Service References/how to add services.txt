@@ -1,0 +1,37 @@
+﻿Add the following services using the wsdl:
+
+TexFileUserService	https://efsptest.texfile.com/EFM/EFMUserService.svc?wsdl
+
+TexFileFilingReviewService	https://efsptest.texfile.com/EFM/FilingReviewMDEService.svc?wsdl
+
+TexFileFirmService	https://efsptest.texfile.com/EFM/EFMFirmService.svc?wsdl
+
+--------------
+
+Next, create a new solution file with a library project called "SuitSystem.Core"
+Add all the services to that project too.
+
+Using Explorer copy all the files from the new project\Service References directory
+to the real SuitSystem.Core\Service References directory.
+
+This is necessary because for some reason the add reference generator can't complete
+where the project has other dll references.
+
+--------------
+
+If the Reference.cs file is empty, you'll also have to do the following 
+from the command line as follows because the "add service" process doesn't 
+complete. For example:
+
+TexFileFirmService
+
+"C:\Program Files (x86)\Microsoft SDKs\Windows\v8.0A\bin\NETFX 4.0 Tools\SvcUtil.exe" https://efsptest.texfile.com/EFM/EFMFirmService.svc?wsdl
+
+creates EfmFirmService.cs and output.config
+
+from output.config copy the BasicHttpBinding_IEfmFirmService sections from <bindings> and <client> to the same sections in the app.config
+do not copy the Test service (BasicHttpBinding_IEfmFirmService1)
+
+rename EfmFirmService.cs to Reference.cs and copy it to "Service References\TexFileFirmService", replace the existing Reference.cs file
+
+add "namespace Sample.TexFileFirmService {" to the top of the file and "}" to the bottom of the file.

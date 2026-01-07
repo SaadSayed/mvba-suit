@@ -1,0 +1,149 @@
+﻿<form name="viewAccountsForm">
+    <div>
+        <fieldset>
+            <breadcrumbs current-page-title="title"></breadcrumbs>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+                </div>
+                <div class="form-field">
+                    <select id="jurisdiction" class="form-control textbox_400px" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Key" ng-model="item.Jurisdiction.SelectedValue" ng-enter="searchAccounts()">
+                        <option value="">All</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="name" class="control-label">Name: </label>
+                </div>
+                <div class="form-label">
+                    <input id="name" type="text" class="form-control textbox_400px" ng-model="item.SearchName" ng-enter="searchAccounts()" />
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="accountNumber" class="control-label">Account Number: </label>
+                </div>
+                <div class="form-label">
+                    <input id="accountNumber" type="text" class="form-control textbox_400px" ng-model="item.SearchAccountNumber" ng-enter="searchAccounts()" />
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="geoNumber" class="control-label">Geo Number: </label>
+                </div>
+                <div class="form-field">
+                    <input id="geoNumber" type="text" class="form-control textbox_400px" ng-model="item.SearchGeoNumber" ng-enter="searchAccounts()" />
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="calculationDate" class="control-label">Calculation Date:</label>
+                </div>
+                <div class="form-field" id="calculationDate">
+                    <select id="taxCalculationMonth" ng-model="item.TaxCalculationMonth.SelectedValue" ng-options="item.Value for item in item.TaxCalculationMonth.Values track by item.Key" ng-enter="searchAccounts()"></select>
+                    <input id="taxCalculationYear" type="text" ng-model="item.TaxCalculationYear" maxlength="4" style="width: 50px;">&nbsp;
+                </div>
+            </div>
+            <div style="padding-top: 10px;">
+                <label class="control-label"></label>
+                <input id="includeZeroDue" type="checkbox" ng-model="item.IncludeZeroDue"><label class="left-padding-5 no-width" for="includeZeroDue">Include accounts with $0 due</label>
+            </div>
+
+            <div class="search-results-header">
+                <span class="left-padding-32"></span><span id="returnResultsMessage" class="bold" ng-show="item.ReturnResultsMessage" ng-bind-html="item.ReturnResultsMessage | asRawHtml"></span>
+            </div>
+            <p>&nbsp;</p>
+            <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+            <div class="row search-results-select-all" ng-show="list.length > 0">
+                <div class="col-md-1 md-1-half-width">
+                    <input id="selectAll" ng-model="selectAll" type="checkbox" select-all="list.Selected" select-action="accounts" />
+                </div>
+                <div class="col-md-11">Select All Accounts</div>
+            </div>
+            <property-accounts-by-jurisdiction list="list"></property-accounts-by-jurisdiction>
+            <scroll page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'scroll'"></scroll>
+            <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+            <div id="buttons" class="buttons">
+                <span ng-hide="showContinueToCreateCase">
+                    <btn fn="searchAccounts()" button-type="'search'" id="'btnSearch'"></btn>
+                    <div id="download" class="btn-group dropup" ng-show="showDownloadAllButton() || selectAction['accounts']">
+                        <button id="btnDownload" type="button" data-toggle="dropdown" class="btn btn-default"><i class="fa fa-download"></i> Download ...</button>
+                        <ul class="dropdown-menu">
+                            <li><a id="downloadWorksheets" ng-click="downloadWorksheets()" ng-show="selectAction['accounts']">Worksheet</a></li>
+                            <li><a id="downloadDelinquentTaxStatement" ng-click="downloadDelinquentTaxStatement()" ng-show="selectAction['accounts']">Delinquent Tax Statement</a></li>
+                            <li><a id="downloadPropertyAccountDocument" data-target="#setPropertyAccountCount" data-toggle="modal" ng-show="showDownloadAllButton()">to Word</a>
+                            <li><a id="downloadSelectedPropertyAccountDocument" ng-click="downloadSelectedAccountList()" ng-show="selectAction['accounts']">to Word</a></li>
+                            <li><a id="downloadAccountExport" ng-click="downloadAccountExport()" ng-show="showDownloadAllButton()">to Excel</a></li>
+                            <li><a id="downloadSelectedAccountExport" ng-click="downloadSelectedAccountExport()" ng-show="selectAction['accounts']">to Excel</a></li>
+                            <li ng-show="CanManageDataloads || IsAdmin"><a id="downloadMapout" ng-click="downloadMapout()" ng-show="!(selectAction['accounts'])">Tax Records in Mapout format</a></li>
+                        </ul>
+                    </div>
+                    <div id="add" class="btn-group dropup" ng-show="selectAction['accounts']">
+                        <button id="btnAddDrop" type="button" data-toggle="dropdown" class="btn btn-default"><i class="fa fa-plus"></i> Hold/Return ...</button>
+                        <ul class="dropdown-menu">
+                            <li><a id="'btnAddHold'" data-target="#addHold" data-toggle="modal" ng-show="selectAction['accounts']">Add Hold</a></li>
+                            <li><a id="'btnRemoveHold'" data-target="#removeHold" data-toggle="modal" ng-show="selectAction['accounts']">Remove Hold</a></li>
+                            <li><a id="'btnAddReturn'" data-target="#addReturn" data-toggle="modal" ng-show="selectAction['accounts']">Add Mail Return</a></li>
+                            <li><a id="'btnRemoveMultipleReturns'" data-target="#removeMultipleReturnDates" data-toggle="modal" ng-show="selectAction['accounts']">Remove Mail Return</a></li>
+                        </ul>
+                    </div>
+                    <btn id="'btnCreateCaseSelection'" modal-target="'selectSuitType'" ng-show="selectAction['accounts']" display-text="'Create Case'" button-type="'new'" controls="controls"></btn>
+                    <add-to-batch></add-to-batch>
+
+                </span>
+                <span ng-show="showContinueToCreateCase">
+                    <btn fn="continueToCreateCase()" display-text="'Continue to Create Case'" button-type="'new'" ng-show="showContinueToCreateCase"></btn>
+                    <btn fn="reload()" button-type="'back'" display-text="'Cancel'"></btn>
+                </span>
+            </div>
+        </fieldset>
+    </div>
+    <div class="modal fade" id="selectSuitType" data-backdrop="static">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Create Case for</h3>
+                </div>
+                <div class="modal-body">
+                    <div ng-repeat="suitType in item.SuitTypes">
+                        <input type="radio" name="suitType" ng-model="suitType.Selected" ng-value="true" ng-change="updateSuitType(suitType)" id="fromBatch_suitType_{{ suitType.Key }}" /><label class="radio-btn-label-right no-width">{{ suitType.Value }}</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="btnCreateCase" class="btn btn-primary" ng-click="createCase()">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="setPropertyAccountCount" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h4 class="modal-title">Enter number of property accounts</h4>
+                </div>
+                <div class="modal-body">
+                    <form name="setPageSizeForm" class="mvba_form">
+                        <div class="form-container">
+                            <label for="propertyAccountCount" class="control-label no-width">Number of property accounts to download (1-2500): </label><span class="left-padding-5"></span>
+                            <div class="form-field">
+                                <input type="number" id="propertyAccountCount" ng-model="item.PropertyAccountCount" class="form-control" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" ng-click="resetProcessing()" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <btn id="'btnSetPropertyAccountCount'" fn="downloadAccountList()" button-type="'download'" class="'btn-primary'"></btn>
+                </div>
+            </div>
+        </div>
+    </div>
+    <add-hold></add-hold>
+    <remove-hold></remove-hold>
+    <add-return></add-return>
+    <remove-return></remove-return>
+</form>

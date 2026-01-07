@@ -1,0 +1,34 @@
+<form name="eFileTexasSettingsForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div>This is the default API to use for things like code lookup, attorney lookup, service contacts, etc. Court specific exceptions can be configured on their respective pages.</div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="eFilingApi" class="control-label">E-Filing API: </label>
+            </div>
+            <div class="form-field">
+                <select id="eFilingApi" ng-options="item.Value for item in item.EFilingApi.Values track by item.Key" ng-model="item.EFilingApi.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+        <div>This is the default Payment Account. Court specific Payment Accounts can be configured on their respective pages.</div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="paymentAccountInfo" class="control-label">Payment Account: </label>
+            </div>
+            <div class="form-field">
+                <select id="paymentAccountInfo" ng-options="item.Value for item in item.PaymentAccountInfo.Values track by item.Key" ng-model="item.PaymentAccountInfo.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeLookupData" fn="saveEFilingSettings()" button-type="'save'"></btn>
+        </div>
+    </fieldset>
+</form>

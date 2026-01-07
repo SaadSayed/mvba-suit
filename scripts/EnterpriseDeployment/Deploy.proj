@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Deploy" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildExtensionsPath>$(MSBuildProjectDirectory)</MSBuildExtensionsPath>
+    <MSBuildCommunityTasksPath>$(MSBuildExtensionsPath)\MSBuildCommunityTasks</MSBuildCommunityTasksPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildCommunityTasksPath)\MSBuild.Community.Tasks.Targets" />
+
+  <Target Name="Deploy" >
+    <Error Text="You must provide a value for the TargetEnvironment property." Condition="'$(TargetEnvironment)' == ''" />
+   
+    <Message Text="Update configuration settings..." />
+    <XmlMassUpdate ContentFile="Enterpriseweb\web.config" SubstitutionsRoot="/configuration/substitutions/$(TargetEnvironment)" ContentRoot="/configuration" />
+    
+    <Message Text="Updated configuration settings" />
+  </Target>
+
+</Project>

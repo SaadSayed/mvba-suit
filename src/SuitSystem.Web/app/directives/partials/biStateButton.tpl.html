@@ -1,0 +1,10 @@
+<div class="bottom-padding-5">
+    <button type="button" id="{{ btnId }}"  name="{{ btnName }}" class="btn btn-xs btn" ng-click="update(item)">
+        <span ng-show="item.Selected"><i class="fa fa-check"></i></span>
+        <span ng-show="!item.Selected" class="bold" style="padding: 0px 1pt;">X</span>
+    </button>
+    <span class="left-padding-5">
+        <span ng-show="item.Selected">Include</span>
+        <span ng-show="!item.Selected">Exclude</span> {{ " "+label }}<label class="left-padding-5 no-width"></label>
+    </span>
+</div>

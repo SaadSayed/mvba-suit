@@ -1,0 +1,163 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+        <div class="form-container" ng-show="item != undefined && item != null && item.DataloadEventKey != undefined && item.DataloadEventKey != null && item.DataloadEventKey.length > 0">
+            <div class="form-label">
+                <label class="control-label">ID: </label>
+            </div>
+            <div class="form-field">
+                {{item.DataloadEventKey}}
+            </div>
+        </div>
+
+        <div class="form-container top-padding-10" >
+            <div class="form-label">
+                <label for="status" class="control-label">Status: </label>
+            </div>
+            <div class="form-field">
+                <span id="status" class="bold">{{item.Status}}</span>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-label">
+                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <div id="jurisdiction">
+                    <a href="/#/jurisdiction/{{ item.Jurisdiction.SelectedValue.Id }}/edit/" id="lnkJurisdiction_{{ item.Jurisdiction.SelectedValue.Id }}">{{ item.Jurisdiction.SelectedValue.Value }}</a>
+                </div>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="dataloadFileName" class="control-label">File Name: </label>
+            </div>
+            <div class="form-field">
+                <div>
+                    <span>
+                        <input type="text" id="dataloadFileName" class="form-control textbox_200px" ng-change="edit = true;" ng-model="item.DataloadFileName" /><span ng-show="item.MostRecentDataloadFileName != undefined && item.MostRecentDataloadFileName != null"></span>
+                        <span class="error-block control-label"></span>
+                        <span ng-show="item.DataloadFileName == null || item.DataloadFileName == undefined || item.DataloadFileName.length < 8">
+                            <span style="color: red">* please complete the file name</span>
+                        </span>
+                        <span ng-show="item.DataloadFileName != null && item.DataloadFileName != undefined && item.DataloadFileName.length >= 8 && 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(item.DataloadFileName[item.DataloadFileName.length -1]) == -1">
+                            <span style="color: red">* last character must be in the range A-Z</span>
+                        </span>
+                        <span ng-show="item.DataloadFileName != null && item.DataloadFileName != undefined && item.DataloadFileName.length >= 8 && 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(item.DataloadFileName[item.DataloadFileName.length -1]) != -1 && item.MostRecentDataloadFileName != null && item.MostRecentDataloadFileName != undefined && item.MostRecentDataloadFileName.length > 0 && item.DataloadFileName[item.DataloadFileName.length -1] < item.MostRecentDataloadFileName[item.MostRecentDataloadFileName.length -1]">
+                            <span style="color: orange">* last letter should be in the range {{item.MostRecentDataloadFileName[item.MostRecentDataloadFileName.length -1]}}-Z. </span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="dataloadFileDate" class="control-label">File Date: </label>
+            </div>
+            <div class="form-field">
+                <div>
+                    <date-input id="'dataloadFileDate'" ng-model="item.DataloadFileDate" when-changed="edited()"></date-input>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+
+        <date-input id="'dateReceived'" ng-model="item.DateReceived" label="'Date Received'" when-changed="edited()"></date-input>
+
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Type: </label>
+            </div>
+            <div class="form-field">
+                <div>
+                    {{item.PrimaryOrSecondary.SelectedValue.Value}}
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <div class="form-label">
+                <label for="dateLoaded" class="control-label">Date Loaded: </label>
+            </div>
+            <div class="form-field">
+                <div id="dateLoaded">
+                    {{ item.DateLoaded | date : "MM/dd/yyyy hh:mm:ss a"  }}
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="source" class="control-label">Source: </label>
+            </div>
+            <div class="form-field">
+                <div>
+                    <input type="text" id="source" ng-model="item.Source" ng-change="edit = true;" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="yearsInFile" class="control-label">Years in File: </label>
+            </div>
+            <div class="form-field">
+                <div>
+                    <input type="text" id="yearsInFile" ng-model="item.YearsInFile" ng-change="edit = true;" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="purposeOfFile" class="control-label">Purpose of File: </label>
+            </div>
+            <div class="form-field">
+                <div>
+                    <input type="text" id="purposeOfFile" ng-model="item.PurposeOfFile" ng-change="edit = true;" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item != undefined && item != null && item.DataloadFileDate != undefined && item.DataloadFileDate != null">
+            <div class="form-label">
+                <label for="typeOfFile" class="control-label">Type of File: </label>
+            </div>
+            <div class="form-field">
+                <div>
+                    <input type="text" id="typeOfFile" ng-model="item.TypeOfFile" ng-change="edit = true;" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="loadComments" class="control-label">Load Comments: </label>
+            </div>
+            <div class="form-field">
+                <div>
+                    <textarea type="text" id="loadComments" ng-model="item.LoadComments" cols="50" rows="3" ng-change="edit = true;"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div>
+                <label class="control-label"></label>
+                <input id="isManualEntry" type="checkbox" ng-change="edit = true;" ng-model="item.IsManualEntry"><label class="left-padding-5 no-width" for="isManualEntry">Manual Entry</label>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="totalBaseTax" class="control-label">Total Base Tax: </label>
+            </div>
+            <div class="form-field" id="totalBaseTax">
+                <b>{{item.TotalBaseTax}}</b>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn id="btnSave" display-text="'Save'" button-type="'save'" fn="save()"></btn>
+            <btn button-type="'new'" display-text="'New'" link="'dataloads/files/'"></btn>
+        </div>
+    </fieldset>
+</form>

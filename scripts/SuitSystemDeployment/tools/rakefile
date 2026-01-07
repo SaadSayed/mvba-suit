@@ -1,0 +1,252 @@
+require 'rubygems'
+require 'mechanize'
+require 'tempfile'
+
+BUILD_PATH = '\\\\buildagents\\SuitSystemTrunkDist'
+WEBSITE_PATH = 'SuitSystem.Web' 
+MESSAGE_PROCESSOR_SERVICE_PATH = 'SuitSystemMessageProcessorService'
+
+desc "Roll out the latest suitbuild, to roll a specific build use 'rake deploy[build_number]' e.g. 'rake deploy[8550]'"
+task :deploy, :build_number do |t, args|
+	uninstall_messageprocessorservice()
+	restart_iis()
+	build_number = args[:build_number]
+    archive_name = copy_archive('SuitSystem',build_number)
+	puts archive_name
+	if (archive_name != nil)
+		clean_website_directory(WEBSITE_PATH)
+		
+		deploy_archive(archive_name,'..')
+		copy_developer_config()
+		update_database()
+		#sleep(45)
+	
+		deploy_messageprocessorservice(build_number)
+		puts 'site deployed OK'
+	end
+end
+
+def restart_iis()
+	sh "iisreset"
+end
+
+
+def deploy_messageprocessorservice(build_number)
+    archive_name = copy_archive('MessageProcessorWindowsService',build_number)
+	if (archive_name != nil)
+#		uninstall_messageprocessorservice()
+		deploy_archive(archive_name, '..\\'+MESSAGE_PROCESSOR_SERVICE_PATH)
+		install_messageprocessorservice()
+		start_messageprocessorservice()
+		puts 'message processor service deployed OK'
+	end
+end
+
+def uninstall_messageprocessorservice()
+    serviceExePath = ".." / MESSAGE_PROCESSOR_SERVICE_PATH / "SuitSystem.MessageProcessor.exe"
+	p "uninstalling #{serviceExePath}"
+    if (File.exists?(serviceExePath))
+		begin
+			sh 'net stop MvbaMessageProcessor'
+		rescue
+		end
+		sh "#{serviceExePath} uninstall"
+	end
+end
+
+def install_messageprocessorservice()
+    serviceExePath = ".." / MESSAGE_PROCESSOR_SERVICE_PATH / "SuitSystem.MessageProcessor.exe"
+    if (File.exists?(serviceExePath))
+		while (`sc query MvbaMessageProcessor ` =~ /.*does not exist.*/) == nil
+			sleep(2)
+			p "."
+		end
+	end
+	p "installing #{serviceExePath}"
+    if (File.exists?(serviceExePath))
+		sh "#{serviceExePath} install"
+	end
+end
+
+def start_messageprocessorservice()
+	sh "net start MvbaMessageProcessor"
+end
+
+desc "Clean the web site directory"
+task :clean do
+  clean_website_directory(WEBSITE_PATH)
+end
+
+def clean_website_directory(path)
+  puts "Cleaning web site directory..."
+  FileUtils.remove_dir("..\\#{path}\\aspnet_client", true)
+  FileUtils.remove_dir("..\\#{path}\\bin", true)
+  FileUtils.remove_dir("..\\#{path}\\Content", true)
+  FileUtils.remove_dir("..\\#{path}\\Lucene", true)
+  FileUtils.remove_dir("..\\#{path}\\Views", true)  
+  FileUtils.remove_dir("..\\#{path}\\DatabaseScripts\\MessageImportScripts", true)  
+  FileUtils.remove_file "..\\#{path}\\Default.aspx", :force => true
+  FileUtils.remove_file "..\\#{path}\\developer.config", :force => true
+  FileUtils.remove_file "..\\#{path}\\Global.asax", :force => true
+  FileUtils.remove_file "..\\#{path}\\RebuildDatabase.aspx", :force => true
+  FileUtils.remove_file "..\\#{path}\\Web.config", :force => true
+  FileUtils.remove_file "..\\#{path}\\WhoAmI.aspx", :force => true
+end
+
+def copy_archive(matching,build_number)
+	archive = most_recent_file(BUILD_PATH, matching, build_number)
+	if (archive == nil)
+		puts "No archive to copy"
+		return nil
+	end
+	
+	filename = File.basename(archive)
+	if (filename == '.')
+		puts "No archive to copy"
+		return nil
+	else
+		filename = '..' / filename
+  
+		if (!File.exists?(filename))
+			puts "Copying #{archive}"
+			FileUtils.copy(archive, '..')
+		end
+		return filename
+	end
+end
+
+def deploy_archive(filename,destination)
+	puts "Deploying #{filename}"
+	
+	begin
+		suppress_stdout do
+			sh "\"c:\\Program Files\\7-Zip\\7z.exe\" x -y -o#{destination} #{filename}"
+		end
+	rescue
+		puts "An error occurred while unzipping the site files. Try running this as an administrator"
+		exit 1
+	end
+end
+
+def copy_developer_config
+	config = 'developer.config'
+	puts "Copying #{config}"
+	FileUtils.copy(config, '..\\SuitSystem.Web')
+end
+
+def unzip_messages
+	messageArchive = "#{BUILD_PATH}\\src\\SuitSystem.Messages\\SuitMessages.7z"
+  	FileUtils.copy(messageArchive, '..\\SuitSystem.Messages')
+	messageArchiveFilename = File.basename(messageArchive)
+	
+    puts "Unzipping messages from #{messageArchiveFilename}"
+
+	suppress_stdout do
+		sh "\"c:\\Program Files\\7-Zip\\7z.exe\" x -y -o..\\SuitSystem.Messages ..\\SuitSystem.Messages\\#{messageArchiveFilename}"
+	end
+end
+
+def update_database
+	url = 'http://localhost/UpdateDatabase.aspx'
+    puts "Hiting #{url} to trigger the database update"
+	
+	agent = Mechanize.new
+	begin
+		agent.basic_auth('notesvr\mvbadevl','mvba2008')
+		agent.read_timeout=600
+		page = agent.get(url)
+		result = page.body
+				.split("\n")
+				.select{|x| x =~ /span id/}
+				.each{|x| x.gsub!("<TD>","")
+						  x.gsub!("</TD>","")
+						  x.gsub!("<span id=\"","")
+						  x.gsub!("</span>","")
+						  x.gsub!("\">","\t") }
+		puts result
+
+	rescue
+		if File.exists?(triggerFilename)
+			puts "an error occurred during database update, check http://localhost/elmah.axd for more detail"
+			exit 1
+		end
+	end
+end
+
+def rebuild_database
+	messageDir = '..\\SuitSystem.Messages'
+
+	puts "removing existing .json files from #{messageDir}"
+	
+	d = Dir.new(messageDir)
+	d.grep(/\.json$/).each {|f| File.delete(messageDir / f)}
+
+	unzip_messages()
+	triggerFilename = messageDir / 'rebuild_database.json'
+	FileUtils.touch(triggerFilename)
+	if !File.exists?(triggerFilename)
+		puts "failed to create #{triggerFilename}"
+		exit 1
+	end
+	
+	url = 'http://localhost/RebuildDatabase.aspx'
+    puts "Hiting #{url} to trigger the database to rebuild and messages to load"
+	
+	agent = Mechanize.new
+	begin
+		agent.basic_auth('notesvr\mvbadevl','mvba2008')
+		agent.read_timeout=600
+		page = agent.get(url)
+		result = page.body
+				.split("\n")
+				.select{|x| x =~ /span id/}
+				.each{|x| x.gsub!("<TD>","")
+						  x.gsub!("</TD>","")
+						  x.gsub!("<span id=\"","")
+						  x.gsub!("</span>","")
+						  x.gsub!("\">","\t") }
+		puts result
+
+	rescue
+		if File.exists?(triggerFilename)
+			puts "an error occurred during database rebuild, check http://localhost/elmah.axd for more detail"
+			exit 1
+		end
+	end
+end
+
+
+def most_recent_file(path, matching, build_number)
+	entries = Dir.entries(path)
+	.find_all{ |x| File.basename(x).include?(matching)}
+	.find_all{ |x| build_number == nil ? true : File.basename(x).include?(build_number)}
+	.sort { |file1,file2| File.ctime(path / file1) <=> File.ctime(path / file2) }
+	if (!entries.any?)
+		return nil
+	end
+	return path / entries.last
+end
+
+class String
+  def /(other)
+	File.join(self, other)
+  end
+end
+
+def suppress_stdout
+  temp_f = Tempfile.new("suppress_stdout")
+  save_stdout = $stdout.dup
+  save_stderr = $stderr.dup
+  begin
+    $stdout.reopen(temp_f)
+    $stderr.reopen(temp_f)
+    yield
+  rescue
+    temp_f.flush
+    save_stdout.puts File.open(temp_f.path).read
+    raise
+  ensure
+    $stdout.reopen(save_stdout)
+    $stderr.reopen(save_stderr)
+  end
+end

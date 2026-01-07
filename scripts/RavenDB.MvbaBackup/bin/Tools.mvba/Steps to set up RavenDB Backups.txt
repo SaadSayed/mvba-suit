@@ -1,0 +1,49 @@
+backup_raven.cmd
+
+Usage:
+	
+	backup_raven.cmd <url for RavenDB> <database> <backup destination>
+
+	e.g. raven_backup http://ravendbprd:20021 iMPACT \\fsa\static\impactravenprd\Raven.Backups >> RavenDB.Backups.log
+
+	Note the example redirects the output to a log file in case we need to review for errors. By setting the working directory to c:\RavenDB\backups.
+
+Required software:
+
+* RavenDB.MvbaBackup.7z
+* 7-zip
+* Robocopy 
+* RavenDB Tools 
+	* Raven.Backup.exe
+* These tools must be in the system path
+	* 7-zip (usually in c:\Program Files\7-zip)
+	* Raven.Backup (by convention at MVBA, in c:\RavenDB\bin\Tools)
+	* backup_raven.cmd (by convention at MVBA, in c:\RavenDB\bin\Tools.mvba)
+
+Steps to install:
+
+1.) Unzip the RavenDB.MvbaBackup.7z to the RavenDB folder:
+		This zip contains:
+			\backups\do_not_delete_this_folder.txt
+			\bin\Tools.mvba\backup_raven.cmd
+		Copy the 7z file to the c:\RavenDB folder, right click, and choose Extract Here from the 7-zip submenu.
+		The menu structure matches what the backup process expects.
+
+2.) Give full permssions on the backups folder to the user that will run the backups.
+
+	Usually, this folder is at c:\RavenDB\backups. We have to have a location where the backups can run because the backup user and the RavenDB user are not the same. If we create this folder on the fly and delete it when we are done, then the backup user will not have permission to delete the work files created after zipping them up. Annoying, yes. If you want to use a different temporary location, you need to modify the script. It is hardcoded.
+
+3.) Add or verify that the locations for the required tools are in the system path:
+		c:\Program Files\7-zip 
+		c:\RavenDB\bin\Tools
+		c:\RavenDB\bin\Tools.mvba
+
+4.) Create a scheduled task to back up the RavenDB database that calls the raven_backup.cmd file.
+
+	Action: raven_backup http://ravendbprd:20021 iMPACT \\fsa\static\impactravenprd\Raven.Backups >> RavenDB.Backups.log
+	Working Directory: c:\RavenDB\backups
+	Schedule: 8:30pm every weeknight
+
+
+	
+

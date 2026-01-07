@@ -1,0 +1,108 @@
+<div name="fldAddress" class="clear shared">
+    <h3 class="mvba-header">{{ label }}</h3>
+    <div class="form-container" ng-show="showCountry">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}countryType" class="control-label">Country: </label>
+        </div>
+        <div class="form-field">
+            <select id="{{parsed_prefix}}countryType" name="countryType" class="address country form-control" ng-options="item.Value for item in address.Country.Values track by item.Key" ng-init="address.Country.SelectedValue.Key || 'U.S.'" ng-model="address.Country.SelectedValue" ng-change="updateStates()">
+                <option value="">Select</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-container" ng-show="showCountry && address.Country.SelectedValue.Key === 'other'">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}countryName" class="control-label">Country Name: </label>
+        </div>
+        <div class="form-field">
+            <input id="{{parsed_prefix}}countryName" name="countryName" class="{{ lengthClass }} address countryName form-control" ng-model="address.CountryName" />
+        </div>
+    </div>
+    <div class="form-container" ng-hide="hideCareOf">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}careOf" class="control-label">Care of: </label>
+        </div>
+        <div class="form-field">
+            <input type="text" id="{{parsed_prefix}}careOf" name="careOf" class="{{ lengthClass }} address careOf form-control" ng-model="address.CareOf" />
+        </div>
+    </div>
+    <div class="form-container">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}street" class="control-label">Street: </label>
+        </div>
+        <div class="form-field">
+            <input type="text" id="{{parsed_prefix}}street" name="street" class="{{ lengthClass }} address street form-control" ng-blur="goToZipCode()" ng-model="address.Street" />
+        </div>
+    </div>
+    <div class="form-container newStreet" ng-show='hasAccumailedStreet()'>
+        <div class="form-label">
+            <label>&nbsp;</label>
+        </div>
+        <div class="form-field">
+            <input id="{{parsed_prefix}}accumailed_street" type='text' class='{{ lengthClass }} cursor' style='background-color:yellow; border-color: yellow;' ng-model="address.AccumailedStreet" ng-click="updateStreet()" />
+        </div>
+    </div>
+    <div class="form-container">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}city" class="control-label">City: </label>
+        </div>
+        <div class="form-field">
+            <input type="text" id="{{parsed_prefix}}city" name="city" class="{{ lengthClass }} address city form-control" ng-model="address.City" ng-blur="goToState()" />
+        </div>
+    </div>
+    <div class="form-container newStreet" ng-show='hasAccumailedCity()'>
+        <div class="form-label">
+            <label>&nbsp;</label>
+        </div>
+        <div class="form-field">
+            <input id="{{parsed_prefix}}accumailed_city" type='text' class='{{ lengthClass }} cursor' style='background-color:yellow; border-color: yellow;' ng-model="address.AccumailedCity" ng-click="updateCity()" />
+        </div>
+    </div>
+    <div class="form-container" ng-show="(showCounty && !showCountry) || (showCounty && showCountry && address.Country.SelectedValue.Key === 'us')">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}countyName" class="control-label">County: </label>
+        </div>
+        <div class="form-field">
+            <input id="{{parsed_prefix}}countyName" name="countyName" class="{{ lengthClass }} address countyName form-control" ng-model="address.CountyName" />
+        </div>
+    </div>
+    <div class="form-container" ng-show="hasAccumailedCounty()">
+        <div class="form-label">
+            <label>&nbsp;</label>
+        </div>
+        <div class="form-field">
+            <input id="{{parsed_prefix}}accumailedCountyName" class="{{ lengthClass }} address countyName form-control" ng-model="address.AccumailedCountyName" ng-click="updateCounty()" style='background-color:yellow; border-color: yellow;' />
+        </div>
+    </div>
+    <div class="form-container" ng-show="!showCountry || (showCountry &&  (address.Country.SelectedValue.Key === 'ca' || address.Country.SelectedValue.Key === 'mx' || address.Country.SelectedValue.Key === 'as' || address.Country.SelectedValue.Key === 'us'))">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}state" class="control-label">State: </label>
+        </div>
+        <div class="form-field">
+            <select id="{{parsed_prefix}}state" name="state" class="address state form-control" ng-options="item.Value for item in address.State.Values track by item.Key" ng-model="address.State.SelectedValue" ng-blur="accumailAddress()">
+                <option value="">Select</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-container" ng-show="showCountry && (address.Country.SelectedValue.Key === 'ca' || address.Country.SelectedValue.Key === 'mx' || address.Country.SelectedValue.Key === 'as' || address.Country.SelectedValue.Key === 'other')">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}postalCode" class="control-label">Postal Code: </label>
+        </div>
+        <div class="form-field">
+            <input id="{{parsed_prefix}}postalCode" name="postalCode" class="address postalCode form-control" ng-model="address.PostalCode" />
+            &nbsp;<input type="button" id="{{parsed_prefix}}clear2" class="btn btn-xs btn-warning addressClear" value="Clear" ng-click="clearAddress()" />
+        </div>
+    </div>
+    <div class="form-container" ng-show="!showCountry || (showCountry && address.Country.SelectedValue.Key === 'us')">
+        <div class="form-label">
+            <label for="{{parsed_prefix}}zipCode" class="control-label">Zip: </label>
+        </div>
+        <div class="form-field">
+            <input id="{{parsed_prefix}}zipCode" name="zipCode" type="text" class="zip_box address zipCode form-control" number maxlength="5" ng-model="address.ZipCode" ng-blur="accumailAddress()" />-<input id="{{parsed_prefix}}zipPlus" name="zipPlus" type="text" class="zip_box address zipPlus form-control" number maxlength="4" ng-model="address.ZipPlus" />
+            <span style="padding-left: 2px" ng-hide="hasAddress()">
+                <input type="button" id="{{parsed_prefix}}clear" class="btn btn-xs btn-warning addressClear" value="Clear" ng-click="clearAddress()" />
+                <span style="padding-left: 2px"><a id="uspsLink" class="btn btn-xs btn-info" ng-href="{{ get_usps_link() }}" target="usps">Check USPS</a></span>
+            </span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+{
+-- $type removed --
+  "JudgmentCases": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "Answers": {
+-- $type removed --
+          "$values": []
+        },
+        "CauseNumber": "C1234",
+        "HasJudgmentStatus": false,
+        "HasCitationByPostingOrPublication": false,
+        "CitationByPostingOrPublication": null,
+        "JudgmentStatus": "",
+        "NonMvbaClients": "",
+        "HasNonMvbaClients": false,
+        "Styling": " vs. ",
+        "AccountNumbers": {
+-- $type removed --
+          "$values": []
+        }
+      }
+    ]
+  },
+  "JudgmentCounty": "--guid removed-- County",
+  "JudgmentCourt": "--guid removed-- Judicial District",
+  "SetDate": "October 26, 2011",
+  "SetTime": "",
+  "TemplateClassName": "SuitSystem_SetList",
+  "TemplateDllPath": "SuitSystem_SetList.dll",
+-- output path removed --
+  "IncludeAccountNumbers": true
+}

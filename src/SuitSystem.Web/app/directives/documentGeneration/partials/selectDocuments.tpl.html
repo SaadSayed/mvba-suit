@@ -1,0 +1,17 @@
+<div class="select-documents-list">
+    <div class="panel panel-info">
+        <div class="panel-heading center">
+            <select id="documentCategory" ng-options="item.Value for item in documentSelection.DocumentCategory.Values track by item.Key" ng-change="setSelectedCategoryDocuments()" ng-model="documentSelection.DocumentCategory.SelectedValue" class="form-control"></select>
+        </div>
+        <div class="panel-body">
+            <div class="center-div-75 padding-10">
+                <div ng-repeat="document in selectedDocuments">
+                    <div class="form-container">
+                        <span ng-if="enableConditionalSelection"><input type="checkbox" name="documentTypes" data-value="{{document.Key}}" ng-model="document.Selected" ng-disabled="document.disabled" ng-value="true" ng-change="disableOthers(document)"><span class="left-padding-5">{{ document.Description }}</span></span>
+                        <span ng-if="!enableConditionalSelection"><input type="checkbox" name="documentTypes" data-value="{{document.Key}}" ng-model="document.Selected" ng-value="true"><span class="left-padding-5">{{ document.Description }}</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

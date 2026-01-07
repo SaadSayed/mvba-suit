@@ -1,0 +1,69 @@
+<form name="userForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'entities'" title-1="'Entity List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="entityCode" class="control-label">Code: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="entityCode" ng-model="item.EntityCode" class="form-control textbox_100px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="divActive" class="form-container">
+            <div class="form-label">
+                <label for="active" class="control-label">Active: </label>
+            </div>
+            <div class="form-field">
+                <input id="active" type="checkbox" ng-model="item.IsActive">
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="contractStatus" class="control-label">Contract status: </label>
+            </div>
+            <div class="form-field">
+                <select id="contractStatus" class="form-control" ng-options="item.Value for item in item.ContractStatus.Values track by item.Key" ng-model="item.ContractStatus.SelectedValue">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+        <div id="divContractLongName" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="contractLongName" class="control-label">Contract Long Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="contractLongName" class="textbox_400px form-control" ng-model="item.ContractLongName" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="divProcessingSequence" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="processingSequence" class="control-label">Processing Sequence: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="processingSequence" class="textbox_100px form-control" ng-model="item.ProcessingSequence" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div id="divGender" class="form-container">
+            <div class="form-label">
+                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <select id="jurisdiction" class="form-control" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Key" ng-model="item.Jurisdiction.SelectedValue">
+                    <option value="">(select)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="buttons" class="buttons">
+            <btn id="'btnSave'" ng-show="CanChangeLookupData" fn="saveEntity()" button-type="'save'" class="'track'"></btn>
+        </div>
+    </fieldset>
+</form>

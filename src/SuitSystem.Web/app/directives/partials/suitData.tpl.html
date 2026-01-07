@@ -1,0 +1,186 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <span data-toggle="collapse" data-target="#div_suit" ng-click="isSuitCollapsed = !isSuitCollapsed"><collapse-horizontal is-collapsed="isSuitCollapsed"></collapse-horizontal></span>
+         <span class="pull-right">
+             <btn id="'edit_suitData'" ng-hide="edit_suit_data || !CanChangeLookupData" fn="editSuitForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+             <btn id="'close_suitData'" ng-show="edit_suit_data && !is_new" fn="closeSuitForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+        </span>
+        <h3 class="panel-title">Suit</h3>
+    </div>
+    <div id="div_suit" class="panel-body collapse in">
+        <div class="panel-padding panel-side-padding">
+            <div ng-show="edit_suit_data">
+                <mvba-multi-select id="'filingCounties'" label="'Filing Counties'" all-options="item.FilingCounties.Values" selected-options="item.FilingCounties.SelectedValues" value="'Id'" display-value="'Value'"></mvba-multi-select>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" ng-hide="edit_suit_data">
+                <div class="form-label">
+                    <label class="control-label" ng-class="{'bold': !edit_suit_data}">Filing Counties: </label>
+                </div>
+                <div class="form-field display-text">
+                    <span>{{ getSelectedValues(item.FilingCounties.SelectedValues) }}</span>
+                </div>
+            </div>
+            <div id="divPlaintiffLongName" class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="plaintiffLongName" class="control-label" ng-class="{'bold': !edit_suit_data}">Plaintiff Styling: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input type="text" id="plaintiffLongName" class="form-control textbox_400px" ng-model="item.PlaintiffLongName" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.PlaintiffLongName }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="createTaxSchedule" class="control-label" ng-class="{'bold': !edit_suit_data}">CTA Tax Schedule: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input id="createTaxSchedule" type="checkbox" ng-model="item.CreateTaxSchedule" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.CreateTaxSchedule ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="generateLisPendens" class="control-label" ng-class="{'bold': !edit_suit_data}">Lis Pendens on All Cases: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input id="generateLisPendens" type="checkbox" ng-model="item.GenerateLisPendens" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.GenerateLisPendens ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="collectsTitleResearchFee" class="control-label" ng-class="{'bold': !edit_suit_data}">Collects Title Research Fee: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input id="collectsTitleResearchFee" type="checkbox" ng-model="item.CollectsTitleResearchFee" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.CollectsTitleResearchFee ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="titleResearchFee" class="control-label" ng-class="{'bold': !edit_suit_data}">Title Research Fee: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input type="text" id="titleResearchFee" ng-model="item.TitleResearchFee" number-mask class="form-control textbox_100px" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">${{ item.TitleResearchFee }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="subjurisdictionsArePlaintiffs" class="control-label" ng-class="{'bold': !edit_suit_data}">Subjurisdictions are Plaintiffs: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input id="subjurisdictionsArePlaintiffs" type="checkbox" ng-model="item.SubjurisdictionsArePlaintiffs" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.SubjurisdictionsArePlaintiffs ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="suitContactOffice" class="control-label" ng-class="{'bold': !edit_suit_data}">Suit Contact Office: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <select id="suitContactOffice" ng-options="item.Value for item in item.SuitContactOffice.Values track by item.Key" ng-model="item.SuitContactOffice.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.SuitContactOffice.SelectedValue.Value }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="mvbaContactPerson" class="control-label" ng-class="{'bold': !edit_suit_data}">MVBA Contact for Suit Letters: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input type="text" id="mvbaContactPerson" class="textbox_300px form-control" ng-model="item.MvbaContactPerson" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.MvbaContactPerson }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="numberOfDaysToPostDateLetters" class="control-label" ng-class="{'bold': !edit_suit_data}">Post Date Letters: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input type="text" id="numberOfDaysToPostDateLetters" number-mask class="form-control textbox_100px" ng-model="item.NumberOfDaysToPostDateLetters" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.NumberOfDaysToPostDateLetters }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="tacLetterCopies" class="control-label" ng-class="{'bold': !edit_suit_data}">TAC Letter Copies: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input id="tacLetterCopies" type="checkbox" ng-model="item.TacLetterCopies" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.TacLetterCopies ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="coverLetterToTac" class="control-label" ng-class="{'bold': !edit_suit_data}">Cover Letter to TAC: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input id="coverLetterToTac" type="checkbox" ng-model="item.CoverLetterToTac" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.CoverLetterToTac ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="tacPetitionCopy" class="control-label" ng-class="{'bold': !edit_suit_data}">TAC Petition Copy: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input id="tacPetitionCopy" type="checkbox" ng-model="item.TacPetitionCopy" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.TacPetitionCopy ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="sendIntervenorPetition" class="control-label" ng-class="{'bold': !edit_suit_data}">Send Intervenor Petition: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <input id="sendIntervenorPetition" type="checkbox" ng-model="item.SendIntervenorPetition" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.SendIntervenorPetition ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="letterheadOffice" class="control-label" ng-class="{'bold': !edit_suit_data}">MVBA Office for Suit Letters: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <select id="letterheadOffice" ng-options="item.Value for item in item.LetterheadOffice.Values track by item.Key" ng-model="item.LetterheadOffice.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data" class="form-field display-text">{{ item.LetterheadOffice.SelectedValue.Value }}</div>
+            </div>
+            <phone ng-show="edit_suit_data" ng-model="item.SuitAlternatePhone" label="'Contact Phone for Suit Letters (Ext. for Extension)'" type="'suitAlternatePhone'"></phone>
+            <phone-display ng-hide="edit_suit_data" ng-model="item.SuitAlternatePhone" label="'Contact Phone for Suit Letters'"></phone-display>
+            
+ 
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="suitProcessingInstructions" class="control-label" ng-class="{'bold': !edit_suit_data}">Additional Instructions: </label>
+                </div>
+                <div ng-show="edit_suit_data" class="form-field">
+                    <textarea id="suitProcessingInstructions" class="form-control textbox_800px" ng-model="item.SuitProcessingInstructions" rows="25"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_suit_data">
+                    {{item.SuitProcessingInstructions}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

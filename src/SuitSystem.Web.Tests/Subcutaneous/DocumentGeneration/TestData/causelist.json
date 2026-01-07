@@ -1,0 +1,45 @@
+{
+-- $type removed --
+-- control number removed --
+  "Courts": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "AddPageBreak": false,
+        "CaseCountyName": "--guid removed--",
+        "Cases": {
+-- $type removed --
+          "$values": [
+            {
+-- $type removed --
+-- control number removed --
+              "CauseNumber": null,
+              "DefendantStyling": null,
+              "PlaintiffStyling": null,
+              "TitleResearchFees": 0.0,
+              "AccountNumbers": {
+-- $type removed --
+                "$values": [
+                  {
+-- $type removed --
+                    "$values": [
+                      "--guid removed--",
+                      "",
+                      ""
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "CourtDescription": "District Court"
+      }
+    ]
+  },
+  "TemplateClassName": "SuitSystem_CauseList",
+  "TemplateDllPath": "SuitSystem_CauseList.dll",
+-- output path removed --
+  "IncludeAccountNumbers": true
+}

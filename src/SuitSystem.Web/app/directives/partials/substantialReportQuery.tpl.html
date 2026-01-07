@@ -1,0 +1,357 @@
+<div style="padding-top: 5px;">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <span class="h4 bold right-padding-30">Report Options</span>
+        </div>
+        <div class="panel-body">
+            <div class="top-padding-20">
+                <div ng-hide="item.IsPropertyOwnerSearch">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label">Report By: </label>
+                        </div>
+                        <div class="form-field">
+                            <span><input id="byAccount" type="radio" name="reportBy" ng-model="item.ReportBy" ng-value="item.ReportByAccount" ng-change="clearResults()" /><label class="radio-btn-label-right no-width">By Property Account</label></span><span class="left-padding-20"></span>
+                            <span><input id="byOwner" type="radio" name="reportBy" ng-model="item.ReportBy" ng-value="item.ReportByOwner" ng-change="clearResults()" /><label class="radio-btn-label-right no-width">By Property Owner</label></span>
+                        </div>
+                    </div>
+                </div>
+                <div ng-show="item.IsPropertyOwnerSearch">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label">Owner Name: </label>
+                        </div>
+                        <div class="form-field">
+                            <span ng-bind-html="item.OwnerName | asRawHtml"></span>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label">Owner Address: </label>
+                        </div>
+                        <div class="form-field">
+                            <span ng-bind-html="item.OwnerAddress | asRawHtml"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-container" show-errors="item.Validation" ng-hide="item.IsPropertyOwnerSearch">
+                    <div class="form-label">
+                        <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="jurisdiction" class="form-control textbox_400px" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Key" ng-model="item.Jurisdiction.SelectedValue" ng-change="loadSubjurisdictions()">
+                            <option value="">Select</option>
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.IsPropertyOwnerSearch">
+                    <div class="form-label">
+                        <label class="control-label">Jurisdiction: </label>
+                    </div>
+                    <div class="form-field">
+                        <span ng-bind-html="item.Jurisdiction.SelectedValue.Value | asRawHtml"></span>
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.IsPropertyOwnerSearch">
+                    <div class="form-label">
+                        <label id="propOwnerSearchSubjurisdictions" class="control-label">Subjurisdictions: </label>
+                    </div>
+                    <div class="form-field">
+                        <span ng-bind-html="item.SubjurisdictionList | asRawHtml"></span>
+                    </div>
+                </div>
+                <div class="form-container" ng-hide="item.IsPropertyOwnerSearch">
+                    <div class="form-label">
+                        <label for="selectSubjurisdictions" class="control-label">Select Subjurisdictions: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="selectSubjurisdictions" type="checkbox" ng-model="item.SelectSubjurisdictions">
+                    </div>
+                </div>
+                <div ng-show="!item.IsPropertyOwnerSearch && item.SelectSubjurisdictions && item.Jurisdiction.SelectedValue.Key !== 0">
+                    <mvba-multi-select id="'subjurisdiction'" label="'Subjurisdictions'" all-options="item.Subjurisdiction.Values" selected-options="item.Subjurisdiction.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Sort by:</label>
+                    </div>
+                    <div class="form-field">
+                        <input id="name" type="radio" name="sortBy" ng-model="item.SortBy" ng-value="item.SortByName" /><label class="radio-btn-label-right no-width">Name</label><span class="left-padding-20"></span>
+                        <span ng-show="updateSort(item)"><input id="accountNumber" type="radio" name="sortBy" ng-model="item.SortBy" ng-value="item.SortByAccountNumber" /><label class="radio-btn-label-right no-width">Account Number</label><span class="left-padding-20"></span></span>
+                        <input id="totalDue" type="radio" name="sortBy" ng-model="item.SortBy" ng-value="item.SortByTotalDueDesc" /><label class="radio-btn-label-right no-width">Total Due (Desc)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <span class="h4 bold right-padding-30">Account Status</span>
+        </div>
+        <div class="panel-body">
+            <div class="left-padding-10 top-padding-10">
+                <span ng-show="showExcludeAllAccountStatus && !showIncludeAllAccountStatus"><span id="excludeAllAccountStatus" ng-click="excludeAllAccountStatus()" class="btn btn-default btn-xs">Exclude All</span><span class="left-padding-5"></span></span>
+                <span id="includeAllAccountStatus" ng-click="includeAllAccountStatus()" class="btn btn-default btn-xs" ng-show="showIncludeAllAccountStatus">Include All</span>
+            </div>
+            <div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Case Activity:</label>
+                    </div>
+                    <div class="form-field">
+                        <table class="no-border">
+                            <tr>
+                                <td ng-repeat="item in item.CaseActivity | limitTo:3 | limitTo:-3" class="grid-checkbox">
+                                    <tri-state-button ng-model="item" btn-id="item.Key" btn-name="'caseActivity'" label="item.Value" call-back="updateTriState(item)"></tri-state-button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Holds:</label>
+                    </div>
+                    <div class="form-field">
+                        <table class="no-border">
+                            <tr ng-repeat="value in rows">
+                                <td ng-repeat="item in item.Holds | limitTo:value | limitTo:-3" class="grid-checkbox">
+                                    <tri-state-button btn-id="item.Key" btn-name="'hold'" label="item.Value" ng-model="item" call-back="updateTriState(item)"></tri-state-button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td ng-repeat="item in item.Holds | limitTo:lastRow | limitTo:remaining" class="grid-checkbox">
+                                    <tri-state-button btn-id="item.Key" btn-name="'hold'" label="item.Value" ng-model="item" call-back="updateTriState(item)"></tri-state-button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Tax Records:</label>
+                    </div>
+                    <div class="form-field">
+                        <table class="no-border">
+                            <tr>
+                                <td ng-repeat="item in item.TaxRecords | limitTo:3 | limitTo:-2" class="grid-checkbox">
+                                    <tri-state-button btn-id="item.Key" btn-name="'taxRecord'" label="item.Value" ng-model="item" call-back="updateTriState(item)"></tri-state-button>
+                                </td>
+                                <td class="grid-checkbox">
+                                    <tri-state-button btn-id="'insolvent'" btn-name="'insolvent'" label="'Insolvents'" ng-model="item.Insolvents" call-back="triState(item.Insolvents)"></tri-state-button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <span class="h4 bold right-padding-30">Property Type</span>
+        </div>
+        <div class="panel-body">
+            <div class="left-padding-10 top-padding-10">
+                <span id="excludeAllPropertyTypes" ng-click="excludeAllPropertyTypes()" class="btn btn-default btn-xs" ng-show="showExcludeAllPropertyTypes && !showIncludeAllPropertyTypes">Exclude All</span>
+                <span id="includeAllPropertyTypes" ng-click="includeAllPropertyTypes()" class="btn btn-default btn-xs" ng-show="showIncludeAllPropertyTypes">Include All</span>
+            </div>
+            <div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label"></label>
+                    </div>
+                    <div class="form-container">
+                        <table class="no-border">
+                            <tr>
+                                <td ng-repeat="item in item.PropertyTypes | limitTo:3 | limitTo:-3" class="grid-checkbox">
+                                    <bi-state-button btn-id="item.Value" btn-name="'propertyType'" label="item.Value" ng-model="item" call-back="togglePropertyType(item)"></bi-state-button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td ng-repeat="item in item.PropertyTypes | limitTo:6 | limitTo:-3" class="grid-checkbox">
+                                    <bi-state-button btn-id="item.Value" btn-name="'propertyType'" label="item.Value" ng-model="item" call-back="togglePropertyType(item)"></bi-state-button>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default" ng-hide="item.IncludeZeroDueAccounts">
+        <div class="panel-heading">
+            <span class="h4 bold right-padding-30">Years</span>
+        </div>
+        <div class="panel-body">
+            <div class="top-padding-20">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="cannotOweAnyTaxesBefore">Can't have taxes before:</label>
+                    </div>
+                    <div class="form-field">
+                        <input id="cannotOweAnyTaxesBefore" type="text" ng-model="item.CannotOweAnyTaxesBefore" style="width: 50px" maxlength="4" />
+                    </div>
+                </div>
+                <div ng-show="IsAdmin">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="cannotOweAnyTaxesAfter">Can't have taxes after:</label>
+                        </div>
+                        <div class="form-field">
+                            <input id="cannotOweAnyTaxesAfter" type="text" ng-model="item.CannotOweAnyTaxesAfter" style="width: 50px" maxlength="4" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="mostRecentTaxesMustBeAfter">Most recent taxes must be after:</label>
+                        </div>
+                        <div class="form-field">
+                            <input id="mostRecentTaxesMustBeAfter" type="text" ng-model="item.MostRecentTaxesMustBeAfter" style="width: 50px" maxlength="4" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="mustOweIn" class="control-label">Must have tax year:</label>
+                    </div>
+                    <div class="form-field">
+                        <select id="mustOweIn" class="form-control" ng-options="item.Value for item in item.MustOweIn.Values track by item.Key" ng-model="item.MustOweIn.SelectedValue">
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-container" show-errors="item.Validation" ng-hide="item.IncludeZeroDueAccounts">
+                    <div class="form-label">
+                        <label for="taxYearFrom" class="control-label">Tax Year Range:</label>
+                    </div>
+                    <div class="form-field">
+                        <input id="taxYearFrom" type="text" ng-model="item.TaxYearFrom" style="width: 50px" maxlength="4" /> -
+                        <input id="taxYearTo" type="text" ng-model="item.TaxYearTo" style="width: 50px" maxlength="4" />
+                    </div>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-show="IsAdmin">
+                    <div>Property type specific constraints</div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="realPropertyTypeYears" style="padding-top: .2em">Real</label>
+                        </div>
+                        <div id="realPropertyTypeYears" class="form-field">
+                            <span>can't have taxes before:</span>
+                            <input id="realPropertyTypeCannotOweAnyTaxesBefore" type="text" ng-model="item.RealPropertyTypeCannotOweAnyTaxesBefore" style="width: 50px" maxlength="4" />
+                            <span>most recent taxes must be after:</span>
+                            <input id="realPropertyTypeMostRecentTaxesMustBeAfter" type="text" ng-model="item.RealPropertyTypeMostRecentTaxesMustBeAfter" style="width: 50px" maxlength="4" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="personalPropertyTypeYears" style="padding-top: .2em">Personal</label>
+                        </div>
+                        <div id="personalPropertyTypeYears" class="form-field">
+                            <span>can't have taxes before:</span>
+                            <input id="personalPropertyTypeCannotOweAnyTaxesBefore" type="text" ng-model="item.PersonalPropertyTypeCannotOweAnyTaxesBefore" style="width: 50px" maxlength="4" />
+                            <span>most recent taxes must be after:</span>
+                            <input id="personalPropertyTypeMostRecentTaxesMustBeAfter" type="text" ng-model="item.PersonalPropertyTypeMostRecentTaxesMustBeAfter" style="width: 50px" maxlength="4" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="oilPropertyTypeYears" style="padding-top: .2em">Oil</label>
+                        </div>
+                        <div id="oilPropertyTypeYears" class="form-field">
+                            <span>can't have taxes before:</span>
+                            <input id="oilPropertyTypeCannotOweAnyTaxesBefore" type="text" ng-model="item.OilPropertyTypeCannotOweAnyTaxesBefore" style="width: 50px" maxlength="4" />
+                            <span>most recent taxes must be after:</span>
+                            <input id="oilPropertyTypeMostRecentTaxesMustBeAfter" type="text" ng-model="item.OilPropertyTypeMostRecentTaxesMustBeAfter" style="width: 50px" maxlength="4" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="mobileHomePropertyTypeYears" style="padding-top: .2em">Mobile Home</label>
+                        </div>
+                        <div id="mobileHomePropertyTypeYears" class="form-field">
+                            <span>can't have taxes before:</span>
+                            <input id="mobileHomePropertyTypeCannotOweAnyTaxesBefore" type="text" ng-model="item.MobileHomePropertyTypeCannotOweAnyTaxesBefore" style="width: 50px" maxlength="4" />
+                            <span>most recent taxes must be after:</span>
+                            <input id="mobileHomePropertyTypeMostRecentTaxesMustBeAfter" type="text" ng-model="item.MobileHomePropertyTypeMostRecentTaxesMustBeAfter" style="width: 50px" maxlength="4" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="otherPropertyTypeYears" style="padding-top: .2em">Other</label>
+                        </div>
+                        <div id="otherPropertyTypeYears" class="form-field">
+                            <span>can't have taxes before:</span>
+                            <input id="otherPropertyTypeCannotOweAnyTaxesBefore" type="text" ng-model="item.OtherPropertyTypeCannotOweAnyTaxesBefore" style="width: 50px" maxlength="4" />
+                            <span>most recent taxes must be after:</span>
+                            <input id="otherPropertyTypeMostRecentTaxesMustBeAfter" type="text" ng-model="item.OtherPropertyTypeMostRecentTaxesMustBeAfter" style="width: 50px" maxlength="4" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="unknownPropertyTypeYears" style="padding-top: .2em">Unknown</label>
+                        </div>
+                        <div id="unknownPropertyTypeYears" class="form-field">
+                            <span>can't have taxes before:</span>
+                            <input id="unknownPropertyTypeCannotOweAnyTaxesBefore" type="text" ng-model="item.UnknownPropertyTypeCannotOweAnyTaxesBefore" style="width: 50px" maxlength="4" />
+                            <span>most recent taxes must be after:</span>
+                            <input id="unknownPropertyTypeMostRecentTaxesMustBeAfter" type="text" ng-model="item.UnknownPropertyTypeMostRecentTaxesMustBeAfter" style="width: 50px" maxlength="4" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <span class="h4 bold right-padding-30">Calculation & Amounts</span>
+        </div>
+        <div class="panel-body">
+            <div class="top-padding-20">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="calculationDate" class="control-label">Calculation Date:</label>
+                    </div>
+                    <div class="form-field" id="calculationDate">
+                        <select id="taxCalculationMonth" ng-model="item.TaxCalculationMonth.SelectedValue" ng-options="item.Value for item in item.TaxCalculationMonth.Values track by item.Key"></select>
+                        <input id="taxCalculationYear" type="text" ng-model="item.TaxCalculationYear" maxlength="4" style="width: 50px;">&nbsp;
+                    </div>
+                </div>
+                <div class="form-container" ng-hide="item.IncludeZeroDueAccounts">
+                    <div class="form-label">
+                        <label class="control-label">Exclude taxes:</label>
+                    </div>
+                    <div class="form-field">
+                        <input id="attorneyFees" type="checkbox" ng-model="item.ExcludeAccountsNotSubjectToAttorneyFees"><label class="radio-btn-label-right no-width">Not subject to attorney fees</label><span class="left-padding-20"></span>
+                        <input id="nonDelinquent" type="checkbox" ng-model="item.ExcludeNonDelinquentAccounts"><label class="radio-btn-label-right no-width">Not delinquent</label>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Amount range:</label>
+                    </div>
+                    <div class="form-field">
+	                    <select id="amountType" class="form-control" ng-options="item.Value for item in item.AmountType.Values track by item.Key" ng-model="item.AmountType.SelectedValue" ng-change="disableRange(item.AmountType.SelectedValue)">
+		                    <option value="">Select</option>
+	                    </select>
+                        <span ng-hide="item.IncludeZeroDueAccounts">
+                            from <input id="rangeFrom" type="text" ng-model="item.RangeFrom" class="textbox_100px" ng-disabled="disableRange(item.AmountType.SelectedValue)">
+                        </span> 
+	                    <span ng-show="item.IncludeZeroDueAccounts">up</span>
+	                    to <input id="rangeTo" type="text" ng-model="item.RangeTo" class="textbox_100px" ng-disabled="disableRange(item.AmountType.SelectedValue)">
+                    </div>
+                </div>
+                <div style="padding-top: 10px;">
+                    <label class="control-label"></label>
+                    <span class="right-padding-5"><input id="includeZeroDueAccounts" type="checkbox" ng-model="item.IncludeZeroDueAccounts"></span><label class="no-width">Get all accounts, including $0 due</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

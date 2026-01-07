@@ -1,0 +1,13 @@
+<span class="date-input">
+    <span ng-show="display == false">
+        <span class="form-label" ng-if="label !== undefined"><label for="{{ id }}" class="control-label">{{ label }}:</label></span>
+        <span class="form-field">
+            <span class="date">
+                <input type="text" class="form-control date-field" id="{{ id }}" ng-model="item" ng-value="item" style="padding-right: 5px; text-align: right; width: 100px;" ng-blur="validateDate()" ng-attr-tabindex="{{ tabindex }}" ng-change="changed()" /><span class="input-group-addon cursor" style="width: 40px;"><span><span class="fa fa-calendar" id="{{ id + '-picker' }}"></span></span></span>
+            </span>
+        </span>
+    </span>
+    <span ng-show="display == true">
+        <span ng-if="label !== undefined"><label for="{{ id + 'display' }}" class="control-label">{{ label }}: </label></span><span id="{{ id + 'display' }}">{{ tryGetDate(item) | date:'MM/dd/yyyy' }}</span>
+    </span>
+</span>

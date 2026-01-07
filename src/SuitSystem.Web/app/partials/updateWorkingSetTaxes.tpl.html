@@ -1,0 +1,38 @@
+<div>
+    <breadcrumbs current-page-title="title" link-1="workingSetType +'/'+ id + '/edit'" title-1="item.Name"></breadcrumbs>
+    <div class="bold center bottom-padding-10">{{ item.Name }}</div>
+    <div class="row top-padding-10 bottom-padding-20">
+        <div class="col-md-8">&nbsp;</div>
+        <div class="col-md-1 ChangedInEnterprise">Tax record was changed</div>
+        <div class="col-md-1 md-1-quarter-width"></div>
+        <div class="col-md-1 AddedFromEnterprise">Tax record was added</div>
+        <div class="col-md-1 md-1-quarter-width"></div>
+        <div class="col-md-1 RemovedFromEnterprise">Tax record was removed</div>
+    </div>
+
+    <div class="row bottom-padding-20" ng-if="item.CanUpdateTaxes">
+        <div class="col-md-12">
+            <span class="left-padding-11 right-padding-5"><input type="checkbox" name="allCases" ng-click="checkAllWorkingSetTaxRecords(item.Cases)" ng-model="selectAll" /></span>
+            <span class="bold">Update all case taxes</span>
+        </div>
+    </div>
+    <div class="listings">
+        <div ng-repeat="caseItem in item.Cases">
+            <div class="panel panel-info" id="case_{{caseItem.CaseId}}">
+                <div class="panel-heading cursor" data-toggle="collapse" data-target="#panelCase_{{caseItem.CaseId}}" ng-click="isCollapsed1 = !isCollapsed1">
+                    <collapse is-collapsed="isCollapsed1"></collapse>
+                    <h3 class="panel-title panel-title-size">{{ caseItem.CaseDetails }}</h3>
+                </div>
+                <div id="panelCase_{{caseItem.CaseId}}" class="panel-body collapse in">
+                    <div class="panel-padding panel-side-padding">
+                        <update-case-taxes ng-model="caseItem" select-all="selectAll"></update-case-taxes>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="buttons" class="buttons">
+    <btn fn="updateTaxes()" button-type="'save'" display-text="'Update'" ng-if="item.CaseCount > 0"></btn>
+    <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="item.Name" link="workingSetType +'/'+ id +'/edit'"></btn>
+</div>

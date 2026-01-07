@@ -1,0 +1,10 @@
+<form name="caseHistoryForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ item.EntityId" title-1="'Case'"></breadcrumbs>
+        <input type="hidden" id="id" name="id" ng-model="item.EntityId" data-value="{{ item.EntityId }}">
+        <history ctrl="'CaseHistory'" ng-model="item" filtered-events = "filteredEvents"></history>
+        <div id="buttons" class="buttons">
+            <btn button-type="'back'" id="'btnReturnToCase'" display-text="'Case'" link="'suitCase/'+ item.EntityId"></btn>
+        </div>
+    </fieldset>
+</form>

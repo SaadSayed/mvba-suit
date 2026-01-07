@@ -1,0 +1,36 @@
+<fieldset>
+    <legend>
+        <span><span ng-show="inactive">Inactive </span>Property Accounts</span>
+        <span class="pull-right bottom-padding-10" ng-show="!inactive && isBankruptcy">
+            <btn ng-if="model.Id > 0" id="'lnkAddBankruptcyPropertyAccount'" class="'track-alert'" link="'bankruptcyPropertyAccount/'+ model.CaseId +'/'+ model.Id +'/new'" button-type="'new'" display-text="'New Property Account'"></btn>
+        </span>
+        <span class="pull-right bottom-padding-10" ng-show="!inactive && !isBankruptcy">
+            <btn ng-if="model.Id > 0 && !model.IsDeactivated" id="'lnkAddTractPropertyAccount'" class="'track-alert'" ng-click="addNewPropertyAccount()" button-type="'new'" display-text="'New Property Account'"></btn>
+        </span>
+    </legend>
+    <div class="panel-padding center">
+        <div class="bold" ng-show="!hasAccounts()">
+            No Property Accounts!
+        </div>
+    </div>
+    <table class="table table-striped table-bordered table-condensed" ng-show="hasAccounts()" id="propertyAccounts">
+        <thead>
+            <tr>
+                <th class="tablesort-sortable align-left" sort="AccountNumber">Account Number</th>
+                <th class="tablesort-sortable align-left" sort="GeoNumber">Geo Number</th>
+                <th class="tablesort-sortable align-left" sort="JurisdictionName">Jurisdiction</th>
+                <th class="tablesort-sortable align-right" sort="TotalTax">Total Tax</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="propertyAccount in getAccounts()" class="ui-state-default">
+                <td><a class="lnkPropertyAccount" href="/#/{{isBankruptcy ? 'bankruptcyPropertyAccount' : 'tractPropertyAccount'}}/{{ model.CaseId }}/{{ model.Id }}/{{ propertyAccount.Id }}/edit/">{{ propertyAccount.AccountNumber }}</a></td>
+                <td><a class="lnkPropertyAccount" href="/#/{{isBankruptcy ? 'bankruptcyPropertyAccount' : 'tractPropertyAccount'}}/{{ model.CaseId }}/{{ model.Id }}/{{ propertyAccount.Id }}/edit/">{{ propertyAccount.GeoNumber }}</a></td>
+                <td><a class="lnkPropertyAccount" href="/#/{{isBankruptcy ? 'bankruptcyPropertyAccount' : 'tractPropertyAccount'}}/{{ model.CaseId }}/{{ model.Id }}/{{ propertyAccount.Id }}/edit/">{{ propertyAccount.JurisdictionName }}</a></td>
+                <td class="align-right"><a class="lnkPropertyAccount" href="/#/{{isBankruptcy ? 'bankruptcyPropertyAccount' : 'tractPropertyAccount'}}/{{ model.CaseId }}/{{ model.Id }}/{{ propertyAccount.Id }}/edit/">{{ propertyAccount.TotalTax }}</a></td>
+                <td class="center"><a id="lnkViewAccountDetails" ng-show="propertyAccount.EnterprisePropertyAccountId !== null" target="_blank" ng-href="/#/account/{{ propertyAccount.EnterprisePropertyAccountId }}/details"><i class="fa fa-link"></i></a></td>
+            </tr>
+        </tbody>
+    </table>
+</fieldset>

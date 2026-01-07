@@ -1,0 +1,32 @@
+<div>
+    <div class="e-file-panel">
+        <h3>{{ partyTypeTitle }} Party Types:</h3>
+    </div>
+    <div class="form-container" ng-repeat="partyType in partyType.Codes" ng-hide="edit">
+        <div class="form-label">
+            <label class='control-label bold'>{{ partyType.Description }}: </label>
+        </div>
+        <div class="form-field">
+            <span class="display-text">{{partyType.Code.Value}}</span>
+            <span class="display-text" ng-class="{'text-danger': hasPartyTypeError(partyType.Code)}">{{partyType.Code.Alert.Text}}</span>
+        </div>
+    </div>
+    <div ng-repeat="code in partyType.Codes" ng-show="edit">
+        <div class="form-container" ng-class="{'has-error': hasPartyTypeError(code.Code), 'has-success': code.Saved }">
+            <div class="form-label">
+                <label for="{{ partyTypeTitle | lettersOnly}}_{{code.Type}}" class='control-label'>{{code.Description}}: </label>
+            </div>
+            <div class="form-field">
+                <select class="form-control" id="{{ partyTypeTitle | lettersOnly}}_{{code.Type}}"
+                        ng-options="item.Value for item in partyType.Values track by item.Key"
+                        ng-model="partyType.Codes[$index].Code" ng-change="savePartyType(partyType.Codes[$index])">
+                    <option value="">Select</option>
+                </select>
+                <span class="left-padding-5">
+                    <btn fn="resetPartyType(partyType.Codes[$index])" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </div>
+</div>

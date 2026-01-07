@@ -1,0 +1,386 @@
+﻿    {
+      "$id": "9560",
+      "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrder, Mvba.Common",
+      "AlteringUserLoginName": "wbinford",
+      "CalculationMonth": 2,
+      "CalculationYear": 2009,
+      "Comments": null,
+      "CutOffDate": "2009-02-16T00:00:00",
+      "DataLoadEvent": {
+        "$id": "9561",
+        "$type": "Mvba.Common.Messaging.SuitSystem.Messages.DataLoadEvent, Mvba.Common",
+        "DataLoadDate": "2009-02-22T14:04:32",
+        "FileDate": "2009-02-17T00:00:00",
+        "FileName": "L001009A",
+        "DisplayName": "02/17/2009 : L001009A"
+      },
+      "DeadlineDate": "2009-03-12T00:00:00",
+      "Events": {
+        "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEvent, Mvba.Common]], mscorlib",
+        "$values": [
+          {
+            "$id": "9562",
+            "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEvent, Mvba.Common",
+            "AlteringUserLoginName": "aeridy",
+            "Comments": null,
+            "PropertyCount": 3938,
+            "RunType": "First Run",
+            "TotalBaseTax": 2073622.08,
+            "TotalCalculatedTax": 4016911.97,
+            "TransactionDate": "2009-02-24T09:31:38",
+            "ReportType": null,
+            "OutputFilePath": null,
+            "AccountsFilePath": null,
+            "JurisdictionFilePath": null,
+            "Status": null,
+            "ErrorMessage": null,
+            "EventTotals": {
+              "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common]], mscorlib",
+              "$values": [
+                {
+                  "$id": "9563",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 3674,
+                  "SubjurisdictionCode": "000",
+                  "TotalBaseTax": 583071.44,
+                  "TotalCalculatedTax": 1056790.52
+                },
+                {
+                  "$id": "9564",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 3767,
+                  "SubjurisdictionCode": "SPC",
+                  "TotalBaseTax": 86758.29,
+                  "TotalCalculatedTax": 202419.26
+                },
+                {
+                  "$id": "9565",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 1178,
+                  "SubjurisdictionCode": "103",
+                  "TotalBaseTax": 266407.01,
+                  "TotalCalculatedTax": 505890.02
+                },
+                {
+                  "$id": "9566",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 218,
+                  "SubjurisdictionCode": "906",
+                  "TotalBaseTax": 87641.79,
+                  "TotalCalculatedTax": 168450.69
+                },
+                {
+                  "$id": "9567",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 1550,
+                  "SubjurisdictionCode": "907",
+                  "TotalBaseTax": 711450.68,
+                  "TotalCalculatedTax": 1378665.59
+                },
+                {
+                  "$id": "9568",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 576,
+                  "SubjurisdictionCode": "908",
+                  "TotalBaseTax": 292224.16,
+                  "TotalCalculatedTax": 603345.0
+                },
+                {
+                  "$id": "9569",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 172,
+                  "SubjurisdictionCode": "CED",
+                  "TotalBaseTax": 6508.41,
+                  "TotalCalculatedTax": 23266.95
+                },
+                {
+                  "$id": "9570",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 16,
+                  "SubjurisdictionCode": "CE2",
+                  "TotalBaseTax": 746.71,
+                  "TotalCalculatedTax": 2667.89
+                },
+                {
+                  "$id": "9571",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 1969,
+                  "SubjurisdictionCode": "201",
+                  "TotalBaseTax": 38262.50,
+                  "TotalCalculatedTax": 73594.02
+                },
+                {
+                  "$id": "9572",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 550,
+                  "SubjurisdictionCode": "PKB",
+                  "TotalBaseTax": 551.09,
+                  "TotalCalculatedTax": 1822.03
+                }
+              ]
+            }
+          },
+          {
+            "$id": "9576",
+            "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEvent, Mvba.Common",
+            "AlteringUserLoginName": "wbinford",
+            "Comments": null,
+            "PropertyCount": 9270,
+        "RunType": "Add On",
+            "TotalBaseTax": 5712812.28,
+            "TotalCalculatedTax": 7798573.21,
+            "TransactionDate": "2009-04-28T13:25:31",
+            "ReportType": null,
+            "OutputFilePath": null,
+            "AccountsFilePath": null,
+            "JurisdictionFilePath": null,
+            "Status": null,
+            "ErrorMessage": null,
+            "EventTotals": {
+              "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common]], mscorlib",
+              "$values": [
+                {
+                  "$id": "9577",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 9009,
+                  "SubjurisdictionCode": "000",
+                  "TotalBaseTax": 1766891.71,
+                  "TotalCalculatedTax": 2300601.37
+                },
+                {
+                  "$id": "9578",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 9073,
+                  "SubjurisdictionCode": "SPC",
+                  "TotalBaseTax": 141198.24,
+                  "TotalCalculatedTax": 252397.09
+                },
+                {
+                  "$id": "9579",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 2603,
+                  "SubjurisdictionCode": "103",
+                  "TotalBaseTax": 826466.23,
+                  "TotalCalculatedTax": 1094128.26
+                },
+                {
+                  "$id": "9580",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 501,
+                  "SubjurisdictionCode": "906",
+                  "TotalBaseTax": 179158.58,
+                  "TotalCalculatedTax": 265634.79
+                },
+                {
+                  "$id": "9581",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 3551,
+                  "SubjurisdictionCode": "907",
+                  "TotalBaseTax": 1969457.34,
+                  "TotalCalculatedTax": 2678063.20
+                },
+                {
+                  "$id": "9582",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 1326,
+                  "SubjurisdictionCode": "908",
+                  "TotalBaseTax": 718620.01,
+                  "TotalCalculatedTax": 1040729.97
+                },
+                {
+                  "$id": "9583",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 158,
+                  "SubjurisdictionCode": "CED",
+                  "TotalBaseTax": 6005.86,
+                  "TotalCalculatedTax": 21471.18
+                },
+                {
+                  "$id": "9584",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 15,
+                  "SubjurisdictionCode": "CE2",
+                  "TotalBaseTax": 746.05,
+                  "TotalCalculatedTax": 2665.52
+                },
+                {
+                  "$id": "9585",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 4651,
+                  "SubjurisdictionCode": "201",
+                  "TotalBaseTax": 103759.87,
+                  "TotalCalculatedTax": 141199.79
+                },
+                {
+                  "$id": "9586",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 493,
+                  "SubjurisdictionCode": "PKB",
+                  "TotalBaseTax": 508.39,
+                  "TotalCalculatedTax": 1682.04
+                }
+              ]
+        }
+            },
+          {
+            "$id": "12204",
+            "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEvent, Mvba.Common",
+            "AlteringUserLoginName": "msalinas",
+            "Comments": null,
+            "PropertyCount": 8210,
+            "RunType": "First Run",
+            "TotalBaseTax": 4212260.71,
+            "TotalCalculatedTax": 6443963.36,
+            "TransactionDate": "2007-05-24T00:59:26",
+            "ReportType": null,
+            "OutputFilePath": null,
+            "AccountsFilePath": null,
+            "JurisdictionFilePath": null,
+            "Status": null,
+            "ErrorMessage": null,
+            "EventTotals": {
+              "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common]], mscorlib",
+              "$values": [
+                {
+                  "$id": "12205",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 8023,
+                  "SubjurisdictionCode": "000",
+                  "TotalBaseTax": 1326661.27,
+                  "TotalCalculatedTax": 1959039.67
+                },
+                {
+                  "$id": "12206",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 7998,
+                  "SubjurisdictionCode": "SPC",
+                  "TotalBaseTax": 170930.10,
+                  "TotalCalculatedTax": 340955.58
+                },
+                {
+                  "$id": "12207",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 2239,
+                  "SubjurisdictionCode": "103",
+                  "TotalBaseTax": 644466.99,
+                  "TotalCalculatedTax": 986679.52
+                },
+                {
+                  "$id": "12208",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 495,
+                  "SubjurisdictionCode": "906",
+                  "TotalBaseTax": 168944.65,
+                  "TotalCalculatedTax": 263113.41
+                },
+                {
+                  "$id": "12209",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 3103,
+                  "SubjurisdictionCode": "907",
+                  "TotalBaseTax": 1803662.54,
+                  "TotalCalculatedTax": 2726119.11
+                },
+                {
+                  "$id": "12210",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 30,
+                  "SubjurisdictionCode": "CE2",
+                  "TotalBaseTax": 991.90,
+                  "TotalCalculatedTax": 3305.91
+                },
+                {
+                  "$id": "12211",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 254,
+                  "SubjurisdictionCode": "CED",
+                  "TotalBaseTax": 8982.97,
+                  "TotalCalculatedTax": 29901.88
+                },
+                {
+                  "$id": "12212",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 4128,
+                  "SubjurisdictionCode": "201",
+                  "TotalBaseTax": 86727.97,
+                  "TotalCalculatedTax": 132124.13
+                },
+                {
+                  "$id": "12213",
+                  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.WorkOrderEventTotal, Mvba.Common",
+                  "PropertyCount": 988,
+                  "SubjurisdictionCode": "PKB",
+                  "TotalBaseTax": 892.32,
+                  "TotalCalculatedTax": 2724.15
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "IncludeCorrectionNotice": false,
+      "JobCompleteDate": "2009-02-24T00:00:00",
+      "JurisdictionCode": "L001",
+      "LetterDate": "2009-02-26T00:00:00",
+      "LetterHeadAddress": {
+        "$id": "9587",
+        "$type": "Mvba.Common.Messaging.SuitSystem.Messages.Address, Mvba.Common",
+        "AddressType": null,
+        "CareOf": null,
+        "City": "Waco",
+        "EffectiveDate": null,
+        "ReturnDate": null,
+        "State": "TX",
+        "Street": "P.O. Box 1669",
+        "ZipCode": "76703",
+        "ZipPlus": "1669",
+        "IsValid": true
+      },
+      "LetterPhone": "(903) 723-7423",
+      "LetterTemplate": "Final",
+      "MassMailTemplate": "Letter Report.rtf",
+      "MessageAction": "Unchanged",
+      "Number": "L001_20090224_0916",
+      "NumberOfMonths": 2,
+      "ReportComments": null,
+      "RequestDate": "2009-02-24T09:17:25",
+      "RequestingUserLoginName": "aeridy",
+      "ReturnAddress": {
+        "$id": "9588",
+        "$type": "Mvba.Common.Messaging.SuitSystem.Messages.Address, Mvba.Common",
+        "AddressType": null,
+        "CareOf": null,
+        "City": "Palestine",
+        "EffectiveDate": null,
+        "ReturnDate": null,
+        "State": "TX",
+        "Street": "P.O. Drawer 1990",
+        "ZipCode": "75802",
+        "ZipPlus": "1990",
+        "IsValid": true
+      },
+      "SelectedSubjurisdictionCodes": {
+        "$type": "System.String[], mscorlib",
+        "$values": [
+          "CED",
+          "201",
+          "SOT",
+          "SPC",
+          "000",
+          "CE2",
+          "PKB",
+          "906",
+          "103",
+          "907",
+          "908",
+          "CE3"
+        ]
+      },
+      "Status": "processed",
+      "TaxCodeDate": null,
+      "TaxCodeYear": null,
+      "UpdateCompleteDate": "2009-02-24T00:00:00",
+      "WorkOrderType": "Delinquent Notice",
+      "CheckDigit": "0",
+      "DeliveryPoint": "090"
+    },

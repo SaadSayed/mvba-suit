@@ -1,0 +1,341 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": null,
+      "Email": null,
+      "Fax": null,
+      "FirmName": null,
+      "Inactive": false,
+      "IsProSe": true,
+      "Name": "Robert Michael Davidson",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": null,
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Email": null,
+      "Fax": null,
+      "FirmName": null,
+      "Inactive": false,
+      "IsProSe": true,
+      "Name": "Vanessa Elaine Komar",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": null,
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "No asset",
+  "CaseNumber": "05-62258",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "7",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Eastern",
+    "Division": "Tyler",
+    "State": "tx",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2005-10-05T00:00:00-05:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Kilgore",
+        "State": "tx",
+        "Street": "P. O. Box 1785",
+        "ZipCode": "75663",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": null,
+          "Email": null,
+          "Fax": null,
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": true,
+          "Name": "Robert Michael Davidson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Robert Michael Davidson",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-9943",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Kilgore",
+        "State": "tx",
+        "Street": "P. O. Box 1785",
+        "ZipCode": "75663",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": null,
+          "Email": null,
+          "Fax": null,
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": true,
+          "Name": "Vanessa Elaine Komar",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Vanessa Elaine Komar",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-0022",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Kilgore",
+        "State": "tx",
+        "Street": "P. O. Box 1785",
+        "ZipCode": "75663",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": null,
+          "Email": null,
+          "Fax": null,
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": true,
+          "Name": "Robert Michael Davidson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Robert Michael Davidson",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-9943",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Kilgore",
+        "State": "tx",
+        "Street": "P. O. Box 1785",
+        "ZipCode": "75663",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": null,
+          "Email": null,
+          "Fax": null,
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": true,
+          "Name": "Vanessa Elaine Komar",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Vanessa Elaine Komar",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-0022",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Longview",
+        "State": "tx",
+        "Street": "Smead, Anderson & Dunn Chapter 7 Trustee 2110 Horseshoe Lane (75605-5628) P.O. Box 3343",
+        "ZipCode": "75606",
+        "ZipPlus": "3343"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Bob Anderson",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "9032321880"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Tyler",
+        "State": "tx",
+        "Street": "Office of the U.S. Trustee 110 N. College Ave. Suite 300",
+        "ZipCode": "75702",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "US Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "9035901450"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": "pending",
+  "StatusDate": "2005-10-05T00:00:00-05:00",
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Longview",
+      "State": "tx",
+      "Street": "Smead, Anderson & Dunn Chapter 7 Trustee 2110 Horseshoe Lane (75605-5628) P.O. Box 3343",
+      "ZipCode": "75606",
+      "ZipPlus": "3343"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Bob Anderson",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "9032321880"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 3,
+    "Id": 0
+  },
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Tyler",
+      "State": "tx",
+      "Street": "Office of the U.S. Trustee 110 N. College Ave. Suite 300",
+      "ZipCode": "75702",
+      "ZipPlus": null
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "US Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "9035901450"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 4,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Bill Parker",
+  "Id": 0
+}

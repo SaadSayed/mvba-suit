@@ -1,0 +1,41 @@
+<form name="dashBoardReportForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <p>&nbsp;</p>
+        <div class="row" style="padding-bottom: 20px;">
+            <span class="left-padding-32"></span><span id="searchResultsMessage" class="bold" ng-show="item.ReturnResultsMessage" ng-bind-html="item.ReturnResultsMessage | asRawHtml"></span>
+        </div>
+        <table class="table table-striped table-condensed table-hover">
+            <tbody>
+            <tr ng-repeat="record in item.List">
+                <td>
+                    <div class="caseDetailsRow">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div><span class="label-result">Control Number: </span><a href="/#/suitCase/{{ record.ControlNumber }}" target="_blank">{{ record.ControlNumber }}</a></div>
+                                <div ng-show="record.CreateDate"><span class="label-result">Create Date: </span><span ng-bind-html="::record.CreateDate | asRawHtml"></span></div>
+                                <div ng-show="record.SuitType"><span class="label-result">Type: </span><span ng-bind-html="::record.SuitType | asRawHtml"></span></div>
+                            </div>
+                            <div class="col-md-7">
+                                <div ng-show="record.CauseNumber" class="bold"><span class="label-result">Cause Number: </span>{{ record.CauseNumber }}</div>
+                                <div ng-show="record.FilingCounty"><span class="label-result">Filing County:</span>{{ record.FilingCounty }}</div>
+                                <div ng-show="record.Inactive"><span class="label-result">Inactive: </span>{{ record.Inactive ? 'Yes' : 'No' }}</div>
+                                <div ng-show="record.InSale"><span class="label-result">In Sale: </span>{{ record.InSale ? 'Yes' : 'No' }}</div>
+                                <div ng-show="record.InSetting"><span class="label-result">In Setting: </span>{{ record.InSetting ? 'Yes' : 'No' }}</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12"><span class="label-result">Styling: </span>{{ record.PlaintiffStyling }} vs. {{ record.DefendantStyling }}</div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div id="buttons" class="buttons">
+            <btn ng-show="isDownloadInsolventTaxRecordsPage" id="'btnDownloadInsolventTaxRecords'" button-type="'download'" fn="downloadInsolventTaxRecordReport()" display-text="'Download Insolvent Tax Records'"></btn>
+            <btn ng-show="isDuplicateSuitsPage" id="'btnDownloadDuplicateSuits'" button-type="'download'" fn="downloadDuplicateSuits()" display-text="'Duplicate Suits'"></btn>
+            <btn ng-show="isMissingCountySuitsPage" id="'btnDownloadSuitsMissingFilingCounty'" button-type="'download'" fn="downloadSuitsMissingFilingCounty()" display-text="'Suits Missing Filing County'"></btn>
+        </div>
+    </fieldset>
+</form>

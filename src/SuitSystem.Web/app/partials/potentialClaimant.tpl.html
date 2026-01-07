@@ -1,0 +1,42 @@
+<form name="clerkForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'bankruptcy/'+ item.BankruptcyCaseId" title-1="'Bankruptcy Case'"></breadcrumbs>
+        <div class="row listings">
+            <div class="col-md-8">
+                <div class="form-container">
+                    <btn id="'btnListRelatedJurisdictions'" fn="listRelatedJurisdictions()" button-type="'list'" display-text="'List jurisdictions based on Property acct and Case Debtor(s) County'"></btn>
+                </div>
+                <div class="top-padding-10">
+                    <div class="row">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-2 center">- OR -</div>
+                        <div class="col-md-6"></div>
+                    </div>
+                </div>
+                <legend>Select County</legend>
+                <div>
+                    <mvba-multi-select id="'county'" size="'sm'" all-options="item.County.Values" on-change="selectJurisdictionsForCounty() " selected-options="item.County.SelectedValues" value="'Id'" display-value="'Value'"></mvba-multi-select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div id="divJurisdictionsWithTitle" class="box" ng-show="item.Jurisdictions.length > 0">
+                    <p id="header" class="title">Select Jurisdictions</p><p></p>
+                    <ul id='lstJurisdictions' class='sortable'>
+                        <li class='ui-state-default' ng-repeat="jurisdiction in item.Jurisdictions">
+                            <div class='container-text'>
+                                <span class="right-padding-10"><input type='checkbox' id="jurisdictionIds_{{ $index }}" name='jurisdictions' ng-disabled="jurisdiction.Disabled" ng-model='jurisdiction.Selected' value="{{ jurisdiction.Id }}" /></span>
+                                <span ng-disabled="jurisdiction.Disabled">{{ jurisdiction.Value }}</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeBankruptcies" fn="saveClaimant()" button-type="'save'" class="'track'"></btn>
+            <btn button-type="'back'" class="'track-alert'" display-text="'Bankruptcy Case'" link="'bankruptcy/'+ item.BankruptcyCaseId"></btn>
+        </div>
+    </fieldset>
+</form>

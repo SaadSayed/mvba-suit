@@ -1,0 +1,21 @@
+<div>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="caseType +'/'+ caseId" title-1="caseTitle"></breadcrumbs>
+        <div class="listings">
+            <div class="list-search-box">
+                <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Tract ..."/>
+            </div>
+            <ul class='sortable' ng-show="(items | filter: searchFilter).length > 0">
+                <li ng-repeat="item in filteredItems = (items | filter: searchFilter)"  data-id="{{ item.Id }}" class='ui-state-default animate-hide' ng-hide="item.hide">
+                    <div class="container-text">
+                        <a href="/#/{{ tractType }}/{{caseId}}/{{item.Id}}/edit" target="_blank">{{ item.AccountNumber }}</a> <span ng-show="item.LegalDescription"> : {{ item.LegalDescription }}</span>
+                        <sortable sort-order="$index" items="itemKeys" update-url="sortUrl" id="itemId" ng-hide="isDeactivated"></sortable>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="caseTitle" link="caseType +'/'+ caseId"></btn>
+    </div>
+</div>

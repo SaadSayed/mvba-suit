@@ -1,0 +1,286 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="row bottom-padding-20">
+        <div class="col-md-6">
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+                </div>
+                <div class="form-field display-text">
+                    <select id="jurisdiction" class="form-control textbox_400px" ng-options="j.Value for j in item.Jurisdiction.Values track by j.Key" ng-model="item.Jurisdiction.SelectedValue" ng-change="update()">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-container" ng-show="item.Jurisdiction.SelectedValue.Key">
+                <div class="form-label">
+                    <label for="county" class="control-label">County: </label>
+                </div>
+                <div class="form-field display-text">
+                    <select id="county" class="form-control textbox_400px" ng-options="j.Value for j in item.County.Values track by j.Key" ng-model="item.County.SelectedValue" ng-change="update()">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="listings" ng-show="item.Jurisdiction && item.Jurisdiction.SelectedValue && item.Jurisdiction.SelectedValue.Key">
+        <div class="panel panel-info" id="general">
+            <div class="panel-heading">
+                <span class="cursor" data-toggle="collapse" data-target="#panelGeneral" ng-click="isGeneralCollapsed = !isGeneralCollapsed"><collapse-horizontal is-collapsed="isGeneralCollapsed"></collapse-horizontal></span>
+                <h3 class="panel-title panel-title-size">General</h3>
+            </div>
+            <div id="panelGeneral" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="countyName" class="control-label bold">Name: </label>
+                        </div>
+                        <div class="form-field display-text" id="countyName">{{item.CountyName}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="countySeat" class="control-label bold">County Seat: </label>
+                        </div>
+                        <div class="form-field display-text" id="countySeat">{{item.CountySeat}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="displayCountyNumber" class="control-label bold">Display County Number: </label>
+                        </div>
+                        <div class="form-field display-text" id="displayCountyNumber">{{item.DisplayCountyNumber}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="suitContactOffice" class="control-label bold">Suit Contact Office: </label>
+                        </div>
+                        <div class="form-field display-text" id="suitContactOffice">{{item.SuitContactOffice.Name}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="signingAttorney" class="control-label bold">Signing Attorney: </label>
+                        </div>
+                        <div class="form-field display-text" id="signingAttorney">{{item.SigningAttorney.Name}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="secondaryAttorney" class="control-label bold">Secondary Attorney: </label>
+                        </div>
+                        <div class="form-field display-text" id="secondaryAttorney">{{item.SecondaryAttorney.Name}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="legalAssistant" class="control-label bold">Legal Assistant: </label>
+                        </div>
+                        <div class="form-field display-text" id="legalAssistant">{{item.LegalAssistant}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="filingCounties" class="control-label bold">Filing Counties: </label>
+                        </div>
+                        <div class="form-field display-text">
+                            <div id="filingCounties" ng-repeat="c in item.FilingCounties">
+                                {{c}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-info" id="notes">
+            <div class="panel-heading">
+                <span class="cursor" data-toggle="collapse" data-target="#panelNotes" ng-click="isNotesCollapsed = !isNotesCollapsed"><collapse-horizontal is-collapsed="isNotesCollapsed"></collapse-horizontal></span>
+                <h3 class="panel-title panel-title-size">Notes</h3>
+            </div>
+            <div id="panelNotes" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="jurisdictionInstructions" class="control-label bold">Jurisdiction Instructions: </label>
+                        </div>
+                        <div class="form-field display-text" id="jurisdictionInstructions">
+                            <div style="white-space: pre-line;">
+                                {{item.JurisdictionInstructions}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="countyInstructions" class="control-label bold">County Instructions: </label>
+                        </div>
+                        <div class="form-field display-text" id="countyInstructions">
+                            <p style="white-space: pre-line;">{{item.CountyInstructions}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-info" id="letters">
+            <div class="panel-heading">
+                <span class="cursor" data-toggle="collapse" data-target="#panelLetters" ng-click="isLettersCollapsed = !isLettersCollapsed"><collapse-horizontal is-collapsed="isLettersCollapsed"></collapse-horizontal></span>
+                <h3 class="panel-title panel-title-size">Letters</h3>
+            </div>
+            <div id="panelLetters" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="mvbaOfficeForSuitLetters" class="control-label bold">Mvba Office for Suit Letters: </label>
+                        </div>
+                        <div class="form-field display-text" id="mvbaOfficeForSuitLetters">{{item.MvbaOfficeForSuitLetters.Name}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="mvbaContactForSuitLetters" class="control-label bold">Mvba Contact for Suit Letters: </label>
+                        </div>
+                        <div class="form-field display-text" id="mvbaContactForSuitLetters">{{item.MvbaContactForSuitLetters}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="contactPhoneForSuitLetters" class="control-label bold">Contact Phone for Suit Letters: </label>
+                        </div>
+                        <div class="form-field display-text" id="contactPhoneForSuitLetters">
+                            {{item.ContactPhoneForSuitLetters.Number}}
+                            <div ng-show="item.ContactPhoneForSuitLetters.Extension">Extension {{item.ContactPhoneForSuitLetters.Extension}}</div>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="postDateLetters" class="control-label bold">Post Date Letters: </label>
+                        </div>
+                        <div class="form-field display-text" id="postDateLetters">{{ item.NumberOfDaysToPostDateLetters > 0 ? item.NumberOfDaysToPostDateLetters + " days" : "No" }}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="tacLetterCopies" class="control-label bold">TAC Letter Copies: </label>
+                        </div>
+                        <div class="form-field display-text" id="tacLetterCopies">{{ item.TacLetterCopies ? "Yes" : "No" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-info" id="suit">
+            <div class="panel-heading">
+                <span class="cursor" data-toggle="collapse" data-target="#panelSuit" ng-click="isSuitCollapsed = !isSuitCollapsed"><collapse-horizontal is-collapsed="isSuitCollapsed"></collapse-horizontal></span>
+                <h3 class="panel-title panel-title-size">Suit</h3>
+            </div>
+            <div id="panelSuit" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="listPendensOnAllCases" class="control-label bold">Lis Pendens on All Cases: </label>
+                        </div>
+                        <div class="form-field display-text" id="listPendensOnAllCases">{{ item.ListPendensOnAllCases ? "Yes" : "No" }}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="tacPetitionCopy" class="control-label bold">TAC Petition Copy: </label>
+                        </div>
+                        <div class="form-field display-text" id="tacPetitionCopy">{{ item.TacPetitionCopy ? "Yes" : "No" }}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="coverLetterToTac" class="control-label bold">Cover Letter to TAC: </label>
+                        </div>
+                        <div class="form-field display-text" id="coverLetterToTac">{{ item.CoverLetterToTac ? "Yes" : "No" }}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="sendIntervenorPetition" class="control-label bold">Send Intervenor Petition: </label>
+                        </div>
+                        <div class="form-field display-text" id="sendIntervenorPetition">{{ item.SendIntervenorPetition ? "Yes" : "No" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-info" id="service">
+            <div class="panel-heading">
+                <span class="cursor" data-toggle="collapse" data-target="#panelService" ng-click="isServiceCollapsed = !isServiceCollapsed"><collapse-horizontal is-collapsed="isServiceCollapsed"></collapse-horizontal></span>
+                <h3 class="panel-title panel-title-size">Service &amp; Citations</h3>
+            </div>
+            <div id="panelService" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="serviceOfficer" class="control-label bold">Service Officer: </label>
+                        </div>
+                        <div class="form-field display-text" id="serviceOfficer">{{ item.ServiceOfficer }}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="citations" class="control-label bold">Citations: </label>
+                        </div>
+                        <div class="form-field display-text" id="citations">{{ item.NumberOfCitations }}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label bold">MVBA provides postage on citations for:</label>
+                        </div>
+                        <div class="form-field display-text">
+                            <ul>
+                                <li ng-show="!item.MvbaProvidesPostageOnCitationsForServiceOutsideTheCounty && !item.MvbaProvidesPostageOnCitationsForCertifiedMailServiceWithinTexas && !item.MvbaProvidesPostageOnCitationsForCertifiedMailServiceOutsideTexas">
+                                    MVBA does not provide postage for citations
+                                </li>
+                                <li ng-show="item.MvbaProvidesPostageOnCitationsForServiceOutsideTheCounty">
+                                    Service outside the County
+                                </li>
+                                <li ng-show="item.MvbaProvidesPostageOnCitationsForCertifiedMailServiceWithinTexas">
+                                    Certified mail - within Texas
+                                </li>
+                                <li ng-show="item.MvbaProvidesPostageOnCitationsForCertifiedMailServiceOutsideTexas">
+                                    Certified mail - outside Texas
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-info" id="judgment">
+            <div class="panel-heading">
+                <span class="cursor" data-toggle="collapse" data-target="#panelJudgment" ng-click="isJudgmentCollapsed = !isJudgmentCollapsed"><collapse-horizontal is-collapsed="isJudgmentCollapsed"></collapse-horizontal></span>
+                <h3 class="panel-title panel-title-size">Judgment</h3>
+            </div>
+            <div id="panelJudgment" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="ctaTaxSchedule" class="control-label bold">CTA Tax Schedule: </label>
+                        </div>
+                        <div class="form-field display-text" id="ctaTaxSchedule">{{ item.CtaTaxSchedule ? "Yes" : "No" }}</div>
+                    </div>
+                    <div class="form-container" ng-show="item.TaxMasterName">
+                        <div class="form-label">
+                            <label for="taxMasterName" class="control-label bold">Tax Master Name: </label>
+                        </div>
+                        <div class="form-field display-text" id="taxMasterName">{{ item.TaxMasterName }}</div>
+                    </div>
+                    <div class="form-container" ng-show="item.TaxMasterTitle">
+                        <div class="form-label">
+                            <label for="taxMasterTitle" class="control-label bold">Tax Master Title: </label>
+                        </div>
+                        <div class="form-field display-text" id="taxMasterTitle">{{ item.TaxMasterTitle }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-info" id="sales">
+            <div class="panel-heading">
+                <span class="cursor" data-toggle="collapse" data-target="#panelSales" ng-click="isSalesCollapsed = !isSalesCollapsed"><collapse-horizontal is-collapsed="isSalesCollapsed"></collapse-horizontal></span>
+                <h3 class="panel-title panel-title-size">Sales</h3>
+            </div>
+            <div id="panelSales" class="panel-body collapse in">
+                <div class="panel-padding panel-side-padding">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="salesOfficer" class="control-label bold">Sales Officer: </label>
+                        </div>
+                        <div class="form-field display-text" id="salesOfficer">{{ item.SalesOfficer }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</fieldset>

@@ -1,0 +1,6 @@
+net stop "Mvba Data Load Service"
+net start "Mvba Data Load Service"
+net stop "Mvba Mass Mail Service"
+net start "Mvba Mass Mail Service"
+net stop "Mvba Report Service"
+net start "Mvba Report Service"

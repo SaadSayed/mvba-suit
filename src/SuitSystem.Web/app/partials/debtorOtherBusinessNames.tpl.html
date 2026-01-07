@@ -1,0 +1,32 @@
+<form name="debtorOtherBusinessNameForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'bankruptcy/'+ item.BankruptcyCaseId" title-1="'Bankruptcy Case'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="dBAs" class="control-label">DBAs: <br/>(one per line) </label>
+            </div>
+            <div class="form-field">
+                <textarea id="dBAs" ng-model="item.DBAs" class="form-control textbox_800px" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="fDBAs" class="control-label">FDBAs: <br/>(one per line) </label>
+            </div>
+            <div class="form-field">
+                <textarea id="fDBAs" ng-model="item.FDBAs" class="form-control textbox_800px" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="listings"></div>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn id="'btnSave'" fn="saveParticipant()" button-type="'save'" class="'track'" ng-show="item.BankruptcyCaseId && CanChangeBankruptcies"></btn>
+        <btn button-type="'back'" class="'track-alert'" display-text="'Bankruptcy Case'" link="'bankruptcy/'+ item.BankruptcyCaseId"></btn>
+    </div>
+</form>

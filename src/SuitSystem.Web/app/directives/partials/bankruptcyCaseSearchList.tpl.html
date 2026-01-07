@@ -1,0 +1,61 @@
+<div class="bankruptcyCaseDetailsRow">
+    <div class="row">
+        <div class="col-md-1 md-1-half-width">
+            <input type='checkbox' name='cases' ng-model='record.Selected' data-id="{{ record.Id }}" />
+        </div>
+        <div class="col-md-11">
+            <div ng-show="record.Debtors"><span class="label-result">Debtor(s): </span><span class="label-result">{{ record.Debtors }}</span>
+                <span ng-show="record.ExtendedDebtors && !showDebtors">... <a class="cursor" ng-click="showDebtors = true">more</a></span>
+                <span ng-show="showDebtors" class="label-result">{{ record.ExtendedDebtors }}</span>
+                <span ng-show="record.ExtendedDebtors && showDebtors"> <a class="cursor" ng-click="showDebtors = false">less</a></span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-1 md-1-half-width"></div>
+        <div class="col-md-4">
+	        <div><span class="label-result">Case Number: </span>
+		        <span ng-show="loginName!=='vickie'">
+			        <a href="/UI/bankruptcy/{{ record.Id }}" target="_blank">{{ record.CaseNumber }}</a>
+			        <span>
+				        |
+				        <a href="/#/bankruptcy/{{ record.Id }}" target="_blank">(View in old UI)</a>
+			        </span>
+		        </span>
+		        <span ng-show="loginName==='vickie'"><a href="/#/bankruptcy/{{ record.Id }}" target="_blank">{{ record.CaseNumber }}</a></span>
+			</div>
+            <div ng-show="record.Court"><span class="label-result">Court: </span><span ng-bind-html="::record.Court | asRawHtml"></span></div>
+            <div ng-show="record.CaseStatus"><span class="label-result">Status: </span><span ng-bind-html="::record.CaseStatus | asRawHtml"></span></div>
+            <div ng-show="record.DateCreated"><span class="label-result">Create Date: </span><span ng-bind-html="::record.DateCreated | asRawHtml"></span></div>
+        </div>
+        <div class="col-md-3">
+            <div ng-show="record.ChapterType"><span class="label-result">Chapter Type: </span><span ng-bind-html="::record.ChapterType | asRawHtml"></span></div>
+            <div ng-show="record.Claims"><span class="label-result">Claims: </span><span ng-bind-html="::record.Claims | asRawHtml"></span></div>
+            <div ng-show="record.Objections"><span class="label-result">Objections: </span><span ng-bind-html="::record.Objections | asRawHtml"></span></div>
+        </div>
+        <div class="col-md-4">
+            <div ng-show="record.DateFiled"><span class="label-result">Date Filed: </span><span ng-bind-html="::record.DateFiled | asRawHtml"></span></div>
+            <div ng-show="record.BaseTax"><span class="label-result">Base Tax: </span>{{ record.BaseTax }}</div>
+            <div ng-show="record.TotalClaimed"><span class="label-result">Total Claimed: </span>{{ record.TotalClaimed }}</div>
+            <div ng-show="record.TotalDue"><span class="label-result">Total Due: </span>{{ record.TotalDue }}</div>
+        </div>
+    </div>
+    <div class="row" ng-show="record.CaseAlert">
+        <div class="col-md-1 md-1-half-width">
+            &nbsp;
+        </div>
+        <div class="col-md-11">
+            <span class="label-result">Case Alert:&nbsp;</span><span class="print-element-highlight">{{ record.CaseAlert}}</span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-1 md-1-half-width"></div>
+        <div class="col-md-11">
+            <div ng-show="record.Claimants"><span class="label-result">Claimant(s): </span>{{ record.Claimants }}
+                <span ng-show="record.ExtendedClaimants && !showClaimants">... <a class="cursor" ng-click="showClaimants = true">more</a></span>
+                <span ng-show="showClaimants">{{ record.ExtendedClaimants }}</span>
+                <span ng-show="record.ExtendedClaimants && showClaimants"> <a class="cursor" ng-click="showClaimants = false">less</a></span>
+            </div>
+        </div>
+    </div>
+</div>

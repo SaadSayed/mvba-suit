@@ -1,0 +1,90 @@
+using System.Collections.Generic;
+
+using JetBrains.Annotations;
+
+using MediatR;
+
+using SuitSystem.Core.Common.Constants;
+using SuitSystem.Core.Common.Persistence.Validation.Attributes;
+using SuitSystem.Core.Domain;
+using SuitSystem.Core.Extensions;
+using SuitSystem.Core.Web.Actions.Reference.Mediator;
+using SuitSystem.Core.Web.Models.JSON;
+
+using TypeGen.Core.TypeAnnotations;
+
+namespace SuitSystem.Core.Web.Actions.Reference
+{
+    [UsedImplicitly]
+    public sealed class UpdateCommonCoPlaintiff : RequestHandler<UpdateCommonCoPlaintiff.Request, ReactResponseModel<CommonCoPlaintiffModel>>
+    {
+        private readonly IMediator _mediator;
+
+        [System.Diagnostics.DebuggerStepThrough]
+        public UpdateCommonCoPlaintiff(
+            IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        private ReactResponseModel<CommonCoPlaintiffModel> Update(CommonCoPlaintiff commonCoPlaintiff, IHavePopulateCommonCoPlaintiffFields request)
+        {
+            var populateAlert = _mediator.Send(new PopulateCommonCoPlaintiff.Request(request, commonCoPlaintiff)).Result;
+            if (!populateAlert.IsSuccess())
+            {
+                return new ReactResponseModel<CommonCoPlaintiffModel>(null, populateAlert);
+            }
+
+            var alert = _mediator.SaveToSqlServer(commonCoPlaintiff);
+            alert = alert.BuildAlert<CommonCoPlaintiff>(Operation.Save);
+            if (!alert.IsSuccess())
+            {
+                return new ReactResponseModel<CommonCoPlaintiffModel>(null, alert);
+            }
+
+            var converted = _mediator.Send(new ConvertToCommonCoPlaintiffModel.Request(commonCoPlaintiff)).Result;
+            return new ReactResponseModel<CommonCoPlaintiffModel>(converted, alert);
+        }
+
+        protected override ReactResponseModel<CommonCoPlaintiffModel> Handle(Request request)
+        {
+            if (!request.IsValidRequest(out var alert))
+            {
+                return new ReactResponseModel<CommonCoPlaintiffModel>(null, alert);
+            }
+
+            var commonCoPlaintiff = _mediator.GetCommonCoPlaintiff(request.Id); // checked
+
+            return Update(commonCoPlaintiff, request);
+        }
+
+        [ExportTsInterface, TsIgnoreBase]
+        [System.Diagnostics.DebuggerStepThrough]
+        public sealed class Request : IRequest<ReactResponseModel<CommonCoPlaintiffModel>>, IHavePopulateCommonCoPlaintiffFields
+        {
+            [TsNotNull]
+            public RequestUsAddressModel Address { get; set; } = new RequestUsAddressModel();
+            [TsNotNull]
+            public string CoPlaintiffTypeId { get; set; } = "";
+            [TsNull]
+            public string ContactPersonName { get; set; }
+            [TsNull]
+            public string ContactPersonTitle { get; set; }
+            [TsNotNull]
+            public IList<string> CountyKeys { get; set; } = new List<string>();
+            [TsNotNull, NotNull, ValidationType(typeof(CommonCoPlaintiff))]
+            public string Id { get; set; } = "";
+            public bool IncludeInJudgment { get; set; }
+            public bool IncludeInLetters { get; set; }
+            public bool IncludeInPetition { get; set; }
+            [TsNotNull]
+            public string JudgmentLanguage { get; set; } = "";
+            [TsNotNull]
+            public string Name { get; set; } = "";
+            [TsNotNull]
+            public string PetitionLanguage { get; set; } = "";
+            [TsNotNull]
+            public string ScheduleDisplayType { get; set; } = "";
+        }
+    }
+}

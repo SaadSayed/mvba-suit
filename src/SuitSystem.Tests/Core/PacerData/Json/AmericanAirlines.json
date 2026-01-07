@@ -1,0 +1,749 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "919 Third Avenue",
+        "ZipCode": "10022",
+        "ZipPlus": null
+      },
+      "Email": "jball@debevoise.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2129096836"
+      },
+      "FirmName": "Debevoise & Plimpton LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Jasmine Ball",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2129096000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "919 Third Avenue",
+        "ZipCode": "10022",
+        "ZipPlus": "6225"
+      },
+      "Email": "rfhahn@debevoise.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2129096836"
+      },
+      "FirmName": "Debevoise & Plimpton LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Richard F. Hahn",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2129096235"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "767 Fifth Avenue",
+        "ZipCode": "10153",
+        "ZipPlus": null
+      },
+      "Email": "stephen.karotkin@weil.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2123108007"
+      },
+      "FirmName": "Weil, Gotshal & Manges LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Stephen Karotkin",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2123108350"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Lake Success",
+        "State": "ny",
+        "Street": "1985 Marcus Avenue Suite 200",
+        "ZipCode": "11042",
+        "ZipPlus": null
+      },
+      "Email": "PACERTeam@gardencitygroup.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "6319406554"
+      },
+      "FirmName": "The Garden City Group, Inc.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Jeffrey S. Stein",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "6314705000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Chicago",
+        "State": "il",
+        "Street": "155 North Wacker Drive Suite 2700",
+        "ZipCode": "60606",
+        "ZipPlus": "1720"
+      },
+      "Email": "jbutler@skadden.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3124070411"
+      },
+      "FirmName": "Skadden Arps Slate Meagher & Flom LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "John Wm. Butler, Jr.",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3124070700"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "asset",
+  "CaseNumber": "11-15463",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "11",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Southern",
+    "Division": "Manhattan",
+    "State": "ny",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2011-11-29T00:00:00-06:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fort Worth",
+        "State": "tx",
+        "Street": "4333 Amon Carter Boulevard MD5675",
+        "ZipCode": "76155",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "919 Third Avenue",
+            "ZipCode": "10022",
+            "ZipPlus": null
+          },
+          "Email": "jball@debevoise.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2129096836"
+          },
+          "FirmName": "Debevoise & Plimpton LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jasmine Ball",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2129096000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "919 Third Avenue",
+            "ZipCode": "10022",
+            "ZipPlus": "6225"
+          },
+          "Email": "rfhahn@debevoise.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2129096836"
+          },
+          "FirmName": "Debevoise & Plimpton LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Richard F. Hahn",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2129096235"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "767 Fifth Avenue",
+            "ZipCode": "10153",
+            "ZipPlus": null
+          },
+          "Email": "stephen.karotkin@weil.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2123108007"
+          },
+          "FirmName": "Weil, Gotshal & Manges LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Stephen Karotkin",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2123108350"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "75-1825172",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "AMR Corporation, et al",
+      "OtherNames": [
+        {
+          "Name": "AMR",
+          "NameType": "aka",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Lake Success",
+        "State": "ny",
+        "Street": "1985 Marcus Ave, Suite 200",
+        "ZipCode": "11042",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Lake Success",
+            "State": "ny",
+            "Street": "1985 Marcus Avenue Suite 200",
+            "ZipCode": "11042",
+            "ZipPlus": null
+          },
+          "Email": "PACERTeam@gardencitygroup.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "6319406554"
+          },
+          "FirmName": "The Garden City Group, Inc.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jeffrey S. Stein",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "6314705000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "GCG, Inc",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Claims and Noticing Agent",
+      "Phone": {
+        "Extension": null,
+        "Number": "6314705176"
+      },
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "c/o Dechert LLP Attn: Shmuel Vasser 1095 Avenue of the Americas",
+        "ZipCode": "10036",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Travelport Limited and Travelport, LP",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Counter-Claimant",
+      "Phone": {
+        "Extension": null,
+        "Number": "2126983500"
+      },
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Chicago",
+        "State": "il",
+        "Street": "c/o Skadden, Arps, Slate, Meagher & Flom 155 N. Wacker Drive",
+        "ZipCode": "60606",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Chicago",
+            "State": "il",
+            "Street": "155 North Wacker Drive Suite 2700",
+            "ZipCode": "60606",
+            "ZipPlus": "1720"
+          },
+          "Email": "jbutler@skadden.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3124070411"
+          },
+          "FirmName": "Skadden Arps Slate Meagher & Flom LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "John Wm. Butler, Jr.",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3124070700"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Official Committee of Unsecured Creditors",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": {
+        "Extension": null,
+        "Number": "3124070700"
+      },
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    }
+  ],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fort Worth",
+        "State": "tx",
+        "Street": "4333 Amon Carter Boulevard MD5675",
+        "ZipCode": "76155",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "919 Third Avenue",
+            "ZipCode": "10022",
+            "ZipPlus": null
+          },
+          "Email": "jball@debevoise.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2129096836"
+          },
+          "FirmName": "Debevoise & Plimpton LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jasmine Ball",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2129096000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "919 Third Avenue",
+            "ZipCode": "10022",
+            "ZipPlus": "6225"
+          },
+          "Email": "rfhahn@debevoise.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2129096836"
+          },
+          "FirmName": "Debevoise & Plimpton LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Richard F. Hahn",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2129096235"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "767 Fifth Avenue",
+            "ZipCode": "10153",
+            "ZipPlus": null
+          },
+          "Email": "stephen.karotkin@weil.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2123108007"
+          },
+          "FirmName": "Weil, Gotshal & Manges LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Stephen Karotkin",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2123108350"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "75-1825172",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "AMR Corporation, et al",
+      "OtherNames": [
+        {
+          "Name": "AMR",
+          "NameType": "aka",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "33 Whitehall Street 21st Floor",
+        "ZipCode": "10004",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "United States Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "2125100500"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Lake Success",
+        "State": "ny",
+        "Street": "1985 Marcus Ave, Suite 200",
+        "ZipCode": "11042",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Lake Success",
+            "State": "ny",
+            "Street": "1985 Marcus Avenue Suite 200",
+            "ZipCode": "11042",
+            "ZipPlus": null
+          },
+          "Email": "PACERTeam@gardencitygroup.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "6319406554"
+          },
+          "FirmName": "The Garden City Group, Inc.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jeffrey S. Stein",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "6314705000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "GCG, Inc",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Claims and Noticing Agent",
+      "Phone": {
+        "Extension": null,
+        "Number": "6314705176"
+      },
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "c/o Dechert LLP Attn: Shmuel Vasser 1095 Avenue of the Americas",
+        "ZipCode": "10036",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Travelport Limited and Travelport, LP",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Counter-Claimant",
+      "Phone": {
+        "Extension": null,
+        "Number": "2126983500"
+      },
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Chicago",
+        "State": "il",
+        "Street": "c/o Skadden, Arps, Slate, Meagher & Flom 155 N. Wacker Drive",
+        "ZipCode": "60606",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Chicago",
+            "State": "il",
+            "Street": "155 North Wacker Drive Suite 2700",
+            "ZipCode": "60606",
+            "ZipPlus": "1720"
+          },
+          "Email": "jbutler@skadden.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3124070411"
+          },
+          "FirmName": "Skadden Arps Slate Meagher & Flom LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "John Wm. Butler, Jr.",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3124070700"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Official Committee of Unsecured Creditors",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": {
+        "Extension": null,
+        "Number": "3124070700"
+      },
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": null,
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "New York",
+      "State": "ny",
+      "Street": "33 Whitehall Street 21st Floor",
+      "ZipCode": "10004",
+      "ZipPlus": null
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "United States Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "2125100500"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Sean H. Lane",
+  "Id": 0
+}

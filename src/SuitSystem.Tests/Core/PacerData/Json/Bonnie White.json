@@ -1,0 +1,302 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Amarillo",
+        "State": "tx",
+        "Street": "112 W. 8th Street, Suite 400",
+        "ZipCode": "79101",
+        "ZipPlus": null
+      },
+      "Email": "northernlaw@suddenlinkmail.com",
+      "Fax": null,
+      "FirmName": "Northern Law Firm",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Van W. Northern",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "8063742266"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "No asset",
+  "CaseNumber": "10-20524",
+  "Cases": [],
+  "ChapterConversionDate": "2011-11-22T00:00:00-06:00",
+  "ChapterType": "7",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Northern",
+    "Division": "Amarillo",
+    "State": "tx",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2010-08-02T00:00:00-05:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Amarillo",
+        "State": "tx",
+        "Street": "6409 Sinclair St.",
+        "ZipCode": "79119",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Amarillo",
+            "State": "tx",
+            "Street": "112 W. 8th Street, Suite 400",
+            "ZipCode": "79101",
+            "ZipPlus": null
+          },
+          "Email": "northernlaw@suddenlinkmail.com",
+          "Fax": null,
+          "FirmName": "Northern Law Firm",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Van W. Northern",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "8063742266"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Bonnie Catherine White",
+      "OtherNames": [
+        {
+          "Name": "Bonnie Catherine Holeton",
+          "NameType": "aka",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Name": "Bonnie Catherine Boring",
+          "NameType": "aka",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        }
+      ],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-1721",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Amarillo",
+        "State": "tx",
+        "Street": "6409 Sinclair St.",
+        "ZipCode": "79119",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Amarillo",
+            "State": "tx",
+            "Street": "112 W. 8th Street, Suite 400",
+            "ZipCode": "79101",
+            "ZipPlus": null
+          },
+          "Email": "northernlaw@suddenlinkmail.com",
+          "Fax": null,
+          "FirmName": "Northern Law Firm",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Van W. Northern",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "8063742266"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Bonnie Catherine White",
+      "OtherNames": [
+        {
+          "Name": "Bonnie Catherine Holeton",
+          "NameType": "aka",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Name": "Bonnie Catherine Boring",
+          "NameType": "aka",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        }
+      ],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-1721",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Amarillo",
+        "State": "tx",
+        "Street": "4211 I-40 West Suite 101",
+        "ZipCode": "79106",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Kent David Ries",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "8062427437"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "1100 Commerce Street Room 976",
+        "ZipCode": "75242",
+        "ZipPlus": "1496"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "UST U.S. Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "2147678967"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": "pending",
+  "StatusDate": "2010-08-02T00:00:00-05:00",
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Amarillo",
+      "State": "tx",
+      "Street": "4211 I-40 West Suite 101",
+      "ZipCode": "79106",
+      "ZipPlus": null
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Kent David Ries",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "8062427437"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Dallas",
+      "State": "tx",
+      "Street": "1100 Commerce Street Room 976",
+      "ZipCode": "75242",
+      "ZipPlus": "1496"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "UST U.S. Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "2147678967"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 3,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Robert L. Jones",
+  "Id": 0
+}

@@ -1,0 +1,287 @@
+<form name="eFilingEnvelopesForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ item.CaseId" title-1="'Case'" link-2="'eFilingEnvelopes/'+ item.CaseId" title-2="'Case Filings'"></breadcrumbs>
+        <div class="bold center bottom-padding-10">{{ item.CaseDetails }}</div>
+        <div class="pull-right" ng-show="item"><span class="bold">Envelope Size:</span> {{ item.EnvelopeSizeInMB }} (<span class="bold">Remaining Size:</span> {{ item.RemainingEnvelopeSizeInMB }})</div>
+        <p>&nbsp;</p>
+        <div class="listings">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="bottom-padding-30" ng-show="showAddAttachment">
+                        <div ng-show="item">
+                            <div class="form-container">
+                                <div class="form-label">
+                                    <label for="supportingDocument" class="control-label">{{ attachment.Name }}: </label>
+                                </div>
+                                <div class="form-field">
+                                    <input id="supportingDocument" type="file" file-upload="uploadFile" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="form-container">
+                                <div class="form-label"></div>
+                                <div class="form-field">
+                                    <div class="text text-warning">UploadFile files can be no larger than {{ item.MaximumFileSizeInMB }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-show="uploadFile">
+                            <div class="form-container" show-errors="item.AddAttachment.Validation">
+                                <div class="form-label">
+                                    <label for="documentType" class="control-label">Document Type: </label>
+                                </div>
+                                <div class="form-field">
+                                    <select id="documentType" ng-options="item.Value for item in item.AddAttachment.DocumentType.Values track by item.Key" ng-model="item.AddAttachment.DocumentType.SelectedValue" class="form-control">
+                                        <option value="">Select</option>
+                                    </select>
+                                    <span class="error-block control-label"></span>
+                                </div>
+                            </div>
+                            <div class="form-container" show-errors="item.AddAttachment.Validation">
+                                <div class="form-label">
+                                    <label for="attachmentDescription" class="control-label">Description: </label>
+                                </div>
+                                <div class="form-field">
+                                    <input type="text" id="attachmentDescription" ng-model="item.AddAttachment.Description" class="form-control textbox_200px" />
+                                    <span class="error-block control-label"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="center">
+                        <div class="top-padding-50"></div>
+                        <div>
+                            <btn button-type="'upload'" display-text="'Upload'" ng-show="showAddAttachment" fn="uploadNonLeadDocument()"></btn>
+                            <btn display-text="'Cancel'" ng-show="showAddAttachment" fn="refresh()"></btn>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row bottom-padding-30" ng-show="addNewFiling">
+                <div class="col-md-6">
+                    <div ng-show="item">
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label for="leadDocument" class="control-label">Lead Document: </label>
+                            </div>
+                            <div class="form-field">
+                                <input id="leadDocument" type="file" file-upload="uploadFile" class="form-control control-width" />
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label"></div>
+                            <div class="form-field">
+                                <div class="text text-warning">UploadFile files can be no larger than {{ item.MaximumFileSizeInMB }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-show="uploadFile">
+                        <div class="form-container" show-errors="item.NewEFiling.Validation">
+                            <div class="form-label">
+                                <label for="legalDocument" class="control-label">Legal Document: </label>
+                            </div>
+                            <div class="form-field">
+                                <select id="legalDocument" ng-options="item.Value for item in item.NewEFiling.LegalDocument.Values track by item.Id" ng-model="item.NewEFiling.LegalDocument.SelectedValue" ng-change="updateOptionalServices(item.NewEFiling.LegalDocument.SelectedValue)" class="form-control control-width">
+                                    <option value="">Select</option>
+                                </select>
+                                <span class="error-block control-label"></span>
+                            </div>
+                        </div>
+                        <div class="form-container" show-errors="item.NewEFiling.Validation">
+                            <div class="form-label">
+                                <label for="description" class="control-label">Description: </label>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="description" ng-model="item.NewEFiling.Description" class="form-control textbox_200px" />
+                                <span class="error-block control-label"></span>
+                            </div>
+                        </div>
+                        <div class="form-container" show-errors="item.NewEFiling.Validation">
+                            <div class="form-label">
+                                <label for="filingAttorney" class="control-label">Filing Attorney: </label>
+                            </div>
+                            <div class="form-field">
+                                <select id="filingAttorney" ng-options="item.Value for item in item.NewEFiling.FilingAttorney.Values track by item.Id" ng-model="item.NewEFiling.FilingAttorney.SelectedValue" class="form-control">
+                                    <option value="">Select</option>
+                                </select>
+                                <span class="error-block control-label"></span>
+                            </div>
+                        </div>
+                        <div class="form-container" show-errors="item.NewEFiling.Validation" ng-hide="item.NewEFiling.CommentsNotAllowed">
+                            <div class="form-label">
+                                <label for="comments" class="control-label">Comments for the Clerk/Court <span ng-show="item.NewEFiling.CommentsRequired" style="font-weight: bold;">Required</span>: </label>
+                            </div>
+                            <div class="form-field">
+                                <textarea id="comments" ng-model="item.NewEFiling.Comments" class="form-control textbox_400px control-width" rows="5"></textarea>
+                                <span class="error-block control-label"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" ng-show="showOptionalServices">
+                    <div class="header bottom-padding-10">
+                        Additional Services
+                    </div>
+                    <div>
+                        <div ng-repeat="opt in item.NewEFiling.OptionalServices">
+                            <div>
+                                <span class="right-padding-5"><input type="checkbox" name="optionalServices" ng-value="true" ng-model="opt.Selected"></span>
+                                <span>{{ opt.Name }}</span><span ng-show="opt.IsRequired">*</span>
+                                <span class="left-padding-10" ng-show="opt.HasMultiplier && opt.Selected"><input type="text" placeholder="How Many?" ng-model="opt.Multiplier" class="textbox_100px" /></span>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="center">
+                        <div class="top-padding-50"></div>
+                        <btn button-type="'upload'" display-text="'UploadFile Lead Document'" ng-show="item.NewEFiling.LegalDocument.SelectedValue.Id != 0 && item.NewEFiling.FilingAttorney.SelectedValue.Id != 0" fn="uploadLeadDocument()"></btn>
+                        <btn display-text="'Cancel'" fn="refresh()"></btn>
+                    </div>
+                </div>
+            </div>
+            <div ng-repeat="filing in item.EFilings">
+                <div class="fa-border" style="padding: 10px;">
+                    <div class="row bottom-padding-10">
+                        <div class="col-md-5">
+                            <div class="bold">Lead Document</div>
+                            <div class="left-padding-20">
+                                <div id="leadDocumentName"><a ng-click="downloadFile(filing.LeadDocument)" class="cursor">{{ filing.LeadDocument.FileName }}</a></div>
+                                <div>{{ filing.LeadDocument.CreatedBy }}</div>
+                                <div>{{ filing.LeadDocument.CreateDate }}</div>
+                                <div>{{ filing.LeadDocument.Description }}</div>
+                            </div>
+                            <div ng-show="filing.HasAttachments">
+                                <div class="bold">Attachments</div>
+                                <div class="left-padding-20 bottom-padding-10" ng-repeat="attachment in filing.Attachments">
+                                    <div><a ng-click="downloadFile(attachment)" class="cursor">{{ attachment.FileName }}</a></div>
+                                    <div>{{ attachment.DocumentDetails }}<span class="left-padding-20"><delete-button display-text="''" id="attachment.Id" fn="deleteNonLeadDocument(attachment.Id)" entity-name="'attachment'"></delete-button></span></div>
+                                    <div>{{ attachment.CreatedBy }}</div>
+                                    <div>{{ attachment.CreateDate }}</div>
+                                    <div>{{ attachment.Description }}</div>
+                                </div>
+                            </div>
+                            <div ng-show="filing.HasOtherDocuments">
+                                <div class="bold">Other Documents</div>
+                                <div class="left-padding-20 bottom-padding-10" ng-repeat="document in filing.OtherDocuments">
+                                    <div><a ng-click="downloadFile(document)" class="cursor">{{ document.FileName }}</a></div>
+                                    <div>{{ document.DocumentDetails }}<span class="left-padding-20"><delete-button id="document.Id" display-text="''" fn="deleteNonLeadDocument(document.Id)" entity-name="document.DocumentDetails"></delete-button></span></div>
+                                    <div>{{ document.CreatedBy }}</div>
+                                    <div>{{ document.CreateDate }}</div>
+                                    <div>{{ document.Description }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bold">{{ filing.LegalDocument }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div ng-show="filing.AddAttachment.CanAdd" class="bottom-padding-10">
+                                <btn button-type="'new'" display-text="filing.AddAttachment.AddName" fn="setAddAttachment(filing.AddAttachment)"></btn>
+                            </div>
+                            <div ng-repeat="add in filing.AddOtherDocuments" class="bottom-padding-10">
+                                <btn button-type="'new'" display-text="add.AddName" fn="setAddAttachment(add)"></btn>
+                            </div>
+                            <div>
+                                <delete-button display-text="'Delete Filing'" id="filing.Id" fn="deleteDocumentFiling(filing.Id)" entity-name="'Filing'" ng-show="item.IsDraft" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row bottom-padding-10" ng-show="item.ServiceType.SelectedKey == 'efile-and-serve'">
+                        <div class="col-md-12">
+                            <div class="bold">Comments for the Clerk/Court</div>
+                            <div class="left-padding-20">
+                                <textarea ng-model="filing.Comments" name="filingComment" style="width: 100%" rows="5" ng-disabled="!item.IsDraft" ng-blur="saveComment(filing)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" ng-show="item.ServiceType.SelectedKey == 'efile-and-serve'">
+                        <div class="col-md-12">
+                            <div class="bold">Additional Services</div>
+                            <div class="left-padding-20">
+                                <div ng-repeat="opt in filing.OptionalServices">
+                                    {{ opt }}
+                                </div>
+                                <div ng-show="filing.OptionalServices.length === 0">None</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bottom-padding-20"></div>
+            </div>
+            <div ng-show="item.IsDraft && item.IsSubsequentFiling">
+                <div class="fa-border bottom-padding-20" style="padding: 10px;" ng-show="item.Parties.length > 0">
+                    <div class="bold">Parties</div>
+                    <div ng-repeat="party in item.Parties" class="bottom-padding-5">
+                        <input type="checkbox" name="parties" ng-model="party.Selected" ng-change="updateSubsequentFilingParticipant(party)" ng-value="true" ng-disabled="party.IsDisabled"><span class="left-padding-5 no-width">{{ party.Name }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="fa-border bottom-padding-20" style="padding: 10px;" ng-show="item.HasAttorneys">
+                <div ng-show="item.AdLitemAttorneys.length > 0">
+                    <div class="bold">Ad Litem Attorneys</div>
+                    <div ng-repeat="attorney in item.AdLitemAttorneys" class="bottom-padding-5">
+                        <input type="checkbox" name="attorneys" ng-model="attorney.Selected" ng-change="updateServiceContact(attorney)" ng-disabled="!attorney.Selected && !attorney.EFileTexasServiceContactGuid || !item.IsDraft" ng-value="true"><span class="left-padding-5 no-width"><a target="_blank" href="/#/answer/{{ attorney.CaseId }}/{{ attorney.DefendantId }}/{{ attorney.AnswerId }}/edit">{{ attorney.Name }}</a> <span ng-show="attorney.EFileTexasServiceContactEmail">({{ attorney.EFileTexasServiceContactEmail }})</span> {{ attorney.ServiceInfo }}<span ng-show="item.IsDraft && !attorney.EFileTexasServiceContactGuid"> - Please add eFiling service information to this person.</span></span>
+                    </div>
+                    <p>&nbsp;</p>
+                </div>
+                <div ng-show="item.NonMvbaAttorneys.length > 0">
+                    <div class="bold">Non MVBA Attorneys</div>
+                    <div ng-repeat="attorney in item.NonMvbaAttorneys" class="bottom-padding-5">
+                        <input type="checkbox" name="attorneys" ng-model="attorney.Selected" ng-change="updateServiceContact(attorney)" ng-disabled="!attorney.Selected && !attorney.EFileTexasServiceContactGuid || !item.IsDraft" ng-value="true"><span class="left-padding-5 no-width">{{ attorney.Name }} <span ng-show="attorney.EFileTexasServiceContactEmail">({{ attorney.EFileTexasServiceContactEmail }})</span> {{ attorney.ServiceInfo }}<span ng-show="item.IsDraft && !attorney.EFileTexasServiceContactGuid"> - Please add eFiling service information to this person.</span></span>
+                    </div>
+                    <p>&nbsp;</p>
+                </div>
+                <div ng-show="item.DefendantAttorneys.length > 0">
+                    <div class="bold">Defendant Attorneys</div>
+                    <div ng-repeat="attorney in item.DefendantAttorneys" class="bottom-padding-5">
+                        <input type="checkbox" name="attorneys" ng-model="attorney.Selected" ng-change="updateServiceContact(attorney)" ng-disabled="!attorney.Selected && !attorney.EFileTexasServiceContactGuid || !item.IsDraft" ng-value="true"><span class="left-padding-5 no-width"><a target="_blank" href="/#/answer/{{ attorney.CaseId }}/{{ attorney.DefendantId }}/{{ attorney.AnswerId }}/edit">{{ attorney.Name }}</a> <span ng-show="attorney.EFileTexasServiceContactEmail">({{ attorney.EFileTexasServiceContactEmail }})</span> <span ng-show="item.IsDraft && !attorney.EFileTexasServiceContactGuid"> - Please add eFiling service information to this person.</span> {{ attorney.ServiceInfo }}</span>
+                    </div>
+                    <p>&nbsp;</p>
+                </div>
+                <div ng-show="(item.InterestedAttorneys|filter:EFileTexasServiceContactGuid).length > 0">
+                    <div class="bold">Other eFileTexas Service Contacts</div>
+                    <div ng-repeat="attorney in item.InterestedAttorneys | filter:EFileTexasServiceContactGuid" class="bottom-padding-5">
+	                    <input type="checkbox" name="attorneys" ng-model="attorney.Selected" ng-change="updateServiceContact(attorney)" ng-disabled="!attorney.Selected && !attorney.EFileTexasServiceContactGuid || !item.IsDraft" ng-value="true"><span class="left-padding-5 no-width">{{ attorney.Name }} <span ng-show="attorney.EFileTexasServiceContactEmail">({{ attorney.EFileTexasServiceContactEmail }})</span> {{ attorney.ServiceInfo }}</span>
+                    </div>
+                    <p>&nbsp;</p>
+                </div>
+                <div ng-show="item.ServiceOnly.length > 0">
+	                <div class="bold" ng-show="item.CanSelectServiceType">Other Service Contacts</div>
+	                <div ng-repeat="contact in item.ServiceOnly" class="bottom-padding-5">
+		                <input type="checkbox" name="attorneys" ng-model="contact.Selected" ng-change="updateServiceContact(contact)" ng-value="true" ng-disabled="!item.IsDraft"><span class="left-padding-5 no-width">{{ contact.Name }} <span ng-show="contact.EFileTexasServiceContactEmail">({{ contact.EFileTexasServiceContactEmail }})</span> {{ contact.ServiceInfo }}</span>
+	                </div>
+	                <p>&nbsp;</p>
+                </div>
+
+            </div>
+
+        <div ng-show="item.IsDraft && item.CanSelectServiceType">
+	        <div class="bold">Add Service Contact</div>
+	        <div>
+		        Name: <input type="text" name="lastName" ng-model="item.ServiceContactName"/>
+		        Email: <input type="text" name="email" ng-model="item.ServiceContactEmail"/>
+		        <input type="button" ng-click="addServiceContact()" value="Add">
+	        </div>
+	        <p>&nbsp;</p>
+        </div>
+
+		    <div ng-show="item.IsDraft && item.CanSelectServiceType">
+			    <div class="bold">Service Type</div>
+			    <span ng-repeat="serviceType in item.ServiceType.Values">
+				    <span><input type="radio" id="serviceType_{{ partyType_.Key }}" service="serviceType" ng-model="item.ServiceType.SelectedKey" ng-value="serviceType.Key" ng-change="updateServiceType(serviceType)" /><label class="radio-btn-label-right no-width">{{ serviceType.Value }}</label>&nbsp;&nbsp;</span>
+		        </span>
+		    </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="envelopeId > 0 && item.IsDraft && item.IsEFilingEnabled && !item.PreventSubmit" fn="submitEnvelope()" button-type="'save'" class="'track'" display-text="'Submit Envelope'"></btn>
+            <btn button-type="'new'" display-text="'Add Another Filing'" fn="setAddNewFiling()" ng-show="item.IsDraft"></btn>
+            <delete-button id="'btnDelete'" ng-show="item.Id > 0" fn="deleteEnvelope()" entity-name="'envelope'" display-text="'Delete Envelope'"></delete-button>
+            <btn button-type="'back'" id="'btnReturnToCaseFilings'" class="'track-alert'" display-text="'Case Filings'" link="'eFilingEnvelopes/'+ item.ControlNumber"></btn>
+            <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ item.ControlNumber"></btn>
+        </div>
+    </fieldset>
+</form>

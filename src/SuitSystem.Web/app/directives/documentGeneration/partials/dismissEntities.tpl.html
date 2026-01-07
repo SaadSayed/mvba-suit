@@ -1,0 +1,36 @@
+<div>
+    <div ng-if="item.HasDefendantsToDismissOrRelease && item.DefendantsToDismissOrRelease.length > 0">
+        <h3 class="mvba-header">Dismiss Defendants</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+            <tr>
+                <th class="width_50"><input type="checkbox" select-all="item.DefendantsToDismissOrRelease.Selected" select-action="dismissDefendants" /></th>
+                <th>Name</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="dismissDefendant in item.DefendantsToDismissOrRelease" class="ui-state-default">
+                <td class="width_50"><input type="checkbox" data-id="{{ dismissDefendant.Id }}" name="dismissDefendants" ng-model="dismissDefendant.Selected"></td>
+                <td>{{ dismissDefendant.Value }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div ng-if="item.HasTractsToDismissOrRelease && item.TractsToDismissOrRelease.length > 0">
+        <h3 class="mvba-header">Dismiss Tracts</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+            <tr>
+                <th class="width_50"><input type="checkbox" select-all="item.TractsToDismissOrRelease.Selected" select-action="dismissTracts" /></th>
+                <th>Name</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="dismissTract in item.TractsToDismissOrRelease" class="ui-state-default">
+                <td class="width_50"><input type="checkbox" data-id="{{ dismissTract.Id }}" name="dismissTracts" ng-model="dismissTract.Selected"></td>
+                <td>{{ dismissTract.Value }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

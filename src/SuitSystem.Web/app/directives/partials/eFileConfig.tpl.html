@@ -1,0 +1,103 @@
+<div>
+    <div ng-hide="edit">
+        <div class="form-container">
+            <div class="form-label">
+                <label class='control-label bold'>Court: </label>
+            </div>
+            <div class="form-field">
+                <span class="display-text">{{item.CourtCode.Code.Value}}</span>
+                <span class="display-text" ng-class="{'has-error': hasConfigError(item.CourtCode.Code)}">{{item.CourtCode.Code.Alert.Text}}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class='control-label bold'>Filer Type Code: </label>
+            </div>
+            <div class="form-field">
+                <span class="display-text">{{item.FilerType.Code.Value}}</span>
+                <span class="display-text" ng-class="{'text-danger': hasConfigError(item.FilerType.Code)}">{{item.FilerType.Code.Alert.Text}}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class='control-label bold'>Case Category: </label>
+            </div>
+            <div class="form-field">
+                <span class="display-text">{{item.CaseCategory.Code.Value}}</span>
+                <span class="display-text" ng-class="{'text-danger': hasConfigError(item.CaseCategory.Code)}">{{item.CaseCategory.Code.Alert.Text}}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class='control-label bold'>Payment Account: </label>
+            </div>
+            <div class="form-field">
+                <span class="display-text">{{item.PaymentAccount.SelectedValue.Value}}</span>
+                <span class="display-text" ng-hide="item.PaymentAccount.SelectedValue.Value" class="text-danger" style="color: red">missing</span>
+            </div>
+        </div>
+    </div>
+    <div ng-show="edit">
+        <div class="form-container">
+            <div class="form-label">
+                <label for='courtCode' class='control-label'>Court: </label>
+            </div>
+            <div class="form-field">
+                <select class="form-control" id="courtCode"
+                        ng-options="item.Value for item in item.CourtCode.Values track by item.Key"
+                        ng-model="item.CourtCode.Code" ng-change="populateOnCourtChange()">
+                    <option value="">Select</option>
+                </select>
+                <span class="left-padding-5">
+                    <btn fn="resetCourtCode()" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-class="{'has-error': hasConfigError(item.FilerType.Code)}">
+            <div class="form-label">
+                <label for='filerTypeCode' class='control-label'>Filer Type Code: </label>
+            </div>
+            <div class="form-field">
+                <select class="form-control" id="filerTypeCode"
+                        ng-options="item.Value for item in item.FilerType.Values track by item.Key"
+                        ng-model="item.FilerType.Code" ng-change="configFilerTypeChange()">
+                    <option value="">Select</option>
+                </select>
+                <span class="left-padding-5">
+                    <btn fn="resetFilerTypeCode()" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-class="{'has-error': hasConfigError(item.CaseCategory.Code)}">
+            <div class="form-label">
+                <label for='caseCategoryCode' class='control-label'>Case Category Code: </label>
+            </div>
+            <div class="form-field">
+                <select class="form-control" id="caseCategoryCode"
+                        ng-options="item.Value for item in item.CaseCategory.Values track by item.Key"
+                        ng-model="item.CaseCategory.Code" ng-change="populateOnCaseCategoryCodeChange()">
+                    <option value="">Select</option>
+                </select>
+                <span class="left-padding-5">
+                    <btn fn="resetCaseCategoryCode()" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-class="{'has-error': system.utilities.isUndefinedOrNullOrEmpty(item.PaymentAccount.SelectedValue.Value)}">
+            <div class="form-label">
+                <label for='paymentAccount' class='control-label'>Payment Account: </label>
+            </div>
+            <div class="form-field">
+                <select class="form-control" id="paymentAccount"
+                        ng-options="item.Value for item in item.PaymentAccount.Values track by item.Key"
+                        ng-model="item.PaymentAccount.SelectedValue">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </div>
+</div>

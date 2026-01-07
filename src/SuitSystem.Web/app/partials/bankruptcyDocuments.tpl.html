@@ -1,0 +1,200 @@
+<form name="bankruptcyDocumentsForm" class="mvba_form">
+    <fieldset class="listings">
+        <breadcrumbs current-page-title="title" link-1="'bankruptcy/'+ caseId" title-1="'Bankruptcy'"></breadcrumbs>
+        <div ng-show="display === 'result'">
+            <table id="documentGenerationResults" class="table table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th class="tablesort-sortable">Claimant</th>
+                        <th class="tablesort-sortable">Document Type</th>
+                        <th class="tablesort-sortable">Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in documentGenerationResults" class="ui-state-default">
+                        <td><a href="/#/claimant/{{ caseId }}/{{ item.Entity.Id }}/edit" target="_blank">{{ item.Entity.Value }}</a></td>
+                        <td>{{ item.DocumentType.Value }}</td>
+                        <td><span class="text-{{alert.Type}}">{{ item.Alert.Text }}</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div ng-show="display === 'generate'">
+            <div class="bold center bottom-padding-10">{{ item.CaseDetails }}</div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label class="control-label">Selected Document Types: </label>
+                </div>
+                <div class="form-field">
+                    <span class="bold">{{ item.DocumentTypesDisplay }}</span>
+                </div>
+            </div>
+            <div class="form-container" ng-if="item.HasSignDate">
+                <date-input ng-model="item.SignDate" label="'Sign Date'"></date-input>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-if="item.HasSigningAttorney">
+                <div class="form-label">
+                    <label for="signingAttorney" class="control-label">Signing Attorney: </label>
+                </div>
+                <div class="form-field">
+                    <select id="signingAttorney" ng-options="item.Value for item in item.SigningAttorney.Values track by item.Id" ng-model="item.SigningAttorney.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-if="item.HasTaxCalculationMonthAndYear">
+                <div class="form-label">
+                    <label for="taxCalculationMonth" class="control-label">Tax Calc Month Year:: </label>
+                </div>
+                <div class="form-field">
+                    <select id="taxCalculationMonth" ng-options="item.Value for item in item.TaxCalculationMonth.Values track by item.Key" ng-model="item.TaxCalculationMonth.SelectedValue" class="form-control">
+                    </select>
+                    <span style="padding-left: 2px"><input id="taxCalculationYear" type="text" class="zip_box form-control" number maxlength="4" ng-model="item.TaxCalculationYear" /></span>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label class="control-label">Secondary Attorney: </label>
+                </div>
+                <div class="form-field">
+                    <span>None</span>
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.HasOptionToAmendProofOfClaim">
+                <div class="form-label">
+                    <label for="isAmendedProofOfClaim"class="control-label">Amended Proof of Claim: </label>
+                </div>
+                <div class="form-field">
+                    <input type="checkbox" id="isAmendedProofOfClaim" ng-model="item.IsAmendedProofOfClaim" class="form-control" />
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.HasOptionToIncludeAdequateProtectionLanguage">
+                <div class="form-label">
+                    <label for="includeAdequateProtectionLanguage" class="control-label">Include Adequate Protection Language: </label>
+                </div>
+                <div class="form-field">
+                    <input type="checkbox" id="includeAdequateProtectionLanguage" ng-model="item.IncludeAdequateProtectionLanguage" class="form-control" />
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.HasPlanTitle">
+                <div class="form-label">
+                    <label for="planTitle"class="control-label">Plan Title: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="planTitle" ng-model="item.PlanTitle" class="form-control textbox_800px" />
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.HasClaimClass">
+                <div class="form-label">
+                    <label for="claimClass" class="control-label">Claim Class: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="claimClass" ng-model="item.ClaimClass" class="form-control" />
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.HasPotentialClaimants && item.PotentialClaimants.length === 0">
+                <div class="form-label">
+                    <label class="control-label">Potential Claimants: </label>
+                </div>
+                <div class="form-field">
+                    <span>None</span>
+                </div>
+            </div>
+            <div ng-show="item.HasPotentialClaimants && item.PotentialClaimants.length > 0">
+                <h3 class="mvba-header">Potential Claimants</h3>
+                <table class="table table-striped table-condensed table-hover">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" select-all="item.PotentialClaimants.Selected" select-action="potentialClaimants" ng-model="selectAllPotentialClaimants" ng-change="updateSelectAllClaimants(selectAllPotentialClaimants, item.PotentialClaimants)" /></th>
+                            <th>Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="potential in item.PotentialClaimants" class="ui-state-default">
+                            <td><input type="checkbox" data-id="{{ potential.Id }}" name="potentialClaimants" ng-model="potential.Selected" ng-change="updateClaimantTracts(item.PotentialClaimants)"></td>
+                            <td>{{ potential.Value }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div ng-show="item.HasClaimants">
+                <h3 class="mvba-header">Claimants</h3>
+                <table class="table table-striped table-condensed table-hover">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" select-all="item.Claimants.Selected" select-action="claimants" ng-model="selectAllClaimants" ng-change="updateSelectAllClaimants(selectAllClaimants, item.Claimants)" /></th>
+                            <th>Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="claimant in item.Claimants" class="ui-state-default">
+                            <td><input type="checkbox" data-id="{{ claimant.Id }}" name="claimants" ng-model="claimant.Selected" ng-change="updateClaimantTracts(item.Claimants)"></td>
+                            <td>{{ claimant.Value }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div ng-show="item.ClaimantTracts.length > 0 && item.HasSelectedClaimantTracts">
+                <h3 class="mvba-header">Claimant Tracts</h3>
+                <table class="table table-striped table-condensed table-hover">
+                    <thead>
+                    <tr>
+                        <th><input type="checkbox" select-all="item.ClaimantTracts.Selected" select-action="claimantTracts" /></th>
+                        <th>Name</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="claimantTract in item.ClaimantTracts" class="ui-state-default">
+                        <td>
+                            <input type="checkbox" data-id="{{ claimantTract.Id }}" name="claimantTract" ng-model="claimantTract.Selected">
+                        </td>
+                        <td>
+                             <div>{{ claimantTract.Label }}</div>
+                             <div style="text-indent: 50px; font-weight: normal">
+                                 Case: {{claimantTract.CaseBaseTax }} BT {{claimantTract.CaseTotalDue}} TD ({{claimantTract.CaseYearsDue}})
+                             </div>
+                             <div ng-if="claimantTract.ClaimYearsDue" style="text-indent: 50px; font-weight: normal">
+                                 Claimed: {{claimantTract.ClaimBaseTax }} BT {{claimantTract.ClaimTotalDue}} TD ({{claimantTract.ClaimYearsDue}})
+                             </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="form-container" ng-show="item.HasTaxYears">
+                <div class="form-label">
+                    <label for="taxYears" class="control-label">Tax Years: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="taxYears" ng-model="item.TaxYears" class="form-control" />
+                </div>
+            </div>
+            <div ng-show="item.HasCheckDetails">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="checkNumber" class="control-label">Check Number: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="checkNumber" ng-model="item.CheckNumber" class="form-control" />
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="amount" class="control-label">Amount: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="amount" ng-model="item.CheckAmount" class="form-control" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <select-documents ng-show="display === 'select'"></select-documents>
+        <div id="buttons" class="buttons">
+            <btn display-text="'Continue'" ng-show="display === 'select'" fn="continue()"></btn>
+            <btn id="'btnGenerate'" display-text="'Generate'" ng-show="display === 'generate'" fn="generate()"></btn>
+            <btn display-text="'Select Documents'" ng-show="display === 'generate' || display === 'result'" fn="backToSelectDocuments()"></btn>
+            <btn button-type="'back'" id="'btnReturnToBankruptcy'" display-text="'Bankruptcy '" link="'bankruptcy/'+ caseId"></btn>
+        </div>
+    </fieldset>
+</form>

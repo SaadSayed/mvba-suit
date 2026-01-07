@@ -1,0 +1,21 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <h3 class="panel-title">Filing Codes
+            <span class="pull-right">
+                <delete-button id="'filingCodeConfiguration_delete'" ng-show="edit" button-size="'small'" fn="deleteFilingTypes()" entity-name="'filing code configurations'"></delete-button>
+                <span class="left-padding-10" ng-show="edit"></span>
+                <btn id="'filingConfiguration_edit'" fn="editForm()" ng-hide="edit" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                <btn id="'filingConfiguration_copy'" fn="copyForm()" ng-show="edit && canChangeLookupData" button-size="'small'" button-type="'copy'"></btn>
+                <span class="left-padding-10" ng-show="edit"></span>
+                <btn id="'filingConfiguration_paste'" fn="pasteForm()" ng-show="edit && canChangeLookupData && hasDefaultSettings" button-size="'small'" button-type="'paste'"></btn>
+                <span class="left-padding-10" ng-show="edit"></span>
+                <btn id="'filingConfiguration_close'" fn="closeForm()" ng-show="edit" button-size="'small'" button-type="'close'" display-text="''"></btn>
+            </span></h3>
+    </div>
+    <div class="panel-body">
+        <div class="panel-padding">
+            <e-file-config-filing-type ng-model="item" filing-code="item.SuitFilingType" edit="edit" filing-type-title="'Suit/Intervention'" e-file-config-type ="'suitcasetype'" can-change-lookup-data="canChangeLookupData"></e-file-config-filing-type>
+            <e-file-config-filing-type ng-model="item" filing-code="item.TaxWarrantFilingType" edit="edit" filing-type-title="'Tax Warrant'" e-file-config-type ="'taxwarrantcasetype'" can-change-lookup-data="canChangeLookupData"></e-file-config-filing-type>
+        </div>
+    </div>
+</div>

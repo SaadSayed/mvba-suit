@@ -1,0 +1,60 @@
+<form name="configureCourtForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'counties'" title-1="'County List'" link-2="'county/'+item.Id+'/edit'" title-2="item.CountyName + ' County'"></breadcrumbs>
+        <div class="form-container">
+            <div class="form-label">
+                <label for='countyName' class='control-label'>County: </label>
+            </div>
+            <div class="form-field">
+                <span id='countyName'>{{item.CountyName }}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <mvba-multi-select id="'stateCourts'" label="'State Courts'" all-options="item.StateCourt.Values" selected-options="item.StateCourt.SelectedValues" value="'Id'" display-value="'Value'" on-change="updateCourts()"></mvba-multi-select>
+        </div>
+        <div ng-show="item.MatchingStateCourts.length > 0">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">State Courts with valid and matching Case Category</h3>
+                </div>
+                <div class="panel-body">
+                    <ul id='lstStateCourts' class='sortable'>
+                        <li class='ui-state-default' ng-repeat="court in item.MatchingStateCourts">
+                            <div class='container-text' ng-class="{'delete-list-item' : court.Selected}">
+                                <a href="/#/configureCourt/{{ item.Id }}/{{ court.Id }}" can-click="CanChangeLookupData" target="_blank">
+                                    <div>{{ court.Value }}</div>
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div ng-show="item.NonMatchingStateCourts.length > 0">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">State Courts with invalid or non-matching Case Category. Please configure the Case Category of the courts by clicking the links below</h3>
+                </div>
+            </div>
+            <div class="panel-body">
+                <ul id='lstNonMatchingStateCourts' class='sortable'>
+                    <li class='ui-state-default' ng-repeat="court in item.NonMatchingStateCourts">
+                        <div class='container-text' ng-class="{'delete-list-item' : court.Selected}">
+                            <a href="/#/configureCourt/{{ item.Id }}/{{ court.Id }}" can-click="CanChangeLookupData" target="_blank">
+                                <div>{{ court.Value }}<span ng-if="court.Selected">  (not configured)</span></div>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div ng-show="item.EFilingConfig != null" class="listings">
+            <div class="page-header">
+                <h1>E-Filing Configuration</h1>
+            </div>
+            <e-file-config-custom ng-model="item.EFilingConfig" edit="editEFileConfig" can-change-lookup-data="CanChangeLookupData" show-config="false" show-damage-types="false" show-enable-e-file="false"></e-file-config-custom>
+            <e-file-config-party-types ng-model="item.EFilingConfig" edit="editEFileConfigPartyType" can-change-lookup-data="CanChangeLookupData"></e-file-config-party-types>
+            <e-file-config-filing-types ng-model="item.EFilingConfig" edit="editEFileConfigFilingType" can-change-lookup-data="CanChangeLookupData"></e-file-config-filing-types>
+        </div>
+    </fieldset>
+</form>

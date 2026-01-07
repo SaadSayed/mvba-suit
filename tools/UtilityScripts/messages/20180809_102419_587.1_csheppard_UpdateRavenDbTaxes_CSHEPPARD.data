@@ -1,0 +1,7 @@
+{
+  "$id": "1",
+  "$type": "SuitSystem.Core.Service.UpdateRavenDbTaxes.UpdateRavenDbTaxesAsync+Request, SuitSystem.Core",
+  "Automatic": true,
+  "JurisdictionId": null,
+  "ForNextMonth": false
+}

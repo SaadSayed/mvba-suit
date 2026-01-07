@@ -1,0 +1,24 @@
+<div class="multiSelect form-container" style="padding-top: 6px; padding-bottom: 6px;">
+    <div class="form-label" ng-show="label">
+        <label for="{{id}}" class="control-label {{ class }}">{{ label }}:</label>
+    </div>
+    <div class="form-field">
+        <div class="multiSelect_options">
+            <select id="{{id}}_availableOptions" size="6" multiple="multiple" ng-style="{width: width}"
+                    ng-options= "item[displayValue] for item in availableOptions track by item[value]"
+                    ng-model="addSelectedOptions" ng-dblclick="addSelected()" class="multi-select-element">
+        </select></div>
+        <div class="multiSelect_controls">
+            <div style="padding-top: 15px;padding-bottom: 5px;"><button class="btn btn-xs btn-default" style="width: 30px;" id="{{id}}_add" title="Add Selected" ng-click="addSelected()"><i class="fa fa-angle-right"></i></button></div>
+            <div style="padding-bottom: 5px;"><button class="btn btn-xs btn-default" style="width: 30px;" id="{{id}}_add_all" title="Add All" ng-click="addAll()"><i class="fa fa-angle-double-right"></i></button></div>
+            <div style="padding-bottom: 5px;"><button class="btn btn-xs btn-default" style="width: 30px;" id="{{id}}_remove" title="Remove Selected" ng-click="removeSelected()"><i class="fa fa-angle-left"></i></button></div>
+            <div style="padding-bottom: 15px;"><button class="btn btn-xs btn-default" style="width: 30px;" id="{{id}}_remove_all" title="Remove All" ng-click="removeAll()"><i class="fa fa-angle-double-left"></i></button></div>
+        </div>
+        <div class='multiSelect_options'>
+            <select id="{{id}}_selectedOptions" size="6" multiple="multiple" ng-style="{width: width}" class="selected_options multi-select-element"
+                    ng-options= "item[displayValue] for item in selectedOptions track by item[value]"
+                    ng-model="removeSelectedOptions" ng-dblclick="removeSelected()">
+            </select>
+        </div>
+    </div>
+</div>

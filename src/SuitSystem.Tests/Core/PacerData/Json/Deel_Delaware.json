@@ -1,0 +1,1568 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "One Rodney Square, P.O. Box 551",
+        "ZipCode": "19899",
+        "ZipPlus": null
+      },
+      "Email": "defranceschi@rlf.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026517701"
+      },
+      "FirmName": "Richards, Layton & Finger",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Daniel J. DeFranceschi",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026517700"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "920 North King Street",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "dsloan@rlf.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026517701"
+      },
+      "FirmName": "Richards Layton & Finger, P.A.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Drew G. Sloan",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026517612"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "920 North King Street",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "finocchiaro@rlf.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3024987528"
+      },
+      "FirmName": "Richards, Layton & Finger, PA",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Julie A Finocchiaro",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026517528"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "919 N. Market Street Suite 1000",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "mmanning@klehr.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3024269193"
+      },
+      "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Margaret M. Manning",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3024261189"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "222 Delaware Avenue Suite 900",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "emiller@bayardlaw.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026586395"
+      },
+      "FirmName": "Bayard, P.A.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Evan T. Miller",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3024294227"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Tulsa",
+        "State": "ok",
+        "Street": "502 West 6th Street",
+        "ZipCode": "74119",
+        "ZipPlus": null
+      },
+      "Email": null,
+      "Fax": null,
+      "FirmName": null,
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Karen Carden Walsh",
+      "ParticipantTypeIsUncertain": true,
+      "Phone": {
+        "Extension": null,
+        "Number": "9185871010"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 6,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "El Segundo",
+        "State": "ca",
+        "Street": "2335 Alaska Ave",
+        "ZipCode": "90245",
+        "ZipPlus": null
+      },
+      "Email": "ECFpleadings@kccllc.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3107511549"
+      },
+      "FirmName": "Kurtzman Carson Consultants, LLC",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Jason Jay Scott",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3108239000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 7,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "919 Market Street Suite 1000",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "dpacitti@klehr.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3024269193"
+      },
+      "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Domenic E. Pacitti",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3025525511"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 8,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "101 Park Avenue",
+        "ZipCode": "10178",
+        "ZipPlus": null
+      },
+      "Email": "ewilson@kelleydrye.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2128087897"
+      },
+      "FirmName": "Kelly Drye & Warren LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Eric R. Wilson",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2128087800"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 9,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "101 Park Avenue",
+        "ZipCode": "10178",
+        "ZipPlus": null
+      },
+      "Email": "jalderson@kelleydrye.com",
+      "Fax": null,
+      "FirmName": "Kelley Drye & Warren LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Jason R. Alderson",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2128087800"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 10,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "asset",
+  "CaseNumber": "10-11310",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "11",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": null,
+    "Division": "Wilmington",
+    "State": "de",
+    "Inactive": false,
+    "Id": 100005
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2010-04-21T00:00:00-05:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Austin",
+        "State": "tx",
+        "Street": "5700 Mopac Expressway South Suite C300",
+        "ZipCode": "78749",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "One Rodney Square, P.O. Box 551",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "defranceschi@rlf.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026517701"
+          },
+          "FirmName": "Richards, Layton & Finger",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Daniel J. DeFranceschi",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026517700"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "920 North King Street",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dsloan@rlf.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026517701"
+          },
+          "FirmName": "Richards Layton & Finger, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Drew G. Sloan",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026517612"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "920 North King Street",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "finocchiaro@rlf.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024987528"
+          },
+          "FirmName": "Richards, Layton & Finger, PA",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Julie A Finocchiaro",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026517528"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "04-3438989",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Deel, LLC, et al.,",
+      "OtherNames": [
+        {
+          "Name": "Magic Restaurants, LLC",
+          "NameType": "fka",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Name": "Magic Brands LLC., et al.,",
+          "NameType": "fka",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        }
+      ],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "El Segundo",
+        "State": "ca",
+        "Street": "2335 Alaska Ave",
+        "ZipCode": "90245",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "El Segundo",
+            "State": "ca",
+            "Street": "2335 Alaska Ave",
+            "ZipCode": "90245",
+            "ZipPlus": null
+          },
+          "Email": "ECFpleadings@kccllc.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3107511549"
+          },
+          "FirmName": "Kurtzman Carson Consultants, LLC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jason Jay Scott",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3108239000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 7,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Kurtzman Carson Consultants LLC",
+      "OtherNames": [],
+      "ParticipantType": "claims-agent",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "3108239000"
+      },
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dpacitti@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Domenic E. Pacitti",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025525511"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 8,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Liquidating Trustee",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Liquidating Trustee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Deel Liquidating Trust",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Liquidating Trust",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 6,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dpacitti@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Domenic E. Pacitti",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025525511"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 8,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "101 Park Avenue",
+            "ZipCode": "10178",
+            "ZipPlus": null
+          },
+          "Email": "ewilson@kelleydrye.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2128087897"
+          },
+          "FirmName": "Kelly Drye & Warren LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Eric R. Wilson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2128087800"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 9,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Official Committee of Unsecured Creditors of Magic Brands, LLC, et al",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 7,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dpacitti@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Domenic E. Pacitti",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025525511"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 8,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "101 Park Avenue",
+            "ZipCode": "10178",
+            "ZipPlus": null
+          },
+          "Email": "jalderson@kelleydrye.com",
+          "Fax": null,
+          "FirmName": "Kelley Drye & Warren LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jason R. Alderson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2128087800"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 10,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Official Committee of Unsecured Creditors for Deel, LLC",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 8,
+      "Id": 0
+    }
+  ],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Austin",
+        "State": "tx",
+        "Street": "5700 Mopac Expressway South Suite C300",
+        "ZipCode": "78749",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "One Rodney Square, P.O. Box 551",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "defranceschi@rlf.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026517701"
+          },
+          "FirmName": "Richards, Layton & Finger",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Daniel J. DeFranceschi",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026517700"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "920 North King Street",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dsloan@rlf.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026517701"
+          },
+          "FirmName": "Richards Layton & Finger, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Drew G. Sloan",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026517612"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "920 North King Street",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "finocchiaro@rlf.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024987528"
+          },
+          "FirmName": "Richards, Layton & Finger, PA",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Julie A Finocchiaro",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026517528"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "04-3438989",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Deel, LLC, et al.,",
+      "OtherNames": [
+        {
+          "Name": "Magic Restaurants, LLC",
+          "NameType": "fka",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Name": "Magic Brands LLC., et al.,",
+          "NameType": "fka",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        }
+      ],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "222 Delaware Avenue Suite 900",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "emiller@bayardlaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026586395"
+          },
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Evan T. Miller",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024294227"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Tulsa",
+            "State": "ok",
+            "Street": "502 West 6th Street",
+            "ZipCode": "74119",
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": null,
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Karen Carden Walsh",
+          "ParticipantTypeIsUncertain": true,
+          "Phone": {
+            "Extension": null,
+            "Number": "9185871010"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 6,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Chapter 7 Trustee",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "844 King Street, Room 2207 Lockbox #35",
+        "ZipCode": "19899",
+        "ZipPlus": "0035"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "United States Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "3025736491"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "El Segundo",
+        "State": "ca",
+        "Street": "2335 Alaska Ave",
+        "ZipCode": "90245",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "El Segundo",
+            "State": "ca",
+            "Street": "2335 Alaska Ave",
+            "ZipCode": "90245",
+            "ZipPlus": null
+          },
+          "Email": "ECFpleadings@kccllc.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3107511549"
+          },
+          "FirmName": "Kurtzman Carson Consultants, LLC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jason Jay Scott",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3108239000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 7,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Kurtzman Carson Consultants LLC",
+      "OtherNames": [],
+      "ParticipantType": "claims-agent",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "3108239000"
+      },
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dpacitti@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Domenic E. Pacitti",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025525511"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 8,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Liquidating Trustee",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Liquidating Trustee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Deel Liquidating Trust",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Liquidating Trust",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 6,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dpacitti@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Domenic E. Pacitti",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025525511"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 8,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "101 Park Avenue",
+            "ZipCode": "10178",
+            "ZipPlus": null
+          },
+          "Email": "ewilson@kelleydrye.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2128087897"
+          },
+          "FirmName": "Kelly Drye & Warren LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Eric R. Wilson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2128087800"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 9,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Official Committee of Unsecured Creditors of Magic Brands, LLC, et al",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 7,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dpacitti@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Domenic E. Pacitti",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025525511"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 8,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "101 Park Avenue",
+            "ZipCode": "10178",
+            "ZipPlus": null
+          },
+          "Email": "jalderson@kelleydrye.com",
+          "Fax": null,
+          "FirmName": "Kelley Drye & Warren LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jason R. Alderson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2128087800"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 10,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "919 N. Market Street Suite 1000",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "mmanning@klehr.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024269193"
+          },
+          "FirmName": "Klehr Harrison Harvey Branzburg LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Margaret M. Manning",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024261189"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Official Committee of Unsecured Creditors for Deel, LLC",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 8,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": {
+    "Address": null,
+    "Attorneys": [
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Wilmington",
+          "State": "de",
+          "Street": "222 Delaware Avenue Suite 900",
+          "ZipCode": "19801",
+          "ZipPlus": null
+        },
+        "Email": "emiller@bayardlaw.com",
+        "Fax": {
+          "Extension": null,
+          "Number": "3026586395"
+        },
+        "FirmName": "Bayard, P.A.",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Evan T. Miller",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "3024294227"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 5,
+        "Id": 0
+      },
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Tulsa",
+          "State": "ok",
+          "Street": "502 West 6th Street",
+          "ZipCode": "74119",
+          "ZipPlus": null
+        },
+        "Email": null,
+        "Fax": null,
+        "FirmName": null,
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Karen Carden Walsh",
+        "ParticipantTypeIsUncertain": true,
+        "Phone": {
+          "Extension": null,
+          "Number": "9185871010"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "mail",
+        "DisplayOrderNumber": 6,
+        "Id": 0
+      }
+    ],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Chapter 7 Trustee",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": null,
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Wilmington",
+      "State": "de",
+      "Street": "844 King Street, Room 2207 Lockbox #35",
+      "ZipCode": "19899",
+      "ZipPlus": "0035"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "United States Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "3025736491"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 3,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Brendan Linehan Shannon",
+  "Id": 0
+}

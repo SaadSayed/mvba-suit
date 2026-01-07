@@ -1,0 +1,159 @@
+﻿using FluentAssert;
+
+using FluentBrowserAutomation;
+
+using JetBrains.Annotations;
+
+using NUnit.Framework;
+
+using SuitSystem.Web.UI.Tests.UITestSetUp;
+using SuitSystem.Web.UI.Tests.Wrappers;
+using SuitSystem.Web.UI.Tests.Wrappers.Controls;
+using SuitSystem.Web.UI.Tests.Wrappers.Extensions;
+
+namespace SuitSystem.Web.UI.Tests.ShowHide.Bankruptcy.Tract
+{
+	[UsedImplicitly]
+	public class BankruptcyTractAddressTests
+	{
+		[TestFixture]
+		public class When_editing_the_address_for_an_existing_bankruptcy_tract : BaseBrowserTestWithCanChangeBankruptciesPermission
+		{
+			private BankruptcyTractEditPageWrapper _wrapper;
+
+			protected override void BeforeFirstTest()
+			{
+				base.BeforeFirstTest();
+				_wrapper = Start
+					.OnTheNewBankruptcyPage()
+					.FillPacerData()
+					.SaveWithPacerData()
+					.ReturnToBankruptcyCaseDetails()
+					.NewTract()
+					.FillMinimalFields()
+					.Save();
+			}
+
+			protected override void AfterEachTest()
+			{
+				_wrapper.UiState(
+					x =>
+					{
+						if (x.NavigationControlWithId("situsAddress_clear").IsVisible().IsTrue)
+						{
+							x.NavigationControlWithId("situsAddress_clear").ClickAndWaitForAngular();
+							x.WaitUntil(y => ((string)AddressWrapper.Controls.SitusAddressPrefix.ZipCode(y).Text()).Length == 0, errorMessage: "Wait for zip to change");
+						}
+					}
+				);
+				base.BeforeEachTest();
+			}
+
+			[Test][Retry(2)]
+			public void Given_a_value_in_City_field_and_focus_leaves_the_City_field__Should_move_focus_to_State_field()
+			{
+				_wrapper
+					.UiState(
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).SetTo("Austin").Blur(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.State(x).ShouldHaveFocus()
+					);
+			}
+
+			[Test][Retry(2)]
+			public void Given_clear_is_clicked__Should_clear_the_address_fields_and_move_focus_to_the_street_field()
+			{
+				_wrapper
+					.UiState(
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).SetTo("700 Jeffrey Way"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipCode(x).SetTo("78665"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.CareOf(x).Focus(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).ShouldBeEqualTo("Round Rock"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.State(x).SelectedOptionShouldBeEqualTo("Texas"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipPlus(x).ShouldBeEqualTo("2413")
+					)
+					.UiState(
+						x => x.NavigationControlWithId("situsAddress_clear").ClickAndWaitForAngular(),
+						x => x.WaitUntil(y => !AddressWrapper.Controls.SitusAddressPrefix.ZipCode(y).HasTextValue("78665"), errorMessage: "Wait for zip to change")
+					)
+					.UiState(
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).ShouldHaveFocus(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).HasTextValue("").ShouldBeTrue(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).HasTextValue("").ShouldBeTrue(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.State(x).SelectedOptionShouldBeEqualTo("Select"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipCode(x).HasTextValue("").ShouldBeTrue(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipPlus(x).ShouldBeEqualTo("")
+					);
+			}
+
+			[Test][Retry(2)]
+			public void Given_street_and_zipcode_are_entered_and_focus_leaves_the_Zip_field__Should_Accumail_the_address_and_populate_the_fields()
+			{
+				_wrapper
+					.UiState(
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).SetTo("700 jeffrey way"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipCode(x).SetTo("78665"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.CareOf(x).Focus(),
+						x => x.WaitUntil(y => AddressWrapper.Controls.SitusAddressPrefix.AccumailedStreet(y).IsVisible().IsTrue, errorMessage:"wait for situsAddressStreetAccumail to become visible"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).ShouldBeEqualTo("700 jeffrey way"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.AccumailedStreet(x).ShouldBeEqualTo("700 Jeffrey Way"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).ShouldBeEqualTo("Round Rock"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.State(x).SelectedOptionShouldBeEqualTo("Texas"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipPlus(x).ShouldBeEqualTo("2413")
+					);
+			}
+
+			[Test][Retry(2)]
+			public void Given_street_city_and_state_are_entered_and_focus_leaves_the_State_field__Should_Accumail_the_address_and_populate_the_fields()
+			{
+				_wrapper
+					.UiState(
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).SetTo("700 jeffrey way"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).SetTo("round rock"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.State(x).SetTo("Texas"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.CareOf(x).Focus(),
+						x => x.WaitUntil(y => AddressWrapper.Controls.SitusAddressPrefix.AccumailedStreet(y).IsVisible().IsTrue, errorMessage:"wait for situsAddressStreetAccumail to become visible"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).ShouldBeEqualTo("700 jeffrey way"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.AccumailedStreet(x).ShouldBeEqualTo("700 Jeffrey Way"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).ShouldBeEqualTo("round rock"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.AccumailedCity(x).Element.Click(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.AccumailedCity(x).ShouldNotBeVisible(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).ShouldBeEqualTo("Round Rock"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.State(x).SelectedOptionShouldBeEqualTo("Texas"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipCode(x).ShouldBeEqualTo("78665"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipPlus(x).ShouldBeEqualTo("2413")
+					);
+			}
+
+			[Test][Retry(2)]
+			public void Given_street_city_and_state_are_entered_and_focus_leaves_the_Street_field__Should_move_focus_to_ZipCode_field()
+			{
+				_wrapper
+					.UiState(
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).SetTo("700 Jeffrey Way").Blur(),
+						x => AddressWrapper.Controls.SitusAddressPrefix.ZipCode(x).ShouldHaveFocus()
+					);
+			}
+
+			[Test][Retry(2)]
+			public void Given_street_city_and_state_are_entered_and_no_value_in_State_field_and_focus_leaves_the_State_field__Should_move_focus_to_ZipCode()
+			{
+				_wrapper
+					.UiState(
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).SetTo("700 Jeffrey Way").Tab(2),
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).ShouldHaveFocus()
+					);
+			}
+
+			[Test][Retry(2)]
+			public void Given_street_city_and_state_are_entered_and_no_value_in_Zip_field_and_focus_leaves_the_Zip_field__Should_move_focus_to_City_field()
+			{
+				_wrapper
+					.UiState(
+						x => AddressWrapper.Controls.SitusAddressPrefix.Street(x).SetTo("700 Jeffrey Way").Tab(2),
+						x => x.WaitUntil(y => !AddressWrapper.Controls.SitusAddressPrefix.Street(x).HasFocus().IsTrue, errorMessage: "Wait for zip to lose focus"),
+						x => AddressWrapper.Controls.SitusAddressPrefix.City(x).ShouldHaveFocus()
+					);
+			}
+		}
+	}
+}

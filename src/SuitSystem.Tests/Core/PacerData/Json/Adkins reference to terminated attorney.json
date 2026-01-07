@@ -1,0 +1,709 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Abilene",
+        "State": "tx",
+        "Street": "P.O. Box 3835",
+        "ZipCode": "79604",
+        "ZipPlus": null
+      },
+      "Email": "dharris_law_firm@swbell.net",
+      "Fax": {
+        "Extension": null,
+        "Number": "3256773314"
+      },
+      "FirmName": "Law Office of Dick Harris, PC",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Charles Dick Harris",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3256773311"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "325 N. St. Paul St., Ste. 4500",
+        "ZipCode": "75201",
+        "ZipPlus": null
+      },
+      "Email": null,
+      "Fax": {
+        "Extension": null,
+        "Number": "2149530185"
+      },
+      "FirmName": null,
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Rochelle McCullough, LLP",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2149530182"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "325 N. St. Paul Street, Ste. 4500",
+        "ZipCode": "75201",
+        "ZipPlus": null
+      },
+      "Email": "evanhorn@romclawyers.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2149530185"
+      },
+      "FirmName": "Rochelle McCullough, LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Eric M. Van Horn",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2149530182"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Houston",
+        "State": "tx",
+        "Street": "2929 Allen Pkwy. Ste. 4100",
+        "ZipCode": "77019",
+        "ZipPlus": null
+      },
+      "Email": "philsnow@snowfogel.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "7133354902"
+      },
+      "FirmName": "Snow Fogel Spence LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Phil F.. Snow, Jr.",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "7133354800"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "325 N. St. Paul Street, Suite 4500",
+        "ZipCode": "75201",
+        "ZipPlus": null
+      },
+      "Email": "sdewolf@romclawyers.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2149530185"
+      },
+      "FirmName": "Rochelle McCullough L.L.P.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Scott Mark DeWolf",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2149530182"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "1100 Commerce St., Room 976",
+        "ZipCode": "75242",
+        "ZipPlus": "1496"
+      },
+      "Email": "ustpregion06.da.ecf@usdoj.gov",
+      "Fax": {
+        "Extension": null,
+        "Number": "2147678971"
+      },
+      "FirmName": "United States Trustee",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Erin Marie Schmidt",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2147671075"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 6,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "asset",
+  "CaseNumber": "11-10241",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "11",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Northern",
+    "Division": "Abilene",
+    "State": "tx",
+    "Inactive": false,
+    "Id": 100005
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2011-07-01T00:00:00-05:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Sweetwater",
+        "State": "tx",
+        "Street": "301 Oak Street",
+        "ZipCode": "79556",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Abilene",
+            "State": "tx",
+            "Street": "P.O. Box 3835",
+            "ZipCode": "79604",
+            "ZipPlus": null
+          },
+          "Email": "dharris_law_firm@swbell.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "3256773314"
+          },
+          "FirmName": "Law Office of Dick Harris, PC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Charles Dick Harris",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3256773311"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "75-1511004",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "R. L. Adkins Corp",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Sweetwater",
+        "State": "tx",
+        "Street": "301 Oak Street",
+        "ZipCode": "79556",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Abilene",
+            "State": "tx",
+            "Street": "P.O. Box 3835",
+            "ZipCode": "79604",
+            "ZipPlus": null
+          },
+          "Email": "dharris_law_firm@swbell.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "3256773314"
+          },
+          "FirmName": "Law Office of Dick Harris, PC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Charles Dick Harris",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3256773311"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "75-1511004",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "R. L. Adkins Corp",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Lubbock",
+        "State": "tx",
+        "Street": "Law Office of Harvey L.. Morton 1604 Avenue M P.O. Box 10305",
+        "ZipCode": "79401",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Dallas",
+            "State": "tx",
+            "Street": "325 N. St. Paul St., Ste. 4500",
+            "ZipCode": "75201",
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": {
+            "Extension": null,
+            "Number": "2149530185"
+          },
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Rochelle McCullough, LLP",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2149530182"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Dallas",
+            "State": "tx",
+            "Street": "325 N. St. Paul Street, Ste. 4500",
+            "ZipCode": "75201",
+            "ZipPlus": null
+          },
+          "Email": "evanhorn@romclawyers.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2149530185"
+          },
+          "FirmName": "Rochelle McCullough, LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Eric M. Van Horn",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2149530182"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Houston",
+            "State": "tx",
+            "Street": "2929 Allen Pkwy. Ste. 4100",
+            "ZipCode": "77019",
+            "ZipPlus": null
+          },
+          "Email": "philsnow@snowfogel.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7133354902"
+          },
+          "FirmName": "Snow Fogel Spence LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Phil F.. Snow, Jr.",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7133354800"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Dallas",
+            "State": "tx",
+            "Street": "325 N. St. Paul Street, Suite 4500",
+            "ZipCode": "75201",
+            "ZipPlus": null
+          },
+          "Email": "sdewolf@romclawyers.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2149530185"
+          },
+          "FirmName": "Rochelle McCullough L.L.P.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Scott Mark DeWolf",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2149530182"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Harvey Leon Morton",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "8067620570"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "1100 Commerce Street",
+        "ZipCode": "75242",
+        "ZipPlus": "1496"
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Dallas",
+            "State": "tx",
+            "Street": "1100 Commerce St., Room 976",
+            "ZipCode": "75242",
+            "ZipPlus": "1496"
+          },
+          "Email": "ustpregion06.da.ecf@usdoj.gov",
+          "Fax": {
+            "Extension": null,
+            "Number": "2147678971"
+          },
+          "FirmName": "United States Trustee",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Erin Marie Schmidt",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2147671075"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 6,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "UST U.S. Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "2147678967"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Lubbock",
+      "State": "tx",
+      "Street": "Law Office of Harvey L.. Morton 1604 Avenue M P.O. Box 10305",
+      "ZipCode": "79401",
+      "ZipPlus": null
+    },
+    "Attorneys": [
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Dallas",
+          "State": "tx",
+          "Street": "325 N. St. Paul St., Ste. 4500",
+          "ZipCode": "75201",
+          "ZipPlus": null
+        },
+        "Email": null,
+        "Fax": {
+          "Extension": null,
+          "Number": "2149530185"
+        },
+        "FirmName": null,
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Rochelle McCullough, LLP",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "2149530182"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "mail",
+        "DisplayOrderNumber": 2,
+        "Id": 0
+      },
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Dallas",
+          "State": "tx",
+          "Street": "325 N. St. Paul Street, Ste. 4500",
+          "ZipCode": "75201",
+          "ZipPlus": null
+        },
+        "Email": "evanhorn@romclawyers.com",
+        "Fax": {
+          "Extension": null,
+          "Number": "2149530185"
+        },
+        "FirmName": "Rochelle McCullough, LLP",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Eric M. Van Horn",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "2149530182"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 3,
+        "Id": 0
+      },
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Houston",
+          "State": "tx",
+          "Street": "2929 Allen Pkwy. Ste. 4100",
+          "ZipCode": "77019",
+          "ZipPlus": null
+        },
+        "Email": "philsnow@snowfogel.com",
+        "Fax": {
+          "Extension": null,
+          "Number": "7133354902"
+        },
+        "FirmName": "Snow Fogel Spence LLP",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Phil F.. Snow, Jr.",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "7133354800"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 4,
+        "Id": 0
+      },
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Dallas",
+          "State": "tx",
+          "Street": "325 N. St. Paul Street, Suite 4500",
+          "ZipCode": "75201",
+          "ZipPlus": null
+        },
+        "Email": "sdewolf@romclawyers.com",
+        "Fax": {
+          "Extension": null,
+          "Number": "2149530185"
+        },
+        "FirmName": "Rochelle McCullough L.L.P.",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Scott Mark DeWolf",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "2149530182"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 5,
+        "Id": 0
+      }
+    ],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Harvey Leon Morton",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "8067620570"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Dallas",
+      "State": "tx",
+      "Street": "1100 Commerce Street",
+      "ZipCode": "75242",
+      "ZipPlus": "1496"
+    },
+    "Attorneys": [
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Dallas",
+          "State": "tx",
+          "Street": "1100 Commerce St., Room 976",
+          "ZipCode": "75242",
+          "ZipPlus": "1496"
+        },
+        "Email": "ustpregion06.da.ecf@usdoj.gov",
+        "Fax": {
+          "Extension": null,
+          "Number": "2147678971"
+        },
+        "FirmName": "United States Trustee",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Erin Marie Schmidt",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "2147671075"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 6,
+        "Id": 0
+      }
+    ],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "UST U.S. Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "2147678967"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 3,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Robert L. Jones",
+  "Id": 0
+}

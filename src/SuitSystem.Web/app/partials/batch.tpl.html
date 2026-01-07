@@ -1,0 +1,292 @@
+<form name="batchForm" class="mvba_form">
+    <track-changes item="item" except="['PropertyAccounts', 'PropertyAccounts.Selected', 'PropertyAccountsCount', 'list', 'list.Selected', 'ReturnResultsMessage']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'batches'" title-1="'Batches'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div>
+            <div class="row">
+                <div>
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                Batch Name and Description
+                                <span class="pull-right">
+                                    <btn id="'edit_batchData'" ng-hide="edit" fn="editBatch()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                                    <btn id="'save_batchData'" ng-show="edit" fn="saveBatch()" button-size="'small'" button-type="'save'"></btn>
+                                    <btn id="'close_editBatchData'" ng-show="edit" fn="cancel()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+                                </span>
+                            </h3>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="panel-padding">
+                                <div class="form-container" show-errors="item.Validation">
+                                    <div class="form-label">
+                                        <label for="batchName" class="control-label">Name: </label>
+                                    </div>
+                                    <div class="form-field">
+                                        <span ng-show="edit">
+                                            <input type="text" id="batchName" class="form-control textbox_600px" ng-model="item.Name" />
+                                            <span class="error-block control-label"></span>
+                                        </span>
+                                        <span ng-hide="edit">
+                                            <span class="bold">{{ item.Name | asRawHtml }}</span>
+                                            <span ng-if="item.IsDefault" class="left-padding-10"><span class="label label-primary">Active</span></span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="form-container" show-errors="item.Validation">
+                                    <div class="form-label">
+                                        <label for="batchDescription" class="control-label">Description: </label>
+                                    </div>
+                                    <div class="form-field">
+                                        <span ng-show="edit">
+                                            <textarea id="batchDescription" class="form-control textbox_600px" rows="3" ng-model="item.Description"></textarea>
+                                            <span class="error-block control-label"></span>
+                                        </span>
+                                        <span ng-hide="edit">
+                                            <span class="bold">{{ item.Description | asRawHtml }}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="form-container" ng-show="new">
+                                    <div class="form-label">
+                                        <label for="isDefault" class="control-label">Active: </label>
+                                    </div>
+                                    <div class="form-field">
+                                        <input id="isDefault" type="checkbox" ng-model="item.IsDefault" />
+                                    </div>
+                                </div>
+                                <div class="form-container">
+                                    <div class="form-label">
+                                        <label class="control-label">Created By: </label>
+                                    </div>
+                                    <div class="form-field">
+                                        <span class="left-padding-5">{{item.CreatedBy }}</span>
+                                    </div>
+                                </div>
+                                <div class="form-container">
+                                    <div class="form-label">
+                                        <label class="control-label">Owned By: </label>
+                                    </div>
+                                    <div class="form-field">
+                                        <span class="left-padding-5">{{item.OwnedBy }}</span>
+                                    </div>
+                                </div>
+                                <div class="form-container">
+                                    <div class="form-label">
+                                        <label class="control-label">Date Created: </label>
+                                    </div>
+                                    <div class="form-field">
+                                        <span class="left-padding-5">{{item.DateCreated }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="clear: both"></div>
+        <div class="row">
+            <div class="col-md-4" ng-show="item.BatchHistory.length > 0">
+                <div class="mvba-header">History</div>
+                <div style="height: 150px; overflow-y: auto">
+                    <table class='table table-striped'>
+                        <tr ng-repeat="historyItem in item.BatchHistory">
+                            <td class="left-padding-20">
+                                <div><label class="control-label no-width bold right-padding-5">{{ historyItem.UpdateDate }}: </label>{{ historyItem.Descripion }}</div>
+                                <div ng-if="historyItem.Comment"><label class="control-label no-width bold right-padding-5">Comment: </label>{{ historyItem.Comment }}</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div ng-show="item.MissingAccounts.length > 0">
+            <a data-toggle="modal" data-target="#missingAccounts" style="font-size: large;cursor: pointer;" class="font-red">Click to see missing accounts</a>
+            <div class="modal fade" id="missingAccounts">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                            <h3 class="modal-title">Missing Accounts</h3>
+                        </div>
+                        <div class="modal-body">
+                            <table class="table table-hover">
+                                <thead>
+                                <tr>
+                                    <td>Jurisdiction</td>
+                                    <td>Account Number</td>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="missingAccount in item.MissingAccounts">
+                                    <td>{{ missingAccount.Key }}</td>
+                                    <td>{{ missingAccount.Value }}</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding-top: 20px;">
+            <span id="returnResultsMessage" class="bold">{{ item.ReturnResultsMessage }}</span>
+        </div>
+        <span class="pull-right" ng-show="list.length > 0">
+            <select id="taxCalculationMonth" ng-options="item.Value for item in item.TaxCalculationMonth.Values track by item.Key" ng-model="item.TaxCalculationMonth.SelectedValue" class="form-control">
+                <option value="">Select</option>
+            </select>
+            <input type="text" id="taxCalculationYear" ng-model="item.TaxCalculationYear" class="form-control textbox_60px" />
+            <btn button-type="'calculate'" button-size="'xs'" fn="calculateTaxes()" display-text="'Calculate Taxes'"></btn>
+        </span>
+        <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+
+        <div class="row search-results-select-all" ng-show="list.length > 0">
+            <hr />
+            <div class="col-md-1 md-1-half-width">
+                <input id="selectAll_property_accounts" ng-model="selectAll" type="checkbox" select-all="list.Selected" select-action="property_accounts" />
+            </div>
+            <div class="col-md-11">Select All Accounts</div>
+        </div>
+        <ul id="lstEnterprisePropertyAccounts" class='sortable listings' ng-show="list.length > 0">
+            <li data-id="{{ record.Key }}" class='ui-state-default animate-hide' ng-repeat="record in list" style="padding: 10px;" ng-class="{'red-border': showContinueToCreateCase && record.Selected && record.ExistingCases.length > 0}">
+                <div class="row">
+                    <div class="col-md-1 md-1-half-width">
+                        <input type='checkbox' name='property_accounts' ng-model='record.Selected' data-id="{{ record.EnterprisePropertyAccountId }}" />
+                    </div>
+                    <div class="col-md-3">
+                        <span ng-bind-html="::record.OwnerName | asRawHtml" class="bold"></span><br />
+                        <span ng-bind-html="::record.Address | newlines | asRawHtml"></span><br />
+                        <span ng-show="::record.ReturnDate"><span class="label-result">Return Date: </span><span ng-bind-html="record.ReturnDate | asRawHtml"></span><br /></span>
+                    </div>
+                    <div class="col-md-3">
+                        <div><span class="label-result">Acct No: </span><a id="viewAccount_{{ record.EnterprisePropertyAccountId }}" href="/#/account/{{ record.EnterprisePropertyAccountId }}/details" target="_blank"><span class="accountNumber">{{ ::record.AccountNumber }}</span></a></div>
+                        <div ng-show="record.GeoNumber"><span class="label-result">Geo No: </span>{{ ::record.GeoNumber }}</div>
+                        <div><span class="label-result">Jurisdiction: </span>{{ ::record.Jurisdiction }}</div>
+                    </div>
+                    <div class="col-md-3">
+                        <div><span class="label-result">Holds: </span>{{ ::record.Holds }}</div>
+                        <div ng-show="record.CauseNumber"><span class="label-result">Cause Number: </span>{{ ::record.CauseNumber }}</div>
+                        <div ng-show="record.BankruptcyCaseNumber"><span class="label-result">Bankruptcy Case Number: </span>{{ ::record.BankruptcyCaseNumber }}</div>
+                        <div ng-show="record.DateFiled"><span class="label-result">Date Filed: </span><span ng-bind-html="::record.DateFiled | asRawHtml"></span></div>
+                        <div ng-show="record.JudgmentDate"><span class="label-result">Judgment Date: </span><span ng-bind-html="::record.JudgmentDate | asRawHtml"></span></div>
+                        <div ng-show="record.LastWorksheet"><span class="label-result">Last Worksheet: </span>{{ ::record.LastWorksheet}}</div>
+                        <div ng-show="record.ExistingCases.length > 0"><span class="label-result">Existing Case(s): </span><span ng-repeat="existingCase in record.ExistingCases" class="right-padding-10"><a href="/#/suitCase/{{existingCase.Id }}" style="text-decoration: line-through;" ng-show="existingCase.Key=='inactive'">{{ existingCase.Value }}</a> <a href="/#/suitCase/{{existingCase.Id }}" ng-show="existingCase.Key=='active'">{{ existingCase.Value }}</a> </span></div>
+                    </div>
+                    <div class="col-md-2" style="padding-left: 1px; padding-right: 1px;">
+                        <div><span class="label-result">Total Due: </span><span class="totalDue">{{ ::record.TotalDue | currency }}</span></div>
+                        <div><span class="label-result">Years Due: </span><span class="yearsDue">{{ ::record.YearsDue }}</span></div>
+                        <div><span class="label-result">Base Tax: </span><span class="baseTax">{{ ::record.BaseTax | currency }}</span></div>
+                    </div>
+                </div>
+                <div class="row" style="padding-top: 5px;">
+                    <div class="col-md-1 md-1-half-width"></div>
+                    <div class="col-md-9">
+                        <div ng-show="record.LegalDescription"><span class="label-result">Legal Description: </span><span ng-bind-html="::record.LegalDescription | asRawHtml"></span></div>
+                        <div ng-show="record.LastUserComment">
+                            <span class="label-result">Comments: </span><span ng-bind-html="::
+                        record.LastUserComment | asRawHtml"></span>
+                        </div>
+                        <div ng-show="record.LastAction">
+                            <span class="label-result">Last Action: </span><span ng-bind-html="::
+                        record.LastAction | asRawHtml"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2 right">
+                        <sortable sort-order="$index" items="itemKeys" update-url="sortUrl" id="itemId"></sortable>
+                    </div>
+                </div>
+                <div class="row bottom-padding-10" ng-show="record.Batches">
+                    <div class="col-md-1 md-1-half-width"></div>
+                    <div class="col-md-11">
+                        <label class="no-width">Batches: </label>
+                        <span ng-repeat="batch in record.Batches" class="right-padding-10">
+                            <label class="label label-info">{{ batch }}</label>
+                        </span>
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <scroll page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'scroll'"></scroll>
+        <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+
+        <div id="buttons" class="buttons">
+            <span ng-hide="showContinueToCreateCase">
+                <span ng-show="item.Id">
+	                <search-property-accounts-modal controls="controls" update-fn="addAccountsToBatch()"></search-property-accounts-modal>
+                    <div id="download" class="btn-group dropup" ng-show="list.length > 0">
+                        <button id="btnDownload" type="button" data-toggle="dropdown" class="btn btn-default"><i class="fa fa-download"></i> Download ...</button>
+                        <ul class="dropdown-menu">
+                            <li><a id="lnkDownloadWorksheet" ng-click="downloadWorksheets()" ng-show="selectAction['property_accounts']">Worksheet</a></li>
+                            <li><a id="lnkDownloadDelinquentTaxStatement" ng-click="downloadDelinquentTaxStatement()" ng-show="selectAction['property_accounts']">Delinquent Tax Statement</a></li>
+                            <li><a id="lnkDownloadToWord" ng-click="downloadAccountList()" ng-show="list.length > 0">to Word</a></li>
+                            <li><a id="lnkDownloadToExcel" ng-click="downloadAccountExport()" ng-show="list.length > 0">to Excel</a></li>
+                            <li ng-show="CanManageDataloads || IsAdmin"><a id="downloadMapout" ng-click="downloadMapout()" ng-show="!(selectAction['property_accounts'])">Tax Records in Mapout format</a></li>
+                        </ul>
+                    </div>
+                    <div id="add" class="btn-group dropup" ng-show="selectAction['property_accounts']">
+                        <button id="btnAddDrop" type="button" data-toggle="dropdown" class="btn btn-default"><i class="fa fa-plus"></i> Hold/Return ...</button>
+                        <ul class="dropdown-menu">
+                            <li><a id="'btnAddHold'" data-target="#addHold" data-toggle="modal" ng-show="selectAction['property_accounts']">Add Hold</a></li>
+                            <li><a id="'btnRemoveHold'" data-target="#removeHold" data-toggle="modal" ng-show="selectAction['property_accounts']">Remove Hold</a></li>
+                            <li><a id="'btnAddReturn'" data-target="#addReturn" data-toggle="modal" ng-show="selectAction['property_accounts']">Add Mail Return</a></li>
+                            <li><a id="'btnRemoveMultipleReturns'" data-target="#removeMultipleReturnDates" data-toggle="modal" ng-show="selectAction['property_accounts']">Remove Mail Return</a></li>
+                        </ul>
+                    </div>
+                    <btn id="'btnCreateCaseSelection'" modal-target="'selectSuitType'" display-text="'Create Case'" button-type="'new'" ng-show="selectAction['property_accounts']" controls="controls"></btn>
+                    <btn id="'btnAssignBatchTo'" modal-target="'assignBatchesToModal'" button-type="'assign'" controls="controls"></btn>
+
+                    <div id="addToBatch" class="btn-group dropup" ng-show="selectAction['property_accounts'] && item.HasSelectedBatchToAdd">
+                        <button id="btnAddToBatch" type="submit" ng-click="addAccountsToAnotherBatch(item.SelectedBatchToAdd)" class="btn btn-default"><i class="fa fa-copy"></i> Add to {{ item.SelectedBatchToAdd.Value }}</button>
+                        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ng-show="item.OtherBatchesToAdd.length > 0">
+                            <span class="caret"></span>
+                            <span class="sr-only">Toggle Dropdown</span>
+                        </button>
+                        <ul class="dropdown-menu" ng-show="item.OtherBatchesToAdd.length > 0">
+                            <li ng-repeat="batch in item.OtherBatchesToAdd"><a ng-click="addAccountsToAnotherBatch(batch)">{{ batch.Value }}</a></li>
+                        </ul>
+                    </div>
+
+                    <delete-button id="'btnDeleteAccounts'" ng-show="selectAction['property_accounts']" fn="deleteAccounts()" entity-name="'selected account(s)'" selected-items="true" display-text="'Accounts'"></delete-button>
+                </span>
+            </span>
+            <span ng-show="showContinueToCreateCase">
+                <btn fn="continueToCreateCase()" display-text="'Continue to Create Case'" button-type="'new'" ng-show="selectAction['property_accounts']"></btn>
+                <btn fn="reload()" button-type="'back'" display-text="'Batch'"></btn>
+            </span>
+        </div>
+        <assign-batch></assign-batch>
+    </fieldset>
+    <add-hold></add-hold>
+    <remove-hold></remove-hold>
+    <add-return></add-return>
+    <remove-return></remove-return>
+    <div class="modal fade" id="selectSuitType" data-backdrop="static">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Create Case for</h3>
+                </div>
+                <div class="modal-body">
+                    <div ng-repeat="suitType in item.SuitTypes">
+                        <input type="radio" name="suitType" ng-model="suitType.Selected" ng-value="true" ng-change="updateSuitType(suitType)" id="fromBatch_suitType_{{ suitType.Key }}" /><label class="radio-btn-label-right no-width">{{ suitType.Value }}</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="btnCreateCase" class="btn btn-primary" ng-click="createCase()">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

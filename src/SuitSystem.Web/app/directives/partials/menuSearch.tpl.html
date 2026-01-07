@@ -1,0 +1,23 @@
+<div class="navbar-form navbar-search" role="search">
+    <form role="search">
+        <div class="input-group">
+            <div class="form-group">
+                <input type="text" class="form-control typeahead hidden-xs" id="menuSearchQuery" name="menuSearchQuery" url="{{ helperUrl }}" placeholder="{{ SearchPlaceholder }}" style="width:200px;height:33px;" ng-model="SearchTerm" typeahead-bloodhound />
+            </div>
+            <div class="input-group-btn" style="vertical-align: top" dropdown is-open='status.isopen'>
+                <button ng-click="search()" id="btnSearchMenu" class="btn btn-default hidden-xs hidden-sm"><i class="fa fa fa-search"></i></button>
+                <button id="btnSelectSearch" type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+                    <span class="caret"></span>
+                    <span class="sr-only">Toggle Dropdown</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-right" role="menu">
+                    <li><a class="searchDefault" ng-click="setDefaultSearch('case')">Search Suits <i class='fa fa-check' ng-show='SearchType === "case"'></i></a></li>
+                    <li><a class="searchDefault" ng-click="setDefaultSearch('bankruptcy')">Search Bankruptcies <i class='fa fa-check' ng-show='SearchType === "bankruptcy"'></i></a></li>
+                    <li><a class="searchDefault" ng-click="setDefaultSearch('sale')">Search Sales <i class='fa fa-check' ng-show='SearchType === "sale"'></i></a></li>
+                    <li><a class="searchDefault" ng-click="setDefaultSearch('setting')">Search Settings <i class='fa fa-check' ng-show='SearchType === "setting"'></i></a></li>
+                    <li ng-show="CanChangeLitigation || CanViewLitigation"><a class="searchDefault" ng-click="setDefaultSearch('litigation')">Search Litigation <i class='fa fa-check' ng-show='SearchType === "litigation"'></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </form>
+</div>

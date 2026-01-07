@@ -1,0 +1,37 @@
+<form name="saleDocumentsForm" class="mvba_form">
+    <fieldset class="listings">
+        <breadcrumbs current-page-title="title" link-1="'sale/'+ saleId + '/edit'" title-1="'Sale'"></breadcrumbs>
+        <select-documents ng-show="display === 'select'"></select-documents>
+        <doc-gen-results ng-show="display === 'result'"></doc-gen-results>
+        <div ng-show="display === 'generate'">
+            <doc-gen-title></doc-gen-title>
+            <issue-date></issue-date>
+            <sign-date></sign-date>
+            <letter-date></letter-date>
+            <div class="form-container" ng-show="item.HasOptionToIncludeWithdrawnTracts">
+                <div class="form-label">
+                    <label for="includeWithdrawnTracts"class="control-label">Include Withdrawn Tracts: </label>
+                </div>
+                <div class="form-field">
+                    <input type="checkbox" id="includeWithdrawnTracts" ng-model="item.IncludeWithdrawnTracts" class="form-control" />
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.HasOptionToInclude34015ParagraphInBidSheetInformation">
+                <div class="form-label">
+                    <label for="include34015" class="control-label">Include 34.015 language (Bidsheet Info/Deed): </label>
+                </div>
+                <div class="form-field">
+                    <input type="checkbox" id="include34015" ng-model="item.Include34015" class="form-control" />
+                </div>
+            </div>
+            <certificate-of-service></certificate-of-service>
+            <select-defendants-and-attorneys></select-defendants-and-attorneys>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn display-text="'Continue'" ng-show="display === 'select'" fn="continue()"></btn>
+            <btn id="'btnGenerate'" display-text="'Generate'" ng-show="display === 'generate'" fn="generate()"></btn>
+            <btn display-text="'Select Documents'" ng-show="display === 'generate' || display === 'result'" fn="backToSelectDocuments()"></btn>
+            <btn button-type="'back'" id="'btnReturnToSale'" display-text="'Sale'" link="'sale/'+ saleId + '/edit'"></btn>
+        </div>
+    </fieldset>
+</form>

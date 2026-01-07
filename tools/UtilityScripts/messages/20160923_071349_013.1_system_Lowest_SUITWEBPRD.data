@@ -1,0 +1,4 @@
+{
+  "$id": "1",
+  "$type": "SuitSystem.Core.Service.eFileTexas.Model.CheckEFileTexasConfigurationRequest, SuitSystem.Core"
+}

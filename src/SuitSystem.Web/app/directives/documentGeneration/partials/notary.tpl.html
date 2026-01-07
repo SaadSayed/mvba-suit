@@ -1,0 +1,8 @@
+<div class="form-container" ng-if="item.HasNotaryCounty">
+    <div class="form-label">
+        <label for="notaryCounty"class="control-label">Notary County: </label>
+    </div>
+    <div class="form-field">
+        <input type="text" id="notaryCounty" class="form-control textbox_100px typeahead" url={{ helperUrl }} ng-model="item.NotaryCounty" typeahead-bloodhound />
+    </div>
+</div>

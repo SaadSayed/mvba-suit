@@ -1,0 +1,202 @@
+<form name="bankruptcyTractForm" class="mvba_form">
+    <track-changes item="item" except="['AddSaleDate', 'AddTrustee', 'AddParty', 'AddTotalDue', 'AddTaxYears']"></track-changes>
+    <fieldset ng-disabled="item.IsDeactivated">
+        <breadcrumbs order-number="item.TractNumber" current-page-title="title" link-1="'bankruptcy/'+ bankruptcyCaseId" title-1="'Case'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="bold center bottom-padding-10">{{ item.CaseDetails }}</div>
+        <div class="form-container center top-padding-10 bottom-padding-30" ng-show="!item.Id && item.HasBatchJurisdictions">
+            <div class="form-field">
+                <label for="batchJurisdiction" class="control-label no-width right-padding-5">Create a Bankruptcy Tract from Batch:</label>
+                <select id="batchJurisdiction" ng-options="item.Value for item in item.BatchJurisdiction.Values track by item.Key" ng-model="item.BatchJurisdiction.SelectedValue" ng-change="convertBatchPropertyAccountFromList()" class="form-control">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-container center top-padding-10 bottom-padding-30" ng-hide="item.Id || item.HasBatchJurisdictions">
+            <div class="form-field">
+                <span class="bold">Note:</span> There are no batch Property Accounts or none are in a Jurisdiction that can be filed in the Filing County associated with this case.
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.TractNumber">
+            <div class="form-label">
+                <label for="tractNumber" class="control-label">Tract Number: </label>
+            </div>
+            <div class="form-field">
+                <span id="tractNumber" ng-bind-html="item.TractNumber"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="accountNumber" class="control-label">Account Number: </label>
+            </div>
+            <div class="form-field">
+                <input id="accountNumber" type="text" ng-model="item.AccountNumber" class="form-control textbox_600px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="legalDescription" class="control-label">Legal Description: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="legalDescription" ng-model="item.LegalDescription" class="form-control textbox_600px" rows="5"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="assessedName" class="control-label">Assessed Name: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="assessedName" ng-model="item.AssessedName" class="form-control textbox_600px" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="propertyType" class="control-label">Property Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="propertyType" ng-options="item.Value for item in item.PropertyType.Values track by item.Key" ng-model="item.PropertyType.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <p>&nbsp;</p>
+        <property-accounts-of-tract ng-model="item" inactive="false" is-bankruptcy="true" ng-if="item.Id"></property-accounts-of-tract>
+        <property-accounts-of-tract ng-model="item" inactive="true" is-bankruptcy="true" ng-if="item.Id && item.InactivePropertyAccounts.length > 0"></property-accounts-of-tract>
+        <p>&nbsp;</p>
+        <fieldset id="fldbankruptcyClaimsPanel" ng-if="item.Id">
+            <legend><span role="button" data-toggle="collapse" href="#bankruptcyClaimsPanel" data-parent="#fldbankruptcyClaimsPanel" class="cursor" aria-controls="collapseOne">Claim History</span></legend>
+            <div class="panel-padding center">
+                <div class="bold" ng-show="item.BankruptcyClaims.length === 0">
+                    No Claims!
+                </div>
+            </div>
+            <div id='bankruptcyClaimsPanel' class='sortable panel-collapse'>
+                <ul id='bankruptcyClaims'>
+                    <li class='ui-state-default' ng-repeat="claim in item.BankruptcyClaims">
+                        <div class='container-text'>
+                            <div>{{ claim.BankruptcyCaseEventDetails }}</div>
+                            <div>
+                                <label for="claimant" class="no-width control-label">Claimant: </label>
+                                <span id="claimant" ng-bind-html="claim.Claimant"></span>
+                            </div>
+                            <div>
+                                <label for="claimCreateDate" class="no-width control-label">Claim Create Date: </label>
+                                <span id="claimCreateDate" ng-bind-html="claim.ClaimCreateDate"></span>
+                            </div>
+                            <div>
+                                <label for="baseTax" class="no-width control-label">Base Tax: </label>
+                                <span id="baseTax" ng-bind-html="claim.BaseTax"></span>
+                            </div>
+                            <div>
+                                <label for="totalDue" class="no-width control-label">Total Due: </label>
+                                <span id="totalDue" ng-bind-html="claim.TotalDue"></span>
+                            </div>
+                            <div>
+                                <label for="yearsDue" class="no-width control-label">Years Due: </label>
+                                <span id="yearsDue" ng-bind-html="claim.YearsDue"></span>
+                            </div>
+                            <div>
+                                <label for="estimatedYears" class="no-width control-label">Estimated Years: </label>
+                                <span id="estimatedYears" ng-bind-html="claim.EstimatedYears"></span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </fieldset>
+        <p>&nbsp;</p>
+        <address ng-model="item.SitusAddress" label="'Situs Address'" prefix="'situsAddress'" field-length="'long'"></address>
+        <div ng-show="!item.Id">
+            <div ng-show="item.PropertyAccount && item.PropertyAccount.AccountNumber">
+                <fieldset class="header">
+                    <legend>Property Account</legend>
+                </fieldset>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="propertyAccount_AccountNumber" class="control-label">Account Number: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="propertyAccount_AccountNumber" ng-bind-html="item.PropertyAccount.AccountNumber"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="propertyAccount_GeoNumber" class="control-label">Geo Number: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="propertyAccount_GeoNumber" ng-bind-html="item.PropertyAccount.GeoNumber"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="propertyAccount_JurisdictionName" class="control-label">Jurisdiction: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="propertyAccount_JurisdictionName" ng-bind-html="item.PropertyAccount.JurisdictionName"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="propertyAccount_PropertyType" class="control-label">Property Type: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="propertyAccount_PropertyType" ng-options="item.Value for item in item.PropertyAccount.PropertyType.Values track by item.Key" ng-model="item.PropertyAccount.PropertyType.SelectedValue" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div ng-show="item.PropertyAccount.TaxRecords.length > 0">
+                <fieldset class="header">
+                    <legend>Tax Records</legend>
+                </fieldset>
+                <table width="100%" class="table table-condensed">
+                    <thead>
+                    <tr align="center">
+                        <th class="left-padding-32">Subjurisdiction</th>
+                        <th class="left-padding-32">Tax Year</th>
+                        <th class="align-right right-padding-10">Base Tax</th>
+                        <th ng-show="item.ShowMOIS" class="align-right right-padding-10">M&amp;O</th>
+                        <th ng-show="item.ShowMOIS" class="align-right right-padding-10">I&amp;S</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="taxRecord in item.PropertyAccount.TaxRecords" class="tblItemStyle">
+                        <td class="left-padding-32">
+                            <span ng-show="taxRecord.IsSubTotal" class="bold">Year Total</span>
+                            <span ng-show="taxRecord.IsTotal" class="bold">Total</span>
+                            <span ng-show="!(taxRecord.IsSubTotal || taxRecord.IsTotal)">{{ taxRecord.SubjurisdictionName }}</span>
+                        </td>
+                        <td class="left-padding-32">
+                            <span ng-show="!taxRecord.IsTotal" ng-class="{ bold: taxRecord.IsSubTotal }">{{ taxRecord.TaxYear}}</span>
+                        </td>
+                        <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.BaseTax | number:2 }}</td>
+                        <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.MaintenanceOperationsTax | number:2 }}</td>
+                        <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.InterestSinkingTax | number:2 }}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="listings"></div>
+    </fieldset>
+    <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the bankruptcy tract?'" confirm-fn="deactivateTract()" modal-id="'deactivateTract'"></modal>
+    <div id="buttons" class="buttons">
+        <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Id && item.Previous.Show" display-text="item.Previous.Value" link="'bankruptcyTract/'+ bankruptcyCaseId + '/' + item.Previous.Id +'/edit'"></btn>
+        <search-property-accounts-modal ng-hide="item.Id" controls="controls" update-fn="convertBatchPropertyAccountFromSearch()" case-id="caseId"></search-property-accounts-modal>
+        <btn id="'btnSave'" ng-if="!item.IsDeactivated" fn="saveTract()" button-type="'save'" class="'track'"></btn>
+        <btn ng-if="item.Id && !item.IsDeactivated" class="'track-alert'" link="'bankruptcyTract/'+ bankruptcyCaseId +'/new'" button-type="'new'"></btn>
+        <delete-button ng-if="item.Id && ((item.CanBeDeleted && !item.IsDeactivated) || IsAdmin)" fn="deleteTract()" entity-name="'bankruptcy tract'"></delete-button>
+        <btn button-type="'deactivate'" ng-if="item.Id && !item.CanBeDeleted && !item.IsDeactivated && !item.IsCaseDeactivated" modal-target="'deactivateTract'"></btn>
+        <btn button-type="'reactivate'" ng-if="item.IsDeactivated && !item.IsCaseDeactivated" fn="reactivateTract()"></btn>
+        <btn id="'lnkSplitTract'" link="'bankruptcyTract/' + bankruptcyCaseId + '/' + item.Id + '/split'" ng-if="item.Id && !item.IsDeactivated && canSplitTract()" display-text="'Split Tract'"></btn>
+        <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="'Case'" link="'bankruptcy/'+ bankruptcyCaseId"></btn>
+        <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Id && item.Next.Show" display-text="item.Next.Value" link="'bankruptcyTract/'+ bankruptcyCaseId + '/' + item.Next.Id +'/edit'"></btn>
+    </div>
+</form>

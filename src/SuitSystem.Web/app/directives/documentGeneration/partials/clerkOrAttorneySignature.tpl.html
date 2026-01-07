@@ -1,0 +1,13 @@
+<div>
+    <div class="form-container" show-errors="item.Validation" ng-if="item.HasClerkOrAttorneySignatureSelection">
+        <div class="form-label">
+            <label class="control-label">Signed By: </label>
+        </div>
+        <div class="form-field">
+            <span ng-repeat="signature in item.ClerkOrAttorneySignatureSelection.Values" class="right-padding-10">
+                <span><input type="radio" name="clerkOrAttorneySignatureSelection" ng-model="item.ClerkOrAttorneySignatureSelection.SelectedKey" ng-value="signature.Key" /><label class="radio-btn-label-right no-width">{{ signature.Value }}</label></span>
+            </span>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+</div>

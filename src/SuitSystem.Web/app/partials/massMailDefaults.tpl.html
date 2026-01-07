@@ -1,0 +1,18 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="listings">
+        <div><btn id="'btnDownloadMassMailDefaults'" fn="downloadMassMailDefaults()" button-type="'download'" class="'btn-primary'"></btn></div>
+        <div class="list-search-box">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Jurisdictions..."/>
+        </div>
+        <ul id='lstJurisdictions' class='sortable'>
+            <li class='ui-state-default' ng-repeat="item in filteredItems = (items | filter: searchFilter)">
+                <div class='container-text'>
+                    <a id="lnk_{{item.Id}}" href="/#/massMailDefault/{{ item.Id }}/edit/" can-click="CanChangeLookupData">
+                        <div>{{ item.ContractSortName }}</div>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</fieldset>

@@ -1,0 +1,26 @@
+<div>
+    <div class="form-container" ng-if="item.HasAlternateServiceMethodText">
+        <div class="form-label">
+            <label for="alternateServiceMethod"class="control-label">Alternate Service Method: </label>
+        </div>
+        <div class="form-field">
+            <textarea id="alternateServiceMethod" ng-model="item.AlternateServiceMethod" rows="4" class="form-control textbox_600px"></textarea>
+        </div>
+    </div>
+    <div class="form-container" ng-if="item.HasAbstractOfJudgmentRecordingInformation">
+        <div class="form-label">
+            <label for="abstractOfJudgmentRecordingInformation"class="control-label">Abstract Of Judgment Recording Information: </label>
+        </div>
+        <div class="form-field">
+            <textarea id="abstractOfJudgmentRecordingInformation" ng-model="item.AbstractOfJudgmentRecordingInformation" rows="4" class="form-control textbox_600px"></textarea>
+        </div>
+    </div>
+    <div class="form-container" ng-if="item.HasLisPendensRecordingInformation">
+        <div class="form-label">
+            <label for="lisPendensRecordingInformation"class="control-label">Lis Pendens Recording Information: </label>
+        </div>
+        <div class="form-field">
+            <textarea id="lisPendensRecordingInformation" ng-model="item.LisPendensRecordingInformation" rows="4" class="form-control textbox_600px"></textarea>
+        </div>
+    </div>
+</div>

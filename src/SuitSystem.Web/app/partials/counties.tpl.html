@@ -1,0 +1,17 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box">
+            <input type="text" id="searchCountyNames" ng-model="searchTerm" class="textbox_400px" placeholder="Search County..."/>
+        </div>
+        <ul id='lstCounties' class='sortable'>
+            <li class='ui-state-default' ng-repeat="item in filteredItems = (items | filter: searchFilter)">
+                <div class='container-text'>
+                    <a id="county_{{ item.Name | removeSpaces }}" href="/#/county/{{ item.Id }}/edit/" can-click="CanChangeLookupData">
+                        <div>{{ item.Name }}</div>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</fieldset>

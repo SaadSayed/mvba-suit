@@ -1,0 +1,263 @@
+{
+  "HasSelectedDefendants": false,
+  "SelectedDefendantsWithCapacity": [],
+  "AttorneyFirmName": "McCreary Veselka Bragg & Allen, P.C.",
+  "FileDate": "\/Date(1296626400000-0600)\/",
+  "IsIntervention": false,
+  "LisPendensRecordingInformation": "la li lu le lo",
+  "MvbaIntervenorNames": [
+    "Neches Independent School District"
+  ],
+  "Parties": [
+    "County of Anderson",
+    "Neches Independent School District"
+  ],
+  "MvbaPlaintiffNames": [
+    "County of Anderson"
+  ],
+  "NotaryCounty": "Williamson",
+  "SelectedTracts": [
+    {
+      "AssessedName": "ROCK BOTTOM OIL GP LLC ",
+      "Description": "LASITER J 66228609 TRANSATLANTIC JARVIS DOME (PECAN GAP) AB 73/ANDERSON CSL SUR 0.87500 W",
+      "HasDeedReference": false,
+      "HasSitusAddress": false,
+      "IntervenorTaxSummaries": [],
+      "MarketValue": 0.00000,
+      "PropertyAccountNumbers": [
+        "N20077686"
+      ],
+      "PropertyAccounts": [],
+      "SitusAddress": "",
+      "TaxRecordSummaries": [],
+      "TotalDue": 0.0,
+      "TractNumber": 2
+    }
+  ],
+  "HasSelectedTracts": true,
+  "SignDate": "2nd day of February, 2011",
+  "SigningAttorney": {
+    "Address": {
+      "City": "Waco",
+      "FaxNumber": "(254) 756-0333",
+      "PhoneNumber": "(254) 756-7755",
+      "State": {
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "P.O. Box 1669",
+      "ZipCode": "76703",
+      "ZipPlus": "1669"
+    },
+    "BarNumber": "14003900",
+    "FirmName": "McCreary Veselka Bragg & Allen, P.C.",
+    "Name": "Meyers, Robert L.",
+    "PartiesRepresented": {},
+    "SignatureName": "Robert L. Meyers"
+  },
+  "TitleStylingTemplateData": {
+    "CauseNumber": "ABC-123",
+    "CountyName": "Anderson",
+    "CourtNumber": "3rd",
+    "DefendantStyling": "Bob & John",
+    "IsInCountyCourtAtLaw": false,
+    "IsInDistrictCourt": true,
+    "PlaintiffStyling": "County of Anderson"
+  },
+  "ActiveDefendants": [
+    {
+      "AddPageBreak": true,
+      "AssociatedTractNumbers": "1",
+      "AssociatedTractLiabilityIsInterestIn": true,
+      "Attorney": {
+        "Address": {
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {}
+        },
+        "PartiesRepresented": {}
+      },
+      "Description": "bob",
+      "DescriptionWithCapacity": "bob (Personal Liability)",
+      "ExecutingOfficerName": "Sheriff/Constable",
+      "ExecutionCountyName": "",
+      "HasAnswer": true,
+      "HasAttorney": false,
+      "HasLienReference": false,
+      "HasPersonalLiability": true,
+      "HasPhoneNumber": false,
+      "HasServiceAddress": false,
+      "HasServiceParty": false,
+      "HasServicePartyDescription": false,
+      "IsBeingServedByCertifiedMail": false,
+      "IsBeingServedByPersonalService": true,
+      "IsBeingServedByPosting": false,
+      "IsBeingServedByPublication": false,
+      "IsBeingServedByPrivateProcessServer": false,
+      "IsBeingServedByRule106": false,
+      "IsBeingServedBySecretaryOfState": false,
+      "IsFederalGovernment": false,
+      "IsInactiveTexasCorporation": false,
+      "MailingAddress": "",
+      "Name": "bob",
+      "NameWithAlias": "bob",
+      "NeedSelectExecutingOfficer": true,
+      "NeedsAffidavit": true,
+      "PhoneNumber": "",
+      "SecretaryOfState": {
+        "IsCorporation": false,
+        "IsIndividual": false,
+        "IsLLC": false,
+        "IsLP": false,
+        "IsOutOfState": false,
+        "RegisteredAgentInactiveOrRevoked": false,
+        "RegisteredAgentNotAppointed": false,
+        "RegisteredAgentNotFound": false,
+        "RegisteredAgentNotRequired": false
+      },
+      "ServiceAddress": {
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {}
+      },
+      "ServiceDescription": "bob (Personal Liability)",
+      "ServicePartyDescription": "",
+      "Tracts": [
+        {
+          "AssessedName": "STEIGNER JOSEPH & C & MARTHA M",
+          "Description": "BEACH #2 65010541 BASA RESOURCES/TENNESSEE COLONY  SW AB 471 /KENNEDY ROBER T SUR 0.0001050 R  1050 ACRES",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "N8913808"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "N8913808",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Anderson County",
+                  "TotalAmountDue": 0.03,
+                  "YearsDue": "1993-1995"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "Anderson County",
+              "TotalAmountDue": 0.03,
+              "YearsDue": "1993-1995"
+            }
+          ],
+          "TotalDue": 0.03000,
+          "TractNumber": 1
+        }
+      ]
+    },
+    {
+      "AddPageBreak": false,
+      "AssociatedTractNumbers": "1",
+      "AssociatedTractLiabilityIsInterestIn": true,
+      "Attorney": {
+        "Address": {
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {}
+        },
+        "PartiesRepresented": {}
+      },
+      "Description": "john",
+      "DescriptionWithCapacity": "john (Personal Liability)",
+      "ExecutingOfficerName": "Sheriff/Constable",
+      "ExecutionCountyName": "",
+      "HasAnswer": true,
+      "HasAttorney": false,
+      "HasLienReference": false,
+      "HasPersonalLiability": true,
+      "HasPhoneNumber": false,
+      "HasServiceAddress": false,
+      "HasServiceParty": false,
+      "HasServicePartyDescription": false,
+      "IsBeingServedByCertifiedMail": false,
+      "IsBeingServedByPersonalService": true,
+      "IsBeingServedByPosting": false,
+      "IsBeingServedByPublication": false,
+      "IsBeingServedByPrivateProcessServer": false,
+      "IsBeingServedByRule106": false,
+      "IsBeingServedBySecretaryOfState": false,
+      "IsFederalGovernment": false,
+      "IsInactiveTexasCorporation": false,
+      "MailingAddress": "",
+      "Name": "john",
+      "NameWithAlias": "john",
+      "NeedSelectExecutingOfficer": true,
+      "NeedsAffidavit": true,
+      "PhoneNumber": "",
+      "SecretaryOfState": {
+        "IsCorporation": false,
+        "IsIndividual": false,
+        "IsLLC": false,
+        "IsLP": false,
+        "IsOutOfState": false,
+        "RegisteredAgentInactiveOrRevoked": false,
+        "RegisteredAgentNotAppointed": false,
+        "RegisteredAgentNotFound": false,
+        "RegisteredAgentNotRequired": false
+      },
+      "ServiceAddress": {
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {}
+      },
+      "ServiceDescription": "john (Personal Liability)",
+      "ServicePartyDescription": "",
+      "Tracts": [
+        {
+          "AssessedName": "STEIGNER JOSEPH & C & MARTHA M",
+          "Description": "BEACH #2 65010541 BASA RESOURCES/TENNESSEE COLONY  SW AB 471 /KENNEDY ROBER T SUR 0.0001050 R  1050 ACRES",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "N8913808"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "N8913808",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Anderson County",
+                  "TotalAmountDue": 0.03,
+                  "YearsDue": "1993-1995"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "Anderson County",
+              "TotalAmountDue": 0.03,
+              "YearsDue": "1993-1995"
+            }
+          ],
+          "TotalDue": 0.03000,
+          "TractNumber": 1
+        }
+      ]
+    }
+  ],
+  "ActiveDefendantDescriptionsWithCapacity": [
+    "bob (Personal Liability)",
+    "john (Personal Liability)"
+  ],
+  "ActiveDefendantNames": [
+    "bob",
+    "john"
+  ]
+}

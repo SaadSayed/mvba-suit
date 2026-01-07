@@ -1,0 +1,30 @@
+.multiSelect {
+    clear: left;
+    width: 100%;
+    padding: 1px;
+    float: left;
+}
+
+.multiSelect_options {
+    float: left;
+    border: 1px solid #ccc;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+}
+
+.multiSelect_controls {
+    float: left;
+    font-size: 10px;
+    margin: 0;
+    padding: 10px 4px;
+    width: 60px;
+    color: black;
+    text-align: center;
+    overflow: hidden;
+}
+
+.multiSelect-select {
+    width: 280px;
+    float: left;
+}

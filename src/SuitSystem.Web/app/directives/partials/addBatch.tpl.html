@@ -1,0 +1,66 @@
+<div>
+    <div class="modal fade" id="addBatchModal" data-backdrop="static">
+        <div class="modal-dialog" style="width: 1000px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h4 class="modal-title">Add Batch</h4>
+                </div>
+                <div class="modal-body">
+                    <form name="addBatchForm" class="mvba_form">
+                        <div class="form-container" show-errors="newBatch.Validation">
+                            <label for="addNewBatchName" class="control-label">Name: </label>
+                            <input type="text" id="addNewBatchName" ng-model="newBatch.Name" class="form-control textbox_400px" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div class="form-container" show-errors="newBatch.Validation">
+                            <label for="addBatchDescription" class="control-label">Description: </label>
+                            <textarea id="addBatchDescription" ng-model="newBatch.Description" class="form-control textbox_600px" rows="2"></textarea>
+                            <span class="error-block control-label"></span>
+                        </div>
+                        <div class="form-container clear top-padding-10" show-errors="newBatch.Validation">
+                            <label for="addBatchIsDefault" class="control-label">Active: </label>
+                            <input id="addBatchIsDefault" type="checkbox" ng-model="newBatch.IsDefault" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button id="btnCreateBatch" class="btn btn-primary" ng-click="createBatch()">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="changeDefaultBatchModal" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h4 class="modal-title">Change default batch</h4>
+                </div>
+                <div class="modal-body">
+                    <div ng-hide="defaultBatch.Values.length > 1">
+                        You need more than one batch to switch active batch.
+                    </div>
+                    <table class="table table-striped" ng-show="defaultBatch.Values.length > 1">
+                        <tr>
+                            <th>Name</th>
+                            <th>Set default batch</th>
+                        </tr>
+                        <tr ng-repeat="batch in defaultBatch.Values">
+                            <td>{{ batch.Value }}<span class="left-padding-20" ng-if="batch.Key === defaultBatch.SelectedKey"><span class="label label-primary">Active</span></span></td>
+                            <td>
+                                <input type="radio" ng-model="defaultBatch.SelectedKey" ng-value="batch.Key" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" ng-click="changeDefaultBatch()" ng-show="defaultBatch.Values.length > 1">Change</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

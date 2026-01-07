@@ -1,0 +1,1 @@
+export const parseDigits = (str: string): string  => (str.match(/\d+/g) || []).join('')

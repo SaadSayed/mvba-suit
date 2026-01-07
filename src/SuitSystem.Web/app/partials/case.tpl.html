@@ -1,0 +1,229 @@
+<form name="caseForm" class="mvba_form">
+    <breadcrumbs ng-if="item.Id > 0" current-page-title="title" link-1="'suitCase/'+ item.ControlNumber" title-1="'Case'"></breadcrumbs>
+    <breadcrumbs ng-if="item.Id === 0" current-page-title="title"></breadcrumbs>
+    <track-changes item="item"></track-changes>
+    <fieldset ng-disabled="item.IsDeactivated">
+        <div class="listings">
+            <div>
+                <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+            </div>
+            <div class="form-container" ng-show="item.Id > 0 && item.CauseListControlNumber">
+                <div class="form-label">
+                    <label class="control-label">Cause List: </label>
+                </div>
+                <div class="form-field">
+                    <a id="causeListControlNumber" href="/#/causeList/{{ item.CauseListControlNumber }}/edit" target="_blank">{{ item.CauseListControlNumber }}</a>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="causeNumber" class="control-label">Cause Number: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="causeNumber" ng-model="item.CauseNumber" class="form-control" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-show="item.ControlNumber">
+                <div class="form-label">
+                    <label for="controlNumber" class="control-label">Control Number: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="controlNumber" ng-model="item.ControlNumber" readonly="readonly" class="form-control" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-if="item.Id > 0">
+                <div class="form-label">
+                    <label class="control-label">Suit Type: </label>
+                </div>
+                <div class="form-field">
+                    <button type="button" data-target="#changeSuitType" data-toggle="modal" id="btnChangeSuitType">{{ item.SelectedSuitType }}</button>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="plaintiffStyling" class="control-label">Plaintiff Styling: </label>
+                </div>
+                <div class="form-field">
+                    <textarea id="plaintiffStyling" ng-model="item.PlaintiffStyling" class="form-control textbox_400px" rows="2"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="defendantStyling" class="control-label">Defendant Styling: </label>
+                </div>
+                <div class="form-field">
+                    <textarea id="defendantStyling" ng-model="item.DefendantStyling" class="form-control textbox_400px" rows="2"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <date-input label="'Date Filed'" input-id="'fileDate'" ng-model="item.FileDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <date-input label="'Latest Amended Petition Date Filed'" input-id="'latestPetitionAmendFileDate'" ng-model="item.LatestPetitionAmendFileDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <date-input label="'Latest Amended Intervention Date Filed'" input-id="'latestInterventionAmendFileDate'" ng-model="item.LatestInterventionAmendFileDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="county" class="control-label">County: </label>
+                </div>
+                <div class="form-field">
+                    <select id="county" ng-options="item.Value for item in item.County.Values track by item.Id" ng-model="item.County.SelectedValue" class="form-control" ng-change="updateCourtsForCounty()">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="courtType" class="control-label">Type: </label>
+                </div>
+                <div class="form-field">
+                    <select id="courtType" ng-options="item.Value for item in item.CourtType.Values track by item.Key" ng-model="item.CourtType.SelectedValue" class="form-control" ng-change="updateCourtsForCounty()">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="courtNumber" class="control-label">Court Number: </label>
+                </div>
+                <div class="form-field">
+                    <select id="courtNumber" class="form-control" ng-options="item.Value for item in item.CourtNumber.Values track by item.Id" ng-model="item.CourtNumber.SelectedValue">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.Id > 0 && item.SigningAttorney">
+                <div class="form-label">
+                    <label for="signingAttorney" class="control-label">Signing Attorney: </label>
+                </div>
+                <div class="form-field">
+                    <span id="signingAttorney" ng-bind="item.SigningAttorney"></span>
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.Id > 0 && item.SecondaryAttorney">
+                <div class="form-label">
+                    <label for="secondaryAttorney" class="control-label">Secondary Attorney: </label>
+                </div>
+                <div class="form-field">
+                    <span id="secondaryAttorney" ng-bind="item.SecondaryAttorney"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="legalAssistant" class="control-label">Legal Assistant: </label>
+                </div>
+                <div class="form-field">
+                    <select id="legalAssistant" class="form-control" ng-options="item.Value for item in item.LegalAssistant.Values track by item.Key" ng-model="item.LegalAssistant.SelectedValue">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-if="item.Id > 0">
+                <div class="form-label">
+                    <label for="judgmentType" class="control-label">Judgment Type: </label>
+                </div>
+                <div class="form-field">
+                    <select id="judgmentType" class="form-control" ng-options="item.Value for item in item.JudgmentType.Values track by item.Key" ng-model="item.JudgmentType.SelectedValue">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-if="item.Id > 0">
+                <date-input label="'Judgment Date'" input-id="'judgmentDate'" ng-model="item.JudgmentDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-if="item.Id > 0">
+                <div class="form-label">
+                    <label for="shouldBeDeleted" class="control-label">Mark for Deletion: </label>
+                </div>
+                <div class="form-field">
+                    <input type='checkbox' id="shouldBeDeleted" ng-model="item.ShouldBeDeleted" ng-click="showConfirmDeletion()" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="caseAlert" class="control-label">Case Alert: </label>
+                </div>
+                <div class="form-field">
+                    <textarea id="caseAlert" ng-model="item.CaseAlert" class="form-control textbox_400px" rows="2"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn fn="saveCase()" button-type="'save'" class="'track'" ng-hide="item.IsDeactivated"></btn>
+        <btn button-type="'back'" ng-if="item.Id > 0" id="'btnReturnToCase'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ item.ControlNumber"></btn>
+    </div>
+
+    <div class="modal fade" id="changeSuitType" data-backdrop="static">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Change Suit Type</h3>
+                </div>
+                <div class="modal-body">
+                    <div ng-if="item.CanChangeSuitType" ng-repeat="suitType in item.SuitType.Values">
+                        <span><input type="radio" id="suitType_{{ suitType_.Key }}" name="suitType" ng-model="item.SuitType.SelectedKey" ng-value="suitType.Key" ng-change="updateSuitType(suitType)"/><label class="radio-btn-label-right no-width">{{ suitType.Value }}</label></span>
+                    </div>
+                    <div ng-hide="item.CanChangeSuitType">
+                        <span class="text-danger">Case has been filed! Suit Type cannot be changed.</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalConfirmDeletion">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Mark case for deletion?</h3>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to mark the case for deletion?
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCancelDeletion" ng-click="confirmDeletion(false)" class="btn btn-default">No</button>
+                    <button id="btnConfirmDeletion" ng-click="confirmDeletion(true)" class="btn btn-default btn-primary">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalFutureDates">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Future Date</h3>
+                </div>
+                <div class="modal-body">
+                    {{ getFutureDateMessage() }}. Do you still want to save?
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCancelInput" data-dismiss="modal" class="btn btn-default">No</button>
+                    <button id="btnConfirmInput" ng-click="confirmSave()" class="btn btn-default btn-primary">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

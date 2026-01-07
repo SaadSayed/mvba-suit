@@ -1,0 +1,74 @@
+<div>
+    <!--- ---------------------- this version is so the user can print the page, entire section is hidden if empty -------------------- -->
+    <div class="panel panel-info bankruptcy-print" ng-show="items.length > 0">
+        <div class="panel-heading">
+            <h3 class="panel-title">{{ title }} <span ng-if="items.length > 0">({{items.length}})</span></h3>
+        </div>
+        <div>
+            <div class="panel-top-padding panel-side-padding">
+                <div class="row bottom-padding-10" ng-repeat="item in items">
+                    <div class="col-md-11">
+                        <div ng-class="{inactive: item.Disabled}">
+                            <div>{{ item.DisplayOrderNumber }})&nbsp; <span class="bold"><span>Account Number: </span><span>{{ item.AccountNumber }}</span></span></div>
+                            <div><span class="bold">Jurisdictions: </span><span>{{ item.JurisdictionNames }}</span></div>
+                            <div ng-if="item.AssessedName"><span class="bold">Assessed Name: </span><span>{{ item.AssessedName }}</span></div>
+                            <div ng-if="item.SitusAddress"><span class="bold">Situs Address: </span><span>{{ item.SitusAddress }}</span></div>
+                            <div ng-if="item.LegalDescription"><span>{{ item.LegalDescription }}</span></div>
+                            <div>
+                                <table width="100%" class="no-border">
+                                    <tr>
+                                        <td class="no-border"><span class="bold">Base Tax: </span><span>{{ item.BaseTax }}</span></td>
+                                        <td class="no-border"><span class="bold">Total Tax: </span><span>{{ item.TotalTax }}</span></td>
+                                        <td class="no-border"><span class="bold">Years Due: </span><span>{{ item.YearsDue }}</span></td>
+                                        <td class="no-border"><span class="bold">Date of last claim: </span><span>{{ item.DateOfLastClaim }}</span></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--- ---------------------- this version is so the user can view the page in the browser -------------------- -->
+    <div class="panel panel-info bankruptcy-display" id="tracts">
+        <div class="panel-heading">
+            <span data-toggle="collapse" data-target="#div{{entityId}}" ng-click="isCollapsed = !isCollapsed"><collapse-horizontal is-collapsed="isCollapsed"></collapse-horizontal></span>
+            <span class="pull-right">
+                <span ng-if="showButtons">
+                    <span class="right-padding-5"><btn button-size="'small'" link="'bankruptcyCase/' + caseId +'/updateTaxes'" id="'lnkUpdateTaxes'" display-text="'Update Taxes'"></btn></span>
+                    <span ng-if="items.length > 1" class="right-padding-5">
+                        <a class="btn btn-default btn-sm" id="lnkSortTracts" data-toggle="modal" data-target="#selectSortEntities">Sort Tracts</a>
+                    </span>
+                    <span class="right-padding-5"><btn button-size="'small'" link="'bankruptcyTracts/' + caseId + '/merge'" id="'lnkMergeTracts'" display-text="'Merge Tracts'"></btn></span>
+                    <span><btn button-size="'small'" link="'bankruptcyTract/' + caseId + '/new'" id="'lnkAddTract'" display-text="'Add New'"></btn></span>
+                </span>
+            </span>
+            <h3 class="panel-title">{{ title }} <span ng-if="items.length > 0">({{items.length}})</span></h3>
+        </div>
+        <div id="div{{entityId}}" class="panel-body collapse" ng-class="{'in' : !isCollapsed}">
+            <div class="panel-top-padding panel-side-padding">
+                <div class="row bottom-padding-10" ng-repeat="item in items">
+                    <div ng-if="showButtons" class="col-md-1 width-2">
+                        <span class="badge">{{ item.DisplayOrderNumber }}</span>
+                    </div>
+                    <div class="col-md-11">
+                        <div ng-class="{inactive: item.Disabled}">
+                            <div><a href="/#/bankruptcyTract/{{caseId}}/{{item.Id}}/edit"><span class="bold"><span>Account Number: </span><span>{{ item.AccountNumber }}</span></span></a></div>
+                            <div><span class="bold">Jurisdictions: </span><span>{{ item.JurisdictionNames }}</span></div>
+                            <div ng-if="item.AssessedName"><span class="bold">Assessed Name: </span><span>{{ item.AssessedName }}</span></div>
+                            <div ng-if="item.SitusAddress"><span class="bold">Situs Address: </span><span>{{ item.SitusAddress }}</span></div>
+                            <div ng-if="item.LegalDescription"><span>{{ item.LegalDescription }}</span></div>
+                            <div><span class="bold">Base Tax: </span><span>{{ item.BaseTax }}</span></div>
+                            <div><span class="bold">Total Tax: </span><span>{{ item.TotalTax }}</span></div>
+                            <div><span class="bold">Years Due: </span><span>{{ item.YearsDue }}</span></div>
+                            <div><span class="bold">Date of last claim: </span><span>{{ item.DateOfLastClaim }}</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <sort-entities entity-id="caseId" sort-order="sortOrder" order-direction="orderDirection" url="'/BankruptcyTract/Order/'" custom-sort-url="'bankruptcyTracts/' + caseId + '/sort'"></sort-entities>
+    <!--- ---------------------- end display version -------------------- -->
+</div>

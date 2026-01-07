@@ -1,0 +1,54 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <span data-toggle="collapse" data-target="#div_massMail" ng-click="isMassMailCollapsed = !isMassMailCollapsed"><collapse-horizontal is-collapsed="isMassMailCollapsed"></collapse-horizontal></span>
+         <span class="pull-right">
+             <btn id="'edit_massMailData'" ng-hide="edit_mass_mail_data || !CanChangeLookupData" fn="editMassMailForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+             <btn id="'close_massMailData'" ng-show="edit_mass_mail_data && !is_new" fn="closeMassMailForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+        </span>
+        <h3 class="panel-title">Mass Mail</h3>
+    </div>
+    <div id="div_massMail" class="panel-body collapse in">
+        <div class="panel-padding panel-side-padding">
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="includeSuitFeesForMassMail" class="control-label" ng-class="{'bold': !edit_mass_mail_data}">Include Suit Fees for Mass Mail: </label>
+                </div>
+                <div ng-show="edit_mass_mail_data" class="form-field">
+                    <input id="includeSuitFeesForMassMail" type="checkbox" ng-model="item.IncludeSuitFeesForMassMail" />
+                </div>
+                <div ng-hide="edit_mass_mail_data" class="form-field display-text">{{ item.IncludeSuitFeesForMassMail ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="mayNotice" class="control-label" ng-class="{'bold': !edit_mass_mail_data}">May Notice: </label>
+                </div>
+                <div ng-show="edit_mass_mail_data" class="form-field">
+                    <input id="mayNotice" type="checkbox" ng-model="item.MayNotice" />
+                </div>
+                <div ng-hide="edit_mass_mail_data" class="form-field display-text">{{ item.MayNotice ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="taxLien" class="control-label" ng-class="{'bold': !edit_mass_mail_data}">Tax Lien: </label>
+                </div>
+                <div ng-show="edit_mass_mail_data" class="form-field">
+                    <input id="taxLien" type="checkbox" ng-model="item.TaxLien" />
+                </div>
+                <div ng-hide="edit_mass_mail_data" class="form-field display-text">{{ item.TaxLien ? 'Yes' : 'No' }}</div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="alternatePhone" class="control-label" ng-class="{'bold': !edit_mass_mail_data}">Alternate Phone: </label>
+                </div>
+                <div ng-show="edit_mass_mail_data" class="form-field">
+                    <input id="alternatePhone" type="text" class="form-control textbox_400px" ng-model="item.AlternatePhone" />
+                </div>
+                <div ng-hide="edit_mass_mail_data" class="form-field display-text">{{ item.AlternatePhone }}</div>
+            </div>
+            <address ng-show="edit_mass_mail_data" ng-model="item.AlternateAddress" label="'Alternate Address'" prefix="'alternate'"></address>
+            <address-display ng-hide="edit_mass_mail_data" ng-model="item.AlternateAddress" label="'Alternate Address'"></address-display>
+            <address ng-show="edit_mass_mail_data" ng-model="item.AlternateReturnAddress" label="'Mass Mailing Alternate Return Address'" prefix="'alternateReturnAddress'"></address>
+            <address-display ng-hide="edit_mass_mail_data" ng-model="item.AlternateReturnAddress" label="'Mass Mailing Alternate Return Address'"></address-display>
+        </div>
+    </div>
+</div>

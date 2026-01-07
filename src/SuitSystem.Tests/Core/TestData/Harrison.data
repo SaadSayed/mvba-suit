@@ -1,0 +1,687 @@
+{
+  "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.PropertyAccount, Mvba.Common]], mscorlib",
+  "$values": [
+	{
+		"SuitSystem.Core.Persistence.RavenDb.IHavePreservableFields.SitusAddressSource": "taxoffice",
+		"AccountNumber": "N010530085",
+		"BankruptcyCaseNumberSource": "taxoffice",
+		"BTotalsBucket": "default",
+		"BTotalsBucketAdLitigation": false,
+		"BTotalsBucketBankruptcy": false,
+		"BTotalsBucketCause": false,
+		"BTotalsBucketExempt": false,
+		"BTotalsBucketHalfPay": false,
+		"BTotalsBucketHardship": false,
+		"BTotalsBucketHomesteadPayout": false,
+		"BTotalsBucketInsolvent": false,
+		"BTotalsBucketJudgment": false,
+		"BTotalsBucketOther": false,
+		"BTotalsBucketOver65": false,
+		"BTotalsBucketPayoutAgreement": false,
+		"BTotalsBucketQuarterPay": false,
+		"BTotalsBucketReturn": false,
+		"BTotalsBucketTrustProperty": false,
+		"ClientBankruptcyCaseNumber": null,
+		"ClientJudgmentDate": null,
+		"ClientJudgmentFromYear": null,
+		"ClientJudgmentToYear": null,
+		"ClientLegalInfo": {
+			"Acres": null,
+			"Lot": null,
+			"Block": null,
+			"Tract": null,
+			"Addition": null,
+			"MineralInterest": null,
+			"TypeInterest": null,
+			"DecimalInterest": null,
+			"LeaseType": null,
+			"MineralLeaseNumber": null,
+			"Hash": -1087752802
+		},
+		"ClientSuitCauseNumber": null,
+		"CurrentDelinquentBaseTax": 1.04,
+		"CurrentDelinquentTotalDue": 2.18,
+		"CurrentDelinquentYearsDue": [
+			2012
+		],
+		"CurrentDueDate": "2018-04-01T05:00:00.0000000Z",
+		"MvbaOwner": null,
+		"TaxRollOwner": {
+			"Id": 167533,
+			"Name": "COLEMAN PHYLLIS G",
+			"Address": {
+				"AddressType": "taxoffice",
+				"CareOf": null,
+				"City": "Dallas",
+				"EffectiveDate": "2013-02-11T21:08:45.0000000Z",
+				"ReturnDate": null,
+				"State": "TX",
+				"Street": "6732 Sweet Sue Ln",
+				"ZipCode": "75241",
+				"ZipPlus": "3745",
+				"IsValid": true,
+				"Hash": -851087023
+			},
+			"Hash": 1820165486
+		},
+		"CurrentOwner": {
+			"Id": 167533,
+			"Name": "COLEMAN PHYLLIS G",
+			"Address": {
+				"AddressType": "taxoffice",
+				"CareOf": null,
+				"City": "Dallas",
+				"EffectiveDate": "2013-02-11T21:08:45.0000000Z",
+				"ReturnDate": null,
+				"State": "TX",
+				"Street": "6732 Sweet Sue Ln",
+				"ZipCode": "75241",
+				"ZipPlus": "3745",
+				"IsValid": true,
+				"Hash": -851087023
+			},
+			"Hash": 1820165486
+		},
+		"CurrentWorkableBaseTax": 1.04,
+		"CurrentWorkableDelinquentBaseTax": 1.04,
+		"CurrentWorkableDelinquentTotalDue": 2.18,
+		"CurrentWorkableDelinquentYearsDue": [
+			2012
+		],
+		"CurrentWorkableTotalDue": 2.18,
+		"CurrentWorkableYearsDue": [
+			2012
+		],
+		"DateFiled": null,
+		"GeoNumber": "S34400276900RI",
+		"Hash": -88101058,
+		"HashString": "N010530085\r\n\r\nL102AD_N010530085\r\nFalse\r\nS34400276900RI\r\n\r\n\r\n\r\nL102AD\r\n0.000182000 SPENCER GU #3, COVEY PARK OPERATING L, CARTHAGE NORTH, 3.6MLS NE CROSSRDS, 1091'FEL& 1884'FSL ACRES:0.000\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nL102AD8C\r\n17581\r\n\r\n1/1/0001 12:00:00 AM\r\n\r\n\r\n\r\n\r\n\r\n3/14/2018 12:00:00 AM\r\n\r\n\r\n\r\n\r\noil\r\ntaxoffice\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nCOLEMAN PHYLLIS G\r\ntaxoffice\r\n\r\n6732 Sweet Sue Ln\r\nDallas\r\nTX\r\n75241\r\n3745\r\n2/11/2013 12:00:00 AM\r\n\r\n\r\n\r\n902681463\r\nNo\r\n4/1/2018 12:00:00 AM\r\n3/14/2018 12:00:00 AM\r\n2/1/2013 12:00:00 AM\r\n0\r\nTrue\r\nTrue\r\nTrue\r\n0\r\n5/1/2018 12:00:00 AM\r\nNo\r\nN\r\nL102AD_902\r\n2012\r\n\r\n",
+		"HasValidOwnerName": true,
+		"HistoryHash": 371857150,
+		"HoldKeys": [],
+		"HoldsHash": 371857150,
+		"IsCurrentDelinquent": true,
+		"IsNextDelinquent": true,
+		"IsQuarterPayAccount": false,
+		"IsQuarterPayCurrentYearAccount": false,
+		"JudgmentDateSource": "taxoffice",
+		"JudgmentFromYear": null,
+		"JudgmentFromYearSource": "taxoffice",
+		"JudgmentToYear": null,
+		"JudgmentToYearSource": "taxoffice",
+		"JurisdictionKey": "L102AD",
+		"LegalDescription": "0.000182000 SPENCER GU #3, COVEY PARK OPERATING L, CARTHAGE NORTH, 3.6MLS NE CROSSRDS, 1091'FEL& 1884'FSL ACRES:0.000",
+		"MvbaBankruptcyCaseNumber": null,
+		"MvbaJudgmentDate": null,
+		"MvbaJudgmentFromYear": null,
+		"MvbaJudgmentToYear": null,
+		"MvbaLegalInfo": null,
+		"MvbaSuitCauseNumber": null,
+		"NextDelinquentBaseTax": 1.04,
+		"NextDelinquentTotalDue": 2.2,
+		"NextDelinquentYearsDue": [
+			2012
+		],
+		"NextDueDate": "2018-05-01T05:00:00.0000000Z",
+		"NextWorkableBaseTax": 1.04,
+		"NextWorkableDelinquentBaseTax": 1.04,
+		"NextWorkableDelinquentTotalDue": 2.2,
+		"NextWorkableDelinquentYearsDue": [
+			2012
+		],
+		"NextWorkableTotalDue": 2.2,
+		"NextWorkableYearsDue": [
+			2012
+		],
+		"OneOffDataLoad": null,
+		"OwnerAddress": {
+			"AddressType": "taxoffice",
+			"CareOf": null,
+			"City": "Dallas",
+			"EffectiveDate": "2013-02-11T21:08:45.0000000Z",
+			"ReturnDate": null,
+			"State": "TX",
+			"Street": "6732 Sweet Sue Ln",
+			"ZipCode": "75241",
+			"ZipPlus": "3745",
+			"IsValid": true,
+			"Hash": -851087023
+		},
+		"OwnerId": 167533,
+		"OwnerName": "COLEMAN PHYLLIS G",
+		"PrimaryDataLoad": {
+			"DateLoaded": null,
+			"DataLoadFileName": "L102AD8C",
+			"EnterpriseId": 17581,
+			"JurisdictionKey": null,
+			"DateReceived": "0001-01-01T06:00:00.0000000Z",
+			"Source": null,
+			"TypeOfFile": null,
+			"LoadComments": null,
+			"WorkflowStatusComments": null,
+			"Status": null,
+			"FileDate": "2018-03-14T05:00:00.0000000Z",
+			"YearsInFile": null,
+			"PurposeOfFile": null,
+			"TotalBaseTaxAmount": null,
+			"Hash": 2096450999
+		},
+		"PrimaryDataLoadFileName": "L102AD8C",
+		"PropertyType": "oil",
+		"ReturnDate": null,
+		"ClientSitusAddress": null,
+		"SubjurisdictionKeys": [
+			"L102AD_902"
+		],
+		"SubjurisdictionKeysWithCurrentDelinquentTaxes": [
+			"L102AD_902"
+		],
+		"SubjurisdictionKeysWithCurrentWorkingTotalDue": [
+			"L102AD_902"
+		],
+		"SubjurisdictionKeysWithNextDelinquentTaxes": [
+			"L102AD_902"
+		],
+		"SubjurisdictionKeysWithNextWorkingTotalDue": [
+			"L102AD_902"
+		],
+		"SubjurisdictionKeysWithNonZeroCurrentTotalDue": [
+			"L102AD_902"
+		],
+		"SubjurisdictionKeysWithNonZeroNextTotalDue": [
+			"L102AD_902"
+		],
+		"SuitCauseNumberSource": "taxoffice",
+		"BankruptcyCaseNumber": null,
+		"Fee3311LetterSent": false,
+		"Holds": [],
+		"JudgmentDate": null,
+		"SuitCauseNumber": null,
+		"TaxRecords": [
+			{
+				"BaseTax": 1.04,
+				"CancelIndicator": "No",
+				"DataLoadDate": "2018-03-14T05:00:00.0000000Z",
+				"DataLoadEnterpriseId": 17581,
+				"DelinquencyDate": "2013-02-01T06:00:00.0000000Z",
+				"InterestSinkingTax": 0,
+				"MaintenanceOperationsTax": 0,
+				"CurrentDueDate": "2018-04-01T05:00:00.0000000Z",
+				"CurrentPenaltyDue": 0.12,
+				"CurrentInterestDue": 0.66,
+				"CurrentFeeSource": "collection",
+				"CurrentFeeDue": 0.36,
+				"CurrentTotalDue": 2.18,
+				"NextDueDate": "2018-05-01T05:00:00.0000000Z",
+				"NextPenaltyDue": 0.12,
+				"NextInterestDue": 0.67,
+				"NextFeeSource": "collection",
+				"NextFeeDue": 0.37,
+				"NextTotalDue": 2.2,
+				"PaidIndicator": "No",
+				"RollbackIndicator": "N",
+				"SubjurisdictionKey": "L102AD_902",
+				"TaxRecordEnterpriseId": 927609823,
+				"EnterprisePropertyAccountId": null,
+				"TaxYear": 2012,
+				"IsCurrentDelinquent": true,
+				"IsNextDelinquent": true,
+				"IsClientTaxRecord": true,
+				"Hash": 1197123530
+			}
+		],
+		"BaseTax": 1.04,
+		"CurrentTotalDue": 2.18,
+		"EnterprisePropertyAccountId": "L102AD_N010530085",
+		"NextTotalDue": 2.2,
+		"MvbaSitusAddress": null,
+		"ClientSitusAddress": {
+			"AddressType": "taxoffice",
+			"CareOf": null,
+			"City": null,
+			"EffectiveDate": null,
+			"ReturnDate": null,
+			"State": null,
+			"Street": null,
+			"ZipCode": null,
+			"ZipPlus": null,
+			"IsValid": false,
+			"Hash": 1988644120
+		},
+		"SubjurisdictionTotals": [
+			{
+				"SubjurisdictionKey": "L102AD_902",
+				"YearsDue": [
+					2012
+				],
+				"CurrentDelinquentYearsDue": [
+					2012
+				],
+				"CurrentWorkableYearsDue": [
+					2012
+				],
+				"CurrentWorkableDelinquentYearsDue": [
+					2012
+				],
+				"NextDelinquentYearsDue": [
+					2012
+				],
+				"NextWorkableYearsDue": [
+					2012
+				],
+				"NextWorkableDelinquentYearsDue": [
+					2012
+				],
+				"BaseTax": 1.04,
+				"CurrentDelinquentBaseTax": 1.04,
+				"CurrentWorkableBaseTax": 1.04,
+				"CurrentWorkableDelinquentBaseTax": 1.04,
+				"NextDelinquentBaseTax": 1.04,
+				"NextWorkableBaseTax": 1.04,
+				"NextWorkableDelinquentBaseTax": 1.04,
+				"CurrentDueDate": "2018-04-01T05:00:00.0000000Z",
+				"CurrentTotalDue": 2.18,
+				"CurrentDelinquentTotalDue": 2.18,
+				"CurrentWorkableTotalDue": 2.18,
+				"CurrentWorkableDelinquentTotalDue": 2.18,
+				"NextDueDate": "2018-05-01T05:00:00.0000000Z",
+				"NextTotalDue": 2.2,
+				"NextDelinquentTotalDue": 2.2,
+				"NextWorkableTotalDue": 2.2,
+				"NextWorkableDelinquentTotalDue": 2.2,
+				"ThirdTotalDue": 0
+			}
+		],
+		"TotalDue": 0,
+		"NonClientTaxRecords": null,
+		"YearsDue": [
+			2012
+		],
+		"Comments": null,
+		"History": [],
+		"LegalInfo": null,
+		"LegalInfoSource": "taxoffice"
+	},
+	{
+		"SuitSystem.Core.Persistence.RavenDb.IHavePreservableFields.SitusAddressSource": "taxoffice",
+		"AccountNumber": "N010530085",
+		"BankruptcyCaseNumberSource": "taxoffice",
+		"BTotalsBucket": "default",
+		"BTotalsBucketAdLitigation": false,
+		"BTotalsBucketBankruptcy": false,
+		"BTotalsBucketCause": false,
+		"BTotalsBucketExempt": false,
+		"BTotalsBucketHalfPay": false,
+		"BTotalsBucketHardship": false,
+		"BTotalsBucketHomesteadPayout": false,
+		"BTotalsBucketInsolvent": false,
+		"BTotalsBucketJudgment": false,
+		"BTotalsBucketOther": false,
+		"BTotalsBucketOver65": false,
+		"BTotalsBucketPayoutAgreement": false,
+		"BTotalsBucketQuarterPay": false,
+		"BTotalsBucketReturn": false,
+		"BTotalsBucketTrustProperty": false,
+		"ClientBankruptcyCaseNumber": null,
+		"ClientJudgmentDate": null,
+		"ClientJudgmentFromYear": null,
+		"ClientJudgmentToYear": null,
+		"ClientLegalInfo": {
+			"Acres": null,
+			"Lot": null,
+			"Block": null,
+			"Tract": null,
+			"Addition": null,
+			"MineralInterest": null,
+			"TypeInterest": null,
+			"DecimalInterest": null,
+			"LeaseType": null,
+			"MineralLeaseNumber": null,
+			"Hash": -1087752802
+		},
+		"ClientSuitCauseNumber": null,
+		"CurrentDelinquentBaseTax": 0.41,
+		"CurrentDelinquentTotalDue": 0.82,
+		"CurrentDelinquentYearsDue": [
+			2012
+		],
+		"CurrentDueDate": "2018-04-01T05:00:00.0000000Z",
+		"MvbaOwner": null,
+		"TaxRollOwner": {
+			"Id": 167533,
+			"Name": "COLEMAN PHYLLIS G",
+			"Address": {
+				"AddressType": "taxoffice",
+				"CareOf": null,
+				"City": "Dallas",
+				"EffectiveDate": "2013-03-15T14:37:38.0000000Z",
+				"ReturnDate": null,
+				"State": "TX",
+				"Street": "6732 Sweet Sue Ln",
+				"ZipCode": "75241",
+				"ZipPlus": "3745",
+				"IsValid": true,
+				"Hash": -452833240
+			},
+			"Hash": -689327261
+		},
+		"CurrentOwner": {
+			"Id": 167533,
+			"Name": "COLEMAN PHYLLIS G",
+			"Address": {
+				"AddressType": "taxoffice",
+				"CareOf": null,
+				"City": "Dallas",
+				"EffectiveDate": "2013-03-15T14:37:38.0000000Z",
+				"ReturnDate": null,
+				"State": "TX",
+				"Street": "6732 Sweet Sue Ln",
+				"ZipCode": "75241",
+				"ZipPlus": "3745",
+				"IsValid": true,
+				"Hash": -452833240
+			},
+			"Hash": -689327261
+		},
+		"CurrentWorkableBaseTax": 0.41,
+		"CurrentWorkableDelinquentBaseTax": 0.41,
+		"CurrentWorkableDelinquentTotalDue": 0.82,
+		"CurrentWorkableDelinquentYearsDue": [
+			2012
+		],
+		"CurrentWorkableTotalDue": 0.82,
+		"CurrentWorkableYearsDue": [
+			2012
+		],
+		"DateFiled": null,
+		"GeoNumber": "S34400276900RI",
+		"Hash": 1032937180,
+		"HashString": "N010530085\r\n\r\nL102_N010530085\r\nFalse\r\nS34400276900RI\r\n\r\n\r\n\r\nL102\r\n0.000182000 SPENCER GU #3, COVEY PARK OPERATING L, CARTHAGE NORTH, 3.6MLS NE CROSSRDS, 1091'FEL& 1884'FSL ACRES:0.000\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nL102008C\r\n17580\r\n\r\n1/1/0001 12:00:00 AM\r\n\r\n\r\n\r\n\r\n\r\n3/15/2018 12:00:00 AM\r\n\r\n\r\n\r\n\r\noil\r\ntaxoffice\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nCOLEMAN PHYLLIS G\r\ntaxoffice\r\n\r\n6732 Sweet Sue Ln\r\nDallas\r\nTX\r\n75241\r\n3745\r\n3/15/2013 12:00:00 AM\r\n\r\n\r\n\r\n2021289617\r\nNo\r\n4/1/2018 12:00:00 AM\r\n3/15/2018 12:00:00 AM\r\n2/1/2013 12:00:00 AM\r\n0\r\nTrue\r\nTrue\r\nTrue\r\n0\r\n5/1/2018 12:00:00 AM\r\nNo\r\nN\r\nL102_000\r\n2012\r\n\r\n1326767421\r\nNo\r\n4/1/2018 12:00:00 AM\r\n3/15/2018 12:00:00 AM\r\n2/1/2013 12:00:00 AM\r\n0\r\nTrue\r\nTrue\r\nTrue\r\n0\r\n5/1/2018 12:00:00 AM\r\nNo\r\nN\r\nL102_FD\r\n2012\r\n\r\n",
+		"HasValidOwnerName": true,
+		"HistoryHash": 371857150,
+		"HoldKeys": [],
+		"HoldsHash": 371857150,
+		"IsCurrentDelinquent": true,
+		"IsNextDelinquent": true,
+		"IsQuarterPayAccount": false,
+		"IsQuarterPayCurrentYearAccount": false,
+		"JudgmentDateSource": "taxoffice",
+		"JudgmentFromYear": null,
+		"JudgmentFromYearSource": "taxoffice",
+		"JudgmentToYear": null,
+		"JudgmentToYearSource": "taxoffice",
+		"JurisdictionKey": "L102",
+		"LegalDescription": "0.000182000 SPENCER GU #3, COVEY PARK OPERATING L, CARTHAGE NORTH, 3.6MLS NE CROSSRDS, 1091'FEL& 1884'FSL ACRES:0.000",
+		"MvbaBankruptcyCaseNumber": null,
+		"MvbaJudgmentDate": null,
+		"MvbaJudgmentFromYear": null,
+		"MvbaJudgmentToYear": null,
+		"MvbaLegalInfo": null,
+		"MvbaSuitCauseNumber": null,
+		"NextDelinquentBaseTax": 0.41,
+		"NextDelinquentTotalDue": 0.82,
+		"NextDelinquentYearsDue": [
+			2012
+		],
+		"NextDueDate": "2018-05-01T05:00:00.0000000Z",
+		"NextWorkableBaseTax": 0.41,
+		"NextWorkableDelinquentBaseTax": 0.41,
+		"NextWorkableDelinquentTotalDue": 0.82,
+		"NextWorkableDelinquentYearsDue": [
+			2012
+		],
+		"NextWorkableTotalDue": 0.82,
+		"NextWorkableYearsDue": [
+			2012
+		],
+		"OneOffDataLoad": null,
+		"OwnerAddress": {
+			"AddressType": "taxoffice",
+			"CareOf": null,
+			"City": "Dallas",
+			"EffectiveDate": "2013-03-15T14:37:38.0000000Z",
+			"ReturnDate": null,
+			"State": "TX",
+			"Street": "6732 Sweet Sue Ln",
+			"ZipCode": "75241",
+			"ZipPlus": "3745",
+			"IsValid": true,
+			"Hash": -452833240
+		},
+		"OwnerId": 167533,
+		"OwnerName": "COLEMAN PHYLLIS G",
+		"PrimaryDataLoad": {
+			"DateLoaded": null,
+			"DataLoadFileName": "L102008C",
+			"EnterpriseId": 17580,
+			"JurisdictionKey": null,
+			"DateReceived": "0001-01-01T06:00:00.0000000Z",
+			"Source": null,
+			"TypeOfFile": null,
+			"LoadComments": null,
+			"WorkflowStatusComments": null,
+			"Status": null,
+			"FileDate": "2018-03-15T05:00:00.0000000Z",
+			"YearsInFile": null,
+			"PurposeOfFile": null,
+			"TotalBaseTaxAmount": null,
+			"Hash": -216211422
+		},
+		"PrimaryDataLoadFileName": "L102008C",
+		"PropertyType": "oil",
+		"ReturnDate": null,
+		"ClientSitusAddress": null,
+		"SubjurisdictionKeys": [
+			"L102_000",
+			"L102_FD"
+		],
+		"SubjurisdictionKeysWithCurrentDelinquentTaxes": [
+			"L102_000",
+			"L102_FD"
+		],
+		"SubjurisdictionKeysWithCurrentWorkingTotalDue": [
+			"L102_000",
+			"L102_FD"
+		],
+		"SubjurisdictionKeysWithNextDelinquentTaxes": [
+			"L102_000",
+			"L102_FD"
+		],
+		"SubjurisdictionKeysWithNextWorkingTotalDue": [
+			"L102_000",
+			"L102_FD"
+		],
+		"SubjurisdictionKeysWithNonZeroCurrentTotalDue": [
+			"L102_000",
+			"L102_FD"
+		],
+		"SubjurisdictionKeysWithNonZeroNextTotalDue": [
+			"L102_000",
+			"L102_FD"
+		],
+		"SuitCauseNumberSource": "taxoffice",
+		"BankruptcyCaseNumber": null,
+		"Fee3311LetterSent": false,
+		"Holds": [],
+		"JudgmentDate": null,
+		"SuitCauseNumber": null,
+		"TaxRecords": [
+			{
+				"BaseTax": 0.32,
+				"CancelIndicator": "No",
+				"DataLoadDate": "2018-03-15T05:00:00.0000000Z",
+				"DataLoadEnterpriseId": 17580,
+				"DelinquencyDate": "2013-02-01T06:00:00.0000000Z",
+				"InterestSinkingTax": 0,
+				"MaintenanceOperationsTax": 0,
+				"CurrentDueDate": "2018-04-01T05:00:00.0000000Z",
+				"CurrentPenaltyDue": 0.04,
+				"CurrentInterestDue": 0.2,
+				"CurrentFeeSource": "collection",
+				"CurrentFeeDue": 0.08,
+				"CurrentTotalDue": 0.64,
+				"NextDueDate": "2018-05-01T05:00:00.0000000Z",
+				"NextPenaltyDue": 0.04,
+				"NextInterestDue": 0.2,
+				"NextFeeSource": "collection",
+				"NextFeeDue": 0.08,
+				"NextTotalDue": 0.64,
+				"PaidIndicator": "No",
+				"RollbackIndicator": "N",
+				"SubjurisdictionKey": "L102_000",
+				"TaxRecordEnterpriseId": 927823859,
+				"EnterprisePropertyAccountId": null,
+				"TaxYear": 2012,
+				"IsCurrentDelinquent": true,
+				"IsNextDelinquent": true,
+				"IsClientTaxRecord": true,
+				"Hash": -1623934350
+			},
+			{
+				"BaseTax": 0.09,
+				"CancelIndicator": "No",
+				"DataLoadDate": "2018-03-15T05:00:00.0000000Z",
+				"DataLoadEnterpriseId": 17580,
+				"DelinquencyDate": "2013-02-01T06:00:00.0000000Z",
+				"InterestSinkingTax": 0,
+				"MaintenanceOperationsTax": 0,
+				"CurrentDueDate": "2018-04-01T05:00:00.0000000Z",
+				"CurrentPenaltyDue": 0.01,
+				"CurrentInterestDue": 0.06,
+				"CurrentFeeSource": "collection",
+				"CurrentFeeDue": 0.02,
+				"CurrentTotalDue": 0.18,
+				"NextDueDate": "2018-05-01T05:00:00.0000000Z",
+				"NextPenaltyDue": 0.01,
+				"NextInterestDue": 0.06,
+				"NextFeeSource": "collection",
+				"NextFeeDue": 0.02,
+				"NextTotalDue": 0.18,
+				"PaidIndicator": "No",
+				"RollbackIndicator": "N",
+				"SubjurisdictionKey": "L102_FD",
+				"TaxRecordEnterpriseId": 927874130,
+				"EnterprisePropertyAccountId": null,
+				"TaxYear": 2012,
+				"IsCurrentDelinquent": true,
+				"IsNextDelinquent": true,
+				"IsClientTaxRecord": true,
+				"Hash": 1221653593
+			}
+		],
+		"BaseTax": 0.41,
+		"CurrentTotalDue": 0.82,
+		"EnterprisePropertyAccountId": "L102_N010530085",
+		"NextTotalDue": 0.82,
+		"MvbaSitusAddress": null,
+		"ClientSitusAddress": {
+			"AddressType": "taxoffice",
+			"CareOf": null,
+			"City": null,
+			"EffectiveDate": null,
+			"ReturnDate": null,
+			"State": null,
+			"Street": null,
+			"ZipCode": null,
+			"ZipPlus": null,
+			"IsValid": false,
+			"Hash": 1988644120
+		},
+		"SubjurisdictionTotals": [
+			{
+				"SubjurisdictionKey": "L102_000",
+				"YearsDue": [
+					2012
+				],
+				"CurrentDelinquentYearsDue": [
+					2012
+				],
+				"CurrentWorkableYearsDue": [
+					2012
+				],
+				"CurrentWorkableDelinquentYearsDue": [
+					2012
+				],
+				"NextDelinquentYearsDue": [
+					2012
+				],
+				"NextWorkableYearsDue": [
+					2012
+				],
+				"NextWorkableDelinquentYearsDue": [
+					2012
+				],
+				"BaseTax": 0.32,
+				"CurrentDelinquentBaseTax": 0.32,
+				"CurrentWorkableBaseTax": 0.32,
+				"CurrentWorkableDelinquentBaseTax": 0.32,
+				"NextDelinquentBaseTax": 0.32,
+				"NextWorkableBaseTax": 0.32,
+				"NextWorkableDelinquentBaseTax": 0.32,
+				"CurrentDueDate": "2018-04-01T05:00:00.0000000Z",
+				"CurrentTotalDue": 0.64,
+				"CurrentDelinquentTotalDue": 0.64,
+				"CurrentWorkableTotalDue": 0.64,
+				"CurrentWorkableDelinquentTotalDue": 0.64,
+				"NextDueDate": "2018-05-01T05:00:00.0000000Z",
+				"NextTotalDue": 0.64,
+				"NextDelinquentTotalDue": 0.64,
+				"NextWorkableTotalDue": 0.64,
+				"NextWorkableDelinquentTotalDue": 0.64,
+				"ThirdTotalDue": 0
+			},
+			{
+				"SubjurisdictionKey": "L102_FD",
+				"YearsDue": [
+					2012
+				],
+				"CurrentDelinquentYearsDue": [
+					2012
+				],
+				"CurrentWorkableYearsDue": [
+					2012
+				],
+				"CurrentWorkableDelinquentYearsDue": [
+					2012
+				],
+				"NextDelinquentYearsDue": [
+					2012
+				],
+				"NextWorkableYearsDue": [
+					2012
+				],
+				"NextWorkableDelinquentYearsDue": [
+					2012
+				],
+				"BaseTax": 0.09,
+				"CurrentDelinquentBaseTax": 0.09,
+				"CurrentWorkableBaseTax": 0.09,
+				"CurrentWorkableDelinquentBaseTax": 0.09,
+				"NextDelinquentBaseTax": 0.09,
+				"NextWorkableBaseTax": 0.09,
+				"NextWorkableDelinquentBaseTax": 0.09,
+				"CurrentDueDate": "2018-04-01T05:00:00.0000000Z",
+				"CurrentTotalDue": 0.18,
+				"CurrentDelinquentTotalDue": 0.18,
+				"CurrentWorkableTotalDue": 0.18,
+				"CurrentWorkableDelinquentTotalDue": 0.18,
+				"NextDueDate": "2018-05-01T05:00:00.0000000Z",
+				"NextTotalDue": 0.18,
+				"NextDelinquentTotalDue": 0.18,
+				"NextWorkableTotalDue": 0.18,
+				"NextWorkableDelinquentTotalDue": 0.18,
+				"ThirdTotalDue": 0
+			}
+		],
+		"TotalDue": 0,
+		"NonClientTaxRecords": null,
+		"YearsDue": [
+			2012
+		],
+		"Comments": null,
+		"History": [],
+		"LegalInfo": null,
+		"LegalInfoSource": "taxoffice"
+	}
+  ]
+}

@@ -1,0 +1,161 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+
+        <div class="form-container" ng-show="item.FileName">
+            <div class="form-label">
+                <label class="control-label">Physical File: </label>
+            </div>
+            <div class="form-field">
+                {{item.FileName}}
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.Jurisdiction != null">
+            <div class="form-label">
+                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <select id="jurisdiction" class="form-control textbox_400px" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Id" ng-model="item.Jurisdiction.SelectedValue" ng-change="reverify()">
+                    <option value="">Select</option>
+                </select>
+                <span class="left-padding-45" ng-show="item.Jurisdiction.SelectedValue.Id != 0">
+                    View Mapping Codes =&gt;
+                    <select id="mappingCode" ng-options="item.Value for item in item.MappingCode.Values track by item.Key" ng-model="item.MappingCode.SelectedValue" class="form-control textbox_200px" ng-change="loadMappingCodeList()">
+                        <option value="">Select</option>
+                    </select>
+                </span>
+            </div>
+        </div>
+        
+        <div class="form-container" ng-show="item.Jurisdiction != null">
+            <div class="form-label">
+                <label for="maxTaxYearWanted" class="control-label">Max Tax Year Wanted: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="maxTaxYearWanted" ng-model="item.MaxTaxYearWanted" />
+            </div>
+        </div>
+
+        <div class="form-container" ng-show="item.Jurisdiction != null">
+            <div class="form-label">
+                <label for="mapYear9999To" class="control-label">Map Year 9999 To: </label>
+            </div>
+            <div class="form-field">
+                <select id="mapYear9999To" ng-options="item.Value for item in item.MapYear9999To.Values track by item.Key" ng-model="item.MapYear9999To.SelectedValue" class="form-control" ng-change="reverify()">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-container" ng-show="item.Jurisdiction != null">
+            <div class="form-label">
+                <label class="control-label">Subjurisdiction Codes: </label>
+            </div>
+            <div class="form-field" ng-show="item.MissingSubjurisdictionCodes.length == 0">
+                <div>All good.</div>
+            </div>
+            <div class="form-field" ng-show="item.MissingSubjurisdictionCodes.length > 0">
+                <div>
+                    The following value<span ng-show="item.MissingSubjurisdictionCodes.length > 1">s</span> <span ng-show="item.MissingSubjurisdictionCodes.length == 1">does</span><span ng-show="item.MissingSubjurisdictionCodes.length > 1">do</span> not match any rules.
+                    Select the appropriate Subjurisdiction<span ng-show="item.MissingSubjurisdictionCodes.length > 1">s</span>.
+                    <a target="_reference" href="/#/jurisdiction/{{item.JurisdictionKey}}/edit">Add a subjurisdiction</a>.<br />
+                    <div ng-repeat="sc in item.MissingSubjurisdictionCodes">
+                        <div class="row">
+                            <div class="col-sm-3">{{sc.Code}}<br />(Account: {{sc.AccountNumber}})</div>
+                            <div class="col-sm-5">
+                                <select id="subjurisdictionCodes" ng-options="item.Value for item in sc.Options.Values track by item.Key" ng-model="sc.Options.SelectedValue">
+                                    <option value="Select">Select</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2" ng-show="sc.Options.SelectedValue.Key">Ignore: <input type="checkbox" ng-model="sc.Ignore" /> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container" ng-show="item.Jurisdiction != null">
+            <div class="form-label">
+                <label class="control-label">Property Type Codes: </label>
+            </div>
+            <div class="form-field" ng-show="item.MissingPropertyTypeCodes.length == 0">
+                <div>All good.</div>
+            </div>
+            <div class="form-field" ng-show="item.MissingPropertyTypeCodes.length > 0">
+                The following code<span ng-show="item.MissingPropertyTypeCodes.length > 1">s</span> <span ng-show="item.MissingPropertyTypeCodes.length == 1">does</span><span ng-show="item.MissingPropertyTypeCodes.length > 1">do</span> not match any rules. Select the appropriate mapping<span ng-show="item.MissingPropertyTypeCodes.length > 1">s</span>.
+                <div ng-repeat="ptc in item.MissingPropertyTypeCodes">
+                    <div class="row">
+                        <div class="col-sm-3">{{ptc.Code}}<br />(Account: {{ptc.AccountNumber}})</div>
+                        <div class="col-sm-9">
+                            <select ng-options="item.Value for item in ptc.Options.Values track by item.Key" ng-model="ptc.Options.SelectedValue">
+                                <option value="Select">Select</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            {{item.Totals.Length}}
+        </div>
+        <div id="totals" ng-show="item.Jurisdiction != null && item.Totals.length > 0 && (item.MissingSubjurisdictionCodes.length == 0 || item.MissingPropertyTypeCodes.length == 0)">
+            <div style="text-align: center;" >
+                <table class="table table-bordered table-striped table-condensed table-hover" style="width: 50%">
+                    <tbody>
+                    <tr ng-repeat="total in item.Totals">
+                        <td>{{total.Label}}</td>
+                        <td class="align-right"><span ng-show="total.IsInt != true">{{total.TotalStr}}</span><span ng-show="total.IsInt == true">{{total.Total| number}}</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <div class="form-container" ng-show="item.Jurisdiction != null && item.MissingSubjurisdictionCodes.length == 0 && item.MissingPropertyTypeCodes.length == 0">
+            <date-input input-id="'dataloadFileDate'" ng-model="item.DataloadFileDate" label="'File Date'"></date-input>
+        </div>
+        
+        <div class="listings" ng-show="item.Messages && item.Messages.length > 0">
+            <h2>Messages</h2>
+            <div class="form-container">
+                <input type="checkbox" ng-model="onlyShowErrors" ng-value="true" /><label class="no-width left-padding-10">Only show errors</label>
+            </div>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Message</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="item in filteredItems = (item.Messages | filter: filterPreVerifyErrorMessages)">
+                    <td ng-class="{'font-blue': item.Severity === 'Error'}">{{item.Severity}}</td>
+                    <td ng-class="{'font-blue': item.Severity === 'Error'}">{{item.Message}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div>&nbsp;</div>
+        <div>&nbsp;</div>
+        <div>&nbsp;</div>
+
+        <div id="buttons" class="buttons">
+            <btn modal-target="'save-areyousure'" display-text="'Save Code Changes'" button-type="'new'" ng-show="item.Jurisdiction != null && (item.MissingSubjurisdictionCodes.length > 0 || item.MissingPropertyTypeCodes.length > 0)"></btn>
+            <div id="add" class="btn-group dropup" ng-show="item.Jurisdiction != null && item.DataloadFileDate != null && item.MissingSubjurisdictionCodes.length == 0 && item.MissingPropertyTypeCodes.length == 0 && item.MaxTaxYearWanted.length > 0 && item.MapYear9999To.SelectedValue != null">
+                <button id="btnAddDrop" type="button" data-toggle="dropdown" class="btn btn-default"><i class="fa fa-plus"></i> Create Mapout ...</button>
+                <ul class="dropdown-menu">
+                    <li><a id="'btnCreateAndArchiveFiles'" data-target="#convert-areyousure-convertAndArchiveFiles" data-toggle="modal">I'm done with this file</a></li>
+                    <li><a id="'btnCreateButLeaveFiles'" ng-click="createMapoutButLeaveFiles()">I still need this file</a></li>
+                </ul>
+            </div>
+            <btn button-type="'new'" display-text="'New'" link="'dataloads/files/'"></btn>
+            <btn fn="reverify()" button-type="'refresh'" display-text="'Re-Verify'"></btn>
+        </div>
+    </fieldset>
+    <modal title="'Convert And Archive Files'" body="'Are you sure?'" confirm-fn="createMapoutAndArchiveFiles()" modal-id="'convert-areyousure-convertAndArchiveFiles'" controls="controls"></modal>
+    <modal title="'Convert But Leave Files'" body="'Are you sure?'" confirm-fn="createMapoutButLeaveFiles()" modal-id="'convert-areyousure-convertButLeaveFiles'" controls="controls"></modal>
+    <modal title="'Save Code Changes'" body="'Are you sure?'" confirm-fn="saveCodeChanges()" modal-id="'save-areyousure'" controls="controls"></modal>
+</form>

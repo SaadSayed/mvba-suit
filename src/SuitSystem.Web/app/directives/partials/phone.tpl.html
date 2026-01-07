@@ -1,0 +1,11 @@
+<div class="form-container">
+    <div class="form-label">
+        <label for="{{parsed_prefix}}{{parsed_type}}number" class="control-label">{{ label }}: </label>
+    </div>
+    <div class="form-field">
+        <input id="{{parsed_prefix}}{{parsed_type}}number" type="text" name="{{ label }}_number" class="mask phone_number form-control" maxlength="14" ng-model="item.Number" ui-mask="(999) 999-9999" />
+        <label class="no-width control-label">Extn: </label>
+        <input id="{{parsed_prefix}}{{parsed_type}}extension" type="text" name="{{ label }}_extension" class="phone_extension form-control" ng-model="item.Extension" />
+        <span class="error-block control-label"></span>
+    </div>
+</div>

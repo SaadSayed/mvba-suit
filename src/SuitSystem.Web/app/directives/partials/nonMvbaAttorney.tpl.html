@@ -1,0 +1,122 @@
+<div>
+    <fieldset name="fldAttorney" class="clear shared">
+        <legend>{{ title }}</legend>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="attorney_barNumber" class="control-label">Bar Number: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="attorney_barNumber" ng-model="item.BarNumber" class="form-control textbox_200px" />
+                <span class="left-padding-5"><a id="lnk_stateBar" target="_blank" href="http://www.texasbar.com/AM/Template.cfm?Section=Find_A_Lawyer&Template=/CustomSource/MemberDirectory/Search_Form_Client_Main.cfm">Search State Bar</a></span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="attorney_name" class="control-label">Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="attorney_name" ng-model="item.Name" class="form-control textbox_600px" />
+                <span class="left-padding-5"><btn id="'lnkSearchAttorneys'" display-text="'iMPACT Attorneys'" controls="controls" button-type="'search'" button-size="'xs'" modal-target="'attorneySearchModal'" on-open-fn="searchForAttorneys()" ng-show="item.Name.length > 0 && !item.IsDeactivated"></btn></span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="attorney_firmName" class="control-label">Firm Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="attorney_firmName" ng-model="item.FirmName" class="form-control textbox_600px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <add-e-file-texas-service-contact-guid ng-model="item" ng-if="eFilingEnabledForCaseCounty"></add-e-file-texas-service-contact-guid>
+        <address ng-model="item.Address" label="'Address'" prefix="'attorney'"></address>
+        <phone ng-model="item.Phone" label="'Phone'" type="'phone'" prefix="'attorney'"></phone>
+        <phone ng-model="item.Fax" label="'Fax'" type="'fax'" prefix="'attorney'"></phone>
+        <div id="divEmail" class="form-container">
+            <div class="form-label">
+                <label for="email" class="control-label">Email: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="email" class="textbox_600px form-control"  ng-model="item.Email" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </fieldset>
+
+    <div class="modal fade" id="attorneySearchModal" data-backdrop="static">
+        <div class="modal-dialog modal-scroll">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Attorney Search Results</h3>
+                </div>
+                <div class="modal-body modal-scroll-body">
+                    <form name="addEFileTexasServiceContactGuid" class="mvba_form">
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label for="searchName" class="control-label">Name: </label>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="searchName" ng-model="item.SearchName" class="form-control textbox_200px" />
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label for="searchBarNumber" class="control-label">Bar Number: </label>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="searchBarNumber" ng-model="item.SearchBarNumber" class="form-control textbox_200px" />
+                            </div>
+                        </div>
+                        <div style="padding-top: 10px;" class="clear center">
+                            <btn fn="searchForAttorneys()" button-type="'search'"></btn>
+                        </div>
+                    </form><br/>
+                    <div class="modal-footer" ng-show="attorneys && attorneys.length > 5">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <btn fn="addAttorneyFromSearchResults()" id="'addAttorneyTop'" button-type="'add'" class="'btn-primary'" ng-show="selectedAttorney"></btn>
+                    </div>
+                    <div class="left-padding-10 right-padding-10">
+                        <div class="text-{{ searchMessage.Type }}">{{ searchMessage.Text }}</div>
+                        <table class="table table-striped table-bordered">
+                            <tr class="row" ng-repeat="attorney in attorneys">
+                                <td class="center">
+                                    <input type="radio" id="attorney_{{ $index }}" name="attorney" ng-Model="attorney.Selected" ng-change="selectAttorney(attorney)"/>
+                                </td>
+                                <td>
+                                    <div ng-show="attorney.Name"><span>Name: </span><span class="bold" ng-bind-html="attorney.Name | highlight:item.Name"></span></div>
+                                    <div ng-show="attorney.BarNumber"><span>Bar Number: </span><span ng-bind="attorney.BarNumber"></span></div>
+                                    <div ng-show="attorney.FirmName"><span>Firm: </span><span ng-bind="attorney.FirmName"></span></div>
+                                    <div ng-show="attorney.Address">
+                                        <div ng-show="attorney.Address.CareOf" ng-bind="attorney.Address.CareOf"></div>
+                                        <div ng-show="attorney.Address.Street" ng-bind="attorney.Address.Street"></div>
+                                        <div>
+                                            <span ng-show="attorney.Address.City" ng-bind="attorney.Address.City"></span>
+                                            <span ng-show="attorney.Address.State.SelectedValue" ng-bind="attorney.Address.State.SelectedValue.Value"></span>
+                                            <span ng-show="attorney.Address.ZipCode" ng-bind="attorney.Address.ZipCode">
+                                                <span ng-show="attorney.Address.ZipCode" ng-bind="attorney.Address.ZipCode"></span><span ng-show="attorney.Address.ZipPlus">-{{ attorney.Address.ZipPlus }}</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div ng-show="attorney.Phone && attorney.Phone.Number">
+                                        <span>Phone: </span><span ng-bind="attorney.Phone.Number"></span><span ng-show="attorney.Phone.Extension"> x {{ attorney.Phone.Extension }}</span>
+                                    </div>
+                                    <div ng-show="attorney.Fax && attorney.Fax.Number">
+                                        <span>Fax: </span><span ng-bind="attorney.Fax.Number"></span><span ng-show="attorney.Fax.Extension"> x {{ attorney.Fax.Extension }}</span>
+                                    </div>
+                                    <div ng-show="attorney.Email"><span>Email: </span><span ng-bind="attorney.Email"></span></div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="modal-footer" ng-show="attorneys && attorneys.length > 0">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <btn fn="addAttorneyFromSearchResults()" id="'addAttorney'" button-type="'add'" class="'btn-primary'" ng-show="selectedAttorney"></btn>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

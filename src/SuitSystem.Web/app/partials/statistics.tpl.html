@@ -1,0 +1,142 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="form-container">
+        <div class="form-label">
+            <label class="control-label"></label>
+        </div>
+        <div class="form-field">
+            <span ng-repeat="systemType in item.StatisticReportSystemTypes" class="right-padding-10">
+                <input type="radio" name="systemType" ng-model="systemType.Selected" ng-value="true" ng-change="updateSystemType(systemType)" id="systemType_{{ systemType.Key }}"><label class="radio-btn-label-right no-width">{{ systemType.Value }}</label>
+            </span>
+        </div>
+    </div>
+    <div class="form-container" ng-show="systemType == 'suits'">
+        <div class="form-label">
+            <label class="control-label">Suit Types:</label>
+        </div>
+        <div class="form-field">
+            <span ng-repeat="suitType in item.SuitTypes" class="right-padding-20">
+                <input type="checkbox" id="{{ suitType.Key }}" name="suitTypes" ng-model="suitType.Selected" ng-value="true"><label class="radio-btn-label-right no-width">{{ suitType.Value }}</label>
+            </span>
+        </div>
+    </div>
+    <mvba-multi-select id="'jurisdictions'" all-options="item.Jurisdiction.Values" selected-options="item.Jurisdiction.SelectedValues" label="'Jurisdictions'" value="'Key'" display-value="'Value'" on-change="updateSubjurisdictions()"></mvba-multi-select>
+    <div class="form-container">
+        <div class="form-label">
+            <label for="granularity" class="control-label">Show Subjurisdictions:</label>
+        </div>
+        <div class="form-field">
+            <input id="granularity" type="checkbox" ng-model="item.ShowSubjurisdictions" ng-click="updateSubjurisdictions()"/>
+        </div>
+    </div>
+    <div id="divSubjurisdictions" ng-show="item.ShowSubjurisdictions">
+        <mvba-multi-select id="'subjurisdictions'" label="'Subjurisdictions'" all-options="item.Subjurisdiction.Values" selected-options="item.Subjurisdiction.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+    </div>
+    <date-range label="'Event Date Range'" ng-model-from="item.EventDateFrom" ng-model-to="item.EventDateTo" input-id-from="'eventDateFrom'" input-id-to="'eventDateTo'"></date-range>
+    <date-range label="'Create Date Range'" ng-model-from="item.CreateDateFrom" ng-model-to="item.CreateDateTo" input-id-from="'createDateFrom'" input-id-to="'createDateTo'"></date-range>
+    <div id="divSuitFilingCounties" ng-show="systemType == 'suits'">
+        <mvba-multi-select id="'suitFilingCounties'" label="'Filing Counties'" all-options="item.SuitFilingCounty.Values" selected-options="item.SuitFilingCounty.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+    </div>
+    <div class="form-container">
+        <div class="form-label">
+            <label for="includeHistory" class="control-label">Include History:</label>
+        </div>
+        <div class="form-field">
+            <input id="includeHistory" type="checkbox" ng-model="item.IncludeHistory" />
+        </div>
+    </div>
+    <div class="form-container">
+        <div class="form-label">
+            <label class="control-label">Statistic Report Types:</label>
+        </div>
+        <div class="form-field">
+            <span class="right-padding-10"><input type="radio" name="statisticReportType" ng-model="item.StatisticReportTypeGranularity" ng-value="item.AllReportTypes.Key"/><label class="radio-btn-label-right no-width">{{ item.AllReportTypes.Value }}</label></span>
+            <span><input type="radio" name="statisticReportType" ng-model="item.StatisticReportTypeGranularity" ng-value="item.SpecificReportTypes.Key" /><label class="radio-btn-label-right no-width">{{ item.SpecificReportTypes.Value }}</label></span>
+        </div>
+    </div>
+    <div ng-show="item.StatisticReportTypeGranularity == item.SpecificReportTypes.Key">
+        <div class="form-container">
+            <div class="form-label"></div>
+            <div class="form-field">
+                <span ng-show="systemType == item.SuitStatus.Description" class="right-padding-10">
+                    <input id="chkSuitStatus" name="suitStatus" type="checkbox" ng-model="item.SuitStatus.Selected" ng-value="item.SuitStatus.Key" /><label class="radio-btn-label-right no-width">{{ item.SuitStatus.Value }}</label>
+                </span>
+                <span ng-show="systemType == item.SuitDocuments.Description" class="right-padding-10">
+                    <input id="chkSuitDocuments" name="suitDocuments" type="checkbox" ng-model="item.SuitDocuments.Selected" ng-value="item.SuitDocuments.Key" /><label class="radio-btn-label-right no-width">{{ item.SuitDocuments.Value }}</label>
+                </span>
+                <span ng-show="systemType == item.SuitLetters.Description" class="right-padding-10">
+                    <input id="chkSuitLetters" name="suitLetters" type="checkbox" ng-model="item.SuitLetters.Selected" ng-value="item.SuitLetters.Key" /><label class="radio-btn-label-right no-width">{{ item.SuitLetters.Value }}</label>
+                </span>
+                <span ng-show="systemType == item.SuitSales.Description" class="right-padding-10">
+                    <input id="chkSuitSales" name="suitSales" type="checkbox" ng-model="item.SuitSales.Selected" ng-value="item.SuitSales.Key" /><label class="radio-btn-label-right no-width">{{ item.SuitSales.Value }}</label>
+                </span>
+                <span ng-show="systemType == item.SuitResales.Description" class="right-padding-10">
+                    <input id="chkSuitResales" name="suitResales" type="checkbox" ng-model="item.SuitResales.Selected" ng-value="item.SuitResales.Key" /><label class="radio-btn-label-right no-width">{{ item.SuitResales.Value }}</label>
+                </span>
+                <span ng-show="systemType == item.BankruptcyStatus.Description" class="right-padding-10">
+                    <input id="chkBankruptcyStatus" name="bankruptcyStatus" type="checkbox" ng-model="item.BankruptcyStatus.Selected" ng-value="item.BankruptcyStatus.Key" /><label class="radio-btn-label-right no-width">{{ item.BankruptcyStatus.Value }}</label>
+                </span>
+                <span ng-show="systemType == item.BankruptcyDocuments.Description" class="right-padding-10">
+                    <input id="chkBankruptcyDocuments" name="bankruptcyDocuments" type="checkbox" ng-model="item.BankruptcyDocuments.Selected" ng-value="item.BankruptcyDocuments.Key" /><label class="radio-btn-label-right no-width">{{ item.BankruptcyDocuments.Value }}</label>
+                </span>
+            </div>
+        </div>
+        <div ng-show="systemType == 'suits'">
+            <div id="divSuitStatusTypes" ng-show="item.SuitStatus.Selected">
+                <mvba-multi-select id="'suitStatusTypes'" label="'Status Types'" all-options="item.SuitStatusType.Values" selected-options="item.SuitStatusType.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+            </div>
+            <div id="divSuitDocumentTypes" ng-show="item.SuitDocuments.Selected">
+                <mvba-multi-select id="'suitDocumentTypes'" label="'Document Types'" all-options="item.SuitDocumentType.Values" selected-options="item.SuitDocumentType.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+            </div>
+            <div id="divSuitLetterTypes" ng-show="item.SuitLetters.Selected">
+                <mvba-multi-select id="'suitLetterTypes'" label="'Letter Types'" all-options="item.SuitLetterType.Values" selected-options="item.SuitLetterType.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+            </div>
+        </div>
+        <div ng-show="systemType == 'bankruptcies'">
+            <div id="divBankruptcyStatusTypes" ng-show="item.BankruptcyStatus.Selected">
+                <mvba-multi-select id="'bankruptcyStatusTypes'" label="'Status Types'" all-options="item.BankruptcyStatusType.Values" selected-options="item.BankruptcyStatusType.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+            </div>
+            <div id="divBankruptcyDocumentTypes" ng-show="item.BankruptcyDocuments.Selected">
+                <mvba-multi-select id="'bankruptcyDocumentType'" label="'Document Types'" all-options="item.BankruptcyDocumentType.Values" selected-options="item.BankruptcyDocumentType.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+            </div>
+        </div>
+        <div ng-show="systemType == 'massmail'">
+            <div class="form-container">
+                <div class="form-label"></div>
+            </div>
+            <div id="divMassMailLetterTypes">
+                <mvba-multi-select id="'massMailLetterTypes'" label="'Letter Types'" all-options="item.LetterTemplate.Values" selected-options="item.LetterTemplate.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+            </div>
+        </div>
+    </div>
+    <p>&nbsp;</p>
+    <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+        <statistic-panel tab="'suitsummary'" title="'Suits - Summary'" list="response.SuitStatisticResultsSummary"></statistic-panel>
+        <statistic-panel tab="'sales'" title="'Sales'" list="response.SaleStatisticResultsSummary"></statistic-panel>
+        <statistic-panel tab="'resales'" title="'Resales'" list="response.ReSaleStatisticResultsSummary"></statistic-panel>
+        <statistic-panel tab="'suitDetails'" title="'Suits - Details'" list="response.SuitStatisticResultsDetail"></statistic-panel>
+        <statistic-panel tab="'bankruptcysummary'" title="'Bankruptcy - Summary'" list="response.BankruptcyStatisticResultsSummary"></statistic-panel>
+        <statistic-panel tab="'bankruptcystatus'" title="'Bankruptcy - Status'" list="response.BankruptcyStatusStatisticResultsDetail"></statistic-panel>
+        <statistic-panel tab="'bankruptcydocuments'" title="'Bankruptcy - Documents'" list="response.BankruptcyDocumentStatisticResultsDetail"></statistic-panel>
+        <mass-mail-statistic-panel tab="'massmailsummary'" title="'MassMail - Summary'" stats="response.MassMailStatisticResultsSummary"></mass-mail-statistic-panel>
+        <mass-mail-statistic-panel tab="'massmaildetail'" title="'MassMail - Details'" stats="response.MassMailStatisticResultsDetail"></mass-mail-statistic-panel>
+    </div>
+    <div id="buttons" class="buttons" ng-show="item.Jurisdiction.SelectedValues.length > 0">
+        <button id="btnDisplaySummary" class="btn btn-default" ng-click="displayStatisticsSummary()">Display Summary</button>
+        <button id="btnDisplayDetails" class="btn btn-default" ng-click="displayStatisticsDetails()">Display Details</button>
+        <span ng-show="systemType == 'suits'">
+            <btn id="'btnDownloadSuitSummary'" fn="downloadSuitSummary()" display-text="'Summary'" button-type="'download'"></btn>
+            <btn id="'btnDownloadSuitDetails'" fn="downloadSuitDetails()" display-text="'Details'" ng-show="item.SuitStatus.Selected || item.SuitDocuments.Selected || item.SuitLetters.Selected" button-type="'download'"></btn>
+        </span>
+        <span ng-show="systemType == 'bankruptcies'">
+            <btn id="'btnDownloadBankruptcySummary'" fn="downloadBankruptcySummary()" display-text="'Summary'" button-type="'download'"></btn>
+            <btn id="'btnDownloadBankruptcyStatusDetails'" fn="downloadBankruptcyStatusDetails()" display-text="'Status Details'" ng-show="item.BankruptcyStatus.Selected" button-type="'download'"></btn>
+            <btn id="'btnDownloadBankruptcyDocumentDetails'" fn="downloadBankruptcyDocumentDetails()" display-text="'Document Details'" ng-show="item.BankruptcyDocuments.Selected" button-type="'download'"></btn>
+        </span>
+        <span ng-show="systemType == 'massmail'">
+            <btn id="'btnDownloadMassMailSummary'" fn="downloadMassMailSummary()" display-text="'Summary'" button-type="'download'"></btn>
+            <btn id="'btnDownloadMassMailDetails'" fn="downloadMassMailDetails()" display-text="'Details'" button-type="'download'"></btn>
+        </span>
+    </div>
+    <modal modal-id="'selectJurisdiction'" title="'Select Jurisdiction!'" controls="controls" modal-type="'message'"></modal>
+</fieldset>

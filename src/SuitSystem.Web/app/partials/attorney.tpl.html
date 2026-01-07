@@ -1,0 +1,95 @@
+<form name="attorneyForm" class="mvba_form">
+    <track-changes item="item" except="['SearchGivenName', 'SearchSurname', 'SearchEmail', 'SearchFirmName']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'attorneys'" title-1="'Attorney List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Name: </label>
+            </div>
+            <div class="form-field">
+                <span id="attorneyName" ng-bind="item.Name"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label class="control-label">Bar Number: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="barNumber" class="form-control" ng-model="item.BarNumber" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Email: </label>
+            </div>
+            <div class="form-field">
+                <span id="email" ng-bind="item.Email"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Address: </label>
+            </div>
+            <div class="form-field">
+                <span id="address" ng-bind="item.AddressInString"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Gender: </label>
+            </div>
+            <div class="form-field">
+                <input type="radio" name="gender" ng-model="item.Gender" ng-value="'male'"><label class="radio-btn-label-right no-width">Male</label>
+                <input type="radio" name="gender" ng-model="item.Gender" ng-value="'female'"><label class="radio-btn-label-right no-width">Female</label>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="signatureEmail" class="control-label">Signature Block Email: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="signatureEmail" ng-model="item.SignatureEmail" class="form-control textbox_400px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="eFileTexasGuid" class="control-label">eFiling Id: </label>
+            </div>
+            <div class="form-field">
+                <select id="eFileTexasGuid" ng-options="item.Value for item in item.EFileTexasGuid.Values track by item.Key" ng-model="item.EFileTexasGuid.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        
+        <div id="divIsLitigationAttorney" class="form-container">
+            <div class="form-label">
+                <label for="isLitigationAttorney" class="control-label">Is Litigation Attorney: </label>
+            </div>
+            <div class="form-field">
+                <input id="isLitigationAttorney" type="checkbox" ng-model="item.IsLitigationAttorney">
+            </div>
+        </div>
+
+        <add-e-file-texas-service-contact-guid ng-model="item"></add-e-file-texas-service-contact-guid>
+
+        <div>&nbsp;</div> <!-- prevent buttons hiding content-->
+        <div>&nbsp;</div> <!-- prevent buttons hiding content-->
+        <div>&nbsp;</div> <!-- prevent buttons hiding content-->
+
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeLookupData" fn="saveAttorney()" button-type="'save'" class="'track'"></btn>
+            <btn ng-show="CanChangeLookupData && item != null && item != undefined && !item.IsDefaultBankruptcyAttorney" fn="makeSigningAttorneyForAllBankruptcies()" button-type="'save'" class="'track'" display-text="'Make Signing Attorney for all Bankruptcies'"></btn>
+        </div>
+
+
+    </fieldset>
+</form>
+

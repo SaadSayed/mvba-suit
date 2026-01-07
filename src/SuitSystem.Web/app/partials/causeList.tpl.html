@@ -1,0 +1,94 @@
+<form name="causeListForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <div class="listings">
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="plaintiffStyling" class="control-label">Plaintiff Styling: </label>
+                </div>
+                <div class="form-field">
+                    <span id="plaintiffStyling" ng-bind="item.PlaintiffStyling" ></span>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="filingCounty" class="control-label">County: </label>
+                </div>
+                <div class="form-field">
+                    <span id="filingCounty" ng-bind="item.FilingCounty.Value" ></span>
+                </div>
+            </div>
+
+            <table class="table table-striped table-condensed table-hover" ng-show="list.length > 0">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" select-all="list.Selected" select-action="cases" /></th>
+                        <th class="tablesort-sortable" sort="ControlNumber">Control Number</th>
+                        <th class="tablesort-sortable" sort="DefendantStyling">Defendant Styling</th>
+                        <th class="tablesort-sortable" sort="CauseNumber">Cause Number</th>
+                        <th class="tablesort-sortable" sort="FileDate">Date Filed</th>
+                        <th class="tablesort-sortable" sort="CourtType">Court Type</th>
+                        <th class="tablesort-sortable" sort="CourtNumber">Court Number</th>
+                        <th class="tablesort-sortable" ng-show="item.HasRowErrors">Error</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="causeListItem in list | orderBy:sort.column:sort.descending" non-angular="true" class="ui-state-default" ng-class="{'error-row': causeListItem.Alert.Type === 'danger'}">
+                        <td><input type='checkbox' name='cases' ng-model='causeListItem.Selected' data-id="{{ causeListItem.Id }}" /></td>
+                        <td>
+                            <a href="/#/suitCase/{{ causeListItem.ControlNumber }}" target="_blank"><span ng-class="{inactive: causeListItem.Inactive}">{{ causeListItem.ControlNumber }}</span></a>
+                            <div ng-show="causeListItem.ShowWorkingSets">
+                                <label class="no-width control-label">Working Sets: </label>
+                                <span ng-repeat="name in causeListItem.WorkingSets" class="right-padding-10">
+                                    <label class="label label-info">{{ name }}</label>
+                                </span>
+                                <label class="label label-danger" ng-show="record.ErrorAddingToWS">{{ record.ErrorAddingToWS }}</label>
+                            </div>
+                        </td>
+                        <td><a href="/#/suitCase/{{ causeListItem.Id }}" target="_blank"><span ng-class="{inactive: causeListItem.Inactive}">{{ causeListItem.DefendantStyling }}</span></a></td>
+                        <td>
+                            <span ng-if="causeListItem.Inactive" class="inactive">{{ causeListItem.CauseNumber }}</span>
+                            <span ng-if="!causeListItem.Inactive" show-errors="causeListItem.Validation">
+                                <input type="text" name="causeNumber" ng-model="causeListItem.CauseNumber"/>
+                                <span class="error-block control-label"></span>
+                            </span>
+                        </td>
+                        <td>
+                            <span ng-if="causeListItem.Inactive" class="inactive"><date-input display="true" ng-model="causeListItem.FileDate"/></span>
+                            <span ng-if="!causeListItem.Inactive" show-errors="causeListItem.Validation">
+                                <date-input ng-model="causeListItem.FileDate"/>
+                                <span class="error-block control-label"></span>
+                            </span>
+                        </td>
+                        <td>
+                            <span ng-if="causeListItem.Inactive" class="inactive">{{ causeListItem.CourtType.Value }}</span>
+                            <span ng-if="!causeListItem.Inactive" show-errors="causeListItem.Validation">
+                                <select id="courtType" ng-options="item.Value for item in item.CourtTypes track by item.Key" ng-model="causeListItem.CourtType" ng-change="updateCourtsForCounty(causeListItem)" class="form-control">
+                                    <option value="">Select</option>
+                                </select>
+                                <span class="error-block control-label"></span>
+                            </span>
+                        </td>
+                        <td>
+                            <span ng-if="causeListItem.Inactive" class="inactive">{{ causeListItem.CourtNumber.SelectedValue.Value }}</span>
+                            <span ng-if="!causeListItem.Inactive" show-errors="causeListItem.Validation">
+                                <select id="courtNumber" ng-options="item.Value for item in causeListItem.CourtNumber.Values track by item.Id" ng-model="causeListItem.CourtNumber.SelectedValue" class="form-control">
+                                    <option value="">Select</option>
+                                </select>
+                                <span class="error-block control-label"></span>
+                            </span>
+                        </td>
+                        <td ng-show="item.HasRowErrors">
+                            <span class="text-danger">{{ causeListItem.Alert.Text }}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        <div id="buttons" class="buttons">
+            <add-to-working-set></add-to-working-set>
+            <btn fn="saveCauseList()" button-type="'save'" class="'track'"></btn>
+        </div>
+    </fieldset>
+</form>

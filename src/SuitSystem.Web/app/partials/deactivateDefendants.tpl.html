@@ -1,0 +1,26 @@
+<fieldset>
+    <breadcrumbs current-page-title="title" link-1="'suitCase/'+ caseId" title-1="'Case'"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box" ng-show="items.length > 0">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Defendant ..."/>
+        </div>
+        <div class="form-container" ng-show="(items | filter: searchFilter).length > 0  && !isDeactivated">
+            <span class="selectAll-align"><input type="checkbox" select-all="filteredItems.Selected" select-action="defendants" /></span>
+            <span class="right-padding-10"></span>
+            <label class="no-width">Select All Defendants</label>
+        </div>
+        <ul class='sortable' ng-show="(items | filter: searchFilter).length > 0">
+            <li ng-repeat="item in filteredItems = (items | filter: searchFilter)"  data-id="{{ item.Id }}" class='ui-state-default animate-hide' ng-hide="item.hide">
+                <div class="container-text">
+                    <span class="right-padding-10" ng-hide="isDeactivated"><input type='checkbox' name='defendantIds' ng-model='item.Selected' data-id="{{ item.Id }}" /></span>
+                    <a href="/#/defendant/{{caseId}}/{{item.Id}}/edit" target="_blank">{{ item.Name }}</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="buttons" class="buttons">
+        <btn button-type="'deactivate'" id="'deactivateDefendants'" modal-target="'modalDeactivateDefendants'" ng-show="selectAction['defendants']"></btn>
+        <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ caseId"></btn>
+    </div>
+    <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the selected defendants?'" confirm-fn="deactivateSelectedDefendants()" modal-id="'modalDeactivateDefendants'"></modal>
+</fieldset>

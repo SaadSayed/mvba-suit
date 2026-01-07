@@ -1,0 +1,138 @@
+<form name="participantForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'bankruptcy/'+ bankruptcyCaseId" title-1="'Bankruptcy Case'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="participantType" class="control-label">Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="participantType" ng-options="item.Value for item in item.ParticipantType.Values track by item.Key" ng-model="item.ParticipantType.SelectedValue" class="form-control" ng-change="onParticipantChange()">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Rules.IsCustom">
+            <div class="form-label">
+                <label for="customParticipantType" class="control-label">Custom Type: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="customParticipantType" ng-model="item.CustomParticipantType" class="form-control"/>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Rules.IsTrustee">
+            <div class="form-label">
+                <label for="commonTrustee" class="control-label">Common Trustee: </label>
+            </div>
+            <div class="form-field">
+                <select id="commonTrustee" ng-options="item.Value for item in item.CommonBankruptcyTrustee.Values track by item.Id" ng-model="item.CommonBankruptcyTrustee.SelectedValue" class="form-control" ng-change="onCommonTrusteeChange()">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="name" class="control-label">Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="name" ng-model="item.Name" class="form-control" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Rules.IsDebtor">
+            <div class="form-label">
+                <label for="ssn" class="control-label">SSN: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="ssn" ng-model="item.SSN" class="form-control" ui-mask="xxx-xx-9999" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Rules.IsDebtor">
+            <div class="form-label">
+                <label for="corporateTaxId" class="control-label">Corporate Tax Id: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="corporateTaxId" ng-model="item.CorporateTaxId" class="form-control" ui-mask="99-9999999" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <phone ng-model="item.Phone" label="'Phone'" type="'phone'" ng-hide="item.Rules.IsDebtor" prefix="''"></phone>
+        <phone ng-model="item.Fax" label="'Fax'" type="'fax'" ng-hide="item.Rules.IsDebtor" prefix="''"></phone>
+        <div class="form-container" show-errors="item.Validation" ng-hide="item.Rules.IsDebtor">
+            <div class="form-label">
+                <label for="email" class="control-label">Email: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="email" ng-model="item.Email" class="form-control" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-hide="item.Rules.IsDebtor">
+            <div class="form-label">
+                <label for="serviceType" class="control-label">Service Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="serviceType" ng-options="item.Value for item in item.ServiceType.Values track by item.Key" ng-model="item.ServiceType.SelectedValue" class="form-control">
+                </select>
+            </div>
+        </div>
+        <address ng-model="item.Address" label="'Address'" prefix="''"></address>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Rules.IsDebtor">
+            <div class="form-label">
+                <label for="aKAs" class="control-label">AKAs: <br/>(one per line) </label>
+            </div>
+            <div class="form-field">
+                <textarea id="aKAs" ng-model="item.AKAs" class="form-control textbox_800px" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Rules.IsDebtor">
+            <div class="form-label">
+                <label for="fKAs" class="control-label">FKAs: <br/>(one per line) </label>
+            </div>
+            <div class="form-field">
+                <textarea id="fKAs" ng-model="item.FKAs" class="form-control textbox_800px" rows="3"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="isProse" class="control-label">Pro se: </label>
+            </div>
+            <div class="form-field">
+                <input id="isProse" type="checkbox" ng-model="item.IsProSe">
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <fieldset ng-show="!item.IsProSe && item.Attorneys.length > 0">
+            <legend>Attorneys</legend>
+            <div class="form-container">
+                <span class="selectAll-align"><span class="right-padding-10"><input type="checkbox" select-all="item.Attorneys.Selected" select-action="attorneys" /></span></span>
+                <label class="no-width">Select All Attorneys</label>
+            </div>
+            <ul id='lstTracts' class='sortable'>
+                <li class='ui-state-default' ng-repeat="attorney in item.Attorneys">
+                    <div class='container-text'>
+                        <span class="right-padding-10"><input type='checkbox' id="attorneyIds_{{ $index }}" name='attorneys' ng-model='attorney.Selected' value="{{ attorney.Id }}" /></span>
+                        <a href="/BankruptcyAttorney/Edit/{{attorney.Id}}">{{ attorney.Value }}</a>
+                    </div>
+                </li>
+            </ul>
+        </fieldset>
+        <div class="listings"></div>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Id > 0 && item.Previous.Show" display-text="item.Previous.Value" link="'participant/'+ item.BankruptcyCaseId + '/' + item.Previous.Id +'/edit'"></btn>
+        <btn id="'btnSave'" fn="saveParticipant()" button-type="'save'" class="'track'" ng-show="item.BankruptcyCaseId && CanChangeBankruptcies"></btn>
+        <btn ng-if="item.Id > 0" class="'track-alert'" link="'participant/'+ item.BankruptcyCaseId + '/'+ item.ParticipantType.SelectedValue.Key + '/new'" button-type="'new'"></btn>
+        <delete-button ng-if="item.Id > 0 && CanChangeBankruptcies" fn="deleteParticipant()" entity-name="'participant'"></delete-button>
+        <btn button-type="'back'" class="'track-alert'" display-text="'Bankruptcy Case'" link="'bankruptcy/'+ bankruptcyCaseId"></btn>
+        <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Id > 0 && item.Next.Show" display-text="item.Next.Value" link="'participant/'+ item.BankruptcyCaseId + '/' + item.Next.Id +'/edit'"></btn>
+    </div>
+</form>

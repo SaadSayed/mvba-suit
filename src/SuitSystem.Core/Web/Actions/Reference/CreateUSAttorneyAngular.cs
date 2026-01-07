@@ -1,0 +1,63 @@
+using JetBrains.Annotations;
+
+using MediatR;
+
+using SuitSystem.Core.Common.Constants;
+using SuitSystem.Core.Domain;
+using SuitSystem.Core.Extensions;
+using SuitSystem.Core.Web.Actions.Reference.Mediator;
+using SuitSystem.Core.Web.Models.JSON;
+
+using TypeGen.Core.TypeAnnotations;
+
+namespace SuitSystem.Core.Web.Actions.Reference
+{
+    [UsedImplicitly]
+    public sealed class CreateUSAttorneyAngular : RequestHandler<CreateUSAttorneyAngular.Request, AngularResponseModel<USAttorneyAngularModel>>
+    {
+        private readonly IMediator _mediator;
+
+        [System.Diagnostics.DebuggerStepThrough]
+        public CreateUSAttorneyAngular(
+            IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        private AngularResponseModel<USAttorneyAngularModel> Save(IHavePopulateUSAttorneyFieldsAngular request)
+        {
+            var federalAttorney = new USAttorney();
+
+            var populateAlert = _mediator.Send(new PopulateUsAttorneyAngular.Request(request, federalAttorney)).Result;
+            if (!populateAlert.IsSuccess())
+            {
+                return new AngularResponseModel<USAttorneyAngularModel>(null, populateAlert);
+            }
+
+            var notification = _mediator.SaveToSqlServer(federalAttorney);
+            var alert = notification.BuildAlert<USAttorney>(Operation.Save);
+            var model = _mediator.Send(new ConvertToUsAttorneyAngularModel.Request(federalAttorney)).Result;
+            return new AngularResponseModel<USAttorneyAngularModel>(model, alert);
+        }
+
+        protected override AngularResponseModel<USAttorneyAngularModel> Handle(Request request)
+        {
+            if (!request.IsValidRequest(out var alert))
+            {
+                return new AngularResponseModel<USAttorneyAngularModel>(null, alert);
+            }
+            return Save(request);
+        }
+
+        [System.Diagnostics.DebuggerStepThrough]
+        public sealed class Request : IRequest<AngularResponseModel<USAttorneyAngularModel>>, IHavePopulateUSAttorneyFieldsAngular
+        {
+            [TsNotNull]
+            public AddressRequestModel Address { get; set; } = new AddressRequestModel();
+            [TsNotNull]
+            public DropDownListRequestModelHavingSelectedValueWithKey CourtDistrict { get; set; } = new DropDownListRequestModelHavingSelectedValueWithKey();
+            [TsNotNull]
+            public string CourtDivision { get; set; } = "";
+        }
+    }
+}

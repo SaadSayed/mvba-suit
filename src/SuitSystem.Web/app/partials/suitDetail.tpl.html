@@ -1,0 +1,357 @@
+<breadcrumbs current-page-title="title" link-1="'caseSearch'" title-1="'Search Cases'" history-title="'Case History'" history-link="'caseHistory/'+item.ControlNumber+'/edit'"></breadcrumbs>
+<fieldset ng-class="{'page-disabled': item.IsDeactivated}">
+    <div>
+        <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+    </div>
+    <div class="panel panel-info" id="caseDetails">
+        <div class="panel-heading">
+            <span class="pull-right">
+                <btn id="'edit_case'" link="'case/'+item.ControlNumber+'/edit'" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+            </span>
+            <h3 class="panel-title">Case Details</h3>
+        </div>
+        <div class="panel-body collapse in">
+            <div class="panel-padding panel-side-padding">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Control Number:</label>
+                            </div>
+                            <div class="form-field"><span id="controlNumber">{{ item.ControlNumber }}</span></div>
+                        </div>
+                        <div class="form-container" ng-if="item.FileDate">
+                            <div class="form-label">
+                                <label class='control-label bold'>Date Filed: </label>
+                            </div>
+                            <div class="form-field">
+                                <date-input ng-model="item.FileDate" display="true"></date-input>
+                            </div>
+                        </div>
+                        <div class="form-container" ng-if="item.LatestPetitionAmendFileDate">
+                            <div class="form-label">
+                                <label class='control-label bold'>Latest Petition Amend: </label>
+                            </div>
+                            <div class="form-field">
+                                <date-input ng-model="item.LatestPetitionAmendFileDate" display="true"></date-input>
+                            </div>
+                        </div>
+                        <div class="form-container" ng-if="item.LatestInterventionAmendFileDate">
+                            <div class="form-label">
+                                <label class='control-label bold'>Latest Intervention Amend: </label>
+                            </div>
+                            <div class="form-field">
+                                <date-input ng-model="item.LatestInterventionAmendFileDate" display="true"></date-input>
+                            </div>
+                        </div>
+                        <div class="form-container" ng-if="item.JudgmentDate">
+                            <div class="form-label">
+                                <label class='control-label bold'>Judgment Date: </label>
+                            </div>
+                            <div class="form-field">
+                                <date-input ng-model="item.JudgmentDate" display="true"></date-input>
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Attorney: </label>
+                            </div>
+                            <div class="form-field">{{ item.SigningAttorney }}</div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label class='control-label bold'>Legal Assistant: </label>
+                            </div>
+                            <div class="form-field">{{ item.LegalAssistant }}</div>
+                        </div>
+                        <div class="form-container top-padding-20" ng-if="item.HasClaimAmount">
+                            <div class="form-label">
+                                <label class='control-label bold'>Total Amount Claimed: </label>
+                            </div>
+                            <div class="form-field">{{ item.TotalAmountClaimed }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="center bold form-field">
+                            <div ng-if="item.CauseNumber" class="form-field">Cause No. {{ item.CauseNumber }}</div>
+                            <div ng-if="item.Styling" class="form-field">{{ item.Styling }}</div>
+                            <div ng-if="item.FilingCourtDetails" class="form-field">{{ item.FilingCourtDetails }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="right form-field">
+                            <div ng-if="item.HasFiles"><a href="/#/case/{{item.ControlNumber}}/uploadFiles"><i class="fa fa-paperclip fa-2x"></i></a></div>
+                            <div class="form-field"><span ng-class="{'font-red' : item.IsDeactivated }" class="bold">{{ item.CaseStatus }}</span></div>
+                            <div ng-class="{ 'font-red' : item.BankruptciesLastChecked.MessageType === 'danger'}">{{ item.BankruptciesLastChecked.Message }}</div>
+                            <div ng-class="{ 'font-red' : item.TaxesLastChecked.MessageType === 'danger'}">{{ item.TaxesLastChecked.Message }}</div>
+                            <div ng-if="item.SuitTypeDescription" class="form-field" ng-class="{'font-red': !item.IsDeactivated }">{{ item.SuitTypeDescription }}</div>
+                            <div ng-if="item.HasBankruptcies" class="form-field" ng-class="{'font-red': !item.IsDeactivated }">
+                                <span class="right-padding-5" id="displayHasBankruptcy">Bankruptcy</span>
+                            </div>
+                            <div ng-if="item.Setting.Id"><a id="lnkSettingSummary" href="/#/setting/{{item.Setting.Id}}/edit" target="_blank" class="font-blue">{{item.Setting.Value}}</a></div>
+                            <div ng-if="item.Sale.Id"><a id="lnkSaleSummary" href="/#/sale/{{item.Sale.Id}}/edit" target="_blank" class="font-blue">{{item.Sale.Value}}</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-container" ng-if="item.CaseAlert">
+                            <div class="form-label">
+                                <label class='control-label bold'>Case Alert: </label>
+                            </div>
+                            <div class="form-field font-red">{{ item.CaseAlert }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-info" id="suits" ng-if="item.HasBankruptcies">
+        <div class="panel-heading cursor">
+            <span class="pull-right">
+                <span class="left-padding-32" data-toggle="collapse" data-target="#divSuits" ng-click="isCollapsed = !isCollapsed"><collapse is-collapsed="isCollapsed"></collapse></span>
+            </span>
+            <h3 class="panel-title">Bankruptcy</h3>
+        </div>
+        <div id="divSuits" class="panel-body collapse in">
+            <div class="panel-top-padding panel-side-padding">
+                <div class="row bottom-padding-5" ng-repeat="item in item.BankruptcyCases">
+                    <div class="col-md-11">
+                        <div class="bold"><a class="bankruptcy-links" ng-show="LoginName!=='vickie'" href="/UI/bankruptcy/{{item.Id}}" target="_blank">{{ item.Value }}</a></div>
+                        <div class="bold"><a class="bankruptcy-links" ng-show="LoginName==='vickie'" href="/#/bankruptcy/{{item.Id}}" target="_blank">{{ item.Value }}</a></div>
+                    </div>
+                    <div class="col-md-1">
+                        <span class="pull-right">
+                            <btn ng-show="IsAdmin || CanChangeBankruptcies" id="'btnModalRemoveBankruptcy'" class="'btnRemoveBankruptcy'" ng-click="updateBankruptcyCaseId(item.Id)" button-size="'small'" modal-target="'removeBankruptcy'" display-text="''" button-type="'delete'"></btn>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <fieldset ng-disabled="item.IsDeactivated">
+        <div class="panel panel-info" id="totalTaxDue">
+            <div class="panel-heading">
+                <span data-toggle="collapse" data-target="#divTotalTaxDue" ng-click="isCollapsed = !isCollapsed"><collapse-horizontal is-collapsed="isCollapsed"></collapse-horizontal></span>
+                <span class="pull-right">
+                    <select id="taxCalculationMonth" ng-options="item.Value for item in item.TaxCalculationMonth.Values track by item.Key" ng-model="item.TaxCalculationMonth.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <input type="text" id="taxCalculationYear" ng-model="item.TaxCalculationYear" class="form-control textbox_60px" />
+                    <btn button-type="'calculate'" button-size="'small'" fn="calculateTaxes()" display-text="'Calculate Taxes'"></btn>
+                </span>
+                <h3 class="panel-title">Total Due</h3>
+            </div>
+            <div id="divTotalTaxDue" class="panel-body collapse in">
+                <div class="panel-top-padding panel-side-padding">
+                    <div id="lstTotalTaxDue" class="table-tax-amounts">
+                        <div class="table-row-tax-amounts">
+                            <span class="label-result tax-label">Case: </span>
+                            <span class="tax-amount"><span ng-if="item.TotalBaseTax">{{ item.TotalBaseTax }} BT</span></span>
+                            <span class="tax-filler">&nbsp;</span>
+                            <span class="tax-amount"><span ng-if="item.TotalTaxDue">{{ item.TotalTaxDue }} TD</span></span>
+                            <span class="tax-filler">&nbsp;</span>
+                            <span class="tax-years"><span ng-if="item.YearsDue">({{ item.YearsDue }})</span></span>
+                        </div>
+                        <div class="table-row-tax-amounts" ng-show="item.HasJudgment">
+                            <span class="label-result tax-label">Judgment: </span>
+                            <span class="tax-amount"><span ng-if="item.JudgmentTotalBaseTax">{{ item.JudgmentTotalBaseTax }} BT</span></span>
+                            <span class="tax-filler">&nbsp;</span>
+                            <span class="tax-amount"><span ng-if="item.JudgmentTotalTaxDue">{{ item.JudgmentTotalTaxDue }} TD</span></span>
+                            <span class="tax-filler">&nbsp;</span>
+                            <span class="tax-years"><span ng-if="item.JudgmentYearsDue">({{ item.JudgmentYearsDue }})</span></span>
+                        </div>
+                        <div class="table-row-tax-amounts">
+                            <span class="label-result tax-label">Dataload: </span>
+                            <span class="tax-amount"><span ng-if="item.DataloadTotalBaseTax">{{ item.DataloadTotalBaseTax }} BT</span></span>
+                            <span class="tax-filler">&nbsp;</span>
+                            <span class="tax-amount"><span ng-if="item.DataloadTotalTaxDue">{{ item.DataloadTotalTaxDue }} TD</span></span>
+                            <span class="tax-filler">&nbsp;</span>
+                            <span class="tax-years"><span ng-if="item.DataloadYearsDue">({{ item.DataloadYearsDue }})</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="top-padding-10"></div>
+        </div>
+        <suit-entities id="'plaintiff'" is-deactivated="item.IsDeactivated" title="'Plaintiffs'" case-id="item.ControlNumber" ng-model="item.Plaintiffs" entity="'plaintiff'" can-add-new="!item.IsDeactivated"></suit-entities>
+        <suit-entities ng-show="item.ShowCoPlaintiffs" id="'coplaintiff'" is-deactivated="item.IsDeactivated" title="'Co-Plaintiffs'" case-id="item.ControlNumber" ng-model="item.CoPlaintiffs" entity="'suitCoPlaintiff'" can-add-new="!item.IsDeactivated && item.HasPotentialCoPlaintiffs"></suit-entities>
+        <suit-entities id="'intervenor'" title="'Intervenors'" is-deactivated="item.IsDeactivated" case-id="item.ControlNumber" ng-model="item.Intervenors" entity="'intervenor'" can-add-new="!item.IsDeactivated"></suit-entities>
+        <defendants case-id="item.ControlNumber" entity-id="'activeDefendants'" ng-model="item.ActiveDefendants" title="'Defendants'" can-add-answer="item.CanAddAnswer" show-buttons="!item.IsDeactivated" is-collapsed="false"></defendants>
+        <defendants case-id="item.ControlNumber" entity-id="'inactiveDefendants'" ng-show="item.InactiveDefendants.length > 0" ng-model="item.InactiveDefendants" title="'Inactive Defendants'" show-buttons="!item.IsDeactivated" is-collapsed="true"></defendants>
+        <tracts case-id="item.ControlNumber" entity-id="'activeTracts'" ng-model="item.ActiveTracts" sort-order="item.TractOrder.SortOrder" order-direction="item.TractOrder.OrderDirection" title="'Tracts'" can-add-new="item.CanAddTracts" can-update-taxes="item.CanUpdateTaxes" can-merge-taxes="item.CanMergeTracts" should-update-taxes="item.ShouldUpdateTaxes" show-buttons="!item.IsDeactivated" is-collapsed="false"></tracts>
+        <tracts case-id="item.ControlNumber" entity-id="'inactiveTracts'" ng-show="item.InactiveTracts.length > 0" ng-model="item.InactiveTracts" title="'Inactive Tracts'" show-buttons="!item.IsDeactivated" is-collapsed="true"></tracts>
+        <suit-entities id="'casefee'" title="'Case Fees'" is-deactivated="item.IsDeactivated" case-id="item.Id" ng-model="item.CaseFees" entity="'caseFee'" can-add-new="!item.IsDeactivated"></suit-entities>
+    </fieldset>
+    <div class="listings"></div>
+</fieldset>
+<div id="buttons" class="buttons">
+    <span ng-hide="item.IsDeactivated">
+        <btn display-text="'Select Documents'" fn="selectDocuments(item.Id)"></btn>
+        <span>
+            <button id="noWorkingSets" class="btn btn-default" ng-show="!item.WorkingSet.HasAnyWorkingSets">No Working Sets!</button>
+            <span id="addToWorkingSet" class="btn-group dropup" ng-show="item.WorkingSet.HasAnyWorkingSets">
+                <button id="btnAddToWorkingSet" ng-hide="item.WorkingSet.Default.IsCaseInWorkingSet" ng-click="addCasesToWorkingSet(item.WorkingSet.Default)" class="btn btn-default removeFromWorkingSet">Add to {{ item.WorkingSet.Default.DisplayName }}</button>
+                <button id="btnRemoveFromWorkingSet" ng-show="item.WorkingSet.Default.IsCaseInWorkingSet" ng-click="removeCaseFromWorkingSet(item.WorkingSet.Default)" class="btn btn-default addToWorkingSet">Remove from {{ item.WorkingSet.Default.DisplayName }}</button>
+                <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ng-show="item.WorkingSet.HasOtherWorkingSets">
+                    <span class="caret"></span>
+                    <span class="sr-only">Toggle Dropdown</span>
+                </button>
+                <ul class="dropdown-menu" ng-show="item.WorkingSet.HasOtherWorkingSets">
+                    <li ng-repeat="workingSet in item.WorkingSet.Items">
+                        <a ng-click="addCasesToWorkingSet(workingSet)" ng-hide="workingSet.IsCaseInWorkingSet">Add to {{ workingSet.DisplayName }}</a>
+                        <a ng-click="removeCaseFromWorkingSet(workingSet)" ng-show="workingSet.IsCaseInWorkingSet">Remove from {{ workingSet.DisplayName }}</a>
+                    </li>
+                </ul>
+            </span>
+        </span>
+    </span>
+    <btn ng-if="item.ShouldSearchBankruptcies" id="'btnModalSearchBankruptcies'" class="'btn-error-border btnSearchPropertyAccounts'" modal-target="'searchBankruptcies'" display-text="'Search Bankruptcies'" button-type="'search'"></btn>
+    <btn ng-if="!item.ShouldSearchBankruptcies" id="'btnModalSearchBankruptcies'" class="'btnSearchPropertyAccounts'" modal-target="'searchBankruptcies'" display-text="'Search Bankruptcies'" button-type="'search'"></btn>
+    <btn id="'btnReleaseOfLisPendensDocuments'" ng-show="item.IsDeactivated" class="'track-alert'" display-text="'Generate Release of Lis Pendens'" fn="generateLisPendens()"></btn>
+    <btn button-type="'reactivate'" ng-if="item.IsDeactivated" fn="reactivateCase()"></btn>
+    <btn button-type="'upload'" link="'case/'+ item.Id+'/uploadFiles'" display-text="'Files'"></btn>
+    <btn display-text="'E-File'" ng-show="item.IsEFilingLinkEnabled" link="'eFilingEnvelopes/'+ item.ControlNumber"></btn>
+
+    <button id="btnDeleteCase" ng-show="item.CanBeDeleted" class="button btn btn-default" data-toggle="modal" data-target="#deleteModal_deleteCase"><i class="fa fa-trash-o"></i> Delete</button>
+    <btn button-type="'deactivate'" ng-if="item.CanBeDeactivated" modal-target="'deactivateModal_deactivateCase'"></btn>
+    <button class="btn btn-default" ng-click="sendLastAction()" ng-show="CanSendLastAction || IsAdmin">Send Last Action</button>
+    <button class="btn btn-default" ng-click="updateParties()" ng-show="IsAdmin">Update Parties</button>
+</div>
+
+<div class="modal fade" id="deactivateModal_deactivateCase" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">Deactivate Case</h4>
+            </div>
+            <div class="modal-body">
+                <div class="top-padding-5"></div>
+                <date-input ng-model="item.DeactivateCase.EventDate" input-id="'eventDate'" label="'Event Date'"></date-input>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="sendLastAction" class="control-label">Send Last Action Update:</label>
+                    </div>
+                    <div class="form-field">
+                        <input id="sendLastAction" type="checkbox" ng-model="item.DeactivateCase.SendLastAction">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseDeactivateCase" class="btn btn-default" data-dismiss="modal">Close</button>
+                <btn id="'btnModalDeactivateCase'" fn="deactivateCase()" class="'btn-primary'" display-text="'Deactivate'"></btn>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal_deleteCase">
+    <div class="modal-dialog sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">Delete Case</h4>
+                <div class="center top-padding-5">
+                    <span ng-show="item.HasSettingOrSale" ng-bind="'The case is in a setting or has tracts in a sale. Are you sure you want to delete the case?'"></span>
+                    <span ng-show="!item.HasSettingOrSale" ng-bind="'Are you sure you want to delete the case?'"></span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="sendLastAction" class="control-label">Send Last Action Update:</label>
+                    </div>
+                    <div class="form-field">
+                        <input id="sendCaseDeleteLastAction" type="checkbox" ng-model="item.DeleteCase.SendLastAction">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseDeleteCase" class="btn btn-default" data-dismiss="modal">Close</button>
+                <btn id="'btnModalDeleteCase'" fn="deleteCase()" class="'btn-primary'" button-type="'delete'"></btn>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="searchBankruptcies" data-backdrop="static">
+    <div class="modal-dialog modal-lg modal-scroll-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h3 class="modal-title">Refine defendant terms to search</h3>
+            </div>
+            <div class="modal-body modal-scroll-body">
+                <div class="left-padding-120">
+                    <div class="form-container">
+                        <textarea id="debtors" type="text" class="form-control textbox_600px" ng-model="item.DefendantSearchTerms" rows="6"></textarea>
+                    </div>
+                    <div style="padding-top: 10px;" class="clear">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <btn id="'btnSearchBankruptcies'" button-type="'search'" class="'btn-primary'" fn="searchBankruptcies()"></btn>
+                        <button id="btnAddBankruptcies" class="btn btn-primary" ng-click="addBankruptcies()" ng-show="selectAction['bankruptcies']">Add Bankruptcies</button>
+                    </div>
+                    <div class="text-danger" ng-if="item.HasBankruptcy"><br />Adding Bankruptcy to case has been disabled. You can continue to search for Bankruptcies but you will be allowed to add it only after you remove the existing bankruptcy from the case.</div>
+                    <div class="search-results-header">
+                        <span class="left-padding-32"></span><span class="bold" ng-show="bankruptcySearchResults.ReturnResultsMessage" ng-bind-html="bankruptcySearchResults.ReturnResultsMessage | asRawHtml"></span>
+                    </div>
+                    <p>&nbsp;</p>
+                    <page page-url="pageUrl" list="bankruptcySearchResults.PropertyAccounts" post="true" show="true"></page>
+                    <div class="row search-results-select-all" ng-show="bankruptcySearchResults.PropertyAccounts.length > 0 && bankruptcySearchResults.HasBankruptciesToSelect">
+                        <div class="col-md-1 md-1-half-width">
+                            <input ng-model="selectAll" type="checkbox" select-all="bankruptcySearchResults.PropertyAccounts.Selected" select-action="bankruptcies" id="selectAllBankruptcies" />
+                        </div>
+                        <div class="col-md-11">Select All</div>
+                    </div>
+                    <ul id="lstBankruptcyCasesToAdd" class='sortable listings' style="font-weight: normal" ng-show="bankruptcySearchResults.PropertyAccounts.length > 0">
+                        <li data-id="{{ record.BankruptcyCaseId }}" ng-repeat="record in bankruptcySearchResults.PropertyAccounts" style="padding: 10px;">
+                            <div class="row bottom-padding-5">
+                                <div class="col-md-1 md-1-half-width">
+                                    <input type='checkbox' name='bankruptcies' ng-model='record.Selected' data-id="{{ record.BankruptcyCaseId }}" ng-hide="record.AlreadyInSuit" />
+                                </div>
+                                <div class="col-md-11">
+                                    <span class="bold">Bankruptcy Case#: </span><span><a target="_blank" href="/#/bankruptcy/{{record.BankruptcyCaseId}}">{{record.BankruptcyCaseNumber}}</a></span>
+                                </div>
+                            </div>
+                            <div class="row bottom-padding-5">
+                                <div class="col-md-1 md-1-half-width"></div>
+                                <div class="col-md-11">
+                                    <span class="bold">Bankruptcy Case Status: </span><span>{{record.BankruptcyCaseStatus}}</span>
+                                </div>
+                            </div>
+                            <div class="row bottom-padding-5" ng-show="record.Debtors">
+                                <div class="col-md-1 md-1-half-width"></div>
+                                <div class="col-md-11">
+                                    <span class="bold">Debtor: </span><span>{{ record.Debtors}}</span>
+                                </div>
+                            </div>
+                            <div class="row bottom-padding-5" ng-show="record.DebtorAddress">
+                                <div class="col-md-1 md-1-half-width"></div>
+                                <div class="col-md-11">
+                                    <span class="bold">Debtors Address: </span><span>{{ record.DebtorAddress}}</span>
+                                </div>
+                            </div>
+                            <div class="row bottom-padding-5" ng-show="record.PropertyAccountDetails">
+                                <div class="col-md-1 md-1-half-width"></div>
+                                <div class="col-md-11">
+                                    <span class="bold">Property Account(s): </span><span>{{ record.PropertyAccountDetails}}</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <page page-url="pageUrl" list="bankruptcySearchResults.PropertyAccounts" post="true" show="true"></page>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <btn button-type="'search'" class="'btn-primary'" fn="searchBankruptcies()"></btn>
+                <button class="btn btn-primary" ng-click="addBankruptcies()" ng-show="selectAction['bankruptcies']">Add Bankruptcies</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<modal title="'Remove Bankruptcy from Suit'" body="'Are you sure?'" confirm-fn="removeBankruptcy()" modal-id="'removeBankruptcy'" controls="controls"></modal>

@@ -1,0 +1,278 @@
+{
+-- $type removed --
+  "HasSelectedAttorneys": false,
+  "SelectedAttorneys": {
+-- $type removed --
+    "$values": []
+  },
+  "HasSelectedDefendants": false,
+  "SelectedDefendants": {
+-- $type removed --
+    "$values": []
+  },
+  "IsSuit": true,
+  "Intervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "ActualIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "PotentialIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "MvbaIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "Parties": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "CollectingFor": "Plaintiff, collecting property taxes for SuitName---id removed--",
+        "CollectingForNameList": {
+-- $type removed --
+          "$values": [
+            "SuitName---id removed--"
+          ]
+        },
+        "IsIntervenor": false,
+        "IsPlaintiff": true,
+        "Name": "Plaintiff",
+        "IsClient": true
+      }
+    ]
+  },
+  "PartiesExcludingPotentialIntervenors": {
+-- $type removed --
+    "$values": [
+      {
+      }
+    ]
+  },
+  "PartyType": "Plaintiff",
+  "PlaintiffNames": null,
+  "Plaintiffs": {
+-- $type removed --
+    "$values": [
+      {
+      }
+    ]
+  },
+  "IrsIsAParty": false,
+  "RequestForDisclosureItems": {
+-- $type removed --
+    "$values": []
+  },
+  "HasSecondaryAttorney": false,
+  "SecondaryAttorney": null,
+  "SignDate": "13th day of March, 2019",
+  "SignYear": "2019",
+  "SigningAttorney": {
+-- $type removed --
+    "Address": {
+-- $type removed --
+      "CareOf": null,
+      "City": "Round Rock",
+      "County": null,
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+-- $type removed --
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "700 Jeffrey Way",
+      "ZipCode": "78665",
+      "ZipPlus": null,
+      "CountryName": null,
+      "PostalCode": null,
+      "IsForeign": false
+    },
+    "BarNumber": "--guid removed--",
+    "EmailAddress": "--guid removed--@mvbalaw.com",
+    "FirmName": "McCreary, Veselka, Bragg & Allen, P.C.",
+    "HasSignatureFont": true,
+    "IncludeSignatureFont": false,
+    "Initials": "mvb",
+    "Name": "--id removed--",
+    "PartiesRepresented": {
+-- $type removed --
+      "Defendants": {
+-- $type removed --
+        "$values": []
+      },
+      "DefendantsServedByPosting": {
+-- $type removed --
+        "$values": []
+      },
+      "DefendantsServedByPublication": {
+-- $type removed --
+        "$values": []
+      }
+    },
+    "SignatureClientsRepresented": "",
+    "SignatureClientsRepresentedExcludingPotentialIntervenors": null,
+    "PhoneNumber": "",
+    "FaxNumber": "",
+    "SignatureFont": "z",
+    "SignatureName": "--guid removed--",
+    "Email": "--guid removed--@mvbalaw.com",
+    "SignatureEmail": null,
+    "ServiceContactEmail": null,
+    "HasServiceContactEmail": false,
+    "HasAddress": true,
+    "Gender": "her",
+    "PartiesRepresentedAsSentence": "",
+    "PartiesRepresentedWithIntervenorsAsSentence": "",
+    "PartiesRepresentedWithIntervenorsExcludingPotentialIntervenorsAsSentence": null,
+    "AttorneysForText": "",
+    "PhoneNumberExtension": null
+  },
+  "TemplateClassName": "Template_WaiverOfService",
+  "TemplateDllPath": "Template_WaiverOfService.dll",
+-- output path removed --
+  "IncludeCoverLetter": true,
+-- letter date removed --
+  "NotaryCounty": null,
+  "HasWaiverOfServiceDefendants": true,
+  "WaiverOfServiceDefendants": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "AddPageBreak": false,
+        "Address": {
+-- $type removed --
+          "CareOf": null,
+          "City": "Round Rock",
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": "Texas",
+            "StateCode": "TX"
+          },
+          "Street": "700 Jeffrey Way",
+          "ZipCode": "78665",
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "CaseDetails": {
+-- $type removed --
+          "CauseNumber": null,
+          "Court": "______ Judicial District",
+          "DefendantStyling": null,
+          "FilingCounty": "--id removed--",
+          "PlaintiffStyling": null,
+          "TrialCourt": null,
+          "OtherLocation": true
+        },
+        "CoPlaintiffs": {
+-- $type removed --
+          "$values": []
+        },
+        "ControlNumber": null,
+        "CourtCosts": 0.0,
+        "Description": null,
+        "DistrictClerkMailingAddress": null,
+        "DistrictClerkPhoneNumber": null,
+        "HasLienHolders": false,
+        "Jurisdictions": {
+-- $type removed --
+          "$values": []
+        },
+        "LetterHeadOfficeAddress": "",
+        "LienHolders": null,
+        "MvbaContact": {
+-- $type removed --
+          "BranchOfficeContactPhone": "",
+          "ContactOfficeName": "Round Rock",
+          "ContactPerson": null,
+          "ContactPhone": "",
+          "HasContactPerson": false
+        },
+        "Name": "--id removed--",
+        "NeedSeparatePage": false,
+        "Plaintiffs": null,
+        "PrintGovernmentLienHolderLetter": false,
+        "PrintLienHolderLetter": false,
+        "PrintNoPersonalLiabilityLetter": false,
+        "PrintPersonalLiabilityLetter": false,
+        "TitleResearchFeeSummary": null,
+        "TitleStyling": {
+-- $type removed --
+          "CauseNumber": null,
+          "CountyName": "--id removed--",
+          "CourtNumber": null,
+          "DefendantStyling": null,
+          "IsInCountyCourtAtLaw": false,
+          "IsInDistrictCourt": true,
+          "IsTaxWarrant": false,
+          "PlaintiffNames": {
+-- $type removed --
+            "$values": [
+              "Plaintiff"
+            ]
+          },
+          "PlaintiffStyling": null
+        },
+        "Tracts": {
+-- $type removed --
+          "$values": []
+        },
+        "WaiverOfServiceNameWithLanguage": "--id removed--, am the",
+        "WaiverOfServiceName": "--id removed--",
+        "WaiverOfServicePartyTypeDescription": null,
+        "HasWaiverOfServicePartyTypeDescription": false
+      }
+    ]
+  },
+  "CoPlaintiffs": {
+-- $type removed --
+    "$values": []
+  },
+  "MvbaParties": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "CollectingFor": "Plaintiff, collecting property taxes for SuitName---id removed--",
+        "CollectingForNameList": {
+-- $type removed --
+          "$values": [
+            "SuitName---id removed--"
+          ]
+        },
+        "IsIntervenor": false,
+        "IsPlaintiff": true,
+        "Name": "Plaintiff",
+        "IsClient": true
+      }
+    ]
+  },
+  "MvbaPartiesExcludingPotentialIntervenors": {
+-- $type removed --
+    "$values": [
+      {
+      }
+    ]
+  },
+  "MvbaPlaintiffs": {
+-- $type removed --
+    "$values": [
+      {
+      }
+    ]
+  },
+  "MvbaActualIntervenors": {
+-- $type removed --
+    "$values": []
+  }
+}

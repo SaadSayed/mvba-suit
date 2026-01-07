@@ -1,0 +1,36 @@
+<div name="fldOverrideTrialCourt" class="clear shared" ng-if="item.HasOverrideTrialCourt">
+    <h3 class="mvba-header">Override Court</h3>
+    <div class="form-container" show-errors="item.Validation">
+        <div class="form-label">
+            <label for="settingLocation" class="control-label">Select Setting Location: </label>
+        </div>
+        <div class="form-field">
+            <select id="settingLocation" ng-options="item.Value for item in item.SettingLocation.Values track by item.Key" ng-model="item.SettingLocation.SelectedValue" class="form-control">
+                <option value="">Select</option>
+            </select>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+    <div class="form-container" show-errors="item.Validation">
+        <div class="form-label">
+            <label for="courtType" class="control-label">Court Type: </label>
+        </div>
+        <div class="form-field">
+            <select id="courtType" ng-options="item.Value for item in item.CourtType.Values track by item.Key" ng-model="item.CourtType.SelectedValue" class="form-control">
+                <option value="">Select</option>
+            </select>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+    <div class="form-container" show-errors="item.Validation">
+        <div class="form-label">
+            <label for="courtNumber" class="control-label">Court Number: </label>
+        </div>
+        <div class="form-field">
+            <select id="courtNumber" ng-options="item.Value for item in item.CourtNumber.Values track by item.Id" ng-model="item.CourtNumber.SelectedValue" class="form-control">
+                <option value="">Select</option>
+            </select>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+</div>

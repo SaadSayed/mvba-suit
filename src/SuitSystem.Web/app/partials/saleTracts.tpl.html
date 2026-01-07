@@ -1,0 +1,41 @@
+<form name="saleTractForm" class="mvba_form">
+    <track-changes item="item" except="['ReasonToRemoveTractFromSale', 'SaleCases']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'sale/'+ item.Id +'/edit'" title-1="'Edit Sale'"></breadcrumbs>
+        <div class="listings">
+            <div class="row search-results-select-all" ng-show="item.HasSaleTractsToAct">
+                <div class="col-md-1 md-1-quarter-width left-padding-32">
+                    <input id="selectAll_tracts" ng-model="selectAllTracts" type="checkbox"  ng-click="updateSelectedTracts()"/>
+                </div>
+                <div class="col-md-11">Select all tracts</div>
+            </div>
+            <ul id="lstSaleTracts" class='sortable' ng-show="item.SaleCases.length > 0">
+                <li data-id="{{ record.Id }}" class='ui-state-default animate-hide' ng-repeat="record in item.SaleCases" style="padding: 10px;">
+                    <a href="/#/suitCase/{{record.Id}}" target="_blank"><span ng-bind-html="::record.CaseDescription | asRawHtml" class="bold"></span><br /></a>
+                    <div ng-repeat="tract in record.SaleTracts" style="padding: 10px;">
+                        <div class="row">
+                            <div class="col-md-1 md-1-quarter-width">
+                                <div ng-if="!tract.DisableSelection" class="left-padding-5"><input type='checkbox' name='cases' ng-model='tract.Selected' data-id="{{ record.Id }}" ng-click="checkIfAllTractsSelected()" ng-show="tract.Status === 'salepending'"/></div>
+                            </div>
+                            <div class="col-md-11">
+                                <a href="/#/tract/{{record.Id}}/{{tract.Id}}/edit" ng-if="action === 'add'" class="editTract">
+                                    <span ng-bind-html="::tract.AccountNumberWithLegalDescription | asRawHtml" class="bold"></span><br />
+                                </a>
+                                <a href="/#/saleTract/{{item.Id}}/{{tract.SaleTractId}}/edit" class="editSaleTract" ng-show="tract.SaleTractId != 0">
+                                    <span ng-bind-html="::tract.AccountNumberWithLegalDescription | asRawHtml" class="bold"></span><br />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="action === 'add' && anyTractSelected" fn="addTractsToSale()" button-type="'new'" display-text="'Add Tracts'" class="'track'"></btn>
+            <btn ng-show="action === 'remove' && anyTractSelected" button-type="'disable'" display-text="'Remove Tracts'" data-target="#removeTract" data-toggle="modal" class="'track'"></btn>
+            <btn ng-show="action === 'reactivate' && anyTractSelected" fn="reactivateTractsInSale()" button-type="'enable'" display-text="'Reactivate Tracts'" class="'track'"></btn>
+            <btn id="'returnToSale'" button-type="'back'" class="'track-alert'" display-text="'Sale'" link="'sale/'+ item.Id +'/edit'"></btn>
+        </div>
+        <remove-tract ng-model="item" url="'/Sale/RemoveTracts'" selected-tracts="selectedTracts"></remove-tract>
+    </fieldset>
+</form>

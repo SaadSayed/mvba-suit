@@ -1,0 +1,30 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Forms Bank..."/>
+        </div>
+        <ul id='lstForms' class='sortable'>
+            <li class='row ui-state-default' ng-repeat="item in filteredItems = (items | filter: searchFilter)">
+                <div class='container-text'>
+                    <div class="col-md-1 width-1">
+                        <span ng-show="item.HasFile"><a ng-click="downloadFile(item)" class="cursor"><i class="fa fa-files-o"></i></a></span>
+                    </div>
+                    <div class="col-md-11">
+                        <a href="/#/form/{{ item.Id }}/edit/" can-click="CanChangeLookupData">
+                            <div>{{ item.Name }}</div>
+                            <div class="font-normal" ng-class="{'inactive-row': item.Inactive}">{{ item.Description }}</div>
+                            <div class="font-normal" ng-class="{'inactive-row': item.Inactive}"><span>Attorney: </span>{{ item.Attorney }}</div>
+                            <div class="font-normal" ng-class="{'inactive-row': item.Inactive}"><span>Last Updated: </span><span style="font-style: italic">{{ item.LastUpdated }}</span></div>
+                        </a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="buttons" class="buttons">
+        <btn ng-show="CanChangeLookupData && !showInactive" ng-click="updateFormsBank(true)" display-text="'View inactive forms'"></btn>
+        <btn ng-show="CanChangeLookupData && showInactive" ng-click="updateFormsBank(false)" display-text="'View active forms'"></btn>
+        <btn ng-show="CanChangeLookupData" link="'form/new'" button-type="'new'"></btn>
+    </div>
+</fieldset>

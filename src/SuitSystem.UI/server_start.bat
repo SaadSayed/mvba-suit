@@ -1,0 +1,1 @@
+set "REACT_APP_BASE_URL=http://localhost:8060" && npm start

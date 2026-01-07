@@ -1,0 +1,121 @@
+<div>
+    <!--- ---------------------- this version is so the user can print the page, entire section is hidden if empty -------------------- -->
+    <div class="panel panel-info bankruptcy-print" ng-show="items.length > 0">
+        <div class="panel-heading">
+            <h3 class="panel-title">{{ title }} <span ng-if="items.length > 0">({{items.length}})</span></h3>
+        </div>
+        <div>
+            <table width="100%" class="no-border" ng-repeat="item in items">
+                <tr>
+                    <td class="no-border" valign="top">
+                        <table style="border-collapse: collapse; border-color: white">
+                            <tr ng-if="item.ParticipantType">
+                                <td class="no-border"><span class="bold">{{ item.ParticipantType }}</span></td>
+                            </tr>
+                            <tr>
+                                <td class="no-border"><span class="bold">{{ item.Name }}</span></td>
+                            </tr>
+                            <tr ng-if="item.Address.HasAddress">
+                                <td class="no-border">
+                                    <bankruptcy-address ng-if="item.Address.HasAddress" ng-model="item.Address"></bankruptcy-address>
+                                </td>
+                            </tr>
+                            <tr ng-if="item.IsDebtor && item.SSN">
+                                <td class="no-border">
+                                    SSN: {{ item.SSN }}
+                                </td>
+                            </tr>
+                            <tr ng-if="item.IsDebtor && item.CorporateTaxId">
+                                <td class="no-border">
+                                    Corporate Tax Id: {{ item.CorporateTaxId }}
+                                </td>
+                            </tr>
+                            <tr ng-repeat="name in item.OtherNames">
+                                <td class="no-border">
+                                    {{ name }}
+                                </td>
+                            </tr>
+                            <tr ng-show="!item.IsDebtor && item.Phone">
+                                <td class="no-border">
+                                    {{ item.Phone }}
+                                </td>
+                            </tr>
+                            <tr ng-show="!item.IsDebtor && item.Fax">
+                                <td class="no-border">
+                                    {{ item.Fax }}
+                                </td>
+                            </tr>
+                            <tr ng-hide="item.IsDebtor">
+                                <td class="no-border">
+                                    Service Type: {{ item.ServiceType }}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td valign="top" class="no-border" align="right">
+                        <table class="no-border" ng-if="item.HasAttorney">
+                            <tr>
+                                <td class="no-border">represented by</td>
+                            </tr>
+                            <tr>
+                                <td class="no-border">
+                                    <bankruptcy-attorneys ng-model="item.Attorney" bankruptcy-case-id="bankruptcyCaseId"></bankruptcy-attorneys>
+                                </td>
+                            </tr>
+                            <tr ng-repeat="attorney in item.RemainingAttorneys">
+                                <td class="no-border">
+                                    <bankruptcy-attorneys ng-model="attorney" bankruptcy-case-id="bankruptcyCaseId"></bankruptcy-attorneys>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <!--- ---------------------- this version is so the user can view the page in the browser -------------------- -->
+    <div class="panel panel-info bankruptcy-display" ng-id="id">
+        <div class="panel-heading">
+            <span data-toggle="collapse" data-target="#div{{id}}" ng-click="isCollapsed = !isCollapsed"><collapse-horizontal is-collapsed="isCollapsed"></collapse-horizontal></span>
+            <span class="pull-right">
+                <btn ng-if="canAddNew" button-size="'small'" link="'participant/' + bankruptcyCaseId + '/'+ entity + '/new'" id="'lnkAdd'+id" display-text="'Add New'"></btn>
+            </span>
+            <h3 class="panel-title">{{ title }} <span ng-if="items.length > 0">({{items.length}})</span></h3>
+        </div>
+        <div id="div{{id}}" class="panel-body collapse in">
+            <div class="panel-top-padding panel-side-padding">
+                <div class="row bottom-padding-30" ng-repeat="item in items">
+                    <div class="col-md-8">
+                        <div class="bold" ng-if="item.ParticipantType">{{ item.ParticipantType }}</div>
+                        <div><a href="/#/participant/{{bankruptcyCaseId}}/{{item.Id}}/edit"><span class="bold">{{ item.Name }}</span></a></div>
+                        <bankruptcy-address ng-if="item.Address.HasAddress" ng-model="item.Address"></bankruptcy-address>
+                        <div ng-show="item.IsDebtor">
+                            <div ng-if="item.SSN">SSN: {{ item.SSN }}</div>
+                            <div ng-if="item.CorporateTaxId">Corporate Tax Id: {{ item.CorporateTaxId }}</div>
+                            <div class="bold" ng-repeat="name in item.OtherNames">{{ name }}</div>
+                        </div>
+                        <div ng-hide="item.IsDebtor">
+                            <div ng-if="item.Phone">{{ item.Phone }}</div>
+                            <div ng-if="item.Fax">{{ item.Fax }}</div>
+                            <div>Service Type: {{ item.ServiceType }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div>
+                            <div ng-if="item.HasAttorney">
+                                <div>represented by</div>
+                                <bankruptcy-attorneys ng-model="item.Attorney" bankruptcy-case-id="bankruptcyCaseId"></bankruptcy-attorneys>
+                                <div class="top-padding-10" ng-show="showLessAttorneys  && item.RemainingAttorneys.length > 0" ng-click="showLessAttorneys = !showLessAttorneys"><a class="cursor">Show more ...</a></div>
+                                <div class="top-padding-10" ng-hide="showLessAttorneys" ng-repeat="attorney in item.RemainingAttorneys">
+                                    <bankruptcy-attorneys ng-model="attorney" bankruptcy-case-id="bankruptcyCaseId"></bankruptcy-attorneys>
+                                </div>
+                                <div class="top-padding-10" ng-hide="showLessAttorneys" ng-click="showLessAttorneys = !showLessAttorneys"><a class="cursor">Show less ...</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--- ---------------------- end display version -------------------- -->
+</div>

@@ -1,0 +1,6 @@
+<appSettings>
+	<add key="SuitSystem.DatabaseName" value="SuitSystemProd"/>
+	<add key="AccuMailServiceUrl" value="http://entwebprd/" />    
+    <add key="EnterpriseMessageImporterServiceUrl" value="http://entwebprd/"/>    
+    <add key="Enterprise.Messages" value="\\entwebprd\Enterprise.Messages\"/>
+</appSettings>

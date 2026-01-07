@@ -1,0 +1,31 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Working Set..."/>
+        </div>
+        <div class="form-container" ng-show="(items | filter: searchFilter).length > 0">
+            <span class="selectAll-align"><input id="selectAll_workingSetIds" type="checkbox" select-all="filteredItems.Selected" select-action="workingSets" /></span>
+            <label class="no-width">Select All Working Sets</label>
+        </div>
+        <ul id='lstWorkingSets' class='sortable'>
+            <li class='ui-state-default animate-hide' data-id="{{ item.Id }}" ng-repeat="item in filteredItems = (items | filter: searchFilter)">
+                <div class='container-text'>
+                    <span><input type='checkbox' name='workingSetIds' ng-model='item.Selected' data-id="{{ item.Id }}" /></span>
+                    <a class="workingSets" href="{{ getWorkingSetUrl(item) }}">
+                        <div>{{ item.Name }}</div>
+                        <div>Working Set Type: {{ item.WorkingSetType }}<span class="left-padding-20" ng-if="item.Current"><span class="label label-primary">Active</span></span></div>
+                    </a>
+                    <sortable sort-order="$index" items="itemIds" update-url="sortUrl" update-items="updateMyWorkingSets()"  id="itemId"></sortable>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="buttons" class="buttons">
+        <a id='btnAddWorkingSet' data-toggle="modal" class="btn btn-default" data-target="#addWorkingSetModal">Create Working Set</a>
+        <btn ng-show="items.length > 0" modal-target="'changeDefaultWorkingSetModal'" display-text="'Change default working set'"></btn>
+        <delete-button ng-show="selectAction['workingSets']" fn="removeFromMyWorkingSets()" selected-items="true" entity-name="'working set(s)'" display-text="'Remove from My Working Sets'"></delete-button>
+        <btn id="'btnShareWorkingSetsWith'" ng-show="selectAction['workingSets']" modal-target="'shareWorkingSetsWithModal'" button-type="'share'" controls="controls"></btn>
+    </div>
+    <share-working-set></share-working-set>
+</fieldset>

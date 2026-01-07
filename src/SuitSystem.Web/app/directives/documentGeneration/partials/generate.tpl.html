@@ -1,0 +1,19 @@
+<div>
+    <div class="form-container" ng-show="item.HasOptionToGenerateWithoutDocuments">
+        <div class="form-label">
+            <label for="generateWithoutDocuments"class="control-label">Generate Without Document: </label>
+        </div>
+        <div class="form-field">
+            <input type="checkbox" id="generateWithoutDocuments" ng-model="item.GenerateWithoutDocuments" class="form-control" />
+            <span class="left-padding-10">Check if you don't want to create a document</span>
+        </div>
+    </div>
+    <div class="form-container" ng-show="item.HasOptionToGenerateTaxSchedule">
+        <div class="form-label">
+            <label for="generateTaxSchedule"class="control-label">Generate Tax Schedule: </label>
+        </div>
+        <div class="form-field">
+            <input type="checkbox" id="generateTaxSchedule" ng-model="item.GenerateTaxSchedule" class="form-control" />
+        </div>
+    </div>
+</div>

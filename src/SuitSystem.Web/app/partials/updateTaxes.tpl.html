@@ -1,0 +1,18 @@
+<fieldset>
+    <breadcrumbs current-page-title="title" link-1="caseType +'/'+ caseId" title-1="caseTitle"></breadcrumbs>
+    <div class="bold center bottom-padding-10">{{ item.CaseDetails }}</div>
+    <div class="row top-padding-10 bottom-padding-20">
+        <div class="col-md-8">&nbsp;</div>
+        <div class="col-md-1 ChangedInEnterprise">Tax record was changed</div>
+        <div class="col-md-1 md-1-quarter-width"></div>
+        <div class="col-md-1 AddedFromEnterprise">Tax record was added</div>
+        <div class="col-md-1 md-1-quarter-width"></div>
+        <div class="col-md-1 RemovedFromEnterprise">Tax record was removed</div>
+    </div>
+    <update-case-taxes ng-model="item"></update-case-taxes>
+</fieldset>
+<div id="buttons" class="buttons">
+    <btn fn="updateTaxes()" button-type="'save'" ng-if="item.CanUpdateTaxes"></btn>
+    <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="caseTitle" link="caseType +'/'+ caseId"></btn>
+    <btn button-type="'back'" id="'btnReturnToCaseNewUi'" class="'track-alert'" display-text="caseTitle + '(new UI)'" link="'/UI/' + caseType +'/'+ caseId" ng-show="caseType == 'bankruptcy' && (IsAdmin || CanChangeBankruptcies && LoginName!=='vickie')"></btn>
+</div>

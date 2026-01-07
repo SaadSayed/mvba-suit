@@ -1,0 +1,99 @@
+<form name="uploadFileForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="entityType+'/'+ item.EntityId + '/edit'" title-1="entityDisplayType" ng-if="item.EntityId"></breadcrumbs>
+        <breadcrumbs current-page-title="title" link-1="entityType+'/'+ item.EntityKey + '/edit'" title-1="entityDisplayType" ng-if="item.EntityKey"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}" ng-if="item.Id">
+            <input type="hidden" id="key" name="key" ng-model="item.Key" data-value="{{ item.Key }}" ng-if="item.Key">
+        </div>
+        <div class="bold center bottom-padding-10">{{ item.Details }}</div>
+
+        <div class="listings">
+                <div ng-show="addNew">
+                    <h3 class="mvba-header">UploadFile New File</h3>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-container">
+                                <div class="form-label">
+                                    <label for="file" class="control-label">Select a File: </label>
+                                </div>
+                                <div class="form-field">
+                                    <input id="file" type="file" file-upload="uploadFile" class="form-control" required="true" />
+                                </div>
+                            </div>
+                            <div class="form-container" show-errors="item.AddNew.Validation">
+                                <div class="form-label">
+                                    <label for="fileDescription" class="control-label">File Description (75 chars): </label>
+                                </div>
+                                <div class="form-field">
+                                    <input type="text" id="fileDescription" ng-model="item.AddNew.FileDescription" maxlength="75" class="form-control textbox_600px" />
+                                    <span class="error-block control-label"></span>
+                                </div>
+                            </div>
+                            <div class="form-container" show-errors="item.AddNew.Validation" ng-hide="item.HideIsPublic">
+                                <div class="form-label">
+                                    <label for="isPublic" class="control-label">Public: </label>
+                                </div>
+                                <div class="form-field">
+                                    <input id="isPublic" type="checkbox" ng-model="item.AddNew.IsPublic">
+                                    <span class="error-block control-label"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <btn ng-show="CanChangeLookupData" fn="uploadNewFile()" button-type="'upload'"></btn>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="listings">
+            <table class="table table-striped table-condensed table-hover" ng-show="item.Files.length > 0">
+                <thead>
+                <tr>
+                    <th ng-show="CanChangeLookupData"><input type="checkbox" select-all="item.Files.Selected" select-action="files" /></th>
+                    <th class="align-left tablesort-sortable">File</th>
+                    <th class="align-left tablesort-sortable">Description</th>
+                    <th class="align-left tablesort-sortable" ng-hide="item.HideIsPublic">Public</th>
+                    <th class="align-left tablesort-sortable">Created By</th>
+                    <th class="align-left tablesort-sortable">Created At</th>
+                    <th class="align-left tablesort-sortable">Last Updated By</th>
+                    <th class="align-left tablesort-sortable">Last Updated At</th>
+                    <th class="align-left"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="file in item.Files" class="ui-state-default">
+                    <td ng-show="CanChangeLookupData"><input type='checkbox' name='files' ng-model='file.Selected' data-id="{{ file.Name }}" /></td>
+                    <td>
+                        <span><a ng-click="downloadFile(file)" class="cursor">{{ file.FileName }}</a><span class="left-padding-10" ng-if="file.IsPublic"><span class="label label-success">public</span></span></span>
+                    </td>
+                    <td>
+                        <span ng-hide="file.Edit">{{ file.Description }}</span>
+                        <span ng-show="file.Edit"><textarea ng-model="file.Description" maxlength="1000" rows="5" cols="80" class="form-control"></textarea></span>
+                    </td>
+                    <td ng-hide="item.HideIsPublic">
+                        <span ng-show="!file.Edit && file.IsPublic" class="left-padding-5"><i class="fa fa-check"></i></span>
+                        <span ng-show="file.Edit"><input type="checkbox" name="isPublic" ng-model="file.IsPublic"></span>
+                    </td>
+                    <td>{{ file.CreatedBy }}</td>
+                    <td>{{ file.CreateDate }}</td>
+                    <td>{{ file.UpdatedBy }}</td>
+                    <td>{{ file.UpdateDate }}</td>
+                    <td>
+                        <btn ng-hide="file.Edit" button-type="'edit'" button-size="'small'" fn="editUploadedFile(file)" class="'edit'" display-text="''"></btn>
+                        <btn ng-show="file.Edit" button-type="'save'" button-size="'small'" fn="updateUploadedFile(file)" class="'save'" display-text="''"></btn>
+                        <span ng-show="file.Edit" class="left-padding-5"><btn button-type="'close'" button-size="'small'" class="'close_edit'" fn="cancelUploadedFile(file)" display-text="''"></btn></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="buttons" class="buttons">
+            <delete-button ng-show="selectAction['files']  && CanChangeLookupData" fn="deleteUploadedFiles()" entity-name="'selected file(s)'" display-text="'Delete Checked'"></delete-button>
+            <btn ng-show="CanChangeLookupData" button-type="'new'" id="'addNewFile'" ng-hide="addNew" fn="addNewFile()" display-text="'Add New File'"></btn>
+            <btn display-text="'Cancel'" ng-show="addNew" fn="refresh()"></btn>
+            <btn button-type="'back'" id="'btnReturnToEntity'" display-text="entityDisplayType" link="entityType+'/'+ item.EntityId + '/edit'" ng-if="item.EntityId"></btn>
+            <btn button-type="'back'" id="'btnReturnToEntity'" display-text="entityDisplayType" link="entityType+'/'+ item.EntityKey + '/edit'" ng-if="item.EntityKey"></btn>
+        </div>
+    </fieldset>
+</form>

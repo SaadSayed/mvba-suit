@@ -1,0 +1,58 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <span data-toggle="collapse" data-target="#div_calculation" ng-click="isCalculationCollapsed = !isCalculationCollapsed"><collapse-horizontal is-collapsed="isCalculationCollapsed"></collapse-horizontal></span>
+         <span class="pull-right">
+             <btn id="'edit_calculationData'" ng-hide="edit_calculation_data || !CanChangeLookupData" fn="editCalculationForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+             <btn id="'close_calculationData'" ng-show="edit_calculation_data && !is_new" fn="closeCalculationForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+        </span>
+        <h3 class="panel-title">Calculation</h3>
+    </div>
+    <div id="div_calculation" class="panel-body collapse in">
+        <div class="panel-padding panel-side-padding">
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="taxCalcCombinePenaltyAndInterest" class="control-label" ng-class="{'bold': !edit_calculation_data}">Combine Penalty and Interest: </label>
+                </div>
+                <div ng-show="edit_calculation_data" class="form-field">
+                    <input id="taxCalcCombinePenaltyAndInterest" type="checkbox" ng-model="item.TaxCalcCombinePenaltyAndInterest" />
+                </div>
+                <div ng-hide="edit_calculation_data" class="form-field display-text">{{ item.TaxCalcCombinePenaltyAndInterest ? 'Yes' : 'No' }}</div>
+            </div>
+        </div>
+        <div class="panel-padding panel-side-padding">
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="taxCalcRoundMoisFeesSeparately" class="control-label" ng-class="{'bold': !edit_calculation_data}">Round M&amp;O and I&amp;S Fees Separately: </label>
+                </div>
+                <div ng-show="edit_calculation_data" class="form-field">
+                    <input id="taxCalcRoundMoisFeesSeparately" type="checkbox" ng-model="item.TaxCalcRoundMoisFeesSeparately" />
+                </div>
+                <div ng-hide="edit_calculation_data" class="form-field display-text">{{ item.TaxCalcRoundMoisFeesSeparately ? 'Yes' : 'No' }}</div>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="baseTaxType" class="control-label" ng-class="{'bold': !edit_calculation_data}">Base Tax Type: </label>
+            </div>
+            <div ng-show="edit_calculation_data" class="form-field">
+                <select id="baseTaxType" class="form-control" ng-options="item.Value for item in item.BaseTaxType.Values track by item.Key" ng-model="item.BaseTaxType.SelectedValue">
+                    <option value="">None</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+            <div ng-hide="edit_calculation_data" class="form-field display-text">{{ item.BaseTaxType.SelectedValue.Value }}</div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="baseTaxType" class="control-label" ng-class="{'bold': !edit_calculation_data}">Tax Calculation Rounding: </label>
+            </div>
+            <div ng-show="edit_calculation_data" class="form-field">
+                <select id="taxCalcRoundingType" class="form-control" ng-options="item.Value for item in item.TaxCalcRoundingType.Values track by item.Key" ng-model="item.TaxCalcRoundingType.SelectedValue">
+                    <option value="">None</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+            <div ng-hide="edit_calculation_data" class="form-field display-text">{{ item.TaxCalcRoundingType.SelectedValue.Value }}</div>
+        </div>
+    </div>
+</div>

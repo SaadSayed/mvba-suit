@@ -1,0 +1,196 @@
+<form name="commonDefendantForm" class="mvba_form">
+    <track-changes item="item" except="['FileDescription', 'Selected']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'commonDefendants'" title-1="'Common Defendant List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="description" class="control-label">Description: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="description" ng-model="item.Description" class="form-control textbox_600px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="name" class="control-label">Name: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="name" ng-model="item.Name" class="form-control textbox_600px" rows="2"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-hide="item.Rules.IsFederalGovernment">
+            <div class="form-label">
+                <label for="alias" class="control-label">Alias: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="alias" ng-model="item.Alias" class="form-control textbox_600px" rows="2"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="information" class="control-label">Additional Defendant Information: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="information" ng-model="item.Information" class="form-control textbox_600px" rows="5"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="defendantType" class="control-label">Defendant Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="defendantType" ng-options="item.Value for item in item.DefendantType.Values track by item.Key" ng-model="item.DefendantType.SelectedValue" class="form-control" ng-change="onDefendantTypeChange()">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="capacity" class="control-label">Capacity: </label>
+            </div>
+            <div class="form-field">
+                <select id="capacity" ng-options="item.Value for item in item.Capacity.Values track by item.Key" ng-model="item.Capacity.SelectedValue" class="form-control" ng-change="onCapacityChange()">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Rules.IsLienholder">
+            <div class="form-label">
+                <label for="lienReference" class="control-label">Lien Reference: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="lienReference" ng-model="item.LienReference" class="form-control textbox_600px" rows="2"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <fieldset ng-show="item.Rules.HasCorporateInformation">
+            <legend>Corporate Information</legend>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="businessStatus" class="control-label">Status: </label>
+                </div>
+                <div class="form-field">
+                    <select id="businessStatus" ng-options="item.Value for item in item.BusinessStatus.Values track by item.Key" ng-model="item.BusinessStatus.SelectedValue" class="form-control">
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="businessIncorporationState" class="control-label">State: </label>
+                </div>
+                <div class="form-field">
+                    <select id="businessIncorporationState" ng-options="item.Value for item in item.BusinessIncorporationState.Values track by item.Key" ng-model="item.BusinessIncorporationState.SelectedValue" class="form-control">
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset ng-hide="item.Rules.IsFederalGovernment">
+            <legend>Service</legend>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="commonServiceParty" class="control-label">Common Service Party: </label>
+                </div>
+                <div class="form-field">
+                    <select id="commonServiceParty" ng-options="item.Value for item in item.CommonServiceParty.Values track by item.Id" ng-model="item.CommonServiceParty.SelectedValue" class="form-control" ng-change="onCommonServicePartyChange()">
+                        <option value="">(Select)</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-hide="item.Rules.IsIndividual">
+                <div class="form-label">
+                    <label for="serviceParty" class="control-label">Service Party: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="serviceParty" ng-model="item.ServiceParty" class="form-control textbox_600px" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-hide="item.Rules.IsIndividual">
+                <div class="form-label">
+                    <label for="servicePartyType" class="control-label">Service Party Type: </label>
+                </div>
+                <div class="form-field">
+                    <select id="servicePartyType" ng-options="item.Value for item in item.ServicePartyType.Values track by item.Key" ng-model="item.ServicePartyType.SelectedValue" class="form-control">
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="serviceType" class="control-label">Service Type: </label>
+                </div>
+                <div class="form-field">
+                    <select id="serviceType" ng-options="item.Value for item in item.ServiceType.Values track by item.Key" ng-model="item.ServiceType.SelectedValue" class="form-control" ng-change="onServiceTypeChange()">
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-show="item.Rules.IsSecretaryOfState">
+                <div class="form-label">
+                    <label for="secretaryOfState" class="control-label">Secretary of State: </label>
+                </div>
+                <div class="form-field">
+                    <select id="secretaryOfState" ng-options="item.Value for item in item.SecretaryOfStateType.Values track by item.Key" ng-model="item.SecretaryOfStateType.SelectedValue" class="form-control">
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <address ng-model="item.ServiceAddress" label="'Service Address'" show-county="true" show-country="true" prefix="'serviceAddress'"></address>
+        </fieldset>
+
+        <div id="divPhone" class="form-container" show-errors="item.Validation" ng-hide="item.Rules.IsFederalGovernment">
+            <div class="form-label">
+                <label for="phone_Number" class="control-label">Phone: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="phone_Number" name="phone.Number" class="mask phone_number form-control" maxlength="14" ng-model="item.Phone.Number" ui-mask="(999)999-9999" />
+                <label for="phone_Extension" class="no-width control-label">Extn: </label>
+                <input type="text" id="phone_Extension" class="phone_extension form-control" ng-model="item.Phone.Extension" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div ng-hide="item.Rules.IsFederalGovernment">
+            <div class="form-container">
+                <div class="form-label">
+                    <label class="control-label"></label>
+                </div>
+                <div class="form-field">
+                    <input id="addMailingAddress" ng-model="item.Rules.HasMailingAddress" type="checkbox" /> <label for="addMailingAddress" class="radio-btn-label-right no-width">Add Mailing Address (If different from Service Address)</label>
+                </div>
+            </div>
+            <address ng-model="item.MailingAddress" label="'Mailing Address'" show-country="true" prefix="'mailingAddress'" ng-show="item.Rules.HasMailingAddress"></address>
+        </div>
+        <fieldset>
+            <legend>Special Instructions</legend>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label class="control-label"></label>
+                </div>
+                <div class="form-field">
+                    <textarea id="specialInstructions" ng-model="item.SpecialInstructions" class="form-control textbox_600px" rows="10"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </fieldset>
+        <div class="listings"></div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeLookupData" fn="saveCommonDefendant()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-show="CanChangeLookupData" fn="deleteCommonDefendant()" entity-name="'common defendant'"></delete-button>
+            <btn ng-show="item.Id > 0 && CanChangeLookupData" link="'commonDefendant/new'" button-type="'new'"></btn>
+            <btn fn="printCommonDefendant()" button-type="'download'" display-text="'Download Label'"></btn>
+            <btn button-type="'upload'" link="'commonDefendant/'+ item.Id+'/uploadFiles'" display-text="'Files'"></btn>
+        </div>
+    </fieldset>
+</form>

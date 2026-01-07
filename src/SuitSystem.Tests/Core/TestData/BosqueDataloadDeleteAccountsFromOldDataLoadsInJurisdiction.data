@@ -1,0 +1,51 @@
+{
+  "$id": "1",
+  "$type": "Mvba.Common.Messaging.SuitSystem.Messages.Jurisdiction, Mvba.Common",
+  "AlternateAddress": null,
+  "BaseTaxType": null,
+  "BranchOfficeId": 0,
+  "CollectableCounties": null,
+  "CollectsTitleResearchFee": false,
+  "ContractLongName": null,
+  "ContractSortName": null,
+  "CountyId": 0,
+  "CreateTaxSchedule": false,
+  "Entities": {
+    "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.Entity, Mvba.Common]], mscorlib",
+    "$values": []
+  },
+  "FieldOfficeId": 0,
+  "GenerateLisPendens": false,
+  "Id": 31,
+  "Inactive": false,
+  "JurisdictionCode": null,
+  "LegalAssistant": 0,
+  "LetterContactOfficeId": 0,
+  "LetterheadOfficeId": 0,
+  "MailingAddress": null,
+  "MvbaContactPerson": null,
+  "PlaintiffLongName": null,
+  "ProcessingSequence": null,
+  "SecondaryAttorney": 0,
+  "SigningAttorney": 0,
+  "Subjurisdictions": {
+    "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.Subjurisdiction, Mvba.Common]], mscorlib",
+    "$values": []
+  },
+  "SubjurisdictionsArePlaintiffs": false,
+  "Phone": null,
+  "SuitAlternatePhone": null,
+  "TaxCollectorCourtesyTitle": null,
+  "TaxCollectorName": null,
+  "TaxCollectorSurname": null,
+  "TaxCollectorTitle": null,
+  "TitleResearchFee": null,
+  "DataLoadFileDate": "2016-03-10T00:00:00",
+  "DataLoadFileName": "L018006C",
+  "DataLoadId": 16059,
+  "PropertyTypes": {
+    "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.PropertyType, Mvba.Common]], mscorlib",
+    "$values": []
+  },
+  "DataLoadExportType": "full"
+}

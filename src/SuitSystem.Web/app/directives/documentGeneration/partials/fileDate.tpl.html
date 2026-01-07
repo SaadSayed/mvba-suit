@@ -1,0 +1,13 @@
+<div>
+    <div class="form-container" ng-if="item.HasFileDate">
+        <date-input ng-model="item.FileDate" label="'File Date'"></date-input>
+    </div>
+    <div class="form-container" ng-if="item.HasOptionToUseBlankLineForFileDate">
+        <div class="form-label">
+            <label for="useBlankLineForFileDate"class="control-label">Use blank line for File date: </label>
+        </div>
+        <div class="form-field">
+            <input type="checkbox" id="useBlankLineForFileDate" ng-model="item.UseBlankLineForFileDate" class="form-control" />
+        </div>
+    </div>
+</div>

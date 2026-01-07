@@ -1,0 +1,1 @@
+IF NOT EXISTS (SELECT name FROM sysindexes WHERE name = 'IX_SuitBankruptcy_BankruptcyCase_Id_Case_Id') CREATE CLUSTERED INDEX [IX_SuitBankruptcy_BankruptcyCase_Id_Case_Id] ON [dbo].[SuitBankruptcy] ([BankruptcyCase_id] ASC,[Case_id] ASC)WITH (SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF) ON [PRIMARY]

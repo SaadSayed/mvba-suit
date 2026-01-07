@@ -1,0 +1,1758 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://docs.oasis-open.org/codelist/ns/genericode/1.0/">
+  <Identification xmlns="">
+    <ShortName>CaseTypeCode</ShortName>
+    <LongName>CaseTypeCode</LongName>
+    <Version>1.0</Version>
+    <CanonicalUri>urn:oasis:names:tc:legalxml-courtfiling:codelist:gc:CaseTypeCode</CanonicalUri>
+    <CanonicalVersionUri>urn:oasis:names:tc:legalxml-courtfiling:codelist:gc:CaseTypeCode-1.0</CanonicalVersionUri>
+    <Agency>
+      <LongName>OASIS LegalXML Electronic Court Filing Technical Committee</LongName>
+    </Agency>
+  </Identification>
+  <ColumnSet xmlns="">
+    <Column Id="code" Use="required">
+      <ShortName>Code</ShortName>
+      <Data Type="normalizedString" Lang="en" />
+    </Column>
+    <Column Id="name" Use="optional">
+      <ShortName>Name</ShortName>
+      <Data Type="normalizedString" Lang="en" />
+    </Column>
+    <Column Id="casecategory" Use="optional">
+      <ShortName>Case Category</ShortName>
+      <Data Type="normalizedString" Lang="en" />
+    </Column>
+    <Column Id="initial" Use="optional">
+      <ShortName>Allow Initial</ShortName>
+      <Data Type="normalizedString" Lang="en" />
+    </Column>
+    <Column Id="fee" Use="optional">
+      <ShortName>Fee</ShortName>
+      <Data Type="normalizedString" Lang="en" />
+    </Column>
+    <Key Id="codeKey">
+      <ShortName>CodeKey</ShortName>
+      <ColumnRef Ref="casetypeid" />
+    </Key>
+  </ColumnSet>
+  <SimpleCodeList xmlns="">
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>1732</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Adoption</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>250.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2150</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Malpractice - Medical</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2151</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Motion To Modify Judgment-Civil</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2152</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Petition to Declare No Marriage Exists</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2153</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Nondisclosure</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2154</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Removal Of Disability Of A Minor</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>234.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2155</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>State Participation</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2157</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Petition for Removal of Trustee in Probate Matters</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2158</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Product Liability - Asbestos/Silica</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2159</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Product Liability-Other</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2160</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Petition to Unseal Confidential Documents</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2161</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit On Debt</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2162</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Termination</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2163</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Temporary Injunction</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2164</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Tax Warrant</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>312.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2165</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Termination Adoption</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>250.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2166</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit On Account</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2167</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit On Note</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2168</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Breach Of Contract</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2169</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit On Security Agreement</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2170</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Foreign Judgment</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2173</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Enforcement</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2174</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Foreign Judgment Family</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2175</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Grandparent Access</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2176</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Habeas Corpus (Child)</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>0</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2177</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Occupational License</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>252.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2178</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Legitimation</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2179</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Petition To Enjoin Harrassing Behavior</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2180</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Modification</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>60.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2181</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Severance</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2182</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Injunction</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2183</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Agreement</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2184</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Right Of Way Easement</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2185</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Interpleader</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2186</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit On Insurance Policy</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2187</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Accounting Of Oil And Gas Proceeds</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2188</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Appointment Of Receiver</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2189</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Bill Of Review</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2190</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Partition Suit</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2191</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit Of Sequestration</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2192</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Property Damages</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2193</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Expunction Of Records</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2194</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit To Remove Cloud From Title</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2195</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Foreclosure Of Lien</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2196</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Writ Of Mandamus</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>0</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2197</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit For Title &amp; Possession</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2198</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Discrimination</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2199</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Turnover</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2200</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Judicial Review</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2201</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Wrongful Termination Of Employment</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2202</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Sexual Harassment</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2203</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Letters Rogatory</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2204</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Wrongful Death</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2205</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Award Of Appeals Panel Of The Tx Workers Compensation Comm.</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2206</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Petition To Conduct Deposition Under Rule 202</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2207</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Modify Trust</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2208</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Allow Sale &amp; Assignment Of Structured Annuity Benefits</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2209</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Arbitration</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2210</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Approval Transfer Settlement Payment Rights</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2211</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Remove Mechanic's Lien</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2212</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Application Identity Theft</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2213</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Writ Of Habeas Corpus</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>0</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2214</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Writ Of Garnishment</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2215</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit For Seizure &amp; Intention To Forfeit</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2216</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Parent Child Relationship</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2217</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit For Deceptive, Trade Practices &amp; Damages</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2218</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Declaratory Judgment</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2219</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Paternity</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>215.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2220</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Habeas Corpus (Adult)</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>0</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2221</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Damages</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2222</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Malpractice - Other Professional</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2223</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Suit To Correct Tax Evaluation</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2224</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Lease Agreement</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2225</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Appointment Of Successor Trustee</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2226</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Petition Of Receiver</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2228</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Review Of Decision Of Texas Employment Commission</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2229</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Terminate Trusts</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2230</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Auto Personal Injury/Damages</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2231</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Accounting</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2232</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Petition For Denial Of Drivers License</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2233</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>AG - Paternity</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>192.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2234</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>AG - Support Order</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>192.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2235</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>AG - UIFSA</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>192.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2236</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Application to Remove Remains</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2237</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Assurance of Voluntary Compliance</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2238</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Personal Injury/Damages</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2240</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Annulment</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>250.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2241</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Change of Legal Sex (Adult)</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2242</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Condemnation</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2243</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Protective Order-Civil</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2244</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Tax</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>205.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2245</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Application For Protective Order</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>248.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2246</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Change Of Name</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>234.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2247</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Change Of Name (Child)</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>234.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>2250</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Workers' Compensation</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>242.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>5632</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Divorce w/ PCR w/ Issuance </SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>263.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>5633</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Divorce w/o PCR w/ Issuance</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>248.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>5634</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Divorce Waiver w/ PCR No Issuance </SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>265.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>5635</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Divorce Waiver w/o PCR No Issuance </SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>True</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>250.00</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>5636</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Family Matters AG</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>210</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>False</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>0</SimpleValue>
+      </Value>
+    </Row>
+    <Row>
+      <Value ColumnRef="code">
+        <SimpleValue>5637</SimpleValue>
+      </Value>
+      <Value ColumnRef="name">
+        <SimpleValue>Tax Assessment Appeal</SimpleValue>
+      </Value>
+      <Value ColumnRef="casecategory">
+        <SimpleValue>7</SimpleValue>
+      </Value>
+      <Value ColumnRef="initial">
+        <SimpleValue>False</SimpleValue>
+      </Value>
+      <Value ColumnRef="fee">
+        <SimpleValue>144.75</SimpleValue>
+      </Value>
+    </Row>
+  </SimpleCodeList>
+</CodeList>

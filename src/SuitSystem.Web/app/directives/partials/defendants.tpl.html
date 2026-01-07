@@ -1,0 +1,44 @@
+<div class="panel panel-info" id="defendants">
+    <div class="panel-heading">
+        <span data-toggle="collapse" data-target="#div{{entityId}}" ng-click="isCollapsed = !isCollapsed"><collapse-horizontal is-collapsed="isCollapsed"></collapse-horizontal></span>
+        <span class="pull-right">
+            <span ng-if="showButtons">
+                <span ng-if="canAddAnswer && !items[0].Disabled" class="right-padding-5"><btn button-size="'small'" link="'answer/' + caseId + '/new'" id="'lnkAddAnswer'" display-text="'Add Answer'"></btn></span>
+                <span ng-if="items.length > 1 && !items[0].Disabled" class="right-padding-5"><btn button-size="'small'" link="'defendants/' + caseId + '/sort'" id="'lnkSortDefendants'" display-text="'Sort Defendants'"></btn></span>
+                <span ng-if="items.length > 0 && !items[0].Disabled" class="right-padding-5"><btn button-size="'small'" link="'defendants/'+ caseId + '/deactivate'" id="'lnkDeactivateDefendants'" display-text="'Deactivate Defendants'"></btn></span>
+                <span ng-if="items.length > 0 && items[0].Disabled" class="right-padding-5"><btn button-size="'small'" link="'defendants/'+ caseId + '/reactivate'" id="'lnkReactivateDefendants'" display-text="'Reactivate Defendants'"></btn></span>
+                <span ng-if="!items[0].Disabled"><btn button-size="'small'" link="'defendant/' + caseId + '/new'" id="'lnkAddDefendant'" display-text="'Add New'"></btn></span>
+            </span>
+        </span>
+        <h3 class="panel-title">{{ title }} <span ng-if="items.length > 0">({{items.length}})</span></h3>
+    </div>
+    <div id="div{{entityId}}" class="panel-body collapse" ng-class="{'in' : !isCollapsed}">
+        <div class="panel-top-padding panel-side-padding">
+            <div class="row bottom-padding-10" ng-repeat="item in items">
+                <div ng-if="showButtons" class="col-md-1 width-2 right-padding-20">
+                    <span class="badge">{{ item.DisplayOrderNumber }}</span>
+                </div>
+                <div id="defendant_{{item.Id}}" class="defendants col-md-11" data-link="#/defendant/{{caseId}}/{{item.Id}}/edit">
+                    <div ng-class="{inactive: item.Disabled}">
+                        <div><a href="/#/defendant/{{caseId}}/{{item.Id}}/edit"><span class="bold">{{ item.Name }}</span></a></div>
+                        <div ng-if="item.ServiceParty"><span>Service Party: </span>{{ item.ServiceParty }}</div>
+                        <div ng-if="item.ServiceAddress">{{ item.ServiceAddress }}</div>
+                        <div ng-if="item.Phone">{{ item.Phone }}</div>
+                        <div ng-if="item.ServiceEmail">{{ item.ServiceEmail }}</div>
+                        <div ng-if="item.LastCitation"><span>{{ item.LastCitation }}</span></div>
+                        <div ng-if="item.LastAnswer"><span>{{ item.LastAnswer }}</span></div>
+                        <div ng-if="item.CitationComments">Comment: <span>{{ item.CitationComments }}</span></div>
+                        <div ng-if="item.AssociatedTracts"><span class="bold">Tracts: </span><span>{{ item.AssociatedTracts }}</span></div>
+                        <div class="text-warning"><span>{{ item.HasNoTractsMessage }}</span></div>
+                        <div class="table-tax-amounts">
+                            <div class="table-row-tax-amounts" ng-repeat="description in item.AmountsDue">
+                                <div class="label-result tax-label"><span ng-if="description.Label">{{description.Label}} </span></div>
+                                <div class="tax-amount"><span ng-if="description.Value">{{ description.Value }} BT</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1610 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Charlotte",
+        "State": "nc",
+        "Street": "201 S. College St. Suite 2020",
+        "ZipCode": "28244",
+        "ZipPlus": "2020"
+      },
+      "Email": "cfights@lawhssm.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "9802258280"
+      },
+      "FirmName": "Hamilton Stephens Steele & Martin, PLLC",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Chad A. Fights",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": null,
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "1201 N. Market St.",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "cmiller@mnat.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3024253080"
+      },
+      "FirmName": "Morris Nichols Arsht & Tunnell",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Curtis S. Miller",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3023517412"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "1201 N. Market Street 18th Floor",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "dbutz@mnat.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026583989"
+      },
+      "FirmName": "Morris, Nichols, Arsht & Tunnell LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Daniel B. Butz",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3025757348"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "1201 N. Market Street P.O. Box 1347",
+        "ZipCode": "19899",
+        "ZipPlus": null
+      },
+      "Email": "gdonilon@mnat.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026583989"
+      },
+      "FirmName": "Morris, Nichols, Arsht & Tunnell",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Gregory Thomas Donilon",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026589200"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "1000 North King Street",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "bankfilings@ycst.com",
+      "Fax": null,
+      "FirmName": "Young, Conaway, Stargatt & Taylor",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Joseph M. Barry",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3025716600"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "1201 N. Market Street P.O. Box 1347",
+        "ZipCode": "19899",
+        "ZipPlus": null
+      },
+      "Email": null,
+      "Fax": {
+        "Extension": null,
+        "Number": "3026583989"
+      },
+      "FirmName": "Morris, Nichols, Arsht & Tunnell",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Michael G. Busenkell",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026589200"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 6,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "1201 N. Market Street P O. Box 1347",
+        "ZipCode": "19899",
+        "ZipPlus": "1347"
+      },
+      "Email": "rdehney@mnat.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026583989"
+      },
+      "FirmName": "Morris, Nichols, Arsht & Tunnell",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Robert J. Dehney",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026589200"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 7,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "1201 N.. Market Street P.O. Box 1347",
+        "ZipCode": "19899",
+        "ZipPlus": null
+      },
+      "Email": "shaney@mnat.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026583989"
+      },
+      "FirmName": "Morris, Nichols, Arsht & Tunnell",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Sean P. Haney",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026589200"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 8,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "1201 N. Market Street",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "tbriggs@mnat.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026583989"
+      },
+      "FirmName": "Morris Nichols Arsht & Tunnell",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Thomas W. Briggs",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026589200"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 9,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "New York",
+        "State": "ny",
+        "Street": "The Chrysler Building 405 Lexington Avenue, 12th Floor",
+        "ZipCode": "10174",
+        "ZipPlus": "1299"
+      },
+      "Email": "akolod@mosessinger.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2125547700"
+      },
+      "FirmName": "Moses & Singer LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Alan Kolod",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2125547800"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 10,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "222 Delaware Avenue, Suite 900 P.O. Box 25130",
+        "ZipCode": "19899",
+        "ZipPlus": null
+      },
+      "Email": "bankserve@bayardlaw.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026586395"
+      },
+      "FirmName": "Bayard, P.A.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Charlene D. Davis",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026555000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 11,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "222 Delaware Avenue Suite 900",
+        "ZipCode": "19899",
+        "ZipPlus": null
+      },
+      "Email": "bankserve@bayardlaw.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026586395"
+      },
+      "FirmName": "Bayard, P.A.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Eric Michael Sutty",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026555000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 12,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": null,
+        "State": null,
+        "Street": null,
+        "ZipCode": null,
+        "ZipPlus": null
+      },
+      "Email": null,
+      "Fax": null,
+      "FirmName": "Bayard, P.A.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "GianClaudio Finizio",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026555000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 13,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Charlotte",
+        "State": "nc",
+        "Street": "401 S. Tryon Street Suite 3000",
+        "ZipCode": "28202",
+        "ZipPlus": null
+      },
+      "Email": "billporter@parkerpoe.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "7043344706"
+      },
+      "FirmName": "Parker Poe Adams & Bernstein LLP",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "J. William Porter",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "7043729000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 14,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "222 Delaware Aveunue Suite 900, PO Box 25130",
+        "ZipCode": "19899",
+        "ZipPlus": null
+      },
+      "Email": "bankserve@bayardlaw.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3026586395"
+      },
+      "FirmName": "Bayard, P.A.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Kathryn D. Sallie",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026555000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 15,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "800 N. King St. Plaza Level",
+        "ZipCode": "19801",
+        "ZipPlus": null
+      },
+      "Email": "maugustine@bglawde.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "3024298600"
+      },
+      "FirmName": "Bifferato Gentilotti",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Mary E. Augustine",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "3024291900"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 16,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": null,
+        "State": null,
+        "Street": null,
+        "ZipCode": null,
+        "ZipPlus": null
+      },
+      "Email": null,
+      "Fax": null,
+      "FirmName": null,
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "William L. Esser, IV",
+      "ParticipantTypeIsUncertain": true,
+      "Phone": null,
+      "RepresentedParties": [],
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 17,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "asset",
+  "CaseNumber": "03-13183",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "11",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": null,
+    "Division": "Delaware",
+    "State": "de",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2003-10-17T00:00:00-05:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Lancaster",
+        "State": "sc",
+        "Street": "Attn: Mr. James Cantley 1601 Pageland Highway",
+        "ZipCode": "29720",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Charlotte",
+            "State": "nc",
+            "Street": "201 S. College St. Suite 2020",
+            "ZipCode": "28244",
+            "ZipPlus": "2020"
+          },
+          "Email": "cfights@lawhssm.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "9802258280"
+          },
+          "FirmName": "Hamilton Stephens Steele & Martin, PLLC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Chad A. Fights",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market St.",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "cmiller@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024253080"
+          },
+          "FirmName": "Morris Nichols Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Curtis S. Miller",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3023517412"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street 18th Floor",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dbutz@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Daniel B. Butz",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025757348"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street P.O. Box 1347",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "gdonilon@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Gregory Thomas Donilon",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1000 North King Street",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "bankfilings@ycst.com",
+          "Fax": null,
+          "FirmName": "Young, Conaway, Stargatt & Taylor",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Joseph M. Barry",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025716600"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street P.O. Box 1347",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Michael G. Busenkell",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 6,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street P O. Box 1347",
+            "ZipCode": "19899",
+            "ZipPlus": "1347"
+          },
+          "Email": "rdehney@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Robert J. Dehney",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 7,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N.. Market Street P.O. Box 1347",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "shaney@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Sean P. Haney",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 8,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "tbriggs@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris Nichols Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Thomas W. Briggs",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 9,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "57-0669498",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "The Thaxton Group, Inc",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026589200"
+      },
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "The Chrysler Building 405 Lexington Avenue, 12th Floor",
+            "ZipCode": "10174",
+            "ZipPlus": "1299"
+          },
+          "Email": "akolod@mosessinger.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2125547700"
+          },
+          "FirmName": "Moses & Singer LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Alan Kolod",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2125547800"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 10,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "The Official Committee of Unsecured Creditors Thaxton Group, Inc",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "222 Delaware Avenue, Suite 900 P.O. Box 25130",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "bankserve@bayardlaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026586395"
+          },
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Charlene D. Davis",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026555000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 11,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "222 Delaware Avenue Suite 900",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "bankserve@bayardlaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026586395"
+          },
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Eric Michael Sutty",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026555000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 12,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": null,
+            "State": null,
+            "Street": null,
+            "ZipCode": null,
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": null,
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "GianClaudio Finizio",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026555000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 13,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Charlotte",
+            "State": "nc",
+            "Street": "401 S. Tryon Street Suite 3000",
+            "ZipCode": "28202",
+            "ZipPlus": null
+          },
+          "Email": "billporter@parkerpoe.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7043344706"
+          },
+          "FirmName": "Parker Poe Adams & Bernstein LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "J. William Porter",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7043729000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 14,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "222 Delaware Aveunue Suite 900, PO Box 25130",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "bankserve@bayardlaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026586395"
+          },
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Kathryn D. Sallie",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026555000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 15,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "800 N. King St. Plaza Level",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "maugustine@bglawde.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024298600"
+          },
+          "FirmName": "Bifferato Gentilotti",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Mary E. Augustine",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024291900"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 16,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": null,
+            "State": null,
+            "Street": null,
+            "ZipCode": null,
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": null,
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "William L. Esser, IV",
+          "ParticipantTypeIsUncertain": true,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 17,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Official Committee of Unsecured Creditors",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    }
+  ],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Lancaster",
+        "State": "sc",
+        "Street": "Attn: Mr. James Cantley 1601 Pageland Highway",
+        "ZipCode": "29720",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Charlotte",
+            "State": "nc",
+            "Street": "201 S. College St. Suite 2020",
+            "ZipCode": "28244",
+            "ZipPlus": "2020"
+          },
+          "Email": "cfights@lawhssm.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "9802258280"
+          },
+          "FirmName": "Hamilton Stephens Steele & Martin, PLLC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Chad A. Fights",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market St.",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "cmiller@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024253080"
+          },
+          "FirmName": "Morris Nichols Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Curtis S. Miller",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3023517412"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street 18th Floor",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "dbutz@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Daniel B. Butz",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025757348"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street P.O. Box 1347",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "gdonilon@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Gregory Thomas Donilon",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1000 North King Street",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "bankfilings@ycst.com",
+          "Fax": null,
+          "FirmName": "Young, Conaway, Stargatt & Taylor",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Joseph M. Barry",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3025716600"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street P.O. Box 1347",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Michael G. Busenkell",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 6,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street P O. Box 1347",
+            "ZipCode": "19899",
+            "ZipPlus": "1347"
+          },
+          "Email": "rdehney@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Robert J. Dehney",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 7,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N.. Market Street P.O. Box 1347",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "shaney@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris, Nichols, Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Sean P. Haney",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 8,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "1201 N. Market Street",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "tbriggs@mnat.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026583989"
+          },
+          "FirmName": "Morris Nichols Arsht & Tunnell",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Thomas W. Briggs",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026589200"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 9,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "57-0669498",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "The Thaxton Group, Inc",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "3026589200"
+      },
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wilmington",
+        "State": "de",
+        "Street": "844 King Street, Room 2207 Lockbox #35",
+        "ZipCode": "19899",
+        "ZipPlus": "0035"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "United States Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "3025736491"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "New York",
+            "State": "ny",
+            "Street": "The Chrysler Building 405 Lexington Avenue, 12th Floor",
+            "ZipCode": "10174",
+            "ZipPlus": "1299"
+          },
+          "Email": "akolod@mosessinger.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2125547700"
+          },
+          "FirmName": "Moses & Singer LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Alan Kolod",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2125547800"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 10,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "The Official Committee of Unsecured Creditors Thaxton Group, Inc",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": null,
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "222 Delaware Avenue, Suite 900 P.O. Box 25130",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "bankserve@bayardlaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026586395"
+          },
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Charlene D. Davis",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026555000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 11,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "222 Delaware Avenue Suite 900",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "bankserve@bayardlaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026586395"
+          },
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Eric Michael Sutty",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026555000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 12,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": null,
+            "State": null,
+            "Street": null,
+            "ZipCode": null,
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": null,
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "GianClaudio Finizio",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026555000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 13,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Charlotte",
+            "State": "nc",
+            "Street": "401 S. Tryon Street Suite 3000",
+            "ZipCode": "28202",
+            "ZipPlus": null
+          },
+          "Email": "billporter@parkerpoe.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7043344706"
+          },
+          "FirmName": "Parker Poe Adams & Bernstein LLP",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "J. William Porter",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7043729000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 14,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "222 Delaware Aveunue Suite 900, PO Box 25130",
+            "ZipCode": "19899",
+            "ZipPlus": null
+          },
+          "Email": "bankserve@bayardlaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3026586395"
+          },
+          "FirmName": "Bayard, P.A.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Kathryn D. Sallie",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3026555000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 15,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wilmington",
+            "State": "de",
+            "Street": "800 N. King St. Plaza Level",
+            "ZipCode": "19801",
+            "ZipPlus": null
+          },
+          "Email": "maugustine@bglawde.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "3024298600"
+          },
+          "FirmName": "Bifferato Gentilotti",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Mary E. Augustine",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "3024291900"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 16,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": null,
+            "State": null,
+            "Street": null,
+            "ZipCode": null,
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": null,
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "William L. Esser, IV",
+          "ParticipantTypeIsUncertain": true,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 17,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Official Committee of Unsecured Creditors",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Creditor Committee",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": "pending",
+  "StatusDate": "2003-10-17T00:00:00-05:00",
+  "Trustee": null,
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Wilmington",
+      "State": "de",
+      "Street": "844 King Street, Room 2207 Lockbox #35",
+      "ZipCode": "19899",
+      "ZipPlus": "0035"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "United States Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "3025736491"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Peter J. Walsh",
+  "Id": 0
+}

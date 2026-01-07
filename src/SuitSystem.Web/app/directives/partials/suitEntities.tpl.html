@@ -1,0 +1,40 @@
+<div class="panel panel-info" ng-id="id">
+    <div class="panel-heading">
+        <span data-toggle="collapse" data-target="#div{{id}}" ng-click="isCollapsed = !isCollapsed"><collapse-horizontal is-collapsed="isCollapsed"></collapse-horizontal></span>
+        <span class="pull-right">
+            <span ng-if="items.length > 1" class="right-padding-5"><btn button-size="'small'" link="entity+'s/' + caseId + '/sort'" id="'lnkSortEntities'" display-text="'Sort '+title"></btn></span>
+            <btn ng-if="canAddNew" button-size="'small'" link="entity + '/' + caseId + '/new'" id="'lnkAdd'+id" display-text="'Add New'"></btn>
+        </span>
+        <h3 class="panel-title">{{ title }} <span ng-if="items.length > 0">({{items.length}})</span></h3>
+    </div>
+    <div id="div{{id}}" class="panel-body collapse in">
+        <div class="panel-top-padding panel-side-padding">
+            <div id="lst{{id}}">
+                <div class="row bottom-padding-20" ng-repeat="item in items">
+                    <div class="col-md-12 {{entity}}" data-link="#/{{entity}}/{{caseId}}/{{item.Id}}/edit">
+                        <div ng-repeat="description in item.Descriptions">
+                            <div ng-if="$index === 0" class="no-pre-padding" ng-class="{'page-disabled': isDeactivated}">
+                                <a href="/#/{{entity}}/{{caseId}}/{{item.Id}}/edit"><span class="bold">{{ description.Value }}</span></a>
+                            </div>
+                            <div ng-if="$index !== 0 && description.Label && !description.BaseTax" class="no-pre-padding" ng-class="{'page-disabled': isDeactivated}">
+                                <span class="bold" ng-if="description.Label">{{ description.Label }}: </span><span>{{ description.Value }}</span>
+                            </div>
+                            <div ng-if="$index !== 0 && !description.Label && description.Value && description.IsParagraph">
+                                <pre class="no-pre-padding" ng-class="{'page-disabled': isDeactivated}">{{ description.Value }}</pre>
+                            </div>
+                            <div ng-if="$index !== 0 && !description.Label && !description.IsParagraph" class="no-pre-padding" ng-class="{'page-disabled': isDeactivated}">{{ description.Value }}</div>
+                            <div class="table-row-tax-amounts" ng-if="description.IsAmountDue">
+                                <span class="label-result tax-label">{{description.Label}}</span>
+                                <span class="tax-amount"><span ng-if="description.BaseTax">{{ description.BaseTax }} BT</span></span>
+                                <span class="tax-filler">&nbsp;</span>
+                                <span class="tax-amount"><span ng-if="description.TotalDue">{{ description.TotalDue }} TD</span></span>
+                                <span class="tax-filler">&nbsp;</span>
+                                <span class="tax-years"><span ng-if="description.YearsDue">({{ description.YearsDue }})</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

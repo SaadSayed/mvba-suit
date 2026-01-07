@@ -1,0 +1,36 @@
+<div class="modal fade" id="shareWorkingSetsWithModal" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">Share WorkingSet(s) With</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="assignTo" class="control-label">Share WorkingSet With:</label>
+                    </div>
+                    <div class="form-field">
+                        <select id="assignTo" ng-model="ShareWorkingSetsWithUser.User.SelectedValue" ng-options="item.Value for item in ShareWorkingSetsWithUser.User.Values track by item.Key" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="comment" class="control-label">Comment:</label>
+                    </div>
+                    <div class="form-field">
+                        <textarea id="comment" class="form-control" style="width: 300px;" ng-model="ShareWorkingSetsWithUser.Comment" rows="4"></textarea>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseShareWorkingSetsTo" class="btn btn-default" data-dismiss="modal">Close</button>
+                <btn id="'btnShare'" fn="shareWorkingSetsWithUser()" class="'btn-primary'" button-type="'share'"></btn>
+            </div>
+        </div>
+    </div>
+</div>

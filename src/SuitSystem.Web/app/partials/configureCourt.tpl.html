@@ -1,0 +1,29 @@
+<form name="configureCourtForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'stateCourts'" title-1="'State Court List'" link-2="'stateCourt/'+ item.Id+'/edit'" title-2="item.CourtDescription"></breadcrumbs>
+        <div class="form-container">
+            <div class="form-label">
+                <label for='courtDescription' class='control-label'>State Court: </label>
+            </div>
+            <div class="form-field">
+                <span id='courtDescription'>{{item.CourtDescription }}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for='countyName' class='control-label'>County: </label>
+            </div>
+            <div class="form-field">
+                <span id='countyName'>{{item.CountyName }}</span>
+            </div>
+        </div>
+        <div ng-show="item.EFilingConfig != null" class="listings">
+            <div class="page-header">
+                <h1>E-Filing Configuration</h1>
+            </div>
+            <e-file-config-custom ng-model="item.EFilingConfig" edit="editEFileConfig" can-change-lookup-data="CanChangeLookupData" show-config="true" show-damage-types="false" show-enable-e-file="false"></e-file-config-custom>
+            <e-file-config-party-types ng-model="item.EFilingConfig" edit="editEFileConfigPartyType" can-change-lookup-data="CanChangeLookupData"></e-file-config-party-types>
+            <e-file-config-filing-types ng-model="item.EFilingConfig" edit="editEFileConfigFilingType" can-change-lookup-data="CanChangeLookupData"></e-file-config-filing-types>
+        </div>
+    </fieldset>
+</form>

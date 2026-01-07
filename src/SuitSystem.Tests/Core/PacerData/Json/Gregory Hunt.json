@@ -1,0 +1,398 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Arlington",
+        "State": "tx",
+        "Street": "1414 W. Randol Mill Suite 118",
+        "ZipCode": "76012",
+        "ZipPlus": null
+      },
+      "Email": "kohmarlington@flash.net",
+      "Fax": {
+        "Extension": null,
+        "Number": "8178618900"
+      },
+      "FirmName": "David S. Kohm & Associates",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "David S. Kohm",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "8178618400"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "asset",
+  "CaseNumber": "11-43742",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "13",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Northern",
+    "Division": "Fort Worth",
+    "State": "tx",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2011-07-01T00:00:00-05:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fort Worth",
+        "State": "tx",
+        "Street": "13117 Padre Ave.",
+        "ZipCode": "76244",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Arlington",
+            "State": "tx",
+            "Street": "1414 W. Randol Mill Suite 118",
+            "ZipCode": "76012",
+            "ZipPlus": null
+          },
+          "Email": "kohmarlington@flash.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "8178618900"
+          },
+          "FirmName": "David S. Kohm & Associates",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David S. Kohm",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "8178618400"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Gregory Allen Hunt",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-7737",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fort Worth",
+        "State": "tx",
+        "Street": "13117 Padre Ave.",
+        "ZipCode": "76244",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Arlington",
+            "State": "tx",
+            "Street": "1414 W. Randol Mill Suite 118",
+            "ZipCode": "76012",
+            "ZipPlus": null
+          },
+          "Email": "kohmarlington@flash.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "8178618900"
+          },
+          "FirmName": "David S. Kohm & Associates",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David S. Kohm",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "8178618400"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Kristi Kay Hunt",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-6747",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [
+    {
+      "Name": "Hi-Line Construction Services",
+      "NameType": "fdba",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fort Worth",
+        "State": "tx",
+        "Street": "13117 Padre Ave.",
+        "ZipCode": "76244",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Arlington",
+            "State": "tx",
+            "Street": "1414 W. Randol Mill Suite 118",
+            "ZipCode": "76012",
+            "ZipPlus": null
+          },
+          "Email": "kohmarlington@flash.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "8178618900"
+          },
+          "FirmName": "David S. Kohm & Associates",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David S. Kohm",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "8178618400"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Gregory Allen Hunt",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-7737",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fort Worth",
+        "State": "tx",
+        "Street": "13117 Padre Ave.",
+        "ZipCode": "76244",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Arlington",
+            "State": "tx",
+            "Street": "1414 W. Randol Mill Suite 118",
+            "ZipCode": "76012",
+            "ZipPlus": null
+          },
+          "Email": "kohmarlington@flash.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "8178618900"
+          },
+          "FirmName": "David S. Kohm & Associates",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David S. Kohm",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "8178618400"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Kristi Kay Hunt",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-6747",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fort Worth",
+        "State": "tx",
+        "Street": "Chapter 13 Trustee 6100 Western Place Suite 1050",
+        "ZipCode": "76107",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Alice Whitten",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "8179164710"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "1100 Commerce Street",
+        "ZipCode": "75242",
+        "ZipPlus": "1496"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "UST U.S. Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "2147678967"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Fort Worth",
+      "State": "tx",
+      "Street": "Chapter 13 Trustee 6100 Western Place Suite 1050",
+      "ZipCode": "76107",
+      "ZipPlus": null
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Alice Whitten",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "8179164710"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 3,
+    "Id": 0
+  },
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Dallas",
+      "State": "tx",
+      "Street": "1100 Commerce Street",
+      "ZipCode": "75242",
+      "ZipPlus": "1496"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "UST U.S. Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "2147678967"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 4,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "D. Michael Lynn",
+  "Id": 0
+}

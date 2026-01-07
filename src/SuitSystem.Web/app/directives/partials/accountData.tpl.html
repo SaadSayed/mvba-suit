@@ -1,0 +1,154 @@
+<div id="divAccountDetails">
+    <!-- this is referenced from account-data html tags -->
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                Account Data
+                <span class="pull-right">
+                    <btn id="'edit_accountData'" ng-hide="edit" fn="editForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                    <btn id="'save_accountData'" ng-show="edit" fn="save()" button-size="'small'" button-type="'save'"></btn>
+                    <btn id="'close_accountData'" ng-show="edit" fn="closeForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+                </span>
+            </h3>
+        </div>
+
+        <div class="panel-body">
+            <div class="panel-padding">
+                <div ng-hide="edit">
+                    <div class="form-container" ng-show="item.AccountData.AssessedName">
+                        <div class="form-label"></div>
+                        <div class="form-field display-text">
+                            <a href="/#/caseSearch/{{item.AccountData.AssessedName}}" target="_blank">{{item.AccountData.AssessedName}}</a>
+                        </div>
+                    </div>
+                    <address-display ng-model="item.AccountData.OwnerAddress"></address-display><br />
+
+                    <div class="form-container" ng-show="item.AccountData.EffectiveDate">
+                        <div class="form-label">
+                            <label class='control-label bold'>Address Added:</label>
+                        </div>
+                        <div class="form-field display-text">
+                            <date-input ng-model="item.AccountData.EffectiveDate" display="true"></date-input>
+                        </div>
+                    </div>
+                    <div class="form-container" ng-show="item.AccountData.ReturnDate">
+                        <div class="form-label">
+                            <label class='control-label bold'>Returned:</label>
+                        </div>
+                        <div class="form-field display-text">
+                            <date-input ng-model="item.AccountData.ReturnDate" display="true"></date-input>
+                        </div>
+                    </div>
+                    <div class="form-container" ng-if="item.DateAdded">
+	                    <div class="form-label">
+		                    <label class='control-label bold'>Account Added:</label>
+	                    </div>
+	                    <div class="form-field display-text">{{ item.DateAdded | date:'MM/dd/yyyy'}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class='control-label bold'>Account Number:</label>
+                        </div>
+                        <div class="form-field display-text">{{item.AccountData.AccountNumber}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class='control-label bold'>Geo Number:</label>
+                        </div>
+                        <div class="form-field display-text">{{item.AccountData.GeoNumber}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class='control-label bold'>Property Type:</label>
+                        </div>
+                        <div class="form-field display-text">{{item.AccountData.PropertyType.SelectedValue.Value}}</div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class='control-label bold'>Property Description:</label>
+                        </div>
+                        <div class="form-field display-text">{{item.AccountData.LegalDescription}}</div>
+                    </div>
+                </div>
+
+                <div ng-show="edit">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="assessedName">Name:</label>
+                        </div>
+                        <div class="form-field">
+                            <input id="assessedName" type="text" ng-model="item.AccountData.AssessedName" maxlength="50" class="form-control textbox_400px" />
+                        </div>
+                    </div>
+                    <address ng-model="item.AccountData.OwnerAddress" label="'Address'" prefix="'accountData'"></address><br />
+
+                    <div class="form-container" ng-show="item.AccountData.EffectiveDate">
+                        <div class="form-label">
+                            <label class='control-label'>Address Added:</label>
+                        </div>
+                        <div class="form-field display-text">
+                            <date-input ng-model="item.AccountData.EffectiveDate" display="true"></date-input>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label">Returned mail date:</label>
+                        </div>
+                        <div class="form-field display-text" id="txtReturnDate" ng-show="item.AccountData.ReturnDate">
+                            <date-input ng-model="item.AccountData.ReturnDate" display="true"></date-input>
+                            <btn ng-show="!!item.AccountData.ReturnDate" id="'btnRemoveReturn'" button-size="'xs'" class="'btn-primary'" modal-target="'removeMultipleReturnDates'" display-text="'Remove Return'" controls="controls"></btn>
+                        </div>
+                        <div>
+                            <btn ng-show="!item.AccountData.ReturnDate" id="'btnAddReturn'" button-size="'xs'" class="'btn-primary'" modal-target="'addReturn'" display-text="'Add Mail Return'" controls="controls"></btn>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="addressType" class="control-label">Address Type:</label>
+                        </div>
+                        <div class="form-field">
+                            <span id="addressType">{{item.AccountData.AddressType.SelectedValue.Value}}</span>
+                        </div>
+                    </div><br />
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="accountNumber" class="control-label">Account Number:</label>
+                        </div>
+                        <div class="form-field">
+                            <input id="accountNumber" type="text" ng-model="item.AccountData.AccountNumber" class="form-control" maxlength="30" style="width: 264px" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="geoNumber" class="control-label">Geo Number:</label>
+                        </div>
+                        <div class="form-field">
+                            <input id="geoNumber" type="text" ng-model="item.AccountData.GeoNumber" class="form-control" maxlength="30" style="width: 264px" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="propertyType" class="control-label">Property Type:</label>
+                        </div>
+                        <div class="form-field">
+                            <select id="propertyType" ng-model="item.AccountData.PropertyType.SelectedValue"
+                                    ng-options="item.Value for item in item.AccountData.PropertyType.Values track by item.Key" class="form-control">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="propertyDescription" class="control-label">Property Description:</label>
+                        </div>
+                        <div class="form-field">
+                            <textarea rows="2" id="propertyDescription" class="form-control textbox_600px" ng-model="item.AccountData.LegalDescription"></textarea>
+                        </div>
+                    </div>
+                    <add-return></add-return>
+                </div>
+            </div>
+        </div>
+    </div>
+    <remove-return></remove-return>
+</div>

@@ -1,0 +1,69 @@
+<form name="saleTractForm" class="mvba_form">
+    <track-changes item="item" except="['ReasonToRemoveCaseFromSetting', 'SettingCases']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'setting/'+ item.Id +'/edit'" title-1="'Edit Setting'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="action === 'post'">
+            <date-input label="'Judgment Date'" input-id="'settingDate'" ng-model="item.SettingDate"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <p>&nbsp;</p>
+        <div class="listings">
+            <div class="row search-results-select-all" ng-show="item.SettingCases.length > 0">
+                <div class="col-md-1 md-1-quarter-width">
+                    <input id="selectAll_cases" ng-model="selectAllCases" type="checkbox" select-all="item.SettingCases.Selected" select-action="cases" ng-click="enableAllSettingStatus()"/>
+                </div>
+                <div class="col-md-11">Select All Cases</div>
+            </div>
+            <ul id="lstCases" class='sortable listings' ng-show="item.SettingCases.length > 0">
+                <li data-id="{{ record.Id }}" class='ui-state-default animate-hide' ng-repeat="record in item.SettingCases" style="padding: 10px;">
+                    <div class="row">
+                        <div class="col-md-1 md-1-quarter-width">
+                            <input type='checkbox' name='cases' ng-model='record.Selected' data-id="{{ record.Id }}" />
+                        </div>
+                        <div class="col-md-11">
+                            <div><a href="/#/suitCase/{{record.CaseId}}" target="_blank"><span ng-bind-html="::record.CaseDescription | asRawHtml" class="bold"></span></a></div>
+                            <div ng-show="action === 'post'">
+                                <select id="settingStatus" ng-options="item.Value for item in item.SettingStatus.Values track by item.Key" ng-model="record.SettingStatus" class="form-control" ng-disabled="!record.Selected">
+                                </select>
+                            </div>
+                            <div ng-show="action === 'remove' || action === 'reverse'">
+                                <span ng-bind-html="::record.SettingStatusDescription | asRawHtml" class="bold"></span>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="action === 'post' && selectAction['cases']" fn="postJudgments()" display-text="'Post Judgments'"></btn>
+            <btn ng-show="action === 'reverse' && selectAction['cases']" fn="reverseJudgments()" display-text="'Reverse Judgments'"></btn>
+            <btn ng-show="action === 'remove' && selectAction['cases']" button-type="'disable'" display-text="'Remove Cases'" data-target="#removeCase" data-toggle="modal"></btn>
+            <btn ng-show="action === 'reinstate' && selectAction['cases']" fn="reinstateCasesInSetting()" button-type="'enable'" display-text="'Reinstate Cases'"></btn>
+            <btn id="'returnToSetting'" button-type="'back'" class="'track-alert'" display-text="'Setting'" link="'setting/'+ item.Id +'/edit'"></btn>
+        </div>
+        <div class="modal fade" id="removeCase" data-backdrop="static">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                        <h4 class="modal-title">Reason to remove</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div ng-repeat="reason in item.ReasonToRemoveCaseFromSetting.Values">
+                            <div>
+                                <input type="radio" ng-model="item.ReasonToRemoveCaseFromSetting.SelectedKey" ng-value="reason.Key" name="removeCase"/><label class="no-width left-padding-10">{{ reason.Value }}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="btnClose" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <btn id="'btnRemove'" fn="removeCasesFromSetting()" class="'btn-primary'" display-text="'Remove'" button-type="'delete'"></btn>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</form>

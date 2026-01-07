@@ -1,0 +1,155 @@
+require 'rubygems'
+require 'tempfile'
+
+BUILD_PATH = '\\\\buildagents\\EnterpriseTrunkDist'
+DATALOAD_INSTALL_PATH = 'C:\\Program Files\\Mvba QueuedCommandService\\installs'
+MASSMAIL_INSTALL_PATH = 'C:\\Program Files\\Mvba MassMailService\\installs'
+REPORTS_INSTALL_PATH = 'C:\\Program Files\\Mvba ReportService\\installs'
+MESSAGEPROCESSOR_INSTALL_PATH = 'C:\\Program Files\\Mvba MessageProcessor\\installs'
+DEVELOPER_CONFIG = "developer.config.stage"
+
+desc "Get a list of enterprise archives on the build server"
+task :deploy do
+	deploy_enterprise()
+	uninstall_message_processor_service()
+	deploy_queued_command_service(DATALOAD_INSTALL_PATH, "dataload")
+	deploy_queued_command_service(MASSMAIL_INSTALL_PATH, "massmail")
+	deploy_queued_command_service(REPORTS_INSTALL_PATH, "report")
+	deploy_message_processor_service(MESSAGEPROCESSOR_INSTALL_PATH)
+end
+
+def deploy_message_processor_service(install_path)
+	if (!Dir.exists?(install_path))
+		FileUtils.mkdir_p(install_path) 
+	end
+	
+	archive = most_recent_file(BUILD_PATH, /EnterpriseMessageProcessor.*/)
+	filename = File.basename(archive)
+  
+	if (filename == '.')
+		puts "No archive to deploy message processor service"
+	else 
+		if (!File.exists?(install_path / filename))
+			puts "Copying #{archive}"
+			FileUtils.copy(archive, install_path)
+		end  
+		
+		puts "Deploying #{install_path}/#{filename}"
+		
+#		uninstall_message_processor_service()		
+		deploy_archive("#{install_path}\\#{filename}", "#{MESSAGEPROCESSOR_INSTALL_PATH}\\..")
+		
+		FileUtils.mv "#{MESSAGEPROCESSOR_INSTALL_PATH}\\..\\#{DEVELOPER_CONFIG}", "#{MESSAGEPROCESSOR_INSTALL_PATH}\\..\\developer.config"
+		
+		install_message_processor_service()
+		start_message_processor()
+		
+		puts "Message Processor deployed"
+	end
+end
+
+def uninstall_message_processor_service()
+    serviceExePath = "#{MESSAGEPROCESSOR_INSTALL_PATH}/../Enterprise.MessageProcessor.exe"
+	p "uninstalling #{serviceExePath}"
+    if (File.exists?(serviceExePath))
+		sh "#{serviceExePath} uninstall"
+	end
+end
+
+def deploy_archive(filename,destination)
+	puts "Deploying #{filename}"
+	begin
+		suppress_stdout do
+			sh "\"c:\\Program Files\\7-Zip\\7z.exe\" x -y -o\"#{destination}\" \"#{filename}\""
+		end
+	rescue
+		sleep(30)
+		sh "\"c:\\Program Files\\7-Zip\\7z.exe\" x -y -o\"#{destination}\" \"#{filename}\""
+	end	
+end
+
+def install_message_processor_service()
+    serviceExePath = "#{MESSAGEPROCESSOR_INSTALL_PATH}/../Enterprise.MessageProcessor.exe"
+	p "installing #{serviceExePath}"
+    if (File.exists?(serviceExePath))
+		sh "#{serviceExePath} install"
+	end
+end
+
+def start_message_processor()
+	sh "net start MvbaMessageProcessor"
+end
+
+def deploy_queued_command_service(install_path, type)
+	archive = most_recent_file(BUILD_PATH, /QueuedCommand.*/)
+	filename = File.basename(archive)
+  
+	if (filename == '.')
+		puts "No archive to deploy queued command service"
+	else 
+		if (!File.exists?(install_path / filename))
+			puts "Copying #{archive}"
+			FileUtils.copy(archive, install_path)
+		end
+  
+		puts "Deploying #{install_path}/#{filename}"
+
+		Dir.chdir(install_path)
+		sh "cmd.exe /c \"DeployMvbaQueuedCommand.bat #{filename} test #{type}\""
+		puts "#{type} QueuedCommandService deployed"
+	end
+end
+
+def deploy_enterprise
+	archive = most_recent_file(BUILD_PATH, /EnterpriseWeb.*/)
+	filename = File.basename(archive)
+  
+	if (filename == '.')
+		puts "No archive to deploy enterpise web"
+	else
+  
+		filename = filename
+  
+		if (!File.exists?('..' / filename))
+			puts "Copying #{archive}"
+			FileUtils.copy(archive, '..')
+		end
+  
+		puts "Deploying ../#{filename}"
+
+		currentDir = Dir.pwd
+		Dir.chdir('..')
+		sh "cmd.exe /c \"DeployEnterpriseWeb.bat #{filename} stage\""
+		Dir.chdir(currentDir)
+		puts 'Enterprise deployed'
+	end
+end
+
+def most_recent_file(path, regex)
+  entries = Dir.entries(path).select{|name| name =~ regex}.sort { |file1,file2| File.ctime(path / file1) <=> File.ctime(path / file2) }
+  files = path / entries.last
+end
+
+class String
+  def /(other)
+	File.join(self, other)
+  end
+end
+
+def suppress_stdout
+  temp_f = Tempfile.new("suppress_stdout")
+  save_stdout = $stdout.dup
+  save_stderr = $stderr.dup
+  begin
+    $stdout.reopen(temp_f)
+    $stderr.reopen(temp_f)
+    yield
+  rescue
+    temp_f.flush
+    save_stdout.puts File.open(temp_f.path).read
+    raise
+  ensure
+    $stdout.reopen(save_stdout)
+    $stderr.reopen(save_stderr)
+  end
+end

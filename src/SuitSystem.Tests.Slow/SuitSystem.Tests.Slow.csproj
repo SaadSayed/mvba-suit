@@ -1,0 +1,694 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\NUnit.4.3.2\build\NUnit.props" Condition="Exists('..\packages\NUnit.4.3.2\build\NUnit.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FC1B5369-5BB6-487E-A47E-3A92FDDE183F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SuitSystem.Tests.Slow</RootNamespace>
+    <AssemblyName>SuitSystem.Tests.Slow</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>7</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>7</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CsvHelper, Version=33.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
+      <HintPath>..\packages\CsvHelper.33.1.0\lib\net48\CsvHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="FastReflection, Version=1.1.0.4, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FastReflection.1.1.0.4\lib\net48\FastReflection.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentAssert, Version=1.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentAssert.1.2.0\lib\net48\FluentAssert.dll</HintPath>
+    </Reference>
+    <Reference Include="JetBrains.Annotations, Version=4242.42.42.42, Culture=neutral, PublicKeyToken=1010a0d8d6380325, processorArchitecture=MSIL">
+      <HintPath>..\packages\JetBrains.Annotations.2024.3.0\lib\net20\JetBrains.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="Lambda2Js.Signed, Version=3.1.4.0, Culture=neutral, PublicKeyToken=9ba16f7edfc48fe6, processorArchitecture=MSIL">
+      <HintPath>..\packages\Lambda2Js.Signed.3.1.4\lib\net40\Lambda2Js.Signed.dll</HintPath>
+    </Reference>
+    <Reference Include="MediatR, Version=9.0.0.0, Culture=neutral, PublicKeyToken=bb9a41a5e8aaa7e2, processorArchitecture=MSIL">
+      <HintPath>..\packages\MediatR.9.0.0\lib\net461\MediatR.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.JsonPatch, Version=10.0.1.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.JsonPatch.10.0.1\lib\net462\Microsoft.AspNetCore.JsonPatch.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.1\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.6.0.0\lib\net462\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="MvbaCore, Version=1.0.0.50, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvbaCore.1.0.0.50\lib\net48\MvbaCore.dll</HintPath>
+    </Reference>
+    <Reference Include="MvbaMapper, Version=1.0.0.32, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvbaMapper.1.0.0.32\lib\net48\MvbaMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Nito.AsyncEx.Coordination, Version=5.1.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nito.AsyncEx.Coordination.5.1.2\lib\net461\Nito.AsyncEx.Coordination.dll</HintPath>
+    </Reference>
+    <Reference Include="Nito.AsyncEx.Tasks, Version=5.1.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nito.AsyncEx.Tasks.5.1.2\lib\net461\Nito.AsyncEx.Tasks.dll</HintPath>
+    </Reference>
+    <Reference Include="Nito.Collections.Deque, Version=1.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nito.Collections.Deque.1.2.1\lib\net461\Nito.Collections.Deque.dll</HintPath>
+    </Reference>
+    <Reference Include="Nito.Disposables, Version=2.5.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nito.Disposables.2.5.0\lib\net461\Nito.Disposables.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework, Version=4.3.2.0, Culture=neutral, PublicKeyToken=2638cd05610744eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\NUnit.4.3.2\lib\net462\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework.legacy, Version=4.3.2.0, Culture=neutral, PublicKeyToken=2638cd05610744eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\NUnit.4.3.2\lib\net462\nunit.framework.legacy.dll</HintPath>
+    </Reference>
+    <Reference Include="Raven.Client, Version=5.4.213.0, Culture=neutral, PublicKeyToken=37f41c7f99471593, processorArchitecture=MSIL">
+      <HintPath>..\packages\RavenDB.Client.5.4.213\lib\netstandard2.0\Raven.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Sparrow, Version=5.4.213.0, Culture=neutral, PublicKeyToken=37f41c7f99471593, processorArchitecture=MSIL">
+      <HintPath>..\packages\RavenDB.Client.5.4.213\lib\netstandard2.0\Sparrow.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=10.0.0.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.10.0.1\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Linq.Async, Version=6.0.0.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Linq.Async.6.0.3\lib\net48\System.Linq.Async.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="TexasCourtFiling, Version=0.5.0.190, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\TexasCourtFiling\TexasCourtFiling.dll</HintPath>
+    </Reference>
+    <Reference Include="USLegalPro, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\TexasCourtFiling\USLegalPro.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Core\Xpertdoc\Converters\*.cs" />
+    <Compile Include="Core\Xpertdoc\TemplateGeneration\Converters\*.cs" />
+    <Compile Include="Core\Xpertdoc\TemplateGeneration\FieldMappers\*.cs" />
+    <Compile Include="Properties\*.cs" />
+    <Compile Include="Service\Mediator\*.cs" />
+    <Compile Include="Subcutaneous\Accounts\Batches\*.cs" />
+    <Compile Include="Subcutaneous\Accounts\MassMail\*.cs" />
+    <Compile Include="Subcutaneous\Accounts\Search\*.cs" />
+    <Compile Include="Subcutaneous\Accounts\SubstantialList\*.cs" />
+    <Compile Include="Subcutaneous\Accounts\WorkOrderEvents\*.cs" />
+    <Compile Include="Subcutaneous\Accounts\WorkOrderFilesReact\*.cs" />
+    <Compile Include="Subcutaneous\AddressReact\Accumail\*.cs" />
+    <Compile Include="Subcutaneous\AddressReact\*.cs" />
+    <Compile Include="Subcutaneous\Address\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\AdvancedBankruptcySearch\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Attorneys\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Case_React\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Claims\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\DebtorOtherBusinessNames\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Claimants\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Debtors\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\DocumentGeneration\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Files_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Files_React\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\History\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\CustomParticipants\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\ClaimsAgents\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Trustees\USTrustees\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Trustees\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Participants\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\PropertyAccounts_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Case_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\PropertyAccounts_React\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Search\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\TaxRecord\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Tract_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Bankruptcy\Tract_React\*.cs" />
+    <Compile Include="Subcutaneous\CauseList\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\eFilingSettings_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Entities_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\LegalDocuments_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\PenaltyAndInterestRates_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\CommonDefendants_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\CommonDefendantFiles_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\Jurisdictions_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\SuitProcessingInstructions_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\USAttorneys_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\CommonServiceParties_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Offices_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\CoPlaintiffTypes_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\LawOfficers_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Users_React\*.cs" />
+    <Compile Include="Subcutaneous\Suit\PropertyAccounts\*.cs" />
+    <Compile Include="Subcutaneous\UserPreferences\*.cs" />
+    <Compile Include="Subcutaneous\Comments\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\Bankruptcy\Claims\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\Bankruptcy\ClientLetters\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\Bankruptcy\ObjectionsAndMotions\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\CauseList\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\CertifiedMail\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\DismissalsAndReleases\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\Judgment\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\Miscellaneous\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\NewCase\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\NoticeOfTrial\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\PreSuitLetter\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\Sale\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\SetList\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\SuitLetter\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\TaxWarrant\*.cs" />
+    <Compile Include="Subcutaneous\DocumentGeneration\TemplateGeneration\*.cs" />
+    <Compile Include="Subcutaneous\LastActions\*.cs" />
+    <Compile Include="Subcutaneous\Lists\*.cs" />
+    <Compile Include="Subcutaneous\Accounts\WorkOrders\*.cs" />
+    <Compile Include="Subcutaneous\Menu\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Attorneys_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Attorneys_React\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Entities_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Holds\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\LegalDocuments_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Offices_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\PenaltyAndInterestRates_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Admin\Users_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Bankruptcy\BankruptcyCourts\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Bankruptcy\BankruptcyPacerNameCorrections\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Bankruptcy\CommonBankruptcyAttorneys\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Bankruptcy\CommonClaimsAgents\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Bankruptcy\CommonBankruptcyTrustees\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Mailouts\JurisdictionDefaults\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Mailouts\JurisdictionLetterDefaults\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Mailouts\LetterTemplates\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\Clerks\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\CommonCoPlaintiffAmountTypes\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\CommonDefendants_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\CoPlaintiffs\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\CoPlaintiffTypes_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\Counties\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\Jurisdictions_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\LawOfficers_Angular\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\Newspapers\*.cs" />
+    <Compile Include="Subcutaneous\Reference\Suit\Subjurisdictions\*.cs" />
+    <Compile Include="Subcutaneous\Statistics\*.cs" />
+    <Compile Include="Subcutaneous\Suit\*.cs" />
+    <Compile Include="Subcutaneous\Suit\AdvancedCaseSearch\*.cs" />
+    <Compile Include="Subcutaneous\Suit\Answers\*.cs" />
+    <Compile Include="Subcutaneous\Suit\Defendants\*.cs" />
+    <Compile Include="Subcutaneous\Suit\EFile\*.cs" />
+    <Compile Include="Subcutaneous\Suit\FileUpload\*.cs" />
+    <Compile Include="Subcutaneous\Suit\Intervenors\*.cs" />
+    <Compile Include="Subcutaneous\Suit\Plaintiffs\*.cs" />
+    <Compile Include="Subcutaneous\Suit\Tracts\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SuitSystem.Core\SuitSystem.Core.csproj">
+      <Project>{c5788120-7403-41ba-bb4e-dcb4beae497e}</Project>
+      <Name>SuitSystem.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SuitSystem.Tests\SuitSystem.Tests.csproj">
+      <Project>{2F3D66A5-AE66-4A49-AE02-D57B3D0DCCC1}</Project>
+      <Name>SuitSystem.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SuitSystem.Web.Tests\SuitSystem.Web.Tests.csproj">
+      <Project>{8ab7b7d5-eb75-4e9d-acd8-9bcf4e2b542f}</Project>
+      <Name>SuitSystem.Web.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SuitSystem.Web\SuitSystem.Web.csproj">
+      <Project>{206406a4-8a3b-4221-98f9-f56d3b2a1f37}</Project>
+      <Name>SuitSystem.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Tests.Fakes\Tests.Fakes.csproj">
+      <Project>{6c1b0306-933f-47bc-b613-60fdc7286780}</Project>
+      <Name>Tests.Fakes</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\abstract_of_judgment.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\ad_litem_answer_for_by_posting.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\ad_litem_answer_for_by_publication.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\admin_expense_claim.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\bidder_acknowledgment.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\bidder_acknowledgment_include_34015_paragraph.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\bidsheet.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\bidsheet_exclude_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\bidsheet_include_34015_paragraph.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\bidsheet_include_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\certified_tax_affidavit.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\certified_tax_affidavit_with_paid_title_research_fee.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\citation.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\citation_by_posting.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\citation_by_posting_affidavit.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\citation_by_publication.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\citation_by_publication_affidavit.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\civil_case_info_sheet.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\court_costs_judgment.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\deed_bidintrust.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\deed_resale.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\deed_sale.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\dismiss_for_want_of_prosecution.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\dismissal_and_dissolution_motion.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\dismissal_and_dissolution_order.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\drop_balance_letter.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\drop_balance_with_check_letter.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\drop_tax_letter.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\judgment.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\lis_pendens.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\military_service_affidavit.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\motion_for_dismiss_case_with_costs_due.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\motion_for_dismiss_case_with_costs_paid.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\motion_for_partial_dismiss_defendant.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\motion_for_partial_dismiss_tract.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\motion_to_appoint_attorney_ad_litem_for_by_posting.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\motion_to_appoint_attorney_ad_litem_for_by_publication.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\nonsuit.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_appearance.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_bankruptcy_filing.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_sale.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_sale_cover_letter.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_sale_cover_letter_exclude_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_sale_cover_letter_include_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_sale_exclude_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_sale_include_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\notice_of_sale_include_withdrawn_tracts_that_are_part_of_resale.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_appointing_attorney_ad_litem_for_by_posting.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_appointing_attorney_ad_litem_for_by_publication.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_approving_fee_for_attorney_ad_litem_for_by_posting.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_approving_fee_for_attorney_ad_litem_for_by_publication.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_dismiss_case_with_costs_due.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_dismiss_case_with_costs_paid.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_partial_dismiss_defendant.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_partial_dismiss_tract.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_sale_exclude_bidintrust_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_sale_exclude_bidintrust_tracts_in_an_existing_sale.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_sale_exclude_bidintrust_tracts_in_another_sale.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_sale_exclude_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_sale_from_case.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_sale_from_sale.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\order_of_sale_include_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\partial_nonsuit.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\partial_release_defendant.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\partial_release_tract.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\petition.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\plea_of_intervention.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_default_payout_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_default_payout_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_demand_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_demand_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_inquiry_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_inquiry_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_mild_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_mild_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_mineral_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_mineral_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_new_owner_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_new_owner_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_personal_property_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_personal_property_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_personal_property_seizure_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\pre_suit_personal_property_seizure_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\proof_of_claim.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\release_of_judgment.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\release_of_lis_pendens.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\response_to_objection_to_claim_letter.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\rule_106_motion.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\rule_106_order.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\sale_record_letter.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\sale_record_letter_exclude_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\sale_record_letter_include_withdrawn_tracts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\setting_notice_of_trial_2_cases.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\sheriffs_return.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\sheriffs_return_resale.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\statement_of_evidence_for_by_posting.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\statement_of_evidence_for_by_publication.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_default_payout_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_default_payout_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_inquiry_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_inquiry_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_new_lien_holder_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_new_lien_holder_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_new_owner_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_new_owner_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_court_costs_no_tax_amounts_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_court_costs_no_tax_amounts_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_court_costs_with_tax_amounts_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_court_costs_with_tax_amounts_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_no_tax_amounts_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_no_tax_amounts_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_with_tax_amounts_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_with_tax_amounts_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_notice_of_trial_with_tax_amounts_letter_with_co_plaintiff_amounts.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_pay_or_sell_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_pay_or_sell_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_pay_or_set_letter_for_attorneys.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\suit_pay_or_set_letter_for_defendants.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Subcutaneous\DocumentGeneration\TestData\take_nothing_judgment.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Web.config.uninstall.xdt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{82A7F48D-3B50-4B1E-B82E-3ADA8210C358}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Core\Infrastructure\Messaging\Data\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\..\tools\ExtraCleanup.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets'))" />
+    <Error Condition="!Exists('..\packages\NUnit.4.3.2\build\NUnit.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\NUnit.4.3.2\build\NUnit.props'))" />
+  </Target>
+  <PropertyGroup>
+    <PostBuildEvent>Copy /Y  "$(ProjectDir)..\Templates\Assemblies\*.dll" "$(TargetDir)"
+if not exist "$(TargetDir)\Z4DLL64_NET4.x64dll" copy /y "$(SolutionDir)\..\lib\AccumailGoldDotNet\Z4DLL64_NET4.dll"  "$(TargetDir)\Z4DLL64_NET4.x64dll"
+</PostBuildEvent>
+  </PropertyGroup>
+  <Import Project="..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" />
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

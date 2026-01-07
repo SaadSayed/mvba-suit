@@ -1,0 +1,46 @@
+<div>
+    <div class="e-file-panel">
+        <h3>{{ filingTypeTitle }} Filing Codes:</h3>
+    </div>
+    <div ng-repeat="code in filingCode.Codes" ng-hide="edit">
+        <div class="form-container">
+            <div class="form-label">
+                <label class='control-label bold'>{{ code.Description }}: </label>
+            </div>
+            <div class="form-field">
+                <span class="display-text" ng-show="code.DocumentType.Code.Value == null">{{ code.Code.Value }} </span>
+                <span class="display-text" ng-show="code.DocumentType.Code.Value != null">{{ code.Code.Value }} ({{ code.DocumentType.Code.Value }})</span>
+                <span class="display-text" ng-class="{'text-danger': hasFilingTypeError(code.Code)}">{{getFilingType(code.Code.Alert.Text, code.Code.DocumentType.Code.Alert.Text)}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div ng-repeat="code in filingCode.Codes" ng-show="edit">
+        <div class="form-container" ng-class="{'has-error': hasFilingTypeError(code.Code), 'has-success': code.Saved }">
+            <div class="col-lg-7">
+                <label for='{{ filingTypeTitle | lettersOnly }}_{{ code.Description | lettersOnly }}' class='control-label'>{{ code.Description }}: </label>
+                <select class="form-control" id="{{ filingTypeTitle | lettersOnly }}_{{ code.Description | lettersOnly }}"
+                        ng-options="item.Value for item in filingCode.Values track by item.Key"
+                        ng-model="filingCode.Codes[$index].Code" ng-change="populateOnFilingCodeChange(code)">
+                    <option value="">Select</option>
+                </select>
+                <span class="left-padding-5">
+                    <btn fn="resetFilingType(filingCode.Codes[$index])" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="col-lg-5">
+                <label for='documentType_{{ filingTypeTitle | lettersOnly }}_{{ code.Description | lettersOnly }}' class='control-label'>Type: </label>
+                <select class="form-control" id="documentType_{{ filingTypeTitle | lettersOnly }}_{{ code.Description | lettersOnly }}"
+                        ng-options="item.Value for item in code.DocumentType.Values track by item.Key"
+                        ng-model="filingCode.Codes[$index].DocumentType.Code" ng-change="saveFilingType(filingCode.Codes[$index])">
+                    <option value="">Select</option>
+                </select>
+                <span class="left-padding-5">
+                    <btn fn="resetDocumentType(filingCode.Codes[$index])" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </div>
+</div>

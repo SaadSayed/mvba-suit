@@ -1,0 +1,38 @@
+<div class="modal fade" id="removeHold" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h3 class="modal-title">Remove Hold!</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="holdType" class="control-label">Select Hold to Remove:</label>
+                    </div>
+                    <div class="form-field">
+                        <select id="holdType" ng-model="item.AddHold.RemoveHoldType.SelectedValue"
+                                ng-options="item.Value for item in item.AddHold.RemoveHoldType.Values track by item.Key" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">
+                            Apply to all accounts for this owner (in this Jurisdiction):
+                        </label>
+                    </div>
+                    <div class="form-field">
+                        <span class="left-padding-5"></span>
+                        <input id="applyToAllAccountsForThisOwner" type="checkbox" ng-model="item.AddHold.ApplyToAllAccountsForThisOwner" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnRemoveHolds" class="btn btn-primary" ng-click="removeHolds()">Remove</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <h3 class="panel-title">Case Configuration
+             <span class="pull-right">
+                 <btn id="'caseConfiguration_edit'" ng-hide="edit" fn="editForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                 <btn id="'caseConfiguration_save'" ng-show="edit && canChangeLookupData" fn="saveForm()" button-size="'small'" button-type="'save'"></btn>
+                 <span class="left-padding-10" ng-show="edit"></span>
+                 <btn id="'caseConfiguration_copy'" ng-show="edit && canChangeLookupData" fn="copyForm()" button-size="'small'" button-type="'copy'"></btn>
+                 <span class="left-padding-10" ng-show="edit"></span>
+                 <btn id="'caseConfiguration_paste'" ng-show="edit && canChangeLookupData && hasDefaultSettings" fn="pasteForm()" button-size="'small'" button-type="'paste'"></btn>
+                 <span class="left-padding-10" ng-show="edit"></span>
+                 <btn id="'caseConfiguration_close'" fn="closeForm()" button-size="'small'" ng-show="edit" button-type="'close'" display-text="''"></btn>
+            </span></h3>
+    </div>
+    <div class="panel-body">
+        <div class="panel-padding">
+            <span id="configChangeLabel" class="pull-right right-padding-10" ng-show="item.ConfigChange"><span class="label label-danger">unsaved changes</span></span>
+            <enable-e-file-config ng-model="item" edit="edit" ng-show="showEnableEFile" can-change-lookup-data="canChangeLookupData"></enable-e-file-config>
+            <e-file-config ng-model="item" edit="edit" ng-show="showConfig" can-change-lookup-data="canChangeLookupData"></e-file-config>
+            <e-file-config-case-type ng-model="item" edit="edit" can-change-lookup-data="canChangeLookupData"></e-file-config-case-type>
+            <e-file-config-damage-type ng-model="item" edit="edit" ng-show="showDamageTypes" can-change-lookup-data="canChangeLookupData"></e-file-config-damage-type>
+        </div>
+    </div>
+</div>

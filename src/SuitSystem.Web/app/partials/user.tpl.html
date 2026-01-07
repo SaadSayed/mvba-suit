@@ -1,0 +1,445 @@
+<form name="userForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'users'" title-1="'User List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="row" style="padding-bottom: 50px;">
+            <div class="col-lg-8">
+                <div id="divActive" class="form-container">
+                    <div class="form-label">
+                        <label for="active" class="control-label">Active: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="active" type="checkbox" ng-model="item.Active">
+                    </div>
+                </div>
+                <div id="divOffice" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="office" class="control-label">Office: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="office" ng-options="item.Value for item in item.Office.Values track by item.Key" ng-model="item.Office.SelectedValue" class="form-control">
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divPreferredName" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="preferredName" class="control-label">Preferred Name: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="preferredName" class="textbox_300px form-control" ng-model="item.PreferredName" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divTitle" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="title" class="control-label">Title: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="title" class="form-control" ng-model="item.Title" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divCourtesyTitle" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="courtesyTitle" class="control-label">Courtesy Title: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="courtesyTitle" ng-options="item.Value for item in item.CourtesyTitle.Values track by item.Key" ng-model="item.CourtesyTitle.SelectedValue" class="form-control">
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divFirstName" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="firstName" class="control-label">First Name: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="firstName" class="form-control" ng-model="item.FirstName" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divMiddleName" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="middleName" class="control-label">Middle Name: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="middleName" class="form-control" ng-model="item.MiddleName" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divLastName" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="middleName" class="control-label">Last Name: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="lastName" class="form-control" ng-model="item.LastName" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divNameSuffix" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="nameSuffix" class="control-label">Name Suffix: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="nameSuffix" class="form-control" ng-model="item.NameSuffix" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divInitials" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="initials" class="control-label">Initials: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="initials" class="textbox_60px form-control" ng-model="item.Initials" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divLoginName" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="loginName" class="control-label">Login Name: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="loginName" class="form-control" ng-model="item.LoginName" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+
+                <div id="divNotaryExpiration" class="form-container" show-errors="item.Validation">
+                    <div class="form-field">
+                        <date-input ng-model="item.NotaryExpiration" input-id="'notaryExpiration'" label="'Notary Expiration'" default-today-date="false"></date-input>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+
+            <phone ng-model="item.Phone" label="'Phone'" type="'phone'"></phone>
+            <div id="divEmail" class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="email" class="control-label">Email: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="email" class="textbox_400px form-control" ng-model="item.Email" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div id="divEFileTexasEmail" class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="eFileTexasEmail" class="control-label">eFiling Email: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="eFileTexasEmail" class="textbox_400px form-control" ng-model="item.EFileTexasEmail" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div id="divEFileTexasPassword" class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="eFileTexasPassword" class="control-label">eFiling Password: </label>
+                </div>
+                <div class="form-field">
+                    <input type="{{passwordType}}" id="eFileTexasPassword" class="form-control" ng-model="item.EFileTexasPassword" />
+                    <input id="showHidePassword" type="checkbox" ng-checked="false" ng-click="showPassword()" /><label class="radio-btn-label-right no-width">Show Password</label>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+                <div id="divIsAttorney" class="form-container">
+                    <div class="form-label">
+                        <label for="isAttorney" class="control-label">Is Attorney: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="isAttorney" type="checkbox" ng-model="item.IsAttorney">
+                    </div>
+                </div>
+                <div id="divIsLitigationAttorney" ng-show="item.IsAttorney" class="form-container">
+                    <div class="form-label">
+                        <label for="isLitigationAttorney" class="control-label">Is Litigation Attorney: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="isLitigationAttorney" type="checkbox" ng-model="item.IsLitigationAttorney">
+                    </div>
+                </div>
+                <div id="divBarNumber" class="form-container" ng-show="item.IsAttorney" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="barNumber" class="control-label">Bar Number: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="barNumber" class="form-control" ng-model="item.BarNumber" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                    
+                <div id="divGender" class="form-container" ng-show="item.IsAttorney">
+                    <div class="form-label">
+                        <label for="gender" class="control-label">Gender: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="gender" class="form-control" ng-options="item.Value for item in item.Gender.Values track by item.Key" ng-model="item.Gender.SelectedValue">
+                            <option value="">(select)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="divSignatureName" class="form-container" show-errors="item.Validation" ng-show="item.IsAttorney">
+                    <div class="form-label">
+                        <label for="signatureName" class="control-label">Signature Name: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="signatureName" class="form-control" ng-model="item.SignatureName" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divSignatureFontLetter" class="form-container" show-errors="item.Validation" ng-show="item.IsAttorney">
+                    <div class="form-label">
+                        <label for="signatureFontLetter" class="control-label">Signature Font Letter: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="signatureFontLetter" class="form-control" maxlength="1" size="1" ng-model="item.SignatureFontLetter" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="form-container" show-errors="item.Validation" ng-show="item.IsAttorney">
+                    <div class="form-label">
+                        <label for="signatureEmail" class="control-label">Signature Block Email: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="signatureEmail" ng-model="item.SignatureEmail" class="form-control textbox_400px" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="form-container" show-errors="item.Validation" ng-show="item.IsAttorney">
+                    <div class="form-label">
+                        <label for="eFileTexasGuid" class="control-label">eFiling Id: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="eFileTexasGuid" ng-options="item.Value for item in item.EFileTexasGuid.Values track by item.Key" ng-model="item.EFileTexasGuid.SelectedValue" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <add-e-file-texas-service-contact-guid ng-model="item" ng-show="item.IsAttorney"></add-e-file-texas-service-contact-guid>
+
+                <div id="divIsSuitLegalAssistant" class="form-container">
+                    <div class="form-label">
+                        <label for="isSuitLegalAssistant" class="control-label">Is Suit Legal Assistant: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="isSuitLegalAssistant" type="checkbox" ng-model="item.IsSuitLegalAssistant">
+                    </div>
+                </div>
+                <div id="divIsLitigationLegalAssistant" class="form-container">
+                    <div class="form-label">
+                        <label for="isLitigationLegalAssistant" class="control-label">Is Litigation Legal Assistant: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="isLitigationLegalAssistant" type="checkbox" ng-model="item.IsLitigationLegalAssistant">
+                    </div>
+                </div>
+                <div id="divCanChangeBankruptcies" class="form-container">
+                    <div class="form-label">
+                        <label for="canChangeBankruptcies" class="control-label">Can Change Bankruptcies: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canChangeBankruptcies" type="checkbox" ng-model="item.CanChangeBankruptcies">
+                    </div>
+                </div>
+                <div id="divCanChangeBankruptcyLookupData" class="form-container">
+                    <div class="form-label">
+                        <label for="canChangeBankruptcyLookupData" class="control-label">Can Change Bankruptcy Look up Data: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canChangeBankruptcyLookupData" type="checkbox" ng-model="item.CanChangeBankruptcyLookupData">
+                    </div>
+                </div>
+                <div id="divCanChangeLookupData" class="form-container">
+                    <div class="form-label">
+                        <label for="canChangeLookupData" class="control-label">Can Change Look up Data: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canChangeLookupData" type="checkbox" ng-model="item.CanChangeLookupData">
+                    </div>
+                </div>
+                <div id="divCanDeactivateCase" class="form-container">
+                    <div class="form-label">
+                        <label for="canDeactivateCase" class="control-label">Can Deactivate Case: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canDeactivateCase" type="checkbox" ng-model="item.CanDeactivateCase">
+                    </div>
+                </div>
+                <div id="divCanDeleteFile" class="form-container">
+                    <div class="form-label">
+                        <label for="canDeleteFile" class="control-label">Can Delete Uploaded Files: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canDeleteFile" type="checkbox" ng-model="item.CanDeleteFile">
+                    </div>
+                </div>
+                <div id="divCanChangeFilingStatus" class="form-container">
+                    <div class="form-label">
+                        <label for="canChangeFilingStatus" class="control-label">Can Change Filing Status: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canChangeFilingStatus" type="checkbox" ng-model="item.CanChangeFilingStatus">
+                    </div>
+                </div>
+                <div id="divCanChangeTEAData" class="form-container">
+                    <div class="form-label">
+                        <label for="canChangeTEAData" class="control-label">Can Change TEA Data: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canChangeTEAData" type="checkbox" ng-model="item.CanChangeTEAData">
+                    </div>
+                </div>
+                <div id="divRequestMassMail" class="form-container">
+                    <div class="form-label">
+                        <label for="canRequestMassMail" class="control-label">Can Request Mass Mail: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canRequestMassMail" type="checkbox" ng-model="item.CanRequestMassMail">
+                    </div>
+                </div>
+                <div id="divManageDataloads" class="form-container">
+                    <div class="form-label">
+                        <label for="canManageDataloads" class="control-label">Can Manage Dataloads: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canManageDataloads" type="checkbox" ng-model="item.CanManageDataloads">
+                    </div>
+                </div>
+                <div id="divImportHolds" class="form-container">
+                    <div class="form-label">
+                        <label for="canImportHolds" class="control-label">Can Import Holds: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canImportHolds" type="checkbox" ng-model="item.CanImportHolds">
+                    </div>
+                </div>
+                <div id="divCanChangeOtherUserComments" class="form-container">
+                    <div class="form-label">
+                        <label for="canChangeOtherUserComments" class="control-label">Can Change Other User Comments: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canChangeOtherUserComments" type="checkbox" ng-model="item.CanChangeOtherUserComments">
+                    </div>
+                </div>
+                <div id="divCanSendLastAction" class="form-container">
+                    <div class="form-label">
+                        <label for="canSendLastAction" class="control-label">Can Send Last Action: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canSendLastAction" type="checkbox" ng-model="item.CanSendLastAction">
+                    </div>
+                </div>
+                <div id="divCanSeeOthersEFilingsInTheMasterList" class="form-container">
+                    <div class="form-label">
+                        <label for="canSeeOthersEFilingsInTheMasterList" class="control-label">Can see other's eFilings in the master list: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canSeeOthersEFilingsInTheMasterList" type="checkbox" ng-model="item.CanSeeOthersEFilingsInTheMasterList">
+                    </div>
+                </div>
+                <div id="divCanEditAccountTaxes" class="form-container">
+                    <div class="form-label">
+                        <label for="canEditAccountTaxes" class="control-label">Can add/edit account taxes: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canEditAccountTaxes" type="checkbox" ng-model="item.CanEditAccountTaxes">
+                    </div>
+                </div>
+                <div id="divCanViewLitigation" class="form-container">
+                    <div class="form-label">
+                        <label for="canViewLitigation" class="control-label">Can view litigation: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canViewLitigation" type="checkbox" ng-model="item.CanViewLitigation">
+                    </div>
+                </div>
+                <div id="divCanChangeLitigation" class="form-container">
+                    <div class="form-label">
+                        <label for="canChangeLitigation" class="control-label">Can change litigation: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canChangeLitigation" type="checkbox" ng-model="item.CanChangeLitigation">
+                    </div>
+                </div>
+                <div id="divImpersonatePermissions" class="form-container">
+                    <div class="form-label">
+                        <label for="canImpersonatePermissions" class="control-label">Can impersonate permissions: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="canImpersonatePermissions" type="checkbox" ng-model="item.CanImpersonatePermissions">
+                    </div>
+                </div>
+                <div id="divIsAdmin" class="form-container">
+                    <div class="form-label">
+                        <label for="isAdmin" class="control-label">Is Admin: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="isAdmin" type="checkbox" ng-model="item.IsAdmin">
+                    </div>
+                </div>
+
+            <div>
+                <mvba-multi-select id="'dataloadNotificationJurisdictions'" label="'Dataload Notification Jurisdictions'" all-options="item.DataloadNotificationJurisdictions.Values" selected-options="item.DataloadNotificationJurisdictions.SelectedValues" value="'Id'" display-value="'Value'"size="'sm'"></mvba-multi-select>
+                <span class="error-block control-label"></span>
+            </div>
+
+            <div>
+                <mvba-multi-select id="'summaryReportJurisdictions'" label="'Summary Report Jurisdictions'" all-options="item.SummaryReportJurisdictions.Values" selected-options="item.SummaryReportJurisdictions.SelectedValues" value="'Id'" display-value="'Value'"size="'sm'"></mvba-multi-select>
+                <span class="error-block control-label"></span>
+            </div>
+
+            <div name="fldAddress" class="clear shared">
+                <h3 class="mvba-header">Address</h3>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="street" class="control-label">Street: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="street"></span>{{ item.Address.Street }}
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="city" class="control-label">City: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="city">
+                            {{ item.Address.City}}
+                        </span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="state" class="control-label">State: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="state">Texas</span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="zipCode" class="control-label">Zip: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="zipCode">{{item.Address.ZipCode}}</span><span ng-show="item.Address.ZipPlus">-{{item.Address.ZipPlus}}</span>
+                    </div>
+                </div>
+            </div>
+           
+            
+            <br />
+
+            </div>
+            <div class="col-lg-4">
+                <div ng-if="item.HasImage"><img ng-src="{{item.ImagePath}}" width="150" /></div>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn id="'btnCreate'" ng-show="CanChangeLookupData && item.LoginName != item.OriginalLoginName && item.Id > 0" fn="cloneUser()" button-type="'save'" display-text="'Clone'" class="'track'"></btn>
+            <btn id="'btnSave'" ng-show="CanChangeLookupData && item.LoginName == item.OriginalLoginName || item.Id == 0" fn="saveUser()" button-type="'save'" class="'track'"></btn>
+        </div>
+    </fieldset>
+</form>

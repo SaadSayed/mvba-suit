@@ -1,0 +1,11 @@
+<div class="form-container">
+    <div class="form-label">
+        <label class='control-label bold' ng-if="showLabel">{{ label }}<span ng-show="label">:</span></label>
+    </div>
+    <div class="form-field display-text">
+        <span ng-show="phone.Number">
+            <span>{{phone.Number | phone}}</span>
+            <span class="left-padding-10" ng-show="phone.Extension">Extn: {{phone.Extension}}</span>
+        </span>
+    </div>
+</div>

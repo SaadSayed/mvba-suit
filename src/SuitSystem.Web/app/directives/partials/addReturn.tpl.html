@@ -1,0 +1,18 @@
+<div class="modal fade modal-alert" id="addReturn" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">Add Mail Return</h4>
+            </div>
+            <div class="modal-body">
+                <div class="div-center" ng-show="alert"><span class="label label-{{alert.Type}}">{{ alert.Text }}</span></div>
+                <date-input ng-model="item.AddReturn.ReturnDate" input-id="'returnDate'" label="'Return Date'"></date-input>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseReturn" class="btn btn-default" data-dismiss="modal">Close</button>
+                <btn id="'btnSaveReturn'" fn="markReturned()" class="'btn-primary'" button-type="'save'"></btn>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,458 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Boise",
+        "State": "id",
+        "Street": "1513 Tyrell Lane, Suite 130",
+        "ZipCode": "83706",
+        "ZipPlus": null
+      },
+      "Email": "dbc@dbclarklaw.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2084752055"
+      },
+      "FirmName": null,
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "D Blair Clark",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2084752050"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Boise",
+        "State": "id",
+        "Street": "720 Park Blvd., Ste. 220",
+        "ZipCode": "83712",
+        "ZipPlus": null
+      },
+      "Email": "ustp.region18.bs.ecf@usdoj.gov",
+      "Fax": null,
+      "FirmName": "OFFICE OF THE US TRUSTEE US DEPT",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "David Wayne Newman",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2083341300"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Boise",
+        "State": "id",
+        "Street": "720 Park Blvd., Ste. 220",
+        "ZipCode": "83712",
+        "ZipPlus": null
+      },
+      "Email": "ustp.region18.bs.ecf@usdoj.gov",
+      "Fax": null,
+      "FirmName": "OFFICE OF THE US TRUSTEE US DEPT",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Mary P Kimmel",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "2083341300"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "asset",
+  "CaseNumber": "10-40344",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "9",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": null,
+    "Division": "Pocatello",
+    "State": "id",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2010-03-10T00:00:00-06:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Arco",
+        "State": "id",
+        "Street": "POB 145",
+        "ZipCode": "83213",
+        "ZipPlus": "0145"
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Boise",
+            "State": "id",
+            "Street": "1513 Tyrell Lane, Suite 130",
+            "ZipCode": "83706",
+            "ZipPlus": null
+          },
+          "Email": "dbc@dbclarklaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2084752055"
+          },
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "D Blair Clark",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2084752050"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "82-0251526",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Lost Rivers District Hospital",
+      "OtherNames": [
+        {
+          "Name": "Lost Rivers Medical Clinic",
+          "NameType": "aka",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Name": "Lost Rivers Medical Center",
+          "NameType": "aka",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Name": "Lost Rivers Hospice",
+          "NameType": "aka",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        },
+        {
+          "Name": "Mackay Clinic",
+          "NameType": "aka",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        },
+        {
+          "Name": "Lost Rivers Hospital",
+          "NameType": "aka",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        },
+        {
+          "Name": "Lost Rivers Living Center",
+          "NameType": "aka",
+          "DisplayOrderNumber": 6,
+          "Id": 0
+        }
+      ],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Arco",
+        "State": "id",
+        "Street": "POB 145",
+        "ZipCode": "83213",
+        "ZipPlus": "0145"
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Boise",
+            "State": "id",
+            "Street": "1513 Tyrell Lane, Suite 130",
+            "ZipCode": "83706",
+            "ZipPlus": null
+          },
+          "Email": "dbc@dbclarklaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2084752055"
+          },
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "D Blair Clark",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2084752050"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "82-0251526",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Lost Rivers District Hospital",
+      "OtherNames": [
+        {
+          "Name": "Lost Rivers Medical Clinic",
+          "NameType": "aka",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        },
+        {
+          "Name": "Lost Rivers Medical Center",
+          "NameType": "aka",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Name": "Lost Rivers Hospice",
+          "NameType": "aka",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        },
+        {
+          "Name": "Mackay Clinic",
+          "NameType": "aka",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        },
+        {
+          "Name": "Lost Rivers Hospital",
+          "NameType": "aka",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        },
+        {
+          "Name": "Lost Rivers Living Center",
+          "NameType": "aka",
+          "DisplayOrderNumber": 6,
+          "Id": 0
+        }
+      ],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Boise",
+        "State": "id",
+        "Street": "Washington Group Central Plaza 720 Park Blvd, Ste 220",
+        "ZipCode": "83712",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Boise",
+            "State": "id",
+            "Street": "720 Park Blvd., Ste. 220",
+            "ZipCode": "83712",
+            "ZipPlus": null
+          },
+          "Email": "ustp.region18.bs.ecf@usdoj.gov",
+          "Fax": null,
+          "FirmName": "OFFICE OF THE US TRUSTEE US DEPT",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David Wayne Newman",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2083341300"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Boise",
+            "State": "id",
+            "Street": "720 Park Blvd., Ste. 220",
+            "ZipCode": "83712",
+            "ZipPlus": null
+          },
+          "Email": "ustp.region18.bs.ecf@usdoj.gov",
+          "Fax": null,
+          "FirmName": "OFFICE OF THE US TRUSTEE US DEPT",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Mary P Kimmel",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "2083341300"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "US Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "2083341300"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": null,
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Boise",
+      "State": "id",
+      "Street": "Washington Group Central Plaza 720 Park Blvd, Ste 220",
+      "ZipCode": "83712",
+      "ZipPlus": null
+    },
+    "Attorneys": [
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Boise",
+          "State": "id",
+          "Street": "720 Park Blvd., Ste. 220",
+          "ZipCode": "83712",
+          "ZipPlus": null
+        },
+        "Email": "ustp.region18.bs.ecf@usdoj.gov",
+        "Fax": null,
+        "FirmName": "OFFICE OF THE US TRUSTEE US DEPT",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "David Wayne Newman",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "2083341300"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 2,
+        "Id": 0
+      },
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Boise",
+          "State": "id",
+          "Street": "720 Park Blvd., Ste. 220",
+          "ZipCode": "83712",
+          "ZipPlus": null
+        },
+        "Email": "ustp.region18.bs.ecf@usdoj.gov",
+        "Fax": null,
+        "FirmName": "OFFICE OF THE US TRUSTEE US DEPT",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Mary P Kimmel",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "2083341300"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 3,
+        "Id": 0
+      }
+    ],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "US Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "2083341300"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Jim D Pappas",
+  "Id": 0
+}

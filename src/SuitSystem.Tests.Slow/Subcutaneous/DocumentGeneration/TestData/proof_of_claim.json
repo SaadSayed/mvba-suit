@@ -1,0 +1,401 @@
+{
+-- $type removed --
+  "AccountNumber": null,
+  "Chapter": null,
+  "IsAmendedProofOfClaim": false,
+  "Attorneys": {
+-- $type removed --
+    "$values": []
+  },
+  "HasDebtorAttorney": true,
+  "CaseStatus": "Bankruptcy Pending",
+  "CaseStatusDate": "2012-02-01T00:00:00-06:00",
+  "CaseNumber": "11-12345",
+  "CourtDescription": "Eastern District of Texas, Beaumont Division",
+  "District": "Eastern",
+  "Division": "Beaumont",
+  "State": "Texas",
+  "ChapterType": "Chapter 9",
+  "ServiceTypes": "",
+  "DebtorServiceLanguage": "",
+  "PartiesForCertificateOfService": "",
+  "LetterHeadInfo": {
+-- $type removed --
+    "Address": {
+-- $type removed --
+      "CareOf": null,
+      "City": "Round Rock",
+      "County": null,
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+-- $type removed --
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "700 Jeffrey Way",
+      "ZipCode": "78665",
+      "ZipPlus": "2413",
+      "CountryName": null,
+      "PostalCode": null,
+      "IsForeign": false
+    },
+    "AttorneyEmail": "--guid removed--@mvbalaw.com",
+    "AttorneyName": "--guid removed--",
+    "AttorneyPhone": "",
+-- letter date removed --
+    "LetterHeadOfficeAddress": "P.O. Box 1269\r\nRound Rock, Texas 78680-1269",
+    "LetterHeadOfficeFax": "(512) 323-3205",
+    "Name": "Plaintiff",
+    "TaxCollectorName": null,
+    "TaxCollectorTitle": null
+  },
+  "SignatureTemplate": {
+-- $type removed --
+    "AttorneysFor": "Claimant",
+    "Claimants": "Plaintiff",
+    "SignDate": "March 26, 2012",
+    "SigningAttorney": {
+-- $type removed --
+      "Address": {
+-- $type removed --
+        "CareOf": null,
+        "City": "Round Rock",
+        "County": null,
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {
+-- $type removed --
+          "Name": "Texas",
+          "StateCode": "TX"
+        },
+        "Street": "700 Jeffrey Way",
+        "ZipCode": "78665",
+        "ZipPlus": null,
+        "CountryName": null,
+        "PostalCode": null,
+        "IsForeign": false
+      },
+      "BarNumber": "--guid removed--",
+      "EmailAddress": "--guid removed--@mvbalaw.com",
+      "FirmName": "McCreary, Veselka, Bragg & Allen, P.C.",
+      "HasSignatureFont": true,
+      "IncludeSignatureFont": false,
+      "Initials": "mvb",
+      "Name": "--id removed--",
+      "PartiesRepresented": {
+-- $type removed --
+        "Defendants": {
+-- $type removed --
+          "$values": []
+        },
+        "DefendantsServedByPosting": {
+-- $type removed --
+          "$values": []
+        },
+        "DefendantsServedByPublication": {
+-- $type removed --
+          "$values": []
+        }
+      },
+      "SignatureClientsRepresented": null,
+      "SignatureClientsRepresentedExcludingPotentialIntervenors": null,
+      "PhoneNumber": "",
+      "FaxNumber": "",
+      "SignatureFont": "z",
+      "SignatureName": "--guid removed--",
+      "Email": "--guid removed--@mvbalaw.com",
+      "SignatureEmail": null,
+      "ServiceContactEmail": null,
+      "HasServiceContactEmail": false,
+      "HasAddress": true,
+      "Gender": "her",
+      "PartiesRepresentedAsSentence": null,
+      "PartiesRepresentedWithIntervenorsAsSentence": null,
+      "PartiesRepresentedWithIntervenorsExcludingPotentialIntervenorsAsSentence": null,
+      "AttorneysForText": "Attorneys for",
+      "PhoneNumberExtension": null
+    },
+    "CourtState": "Texas"
+  },
+  "CheckNumber": null,
+  "CheckAmount": "",
+  "Claimant": {
+-- $type removed --
+    "AccountNumbers": {
+-- $type removed --
+      "$values": [
+        "abc123"
+      ]
+    },
+    "BankruptcyTaxClaimSubTotals": {
+-- $type removed --
+      "BaseTax": 200.0,
+      "CollectionFees": 12.5,
+      "CollectionFeesNextMonth": 0.0,
+      "CollectionFeesThirdMonth": 0.0,
+      "CollectionFeesFourthMonth": 0.0,
+      "DueDate": "2012-02-01T00:00:00",
+      "HasEstimatedTaxes": false,
+      "HasMultipleTaxRecords": false,
+      "IsLastSubTotal": false,
+      "NextDueDate": null,
+      "PenaltyAndInterest": 23.0,
+      "PenaltyAndInterestNextMonth": 0.0,
+      "PenaltyAndInterestThirdMonth": 0.0,
+      "PenaltyAndInterestFourthMonth": 0.0,
+      "SubjurisdictionName": null,
+      "SuitFees": 0.0,
+      "SuitFeesNextMonth": 0.0,
+      "SuitFeesThirdMonth": 0.0,
+      "TaxRecords": {
+-- $type removed --
+        "$values": []
+      },
+      "ThirdDueDate": null,
+      "TotalAmountDue": 235.5,
+      "TotalAmountDueNextMonth": 0.0,
+      "TotalAmountDueThirdMonth": 0.0,
+      "Year": null,
+      "AttorneyFees": 0.0,
+      "TotalAmountDueFourthMonth": 0.0
+    },
+    "BankruptcyTaxClaims": {
+-- $type removed --
+      "$values": [
+        {
+-- $type removed --
+          "AccountNumber": "abc123",
+          "AccountType": "real",
+          "AssessedName": null,
+          "HasEstimatedTaxes": false,
+          "HasSitusAddress": true,
+          "JurisdictionCode": "L--id removed--",
+          "LegalDescription": null,
+          "SitusAddress": ", Texas",
+          "SubTotal": {
+-- $type removed --
+            "BaseTax": 200.0,
+            "CollectionFees": 12.5,
+            "CollectionFeesNextMonth": 0.0,
+            "CollectionFeesThirdMonth": 0.0,
+            "CollectionFeesFourthMonth": 0.0,
+            "DueDate": "2012-02-01T00:00:00",
+            "HasEstimatedTaxes": false,
+            "HasMultipleTaxRecords": false,
+            "IsLastSubTotal": false,
+            "NextDueDate": null,
+            "PenaltyAndInterest": 23.0,
+            "PenaltyAndInterestNextMonth": 0.0,
+            "PenaltyAndInterestThirdMonth": 0.0,
+            "PenaltyAndInterestFourthMonth": 0.0,
+            "SubjurisdictionName": null,
+            "SuitFees": 0.0,
+            "SuitFeesNextMonth": 0.0,
+            "SuitFeesThirdMonth": 0.0,
+            "TaxRecords": {
+-- $type removed --
+              "$values": []
+            },
+            "ThirdDueDate": null,
+            "TotalAmountDue": 235.5,
+            "TotalAmountDueNextMonth": 0.0,
+            "TotalAmountDueThirdMonth": 0.0,
+            "Year": null,
+            "AttorneyFees": 0.0,
+            "TotalAmountDueFourthMonth": 0.0
+          },
+          "TaxYearSubTotals": {
+-- $type removed --
+            "$values": [
+              {
+-- $type removed --
+                "BaseTax": 50.0,
+                "CollectionFees": 12.5,
+                "CollectionFeesNextMonth": 0.0,
+                "CollectionFeesThirdMonth": 0.0,
+                "CollectionFeesFourthMonth": 0.0,
+                "DueDate": null,
+                "HasEstimatedTaxes": false,
+                "HasMultipleTaxRecords": false,
+                "IsLastSubTotal": false,
+                "NextDueDate": null,
+                "PenaltyAndInterest": 12.5,
+                "PenaltyAndInterestNextMonth": 0.0,
+                "PenaltyAndInterestThirdMonth": 0.0,
+                "PenaltyAndInterestFourthMonth": 0.0,
+                "SubjurisdictionName": "SortName---id removed--",
+                "SuitFees": 0.0,
+                "SuitFeesNextMonth": 0.0,
+                "SuitFeesThirdMonth": 0.0,
+                "TaxRecords": {
+-- $type removed --
+                  "$values": [
+                    {
+-- $type removed --
+                      "BaseTax": 50.0,
+                      "CollectionFeeDue": 12.50,
+                      "DisplayOrderNumber": 2,
+                      "Id": 0,
+                      "PenaltyAndInterestDue": 12.50,
+                      "SubjurisdictionName": "SortName---id removed--",
+                      "SuitFeeDue": null,
+                      "TaxYear": 2010,
+                      "TotalDue": 75.00
+                    }
+                  ]
+                },
+                "ThirdDueDate": null,
+                "TotalAmountDue": 75.0,
+                "TotalAmountDueNextMonth": 0.0,
+                "TotalAmountDueThirdMonth": 0.0,
+                "Year": "2010",
+                "AttorneyFees": 0.0,
+                "TotalAmountDueFourthMonth": 0.0
+              },
+              {
+-- $type removed --
+                "BaseTax": 150.0,
+                "CollectionFees": 0.0,
+                "CollectionFeesNextMonth": 0.0,
+                "CollectionFeesThirdMonth": 0.0,
+                "CollectionFeesFourthMonth": 0.0,
+                "DueDate": null,
+                "HasEstimatedTaxes": false,
+                "HasMultipleTaxRecords": false,
+                "IsLastSubTotal": true,
+                "NextDueDate": null,
+                "PenaltyAndInterest": 10.5,
+                "PenaltyAndInterestNextMonth": 0.0,
+                "PenaltyAndInterestThirdMonth": 0.0,
+                "PenaltyAndInterestFourthMonth": 0.0,
+                "SubjurisdictionName": "SortName---id removed--",
+                "SuitFees": 0.0,
+                "SuitFeesNextMonth": 0.0,
+                "SuitFeesThirdMonth": 0.0,
+                "TaxRecords": {
+-- $type removed --
+                  "$values": [
+                    {
+-- $type removed --
+                      "BaseTax": 150.0,
+                      "CollectionFeeDue": null,
+                      "DisplayOrderNumber": 1,
+                      "Id": 0,
+                      "PenaltyAndInterestDue": 10.50,
+                      "SubjurisdictionName": "SortName---id removed--",
+                      "SuitFeeDue": null,
+                      "TaxYear": 2011,
+                      "TotalDue": 160.50
+                    }
+                  ]
+                },
+                "ThirdDueDate": null,
+                "TotalAmountDue": 160.5,
+                "TotalAmountDueNextMonth": 0.0,
+                "TotalAmountDueThirdMonth": 0.0,
+                "Year": "2011",
+                "AttorneyFees": 0.0,
+                "TotalAmountDueFourthMonth": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ClaimAmount": "$235.50",
+    "ContactDetails": {
+-- $type removed --
+      "CareOf": null,
+      "City": "Round Rock",
+      "County": null,
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+-- $type removed --
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "700 Jeffrey Way",
+      "ZipCode": "78665",
+      "ZipPlus": "2413",
+      "CountryName": null,
+      "PostalCode": null,
+      "IsForeign": false
+    },
+    "HasBankruptcyTaxClaims": true,
+    "IncludesInterestAndOtherCharges": true,
+    "Name": "Plaintiff",
+    "SuitNameAndCollectingFor": "Plaintiff, collecting property taxes for SuitName---id removed--",
+    "TaxYears": ""
+  },
+  "Claimants": {
+-- $type removed --
+    "ClaimAmount": "$235.50",
+    "HasMultipleTaxYears": true,
+    "Names": {
+-- $type removed --
+      "$values": [
+        "Plaintiff"
+      ]
+    },
+    "PropertyAccountNumbers": {
+-- $type removed --
+      "$values": [
+        "abc123"
+      ]
+    },
+    "PropertyTypes": "real property",
+    "TaxYears": "2010-2011"
+  },
+  "HasEstimatedTaxes": false,
+  "EstimatedTaxYear": "",
+  "EstimatedTaxTotal": "$0.00",
+  "IncludeAdequateProtectionLanguage": false,
+  "ClaimClass": null,
+  "DateFiled": "February 1, 2012",
+  "YearFiled": "2012",
+  "DebtorNames": "",
+  "DebtorAddresses": "",
+  "DebtorOtherNames": "",
+  "Debtors": {
+-- $type removed --
+    "$values": []
+  },
+  "AttorneyInitials": "MVB",
+  "UserInitials": "",
+-- letter date removed --
+  "PlanTitle": null,
+  "IsRealProperty": true,
+  "IsOtherProperty": false,
+  "TaxCollectorSalutation": "",
+  "TaxYears": null,
+  "HaveMultipleTaxYears": false,
+  "Trustee": {
+-- $type removed --
+    "Address": {
+-- $type removed --
+      "CareOf": null,
+      "City": null,
+      "County": null,
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+-- $type removed --
+        "Name": null,
+        "StateCode": null
+      },
+      "Street": null,
+      "ZipCode": null,
+      "ZipPlus": null,
+      "CountryName": null,
+      "PostalCode": null,
+      "IsForeign": false
+    },
+    "FormattedAddress": "",
+    "Name": null
+  },
+  "TemplateClassName": "SuitSystem_ProofOfClaim",
+  "TemplateDllPath": "SuitSystem_ProofOfClaim.dll",
+-- output path removed --
+}

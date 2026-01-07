@@ -1,0 +1,175 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <span data-toggle="collapse" data-target="#div_jurisdiction" ng-click="isJurisdictionCollapsed = !isJurisdictionCollapsed"><collapse-horizontal is-collapsed="isJurisdictionCollapsed"></collapse-horizontal></span>
+         <span class="pull-right">
+             <btn id="'edit_jurisdictionData'" ng-hide="edit_jurisdiction_data || !CanChangeLookupData" fn="editJurisdictionForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+             <btn id="'close_jurisdictionData'" ng-show="edit_jurisdiction_data && !is_new" fn="closeJurisdictionForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+        </span>
+        <h3 class="panel-title">Jurisdiction</h3>
+    </div>
+    <div id="div_jurisdiction" class="panel-body collapse in">
+        <div class="panel-padding panel-side-padding">
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label class="control-label" for="displayOrderNumber" ng-class="{'bold': !edit_contract_data}">Display Order Number: </label>
+                </div>
+                <div ng-show="edit_jurisdiction_data" class="form-field">
+                    <input type="text" id="displayOrderNumber" class="form-control" ng-model="item.DisplayOrderNumber" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.DisplayOrderNumber }}</div>
+            </div>
+            <div id="divCode" class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Code: </label>
+                </div>
+                <div ng-show="edit_jurisdiction_data" class="form-field">
+                    <input type="text" id="code" class="form-control" ng-model="item.JurisdictionCode" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.JurisdictionCode }}</div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="county" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Primary County: </label>
+                </div>
+                <div ng-show="edit_jurisdiction_data" class="form-field">
+                    <select id="county" ng-options="item.Value for item in item.County.Values track by item.Id" ng-model="item.County.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.County.SelectedValue.Value }}</div>
+            </div>
+            <div id="divContractLongName" class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="contractLongName" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Jurisdiction Name: </label>
+                </div>
+                <div ng-show="edit_jurisdiction_data" class="form-field">
+                    <input type="text" id="contractLongName" class="textbox_300px form-control" ng-model="item.ContractLongName" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.ContractLongName }}</div>
+            </div>
+            <div id="divContractSortName" class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="contractSortName" ng-class="{'bold': !edit_jurisdiction_data}" class="control-label">Sort Name: </label>
+                </div>
+                <div ng-show="edit_jurisdiction_data" class="form-field">
+                    <input type="text" id="contractSortName" class="textbox_300px form-control" ng-model="item.ContractSortName" />
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.ContractSortName }}</div>
+            </div>
+            <phone ng-show="edit_jurisdiction_data" ng-model="item.Phone" label="'Phone'" type="'phone'"></phone>
+            <phone-display ng-hide="edit_jurisdiction_data" ng-model="item.Phone" label="'Phone'"></phone-display>
+            <address ng-show="edit_jurisdiction_data" ng-model="item.MailingAddress" label="'Mailing Address'" prefix="'mailing'"></address>
+            <address-display ng-hide="edit_jurisdiction_data" ng-model="item.MailingAddress" label="'Mailing Address'"></address-display><br />
+            <div class="form-container" show-errors="item.Validation" ng-show="item.IsTaxCollectionJurisdiction">
+                <div class="form-label">
+                    <label for="paymentAddressType" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Bankruptcy Payment Address Type: </label>
+                </div>
+                <div ng-show="edit_jurisdiction_data" class="form-field">
+                    <select id="paymentAddressType" class="form-control" ng-options="item.Value for item in item.PaymentAddressType.Values track by item.Key" ng-model="item.PaymentAddressType.SelectedValue">
+                        <option value="">None</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+                <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.PaymentAddressType.SelectedValue.Value }}</div>
+            </div>
+            <address ng-show="edit_jurisdiction_data && item.IsTaxCollectionJurisdiction" ng-model="item.BankruptcyReturnAddress" label="'Bankruptcy Return Address'" prefix="'mailing'"></address>
+            <address-display ng-hide="edit_jurisdiction_data && item.IsTaxCollectionJurisdiction" ng-model="item.BankruptcyReturnAddress" label="'Bankruptcy Return Address'"></address-display><br />
+
+            <div id="divCollectionOfficer" ng-show="item.IsTaxCollectionJurisdiction">
+                <h3 class="mvba-header ng-binding">Collection Officer</h3>
+                <div id="divCollectionOfficerTitle" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="collectionOfficerTitle" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Title: </label>
+                    </div>
+                    <div class="form-field" ng-show="edit_jurisdiction_data">
+                        <input type="text" id="collectionOfficerTitle" class="textbox_300px form-control" ng-model="item.CollectionOfficerTitle" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.CollectionOfficerTitle }}</div>
+                </div>
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="courtesyTitle" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Courtesy Title: </label>
+                    </div>
+                    <div class="form-field" ng-show="edit_jurisdiction_data">
+                        <select id="courtesyTitle" ng-options="item.Value for item in item.CollectionOfficerCourtesyTitle.Values track by item.Key" ng-model="item.CollectionOfficerCourtesyTitle.SelectedValue" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.CollectionOfficerCourtesyTitle.SelectedValue.Value }}</div>
+                </div>
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="firstName" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Full Name: </label>
+                    </div>
+                    <div class="form-field" ng-show="edit_jurisdiction_data">
+                        <input type="text" id="firstName" ng-model="item.CollectionOfficerName" class="form-control textbox_600px" tabindex="-1" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.CollectionOfficerName }}</div>
+                </div>
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="lastName" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Last: </label>
+                    </div>
+                    <div class="form-field" ng-show="edit_jurisdiction_data">
+                        <input type="text" id="lastName" ng-model="item.CollectionOfficerSurname" class="form-control textbox_600px" tabindex="-1" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.CollectionOfficerSurname }}</div>
+                </div>
+            </div>
+            <div id="divAppraisalOfficer" ng-show="item.IsTaxAppraisalJurisdiction">
+                <h3 class="mvba-header ng-binding">Appraisal Officer</h3>
+                <div id="divAppraisalOfficerTitle" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="appraisalOfficerTitle" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Title: </label>
+                    </div>
+                    <div class="form-field" ng-show="edit_jurisdiction_data">
+                        <input type="text" id="appraisalOfficerTitle" class="textbox_300px form-control" ng-model="item.AppraisalOfficerTitle" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.AppraisalOfficerTitle }}</div>
+                </div>
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="appraisalOfficerCourtesyTitle" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Courtesy Title: </label>
+                    </div>
+                    <div class="form-field" ng-show="edit_jurisdiction_data">
+                        <select id="appraisalOfficerCourtesyTitle" ng-options="item.Value for item in item.AppraisalOfficerCourtesyTitle.Values track by item.Key" ng-model="item.AppraisalOfficerCourtesyTitle.SelectedValue" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.AppraisalOfficerCourtesyTitle.SelectedValue.Value }}</div>
+                </div>
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="appraisalOfficerFullName" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Full Name: </label>
+                    </div>
+                    <div class="form-field" ng-show="edit_jurisdiction_data">
+                        <input type="text" id="appraisalOfficerFullName" ng-model="item.AppraisalOfficerName" class="form-control textbox_600px" tabindex="-1" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.AppraisalOfficerName }}</div>
+                </div>
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="appraisalOfficerSurname" class="control-label" ng-class="{'bold': !edit_jurisdiction_data}">Last: </label>
+                    </div>
+                    <div class="form-field" ng-show="edit_jurisdiction_data">
+                        <input type="text" id="appraisalOfficerSurname" ng-model="item.AppraisalOfficerSurname" class="form-control textbox_600px" tabindex="-1" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div ng-hide="edit_jurisdiction_data" class="form-field display-text">{{ item.AppraisalOfficerSurname }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+<span>
+    <button id="btnShowWorkingSetInfo" class="btn btn-default" ng-show="WorkingSet.HasWorkingSets && list.length > 0" ng-click="showWorkingSetInfo()">Show Working Set Info</button>
+    <button id="noWorkingSets" class="btn btn-default" ng-show="selectAction['cases'] && !WorkingSet.HasWorkingSets">No Working Sets!</button>
+    <div id="addToWorkingSet" class="btn-group dropup" ng-show="selectAction['cases'] && WorkingSet.HasWorkingSets">
+        <button id="btnAddToWorkingSet" type="submit" ng-click="addCasesToWorkingSet(WorkingSet.DefaultWorkingSet)" class="btn btn-default">Add to {{ WorkingSet.DefaultWorkingSet.DisplayName }}</button>
+        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ng-show="WorkingSet.HasOtherWorkingSets">
+            <span class="caret"></span>
+            <span class="sr-only">Toggle Dropdown</span>
+        </button>
+        <ul class="dropdown-menu" ng-show="WorkingSet.HasOtherWorkingSets">
+            <li ng-repeat="workingSet in WorkingSet.WorkingSets"><a ng-click="addCasesToWorkingSet(workingSet)">{{ workingSet.DisplayName }}</a></li>
+        </ul>
+    </div>
+</span>

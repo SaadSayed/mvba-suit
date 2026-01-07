@@ -1,0 +1,4 @@
+update CaseEvent set Details = 'ZWZVZK.Intv.2014TA100437.Intv.1.stamped.pdf###ZWZVZK.Intv.2014TA100437.Intv.1.stamped.pdf' where ID = 47700903 and Details = 'ZWZVZK.Intv.2014TA100437.Intv.1.stamped.pdf###ZWZVZK.Intv.2014TA100437.Intv.stamped.1'
+update CaseEvent set Details = 'HNVDTM.other.2012-0969-362 Kenney R. .1.pdf###HNVDTM.other.Certified Tax Affidavit. .1.pdf' where ID = 42360199 and Details = 'HNVDTM.other.2012-0969-362 Kenney R. .1.pdf###HNVDTM.other.Certified Tax Affidavit. .1'
+update CaseEvent set Details = 'CYXYPP.citation.aja citatiom.pdf.2.pdf###CYXYPP.citation.Mary Dayley.2.pdf' where ID = 43113209 and Details = 'CYXYPP.citation.aja citatiom.pdf.2.pdf###CYXYPP.citation.Mary Dayley.pdf.2'
+update CaseEvent set Details = 'RBBNKJ.other.10c2085-102.resale .3.pdf###RBBNKJ.other.10c2085-102 RESALE.resale .3.pdf' where ID = 43113750 and Details = 'RBBNKJ.other.10c2085-102.resale .3.pdf###RBBNKJ.other.10c2085-102 RESALE.resale .3'

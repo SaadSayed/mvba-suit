@@ -1,0 +1,22 @@
+<form name="dashBoardReportForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+    </fieldset>
+
+    <div>Total cases in RavenDB: {{ item.TotalInRavenDb}}</div>
+    <div>Total cases in Sql Server: {{ item.TotalInSqlServer}}</div>
+    <div><br/></div>
+    <div>SqlServer cases that are not in RavenDB (max {{ item.MaxResults}} results):</div>
+    <div>
+        <div ng-repeat="controlNumber in item.CasesNotInRaven" class="ui-state-default">
+            <div>{{ controlNumber }}</div>
+        </div>
+    </div>
+    <div><br/></div>
+    <div>RavenDB cases that are not in Sql Server (max {{ item.MaxResults}} results):</div>
+    <div>
+        <div ng-repeat="controlNumber in item.CasesNotInSqlServer" class="ui-state-default">
+            <div>{{ controlNumber }}</div>
+        </div>
+    </div>
+</form>

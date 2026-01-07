@@ -1,0 +1,211 @@
+<form name="saleForm" class="mvba_form">
+    <track-changes item="item" except="['SettingCases']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'settings'" title-1="'Setting List'" history-title="'Setting History'" history-link="'settingHistory/'+item.Id+'/edit'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="name" class="control-label">Setting: </label>
+            </div>
+            <div class="form-field">
+                <span id="name" ng-bind="item.Name" ></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-if="item.WorkingSet.IsInMyWorkingSet">
+            <div class="form-label">
+                <label for="workingSetName" class="control-label">Working Set Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="workingSetName" ng-model="item.WorkingSet.WorkingSetName" class="form-control" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="settingType" class="control-label">Setting Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="settingType" ng-options="item.Value for item in item.SettingType.Values track by item.Key" ng-model="item.SettingType.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <date-input label="'Setting Date'" input-id="'settingDate'" ng-model="item.SettingDate"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="settingTime" class="control-label">Setting Time: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="settingTime" ng-model="item.SettingTime" class="form-control textbox_100px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="county" class="control-label">County: </label>
+            </div>
+            <div class="form-field">
+                <select id="county" ng-options="item.Value for item in item.County.Values track by item.Id" ng-model="item.County.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="settingLocationType" class="control-label">Setting Location: </label>
+            </div>
+            <div class="form-field">
+                <select id="settingLocationType" ng-options="item.Value for item in item.SettingLocationType.Values track by item.Key" ng-model="item.SettingLocationType.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div ng-hide="item.SettingLocationType.SelectedValue.Key === 'otherlocation'">
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="courtType" class="control-label">Court Type: </label>
+                </div>
+                <div class="form-field">
+                    <select id="courtType" ng-options="item.Value for item in item.CourtType.Values track by item.Key" ng-model="item.CourtType.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="courtNumber" class="control-label">Court Number: </label>
+                </div>
+                <div class="form-field">
+                    <select id="courtNumber" ng-options="item.Value for item in item.CourtNumber.Values track by item.Id" ng-model="item.CourtNumber.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.SettingLocationType.SelectedValue.Key === 'otherlocation'">
+            <div class="form-label">
+                <label for="settingLocation" class="control-label">Other Location: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="settingLocation" ng-model="item.OtherLocation" class="form-control textbox_600px" rows="2"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <p>&nbsp;</p>
+        <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+            <div class="panel panel-info">
+                <div class="panel-heading cursor">
+                    <span data-toggle="collapse" data-target="#panelSettingTracts" ng-click="isCollapsed1 = !isCollapsed1"><collapse is-collapsed="!isCollapsed1"></collapse></span>
+                    <h3 class="panel-title panel-title-size"><span data-toggle="collapse" data-target="#panelSettingTracts" ng-click="isCollapsed1 = !isCollapsed1">Cases</span>
+                        <span class="pull-right right-padding-20">
+                            <span class="right-padding-5">
+                                <span ng-if="item.CaseCount > 0">
+                                    <a class="btn btn-default btn-sm" id="lnkSortCases" data-toggle="modal" data-target="#selectSortEntities">Sort Cases</a>
+                                </span>
+                                <btn ng-show="item.CanPostJudgments" id="'post_judgments'" link="'settingCases/'+item.Id+'/post'" button-size="'small'" display-text="'Post Judgments'"></btn>
+                                <btn ng-show="item.CanReverseJudgments" id="'reverse_judgments'" link="'settingCases/'+item.Id+'/reverse'" button-size="'small'" display-text="'Reverse Judgments'"></btn>
+                                <btn ng-hide="item.CanPostJudgments" link="'settingCases/'+item.Id+'/post'" button-size="'small'" display-text="'No Cases to Post Judgments'"></btn>
+                            </span>
+                            <span>
+                                <btn ng-show="item.CanRemoveCasesFromSetting" id="'remove_cases'" link="'settingCases/'+item.Id+'/remove'" button-size="'small'" display-text="'Remove Cases'"></btn>
+                                <btn ng-hide="item.CanRemoveCasesFromSetting" link="'settingCases/'+item.Id+'/remove'" button-size="'small'" display-text="'No Cases to remove'"></btn>
+                            </span>
+                        </span>
+                    </h3>
+                </div>
+                <div id="panelSettingTracts" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingSettingTracts">
+                    <div class="panel-body">
+                        <div class="panel-padding left-padding-20 right-padding-20">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <span class="pull-right bold right-padding-20" ng-show="item.CaseCount > 0">{{ item.CaseCount }} case(s) in the setting</span>
+                                </div>
+                            </div>
+                            <div class="row search-results-select-all" ng-show="item.SettingCases.length > 0">
+                                <div class="col-md-1 md-1-quarter-width">
+                                    <input id="selectAll_cases" ng-model="selectAll" type="checkbox" select-all="item.SettingCases.Selected" select-action="cases" />
+                                </div>
+                                <div class="col-md-11">Select cases to generate documents</div>
+                            </div>
+                            <ul id="lstActiveSettingCases" class='sortable' ng-show="item.CaseCount > 0">
+                                <li data-id="{{ record.Id }}" class='ui-state-default animate-hide' ng-repeat="record in item.SettingCases" style="padding: 10px;">
+                                    <div class="row">
+                                        <div class="col-md-1 md-1-quarter-width">
+                                            <input type='checkbox' name='cases' ng-model='record.Selected' data-id="{{ record.Id }}" ng-hide="record.IsDismissed" ng-disabled="record.IsDismissed === true"/>
+                                        </div>
+                                        <div class="col-md-11">
+                                            <a href="/#/suitCase/{{record.CaseControlNumber}}" target="_blank"><span ng-bind-html="::record.CaseDescription | asRawHtml" class="bold" ng-style="record.IsDismissed === true && {color: 'darkgrey'}"></span><br /></a>
+                                            <div ng-repeat="client in record.NonMvbaClients">
+                                                <div class="bold nonmvbaclients" ng-bind-html="::client | asRawHtml" ng-style="record.IsDismissed === true && {color: 'darkgrey'}"></div>
+                                            </div>
+                                            <div ng-if="record.StatusWithDate">
+                                                <div class="bold" ng-bind-html="::record.StatusWithDate | asRawHtml" ng-style="record.IsDismissed === true && {color: 'darkgrey'}"></div>
+                                            </div>
+                                            <div ng-if="!record.StatusWithDate">
+                                                <div class="bottom-padding-5 top-padding-5">
+                                                    <label class="no-width control-label" ng-style="record.IsDismissed === true && {color: 'darkgrey'}">Judgment Type: </label>
+                                                    <select name="judgmentType" ng-options="item.Value for item in record.JudgmentType.Values track by item.Key" ng-model="record.JudgmentType.SelectedValue" class="form-control" ng-disabled="record.IsDismissed === true">
+                                                        <option value ng-style="record.IsDismissed === true && {color: 'darkgrey'}">Select</option>
+                                                    </select>
+                                                    <span class="left-padding-10" ng-show="record.JudgmentType.SelectedValue.Key === 'courtcostsjudgment'"><input type="text" name="courtCosts" ng-model="record.CourtCosts" class="form-control textbox_60px" ng-style="record.IsDismissed === true && {color: 'darkgrey'}"/></span>
+                                                </div>
+                                            </div>
+                                            <div class="bold" ng-if="record.CitationByPostingOrPublication" ng-bind-html="::record.CitationByPostingOrPublication | asRawHtml" ng-style="record.IsDismissed === true && {color: 'darkgrey'}"></div>
+                                            <div ng-repeat="answer in record.Answers">
+                                                <div class="bold" ng-bind-html="::answer | asRawHtml" ng-style="record.IsDismissed === true && {color: 'darkgrey'}"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>&nbsp;</p>
+            <div class="panel panel-info">
+                <div class="panel-heading cursor">
+                    <span data-toggle="collapse" data-target="#panelWithdrawnSettingCases" ng-click="isCollapsed2 = !isCollapsed2"><collapse is-collapsed="isCollapsed2"></collapse></span>
+                    <h3 class="panel-title panel-title-size"><span id="spanWithdrawnCases" data-toggle="collapse" data-target="#panelWithdrawnSettingCases" ng-click="isCollapsed2 = !isCollapsed2">Withdrawn Cases</span>
+                        <span class="pull-right right-padding-20">
+                        <btn ng-show="item.WithdrawnCaseCount > 0" id="'reinstate_cases'" link="'settingCases/'+item.Id+'/reinstate'" button-size="'small'" display-text="'Reinstate Cases'"></btn>
+                        <btn ng-hide="item.WithdrawnCaseCount > 0" link="'settingCases/'+item.Id+'/reinstate'" button-size="'small'" display-text="'No Cases to reinstate'"></btn>
+                    </span></h3>
+                </div>
+                <div id="panelWithdrawnSettingCases" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingWithdrawnSettingCases">
+                    <div class="panel-body">
+                        <div class="panel-padding left-padding-20 right-padding-20">
+                            <div class="pull-right bold right-padding-20 bottom-padding-10" ng-show="item.WithdrawnCaseCount > 0">{{ item.WithdrawnCaseCount }} case(s) have been withdrawn</div>
+                            <ul id="lstWithdrawnCases" class='sortable' ng-show="item.WithdrawnCaseCount > 0">
+                                <li data-id="{{ record.Id }}" class='ui-state-default animate-hide' ng-repeat="record in item.WithdrawnSettingCases" style="padding: 10px;">
+                                    <a href="/#/suitCase/{{record.CaseControlNumber}}" target="_blank"><span ng-bind-html="::record.CaseDescription | asRawHtml" class="bold"></span><br /></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="listings"></div>
+        <div id="buttons" class="buttons">
+            <btn selected-items="true" ng-show="selectAction['cases'] && item.SettingCases.length > 0" display-text="'Update Taxes'" link="'setting/UpdateTaxes/'+item.Id+'/'+item.WorkingSet.Id"></btn>
+            <btn selected-items="true" display-text="'Select Documents'" fn="selectSettingDocuments()"></btn>
+            <btn fn="saveSetting()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-if="item.CanBeDeleted" fn="deleteSetting()" entity-name="'setting'"></delete-button>
+            <btn fn="addToMyWorkingSets()" entity-name="'setting'" button-type="'new'" display-text="'Add to My Working Sets'" ng-hide="item.WorkingSet.IsInMyWorkingSet"></btn>
+            <delete-button id="'removeFromMyWorkingSets'" fn="removeFromMyWorkingSets()" button-type="'remove'" custom-confirm-message="'Are you sure you want to remove setting from my working set list?'" display-text="'Remove from My Working Sets'" ng-show="item.WorkingSet.IsInMyWorkingSet"></delete-button>
+            <btn button-type="'back'" id="'btnReturnToSettings'" class="'track-alert'" display-text="'Settings'" link="'settings'"></btn>
+        </div>
+    </fieldset>
+    <sort-entities entity-id="item.Id" sort-order="item.CaseOrder.SortOrder" url="'/Setting/Order/'" custom-sort-url="'setting/' + item.Id + '/sort'"></sort-entities>
+</form>

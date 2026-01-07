@@ -1,0 +1,31 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+        <div class="listings">
+            <div>To add a file to this list copy it to the public {{item.Directory}} share on this server.</div>
+            <div ng-show="item.Items.length > 0">
+                <table class="table table-striped table-condensed table-hover">
+                    <thead>
+                    <tr>
+                        <th><input type="checkbox" select-all="item.Items.Selected" select-action="dataloads" /></th>
+                        <th class="tablesort-sortable align-left" sort="Name">File Name</th>
+                        <th class="tablesort-sortable align-left" sort="FileType.Description">File Type</th>
+                        <th class="tablesort-sortable align-left" sort="FileDate">File Date</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="item in item.Items | orderBy:sort.column:sort.descending" non-angular="true" class="ui-state-default">
+                        <td><input type='checkbox' name='dataloadIds' ng-model='item.Selected' data-id="{{ item.Id }}" /></td>
+                        <td><a href="/#/dataload/{{ item.Name }}/{{item.FileType.Url}}/" id="lnkDataloadName_{{ item.Name }}">{{ item.Name }}</a></td>
+                        <td>{{item.FileType.Description}}</td>
+                        <td><a href="/#/dataload/{{ item.Name }}/{{item.FileType.Url}}/" id="lnkDataloadDate_{{ item.Name }}">{{ item.FileDate }}</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <archive-button ng-show="selectAction['dataloads']" fn="archiveDataloads()" entity-name="'selected dataload(s)'" display-text="'Archive Checked'"></archive-button>
+        </div>
+    </fieldset>
+</form>

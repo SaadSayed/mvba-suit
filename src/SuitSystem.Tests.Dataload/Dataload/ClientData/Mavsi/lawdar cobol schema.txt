@@ -1,0 +1,42 @@
+000042*
+       FD  LAWDAR            RECORD CONTAINS 334 CHARACTERS
+                             LABEL RECORDS ARE OMITTED.
+       01  LAW-BUFR.
+           03  LAW-PART1.
+			   05  LAW-RCODE     PIC 9.
+			   05  LAW-DCODE     PIC 9(02).
+			   05  LAW-ACCTNO    PIC 9(18).
+			   05  LAW-YEAR      PIC 9(04).
+			   05  LAW-JURCD     PIC 99.
+			   05  LAW-NAME      PIC X(25).
+			   05  LAW-ADDR1     PIC X(25).
+           03  LAW-PART2.
+			   05  LAW-ADDR2     PIC X(25).
+			   05  LAW-CITY      PIC X(23).
+			   05  LAW-STATE     PIC X(02).
+			   05  LAW-ZIP       PIC 9(10).
+			   05  LAW-ADDTN     PIC X(10).
+			   05  LAW-BLOCK     PIC X(05).
+			   05  LAW-LOT       PIC X(05).
+           03  LAW-PART3.
+			   05  LAW-LINE1     PIC X(20).
+			   05  LAW-LINE2     PIC X(20).
+			   05  LAW-LINE3     PIC X(20).
+			   05  LAW-LINE4     PIC X(20).
+           03  LAW-PART4.
+			   05  LAW-SUIT      PIC X(10).
+			   05  LAW-TAXDUE    PIC 9(8)V99.
+           03  LAW-PART5.
+			   05  LAW-JURTAX    PIC 9(6)V99.
+			   05  LAW-DPIDUE    PIC 9(06)V99.
+			   05  LAW-FEESDUE   PIC 9(06)V99.
+			   05  LAW-TAXPAID   PIC 9(08)V99.
+			   05  LAW-DPIPAID   PIC s9(06)V99.
+			   05  LAW-FEESPAID  PIC 9(06)V99.
+			   05  LAW-LAST-PMT  PIC 9(06).
+			   05  LAW-DOCTYPE   PIC 9(02).
+			   05  LAW-ESCROW-FLAG PIC X(01).
+			   05  LAW-PAIDFLAG  PIC X(01).
+           03  LAW-PART7.
+			   05  LAW-JUDGEDATE PIC 9(06).
+			   05  LAW-JUDGEPI   PIC 9(8)V99.

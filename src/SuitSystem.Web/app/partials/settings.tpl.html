@@ -1,0 +1,68 @@
+<form name="settingsForm" class="mvba_form">
+    <breadcrumbs current-page-title="'Settings'"></breadcrumbs>
+    <div class="listings">
+        <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+
+        <div class="well">
+            <span class="left-padding-40">
+                <span class="right-padding-50">
+                    <select id="county" ng-options="item.Value for item in item.County.Values track by item.Id" ng-model="item.County.SelectedValue" class="form-control">
+                        <option value="">Select County</option>
+                    </select>
+                </span>
+                <span class="right-padding-50">
+                    <select id="court" ng-options="item.Value for item in item.Court.Values track by item.Id" ng-model="item.Court.SelectedValue" class="form-control">
+                        <option value="">Select Court</option>
+                    </select>
+                </span>
+                <span class="right-padding-50">
+                    <select id="settingType" ng-options="item.Value for item in item.SettingType.Values track by item.Key" ng-model="item.SettingType.SelectedValue" class="form-control">
+                        <option value="">Select Setting Type</option>
+                    </select>
+                </span>
+                <span class="right-padding-50">
+                    <select id="year" ng-options="item.Value for item in item.Year.Values track by item.Id" ng-model="item.Year.SelectedValue" class="form-control">
+                        <option value="">Select Year</option>
+                    </select>
+                </span>
+                <span class="right-padding-50">
+                    <select id="month" ng-options="item.Value for item in item.Month.Values track by item.Key" ng-model="item.Month.SelectedValue" class="form-control">
+                        <option value="">Select Month</option>
+                    </select>
+                </span>
+            </span>
+            <span class="pull-right right-padding-30">
+                <btn fn="searchSettings()" button-type="'filter'" disable-on-click="false" button-size="'small'" display-text="'Filter'"></btn>
+                <btn fn="resetFilters()" button-type="'clear'" button-size="'small'"></btn>
+            </span>
+        </div>
+
+        <table id="lstWorkOrders" class="table table-striped table-condensed table-hover" ng-show="list.length > 0">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" select-all="list.Selected" select-action="settings" /></th>
+                    <th class="tablesort-sortable align-left" server-sort="County">County</th>
+                    <th class="tablesort-sortable align-left" server-sort="Court">Court</th>
+                    <th class="tablesort-sortable align-left" server-sort="SettingType">Setting Type</th>
+                    <th class="tablesort-sortable align-left" server-sort="SettingDate">Setting Date</th>
+                    <th class="align-left">Setting Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="record in list|orderBy:sort.column:sort.descending" non-angular="true" id="row_{{$index}}" class="ui-state-default">
+                    <td><input type='checkbox' name='settingIds' ng-model='record.Selected' data-id="{{ record.Id }}" /></td>
+                    <td><a href="/#/setting/{{record.Id}}/edit" target="_blank">{{ record.County }}</a></td>
+                    <td><a href="/#/setting/{{record.Id}}/edit" target="_blank">{{ record.Court }}</a></td>
+                    <td><a href="/#/setting/{{record.Id}}/edit" target="_blank">{{ record.SettingType }}</a></td>
+                    <td><a href="/#/setting/{{record.Id}}/edit" target="_blank">{{ parseRequestDate(record.SettingDate) | date:'MM/dd/yyyy'}}</a></td>
+                    <td><a href="/#/setting/{{record.Id}}/edit" target="_blank">{{ record.SettingTime }}</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <scroll page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'scroll'"></scroll>
+        <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+    </div>
+    <div id="buttons" class="buttons">
+        <btn fn="addToMyWorkingSets()" button-type="'add'" ng-show="selectAction['settings']" display-text="'Add to My Working Sets'"></btn>
+    </div>
+</form>

@@ -1,0 +1,359 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Wichita Falls",
+        "State": "tx",
+        "Street": "900 Eighth St., Suite 320 P.O. Box 8385",
+        "ZipCode": "76307",
+        "ZipPlus": null
+      },
+      "Email": "lenbiz@rlklaw.net",
+      "Fax": null,
+      "FirmName": "Leonard, Key & Key",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "John A. Leonard",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "9403225217"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Lubbock",
+        "State": "tx",
+        "Street": "6308 Iola Avenue",
+        "ZipCode": "79424",
+        "ZipPlus": null
+      },
+      "Email": null,
+      "Fax": null,
+      "FirmName": null,
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Walter OCheskey",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "8067481980"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "asset",
+  "CaseNumber": "10-70221",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "12",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Northern",
+    "Division": "Wichita Falls",
+    "State": "tx",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2010-05-21T00:00:00-05:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Quanah",
+        "State": "tx",
+        "Street": "4996 Baker Road",
+        "ZipCode": "79252",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wichita Falls",
+            "State": "tx",
+            "Street": "900 Eighth St., Suite 320 P.O. Box 8385",
+            "ZipCode": "76307",
+            "ZipPlus": null
+          },
+          "Email": "lenbiz@rlklaw.net",
+          "Fax": null,
+          "FirmName": "Leonard, Key & Key",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "John A. Leonard",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9403225217"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Joe Gayle Baker, Deceased",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "9406745120"
+      },
+      "SSN": "xxx-xx-0597",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Quanah",
+        "State": "tx",
+        "Street": "4996 Baker Road",
+        "ZipCode": "79252",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Wichita Falls",
+            "State": "tx",
+            "Street": "900 Eighth St., Suite 320 P.O. Box 8385",
+            "ZipCode": "76307",
+            "ZipPlus": null
+          },
+          "Email": "lenbiz@rlklaw.net",
+          "Fax": null,
+          "FirmName": "Leonard, Key & Key",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "John A. Leonard",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9403225217"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Joe Gayle Baker, Deceased",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "9406745120"
+      },
+      "SSN": "xxx-xx-0597",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Lubbock",
+        "State": "tx",
+        "Street": "6308 Iola Avenue",
+        "ZipCode": "79424",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Lubbock",
+            "State": "tx",
+            "Street": "6308 Iola Avenue",
+            "ZipCode": "79424",
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": null,
+          "FirmName": null,
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Walter OCheskey",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "8067481980"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Walter OCheskey",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "8067481980"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "1100 Commerce Street Room 976",
+        "ZipCode": "75242",
+        "ZipPlus": "1496"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "UST U.S. Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "2147678967"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": "pending",
+  "StatusDate": "2010-05-21T00:00:00-05:00",
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Lubbock",
+      "State": "tx",
+      "Street": "6308 Iola Avenue",
+      "ZipCode": "79424",
+      "ZipPlus": null
+    },
+    "Attorneys": [
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Lubbock",
+          "State": "tx",
+          "Street": "6308 Iola Avenue",
+          "ZipCode": "79424",
+          "ZipPlus": null
+        },
+        "Email": null,
+        "Fax": null,
+        "FirmName": null,
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Walter OCheskey",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "8067481980"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "mail",
+        "DisplayOrderNumber": 2,
+        "Id": 0
+      }
+    ],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Walter OCheskey",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "8067481980"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Dallas",
+      "State": "tx",
+      "Street": "1100 Commerce Street Room 976",
+      "ZipCode": "75242",
+      "ZipPlus": "1496"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "UST U.S. Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "2147678967"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 3,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Harlin DeWayne Hale",
+  "Id": 0
+}

@@ -1,0 +1,253 @@
+<form name="jurisdictionForm" class="mvba_form">
+    <track-changes item="item" except="['AddCollectionFeeEffectiveYear', 'AddCollectionFeeRate']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'jurisdictions'" ng-if="item.Active" order-number="item.DisplayOrderNumber" title-1="'Jurisdiction List'" link-2="'jurisdiction/'+ item.JurisdictionKey+ '/edit'" title-2="item.JurisdictionName"></breadcrumbs>
+        <breadcrumbs current-page-title="title" link-1="'jurisdictions'" ng-if="!item.Active" title-1="'Jurisdiction List'" link-2="'jurisdiction/'+ item.JurisdictionKey+ '/edit'" title-2="item.JurisdictionName"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+
+        <div id="divKey" class="form-container">
+            <div class="form-label">
+                <label for="subjurisdictionCode" class="control-label">Code: </label>
+            </div>
+            <div class="form-field">
+	            <input ng-if="item.Id == 0" type="text" id="subjurisdictionCode" class="form-control" ng-model="item.SubjurisdictionCode" />
+                <span ng-if="item.Id != 0">{{item.SubjurisdictionCode}}</span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="entity" class="control-label">Entity: </label>
+            </div>
+            <div class="form-field">
+                <select id="entity" ng-options="item.Value for item in item.Entity.Values track by item.Id" ng-model="item.Entity.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+                <span><a href="/#/entity/new?jurisdiction_key={{item.JurisdictionKey
+                    }}" target="_addEntity">Add an entity</a>
+                </span>
+            </div>
+        </div>
+        <div id="divContractLongName" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="contractLongName" class="control-label">Contract Long Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="contractLongName" class="textbox_800px form-control" ng-model="item.ContractLongName" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="suitName" class="control-label">Suit Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="suitName" class="textbox_800px form-control" ng-model="item.SuitName" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="divContractSortName" class="form-container">
+            <div class="form-label">
+                <label for="contractSortName" class="control-label">Contract Sort Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="contractSortName" class="textbox_800px form-control" ng-model="item.ContractSortName" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="contractShortName" class="control-label">Contract Short Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="contractShortName" class="textbox_800px form-control" ng-model="item.ContractShortName" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+
+        <div class="form-container">
+            <div class="form-label">
+                <label for="penaltyAndInterestRate" class="control-label">Penalty and interest rate: </label>
+            </div>
+            <div class="form-field">
+                <select id="penaltyAndInterestRate" class="form-control" ng-options="item.Value for item in item.PenaltyAndInterestRate.Values track by item.Key" ng-model="item.PenaltyAndInterestRate.SelectedValue">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-label">
+                <label for="contractStatus" class="control-label">Contract status: </label>
+            </div>
+            <div class="form-field">
+                <select id="contractStatus" class="form-control" ng-options="item.Value for item in item.ContractStatus.Values track by item.Key" ng-model="item.ContractStatus.SelectedValue">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-label">
+                <label for="subjurisdictionType" class="control-label">Subjurisdiction Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="subjurisdictionType" class="form-control" ng-options="item.Value for item in item.SubjurisdictionType.Values track by item.Key" ng-model="item.SubjurisdictionType.SelectedValue">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-label"></div>
+            <div class="form-field">
+                <input id="isClient" type="checkbox" ng-model="item.IsClient" />
+                <span>Is client</span>
+            </div>
+        </div>
+
+
+        <div class="form-container">
+            <div class="form-label"></div>
+            <div class="form-field">
+                <input id="selfCollect" type="checkbox" ng-model="item.SelfCollect" />
+                <span>Is self collect</span>
+            </div>
+        </div>
+
+
+        <div class="form-container">
+            <div class="form-label"></div>
+            <div class="form-field">
+                <input id="isReport" type="checkbox" ng-model="item.IsReport" />
+                <span>Is report</span>
+            </div>
+        </div>
+
+
+        <div class="form-container">
+            <div class="form-label"></div>
+            <div class="form-field">
+                <input id="isSelectForProcessing" type="checkbox" ng-model="item.IsSelectForProcessing" />
+                <span>Is select for processing</span>
+            </div>
+        </div>
+
+
+        <div class="form-container">
+            <div class="form-label"></div>
+            <div class="form-field">
+                <input id="fee3311Enabled" type="checkbox" ng-model="item.Fee3311Enabled" />
+                <span>3311 fee enabled</span>
+            </div>
+        </div>
+
+        <div class="form-container" show-errors="item.Validation" ng-show="item.PenaltyAndInterestRate.SelectedValue && item.PenaltyAndInterestRate.SelectedValue.Value != 'NC'">
+            <div class="form-label">
+                <label for="bankruptcyCollectionFeeRate" class="control-label">Bankruptcy Collection fee rate: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="bankruptcyCollectionFeeRate" ng-model="item.BankruptcyCollectionFeeRate" number-mask class="form-control textbox_100px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Fee3311Enabled">
+            <div class="form-label">
+                <label for="fee3311Rate" class="control-label">3311 fee rate: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="fee3311Rate" ng-model="item.Fee3311Rate" number-mask class="form-control textbox_100px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="attorneyFeeRate" class="control-label">Attorney fee rate: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="attorneyFeeRate" ng-model="item.AttorneyFeeRate" number-mask class="form-control textbox_100px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        
+        
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="subjurisdictionDataloadComment" class="control-label">Dataload Comments: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="subjurisdictionDataloadComment" class="form-control textbox_800px" ng-model="item.SubjurisdictionDataloadComment" rows="5"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <fieldset ng-show="item.Id != 0">
+            <legend>Collection Fees</legend>
+            <table class="table table-striped table-condensed">
+                <thead>
+                    <tr align="center">
+                        <th class="tablesort-sortable align-left">Effective Year</th>
+                        <th class="tablesort-sortable align-left">Rate</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="rate in item.CollectionFees" class="ui-state-default">
+                        <td><input type="text" id="effectiveYear_{{ rate.Id }}" ng-model="rate.EffectiveYear" class="form-control textbox_100px" /></td>
+                        <td><input type="text" id="rate_{{ rate.Id }}" ng-model="rate.CollectionFeeRate" number-mask class="form-control align-right textbox_100px" /></td>
+                        <td><delete-button id="'delete_collectionfee_'+rate.Id" fn="deleteCollectionFee(rate)" custom-confirm-message="'Are you sure you want to delete the Collection Fees?'" display-text="''" button-size="'small'"></delete-button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the subjurisdiction?'" confirm-fn="deactivateSubjurisdiction()" modal-id="'deactivateSubjurisdiction'"></modal>
+        <div id="buttons" class="buttons">
+            <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Id > 0 && item.Previous.Show" display-text="item.Previous.Value" link="'subjurisdiction/'+ item.JurisdictionKey + '/' + item.Previous.Id +'/edit'"></btn>
+            <btn button-type="'deactivate'" ng-if="item.Id > 0 && item.Active" modal-target="'deactivateSubjurisdiction'"></btn>
+            <btn button-type="'reactivate'" ng-if="item.Id > 0 && !item.Active" fn="reactivateSubjurisdiction()"></btn>
+            <btn ng-show="CanChangeLookupData" fn="saveSubjurisdiction()" button-type="'save'" class="'track'"></btn>
+            <btn id="'add_collectionFee'" modal-target="'addCollectionFeeModal'" button-size="'small'" button-type="'new'" display-text="'Add Collection Fee'" ng-show="item.Id != 0"></btn>
+            <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Id > 0 && item.Next.Show" display-text="item.Next.Value" link="'subjurisdiction/'+ item.JurisdictionKey + '/' + item.Next.Id +'/edit'"></btn>
+        </div>
+    </fieldset>
+    <div class="modal fade" id="addCollectionFeeModal" data-backdrop="static">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Add Collection Fee</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="form-container" show-errors="model.Validation">
+                        <span class="form-label">
+                            <label for="effectiveYear" class="control-label">Effective Year: </label>
+                        </span>
+                        <span class="form-field">
+                            <input type="text" id="effectiveYear" ng-model="model.AddCollectionFeeEffectiveYear" class="form-control textbox_100px" />
+                        </span>
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div class="form-container" show-errors="model.Validation">
+                        <span class="form-label">
+                            <label for="rate" class="control-label">Rate: </label>
+                        </span>
+                        <span class="form-field">
+                            <input type="text" id="rate" ng-model="model.AddCollectionFeeRate" number-mask class="form-control textbox_100px" /> (i.e. 0.15)
+                        </span>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="addCollectionFee" class="btn btn-primary" ng-click="addCollectionFee()">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,50 @@
+<form name="userForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'offices'" title-1="'Office List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="row" style="padding-bottom: 50px;">
+            <div class="col-lg-8">
+                <div id="divName" class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="name" class="control-label">Name: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="name" class="textbox_300px form-control" ng-model="item.Name" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div id="divOfficeType" class="form-container">
+                    <div class="form-label">
+                        <label for="officeType" class="control-label">Office Type: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="officeType" class="form-control" ng-options="item.Value for item in item.OfficeType.Values track by item.Key" ng-model="item.OfficeType.SelectedValue">
+                            <option value="">(select)</option>
+                        </select>
+                    </div>
+                </div>
+                <address ng-model="item.MailingAddress" label="'Mailing Address'" prefix="''"></address><br />
+                <address ng-model="item.ShippingAddress" label="'Shipping Address'" prefix="''"></address><br />
+                <phone ng-model="item.PhoneNumber" label="'Phone'" type="'phone'"></phone>
+                <phone ng-model="item.FaxNumber" label="'Fax'" type="'phone'"></phone>
+                <phone ng-model="item.AlternatePhoneNumber" label="'Alternate Number'" type="'phone'"></phone>
+
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="comments" class="control-label">Comments: </label>
+                    </div>
+                    <div class="form-field">
+                        <textarea id="comments" class="form-control textbox_400px" ng-model="item.Comment" rows="5"></textarea>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn id="'btnSave'" ng-show="CanChangeLookupData" fn="saveOffice()" button-type="'save'" class="'track'"></btn>
+        </div>
+    </fieldset>
+</form>

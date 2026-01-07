@@ -1,0 +1,352 @@
+{
+  "$id": "1",
+-- $type removed --
+  "BidInTrustDeedTracts": {
+-- $type removed --
+    "$values": []
+  },
+  "HasBidInTrustDeedTracts": false,
+  "CountySeat": null,
+  "ExecutingOfficerName": "Constable",
+  "FilingCounty": "--guid removed--",
+  "Include34015Paragraph": false,
+  "IssueDate": "______ day of ___________________, ___________",
+  "IssueMonthAndYear": "______ day of ___________________, ___________",
+-- letter date removed --
+  "MvbaContact": {
+    "$id": "2",
+-- $type removed --
+    "BranchOfficeContactPhone": "",
+    "ContactOfficeName": "--guid removed--",
+    "ContactPerson": null,
+    "ContactPhone": "",
+    "HasContactPerson": false
+  },
+  "HasSelectedAnswers": false,
+  "SelectedAttorneys": {
+-- $type removed --
+    "$values": []
+  },
+  "HasSelectedDefendants": false,
+  "SelectedDefendants": {
+-- $type removed --
+    "$values": []
+  },
+  "PurchaserDeedTracts": {
+-- $type removed --
+    "$values": []
+  },
+  "HasPurchaserDeedTracts": false,
+  "ReSaleCases": {
+-- $type removed --
+    "$values": [
+      {
+        "$id": "3",
+-- $type removed --
+        "AddPageBreak": false,
+        "CauseNumber": "C1234",
+        "SaleTracts": {
+-- $type removed --
+          "$values": [
+            {
+              "$id": "4",
+-- $type removed --
+              "AccountNumber": "--guid removed--",
+              "AddPageBreak": true,
+              "BidInTrustDate": "0001-01-01T00:00:00",
+              "DeedReference": null,
+              "Defendants": null,
+              "DefendantsWithDescription": null,
+              "Description": null,
+              "Grantor": null,
+              "HasDeedReference": false,
+              "HasSitusAddress": false,
+              "IsReSale": false,
+              "IsWithdrawn": false,
+              "JudgmentThroughTaxYear": null,
+              "MinimumBid": null,
+              "MvbaContactOfficeAddress": null,
+              "PostJudgmentTaxYear": null,
+              "PurchasePrice": 0.0,
+              "PurchasePriceInDollar": "",
+              "Purchaser": "Purchaser",
+              "PurchaserAddress": {
+                "$id": "5",
+-- $type removed --
+                "CareOf": null,
+                "City": null,
+                "County": null,
+                "FaxNumber": "",
+                "PhoneNumber": "",
+                "State": {
+                  "$id": "6",
+-- $type removed --
+                  "Name": null,
+                  "StateCode": null
+                },
+                "Street": null,
+                "ZipCode": null,
+                "ZipPlus": null,
+                "CountryName": null,
+                "PostalCode": null,
+                "IsForeign": false
+              },
+              "SitusAddress": null,
+              "Sold": true,
+              "BidInTrust": false,
+              "TitleStyling": {
+                "$id": "7",
+-- $type removed --
+                "CauseNumber": null,
+                "CountyName": null,
+                "CourtNumber": null,
+                "DefendantStyling": null,
+                "IsInCountyCourtAtLaw": false,
+                "IsInDistrictCourt": false,
+                "IsTaxWarrant": false,
+                "PlaintiffNames": {
+-- $type removed --
+                  "$values": []
+                },
+                "PlaintiffStyling": null
+              }
+            }
+          ]
+        },
+        "ShowDisbursementDetails": true,
+        "SoldPropertyAccounts": {
+-- $type removed --
+          "$values": [
+            {
+              "$id": "8",
+-- $type removed --
+              "AccountNumber": "--guid removed--",
+              "IsCoPlaintiff": false,
+              "Jurisdiction": "SortName---guid removed--"
+            }
+          ]
+        },
+        "TitleStylingTemplateData": {
+          "$id": "9",
+-- $type removed --
+          "CauseNumber": "C1234",
+          "CountyName": "--guid removed--",
+          "CourtNumber": "--guid removed--",
+          "DefendantStyling": null,
+          "IsInCountyCourtAtLaw": false,
+          "IsInDistrictCourt": true,
+          "IsTaxWarrant": false,
+          "PlaintiffNames": {
+-- $type removed --
+            "$values": []
+          },
+          "PlaintiffStyling": null
+        },
+        "TotalPurchasePrice": "$0.00"
+      }
+    ]
+  },
+  "ReSaleDeedTracts": {
+-- $type removed --
+    "$values": [
+      {
+        "$id": "10",
+-- $type removed --
+        "AccountNumber": "--guid removed--",
+        "AddPageBreak": false,
+        "BidInTrustDate": "0001-01-01T00:00:00",
+        "DeedReference": null,
+        "Defendants": "",
+        "DefendantsWithDescription": "",
+        "Description": null,
+        "Grantor": null,
+        "HasDeedReference": false,
+        "HasSitusAddress": true,
+        "IsReSale": true,
+        "IsWithdrawn": false,
+        "JudgmentThroughTaxYear": "2010",
+        "MinimumBid": "",
+        "MvbaContactOfficeAddress": null,
+        "PostJudgmentTaxYear": "2011",
+        "PurchasePrice": 0.0,
+        "PurchasePriceInDollar": "",
+        "Purchaser": "Purchaser",
+        "PurchaserAddress": {
+          "$id": "11",
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+            "$id": "12",
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": null,
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "SitusAddress": "",
+        "Sold": true,
+        "BidInTrust": false,
+        "TitleStyling": {
+          "$id": "13",
+-- $type removed --
+          "CauseNumber": "C1234",
+          "CountyName": "--guid removed--",
+          "CourtNumber": "--guid removed--",
+          "DefendantStyling": null,
+          "IsInCountyCourtAtLaw": false,
+          "IsInDistrictCourt": true,
+          "IsTaxWarrant": false,
+          "PlaintiffNames": {
+-- $type removed --
+            "$values": []
+          },
+          "PlaintiffStyling": null
+        }
+      }
+    ]
+  },
+  "HasReSaleDeedTracts": true,
+  "ReSaleTracts": {
+-- $type removed --
+    "$values": [
+      {
+        "$id": "14",
+-- $type removed --
+        "AccountNumber": "--guid removed--",
+        "AddPageBreak": true,
+        "BidInTrustDate": "0001-01-01T00:00:00",
+        "DeedReference": null,
+        "Defendants": "",
+        "DefendantsWithDescription": "",
+        "Description": null,
+        "Grantor": null,
+        "HasDeedReference": false,
+        "HasSitusAddress": true,
+        "IsReSale": true,
+        "IsWithdrawn": false,
+        "JudgmentThroughTaxYear": "2010",
+        "MinimumBid": "",
+        "MvbaContactOfficeAddress": null,
+        "PostJudgmentTaxYear": "2011",
+        "PurchasePrice": 0.0,
+        "PurchasePriceInDollar": "",
+        "Purchaser": "Purchaser",
+        "PurchaserAddress": {
+          "$id": "15",
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+            "$id": "16",
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": null,
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "SitusAddress": "",
+        "Sold": true,
+        "BidInTrust": false,
+        "TitleStyling": {
+          "$id": "17",
+-- $type removed --
+          "CauseNumber": "C1234",
+          "CountyName": "--guid removed--",
+          "CourtNumber": "--guid removed--",
+          "DefendantStyling": null,
+          "IsInCountyCourtAtLaw": false,
+          "IsInDistrictCourt": true,
+          "IsTaxWarrant": false,
+          "PlaintiffNames": {
+-- $type removed --
+            "$values": []
+          },
+          "PlaintiffStyling": null
+        }
+      }
+    ]
+  },
+  "HasReSaleTracts": true,
+  "SaleCases": {
+-- $type removed --
+    "$values": []
+  },
+  "CourtTypes": "District Court",
+  "SaleDate": "26th day of October, 2011",
+  "ShortSaleDate": "October 26, 2011",
+  "SaleLocation": null,
+  "HasSaleLocation": false,
+  "NewspaperName": null,
+  "PublicationDate1": null,
+  "PublicationDate2": null,
+  "PublicationDate3": null,
+  "Plaintiffs": "",
+  "ReturnDate": "______ day of ___________________, ___________",
+  "SalesOfficer": "Sheriff",
+  "SalesOfficerName": "--guid removed--",
+  "SalesOfficerAddress": {
+    "$id": "18",
+-- $type removed --
+    "CareOf": null,
+    "City": null,
+    "County": null,
+    "FaxNumber": "",
+    "PhoneNumber": "",
+    "State": {
+      "$id": "19",
+-- $type removed --
+      "Name": null,
+      "StateCode": null
+    },
+    "Street": null,
+    "ZipCode": null,
+    "ZipPlus": null,
+    "CountryName": null,
+    "PostalCode": null,
+    "IsForeign": false
+  },
+  "SalesOfficerSignature": {
+    "$id": "20",
+-- $type removed --
+    "DeputyName": null,
+    "FilingCounty": "--guid removed--",
+    "HasDeputy": false,
+    "SalesOfficer": "Sheriff",
+    "SalesOfficerName": "--guid removed--"
+  },
+  "SaleTime": null,
+  "HasSaleTime": false,
+  "SaleTracts": {
+-- $type removed --
+    "$values": []
+  },
+  "HasSaleTracts": false,
+  "SheriffDeedNotary": {
+    "$id": "21",
+-- $type removed --
+    "DeputyName": null,
+    "FilingCounty": "--guid removed--",
+    "SalesOfficer": "Sheriff",
+    "SignDate": "______ day of ___________________, 2012"
+  },
+  "TemplateClassName": "SuitSystem_SheriffDeed",
+  "TemplateDllPath": "SuitSystem_SheriffDeed.dll",
+-- output path removed --
+}

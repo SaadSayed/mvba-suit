@@ -1,0 +1,1 @@
+aspnet_compiler -v /EnterpriseWeb -p "D:\WebSites\EnterpriseWeb" D:\temp\EntWeb -u -f  -nologo

@@ -1,0 +1,31 @@
+using FluentAssert;
+
+		[NUnit.Framework.TestFixture]
+		public class When_asked_to_convert_a_Domain_$type$_to_a_Message_$type$
+		{
+			private Mvba.Enterprise.Business.$type$ _source;
+			private Mvba.Enterprise.Business.MessageObjects.Converters.IDomain$type$ToMessage$type$Converter _converter;
+
+			[SetUp]
+			public void BeforeEachTest()
+			{
+				var mocker = new StructureMap.AutoMocking.RhinoAutoMocker<Mvba.Enterprise.Business.MessageObjects.Converters.Domain$type$ToMessage$type$Converter>();
+				_converter = mocker.ClassUnderTest;
+				_source = new Mvba.Enterprise.Business.$type$
+					{
+					};
+			}
+
+			[NUnit.Framework.Test]
+			public void Should_populate_the_properties()
+			{
+				var expected = new Mvba.Enterprise.Business.MessageObjects.$type$
+					{
+					};
+				var actual = _converter.Convert(_source);
+				var mapperTester = new MvbaMapper.MappingTester<Mvba.Enterprise.Business.$type$, Mvba.Enterprise.Business.MessageObjects.$type$>();
+				MvbaCore.Notification result = mapperTester.Verify(actual, expected);
+				result.IsValid.ShouldBeTrue(result.ToString());
+			}
+			
+		}

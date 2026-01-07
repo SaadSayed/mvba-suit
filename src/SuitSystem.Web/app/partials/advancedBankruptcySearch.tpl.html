@@ -1,0 +1,87 @@
+<form name="advancedBankruptcySearchForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <br />
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Claimant Type: </label>
+                    </div>
+                    <div class="form-field" ng-model="item.ClaimantType.SelectedKey">
+                        <span ng-repeat="claimantType in item.ClaimantType.Values" class="right-padding-10">
+                            <span><input type="radio" id="claimantType_{{ claimantType.Key }}" name="claimantType" ng-model="item.ClaimantType.SelectedKey" ng-value="claimantType.Key" /><label class="radio-btn-label-right no-width">{{ claimantType.Value }}</label></span>
+                        </span>
+                    </div>
+                </div>
+                <mvba-multi-select id="'claimants'" label="'Claimants'" all-options="item.Claimants.Values" selected-options="item.Claimants.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+                <mvba-multi-select id="'chapterType'" label="'Chapter'" all-options="item.ChapterTypes.Values" selected-options="item.ChapterTypes.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+                <mvba-multi-select id="'courts'" label="'Court'" all-options="item.Courts.Values" selected-options="item.Courts.SelectedValues" value="'Id'" display-value="'Value'"></mvba-multi-select>
+                <mvba-multi-select id="'statusType'" label="'Status'" all-options="item.BankruptcyStatusTypes.Values" selected-options="item.BankruptcyStatusTypes.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+                <mvba-multi-select id="'activityType'" label="'Activity'" all-options="item.ActivityTypes.Values" selected-options="item.ActivityTypes.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+
+                <date-range label="'Filing Date range'" ng-model-from="item.FilingDateFrom" ng-model-to="item.FilingDateTo" input-id-from="'filingDateFrom'" input-id-to="'filingDateTo'"></date-range>
+                <date-range label="'Status Date range'" ng-model-from="item.StatusDateFrom" ng-model-to="item.StatusDateTo" input-id-from="'statusDateFrom'" input-id-to="'statusDateTo'"></date-range>
+                <date-range label="'Activity Date range'" ng-model-from="item.ActivityDateFrom" ng-model-to="item.ActivityDateTo" input-id-from="'activityDateFrom'" input-id-to="'activityDateTo'"></date-range>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Asset Type: </label>
+                    </div>
+                    <div class="form-container">
+                        <span ng-repeat="assetType in item.AssetTypes">
+                            <span><input type="checkbox" id="{{ assetType.Key }}" name="assetType" ng-model="assetType.Selected" ng-value="true"><label class="radio-btn-label-right no-width">{{ assetType.Value }}</label></span><span class="left-padding-20"></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Exclude cases with no accounts: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="checkbox" id="excludeAccounts" name="excludeCasesWithNoAccounts" ng-model="item.ExcludeCasesWithNoAccounts" ng-value="true">
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Sort by:</label>
+                    </div>
+                    <div class="form-field">
+                        <span ng-repeat="sortBy in item.SortBy.Values" class="right-padding-10">
+                            <span><input type="radio" id="sortBy_{{ sortBy.Key }}" name="sortBy" ng-model="item.SortBy.SelectedKey" ng-value="sortBy.Key" /><label class="radio-btn-label-right no-width">{{ sortBy.Value }}</label></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-control-div"></div>
+            </div>
+        </div>
+        <p>&nbsp;</p>
+        <div class="row" style="padding-bottom: 20px;">
+            <span class="left-padding-32"></span><span id="searchResultsMessage" class="bold" ng-show="item.ReturnResultsMessage" ng-bind-html="item.ReturnResultsMessage | asRawHtml"></span>
+        </div>
+        <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+        <div class="row" style="padding-left:12px; padding-bottom: 10px;" ng-show="list.length > 0">
+            <div class="col-md-1 md-1-half-width">
+                <input id="selectAllCases" ng-model="selectAll" type="checkbox" select-all="list.Selected" select-action="cases" />
+            </div>
+            <div class="col-md-11">Select All Cases</div>
+        </div>
+        <table class="table table-striped table-condensed table-hover">
+            <tbody>
+                <tr ng-repeat="record in list">
+                    <td>
+                        <bankruptcy-case-search-list record="record" login-name="LoginName"></bankruptcy-case-search-list>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <scroll page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'scroll'"></scroll>
+        <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+
+        <div id="buttons" class="buttons">
+            <btn fn="search()" button-type="'search'" id="'btnSearchBankruptcies'"></btn>
+            <btn fn="downloadAllBankruptcies()" button-type="'download'" ng-show="!selectAction['cases']"></btn>
+            <btn fn="downloadSelectedBankruptcies()" button-type="'download'" selected-items="true" ng-show="list.length > 0 && selectAction['cases']"></btn>
+            <btn fn="reset()" display-text="'Reset'">Reset</btn>
+        </div>
+    </fieldset>
+</form>

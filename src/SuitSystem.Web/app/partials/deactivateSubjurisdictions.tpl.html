@@ -1,0 +1,26 @@
+<fieldset>
+    <breadcrumbs current-page-title="title" link-1="'jurisdiction/'+ jurisdictionKey+ '/edit'" title-1="'Jurisdiction'"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box" ng-show="items.length > 0">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Subjurisdiction ..."/>
+        </div>
+        <div class="form-container" ng-show="(items | filter: searchFilter).length > 0">
+            <span class="selectAll-align"><input type="checkbox" select-all="filteredItems.Selected" select-action="subjurisdictions" /></span>
+            <span class="right-padding-10"></span>
+            <label class="no-width">Select All Subjurisdictions</label>
+        </div>
+        <ul class='sortable' ng-show="(items | filter: searchFilter).length > 0">
+            <li ng-repeat="item in filteredItems = (items | filter: searchFilter)"  data-id="{{ item.Id }}" class='ui-state-default animate-hide' ng-hide="item.hide">
+                <div class="container-text">
+                    <span class="right-padding-10"><input type='checkbox' name='subjurisdictionIds' ng-model='item.Selected' data-id="{{ item.Id }}" /></span>
+                    <a href="/#/subjurisdiction/{{jurisdictionKey}}/{{item.SubjurisdictionId}}/edit" target="_blank">{{ item.ContractSortName }}</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="buttons" class="buttons">
+        <btn button-type="'deactivate'" id="'deactivateSubjurisdictions'" modal-target="'modalDeactivateSubjurisdictions'" ng-show="selectAction['subjurisdictions']"></btn>
+        <btn button-type="'back'" id="'btnReturnToJurisdiction'" class="'track-alert'" display-text="'Jurisdiction'" link="'jurisdiction/'+ jurisdictionKey + 'edit'"></btn>
+    </div>
+    <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the selected subjurisdictions?'" confirm-fn="deactivateSelectedSubjurisdictions()" modal-id="'modalDeactivateSubjurisdictions'"></modal>
+</fieldset>

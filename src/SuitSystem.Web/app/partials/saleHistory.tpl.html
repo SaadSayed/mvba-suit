@@ -1,0 +1,10 @@
+<form name="saleHistoryForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'sale/'+ item.EntityId + '/edit'" title-1="'Sale'"></breadcrumbs>
+        <input type="hidden" id="id" name="id" ng-model="item.EntityId" data-value="{{ item.EntityId }}">
+        <history ctrl="'SaleHistory'" ng-model="item" filtered-events = "filteredEvents"></history>
+        <div id="buttons" class="buttons">
+            <btn button-type="'back'" id="'btnReturnToSale'" display-text="'Sale'" link="'sale/'+ item.EntityId + '/edit'"></btn>
+        </div>
+    </fieldset>
+</form>

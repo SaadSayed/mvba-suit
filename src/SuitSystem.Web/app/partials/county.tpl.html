@@ -1,0 +1,162 @@
+<form name="countyForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'counties'" title-1="'County List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for='name' class='control-label'>Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="name" class="form-control" ng-model="item.Name" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for='countySeat' class='control-label'>County Seat: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="countySeat" class="form-control" ng-model="item.CountySeat" />
+                <span class="error-block control-label"></span>
+
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for='displayCountyNumber' class='control-label'>Display County Number: </label>
+            </div>
+            <div class="form-field">
+                <span id="displayCountyNumber" ng-bind="item.DisplayCountyNumber"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for='countyNumber' class='control-label'>County Number: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="countyNumber" class="textbox_60px form-control" ng-model="item.CountyNumber" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for='taxMasterName' class='control-label'>Tax Master Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="taxMasterName" class="form-control" ng-model="item.TaxMasterName" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for='taxMasterTitle' class='control-label'>Tax Master Title: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="taxMasterTitle" class="form-control" ng-model="item.TaxMasterTitle" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for='serviceOfficer' class='control-label'>Service Officer: </label>
+            </div>
+            <div class="form-field">
+                <select id="serviceOfficer" ng-options="item.Value for item in item.ServiceOfficer.Values track by item.Key" ng-model="item.ServiceOfficer.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for='salesOfficer' class='control-label'>Sales Officer: </label>
+            </div>
+            <div class="form-field">
+                <select id="salesOfficer" ng-options="item.Value for item in item.SalesOfficer.Values track by item.Key" ng-model="item.SalesOfficer.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for='federalAttorney' class='control-label'>Federal Attorney: </label>
+            </div>
+            <div class="form-field">
+                <select id="federalAttorney" ng-options="item.Value for item in item.FederalAttorney.Values track by item.Id" ng-model="item.FederalAttorney.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="numberOfCitations" class="control-label">Citations: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="numberOfCitations" number-mask class="form-control textbox_100px" ng-model="item.NumberOfCitations" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div>
+            <fieldset>
+                <label>MVBA Provides Postage on Citations for:</label>
+            </fieldset>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="outOfCountyPostage" class="control-label">Service outside the County: </label>
+                </div>
+                <div class="form-field">
+                    <input id="outOfCountyPostage" type="checkbox" ng-model="item.OutOfCountyPostage" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="certifiedMailInStatePostage" class="control-label">Certified Mail Service - Within Texas: </label>
+                </div>
+                <div class="form-field">
+                    <input id="certifiedMailInStatePostage" type="checkbox" ng-model="item.CertifiedMailInStatePostage" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="certifiedMailOutOfStatePostage" class="control-label">Certified Mail Service - Outside Texas: </label>
+                </div>
+                <div class="form-field">
+                    <input id="certifiedMailOutOfStatePostage" type="checkbox" ng-model="item.CertifiedMailOutOfStatePostage" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="suitProcessingInstructions" class="control-label">Other Instructions: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="suitProcessingInstructions" class="form-control textbox_800px" ng-model="item.SuitProcessingInstructions" rows="20"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div ng-show="item.EFilingConfig != null" class="listings">
+            <div class="page-header">
+                <div class="pull-right"><btn id="'btnShowEfiling'" display-text="'Show'" ng-show="!showEFileConfiguration" fn="displayEFileConfiguration()"></btn></div>
+                <h1>E-Filing Configuration</h1>
+            </div>
+            <div ng-if="showEFileConfiguration">
+                <e-file-config-custom ng-model="item.EFilingConfig" edit="editEFileConfig" can-change-lookup-data="CanChangeLookupData" show-config="true" show-damage-types="true" show-enable-e-file="true"></e-file-config-custom>
+                <e-file-config-party-types ng-model="item.EFilingConfig" edit="editEFileConfigPartyType" can-change-lookup-data="CanChangeLookupData"></e-file-config-party-types>
+                <e-file-config-filing-types ng-model="item.EFilingConfig" edit="editEFileConfigFilingType" can-change-lookup-data="CanChangeLookupData"></e-file-config-filing-types>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeLookupData" fn="saveCounty()" button-type="'save'" class="'track'"></btn>
+            <a id='lnkConfigureCourts' href='/#/configureCourts/{{ item.Id }}' class='btn btn-default'>Configure Courts</a>
+            <btn ng-show="showEFileConfiguration && CanChangeLookupData" fn="refreshCodes()" button-type="'edit'" display-text="'Refresh Codes'"></btn>
+        </div>
+    </fieldset>
+</form>

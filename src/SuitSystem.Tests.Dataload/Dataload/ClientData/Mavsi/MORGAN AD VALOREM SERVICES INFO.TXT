@@ -1,0 +1,128 @@
+James Morgan, RPA
+Morgan Ad Valorem Services, Inc. 
+P O Box 8938
+Amarillo TX 79114-8938
+Phone: 806-358-8186
+Fax: 806-358-8188
+james@mavsi.com
+      
+
+LAWDAR File
+
+DELINQUENT TAX ROLL RECORD LAYOUT
+       ---------------------------------
+
+       BPI = 1600
+       RECORD SIZE = 393
+       BLOCK SIZE = 393
+       ASCII
+       UNLABLED
+
+
+       ----FIELD-------------------------------  PICTURE   LENGTH
+       ROLL CODE...................................9(01)       01
+           1 = REAL ESTATE
+           2 = REAL ESTATE
+           4 = MINERALS
+           OTHER = PERSONAL
+       DISTRIBUTION CODE...........................9(02)       02
+           USER DEPENDENT
+       ACCOUNT NUMBER..............................9(18)       18
+       YEAR........................................9(04)       04
+       OWNER NAME..................................X(25)       25
+       ADDRESS LINE 1..............................X(20)       25
+       ADDRESS LINE 2..............................X(20)       25
+       CITY........................................X(18)       23
+       STATE.......................................X(02)       02
+       ZIP CODE PART 1.............................9(06)       06
+       ZIP CODE PLUS 4.............................9(04)       04
+       ADDITION (OR SURVEY)........................X(10)       10
+       BLOCK.......................................X(05)       05
+       LOT (OR SECTION)............................X(05)       05
+       LEGAL DESCRIPTION LINE 1....................X(20)       20
+       LEGAL DESCRIPTION LINE 2....................X(20)       20
+       LEGAL DESCRIPTION LINE 3....................X(20)       20
+       LEGAL DESCRIPTION LINE 4....................X(20)       20
+       SUIT NUMBER.................................X(10)       10
+       TOTAL ORIGINAL TAX DUE......................9(08)V99    10
+
+       ************************************************************
+       * The following information just deals with                *
+       * accounts that are making partial payments                *
+       *                                                          *
+
+       P&I DUE AS OF LAST PAYMENT DATE.............9(06)V99    08
+       ATTORNEY FEES DUE AS OF LAST PAYMENT DATE...9(06)V99    08
+       TAXES PAID AS OF LAST PAYMENT DATE..........9(08)V99    10
+       P&I PAID AS OF LAST PAYMENT DATE............9(06)V99    08
+       ATTORNEY FEES PAID AS OF LAST PAYMENT DATE..9(06)V99    08
+       LAST PAYMENT DATE...........................9(06)       06
+       DOCUMENT TYPE (NOT USED)....................9(02)       02
+       PARTIAL PAY FLAG (E=PAYMENT BEING MADE,
+           ANYTHING ELSE MEANS IT IS A NORMAL
+           ACCOUNT)................................X(01)       01
+       *                                                          *
+       *                                                          *
+       ************************************************************
+
+       PAIDFLAG (X=RECORD HAS BEEN FULLY PAID).....X(01)       01
+       DATE JUDGEMENT WAS PLACED ..................9(06)       06
+       P&I DUE AS OF JUDGEMENT DATE................9(08)V99    10
+
+       TAX TABLE OCCURS 7 TIMES....................            70
+           JURISDICTION CODE.......................9(02)
+               USER DEPENDENT
+               (HEX '7F7F' INDICATES END OF TABLE)
+           TAX AMOUNT...........................9(06)V99
+
+       ----------------
+       Tax office should enclose explanation for
+       user dependent fields.
+
+
+LAWCAR FORMAT (Current Year Only)
+ 01  LAW-BUFR.
+           05  LAW-RCODE     PIC 9.
+           05  LAW-DCODE     PIC 9(02).
+           05  LAW-ACCTNO    PIC 9(18).
+           05  LAW-TAXDUE    PIC 9(8)V99.
+           05  LAW-RECEIPT   PIC 9(8).
+           05  LAW-DPIPAID   PIC S9(5)V99.
+           05  LAW-HPDATE    PIC 9(6).
+           05  LAW-FPDATE    PIC 9(6).
+           05  LAW-DOCTYPE   PIC 99.
+           05  LAW-DOCNO     PIC 9(6).
+           05  LAW-PAIDFLAG  PIC X.
+           05  LAW-NAME      PIC X(25).
+           05  LAW-ADDR1     PIC X(20).
+           05  LAW-ADDR2     PIC X(20).
+           05  LAW-CITY      PIC X(18).
+           05  LAW-STATE     PIC X(02).
+           05  LAW-ZIP       PIC 9(09).
+           05  LAW-ADDTN     PIC X(10).
+           05  LAW-BLOCK     PIC X(05).
+           05  LAW-LOT       PIC X(05).
+           05  LAW-LINE1     PIC X(20).
+           05  LAW-LINE2     PIC X(20).
+           05  LAW-LINE3     PIC X(20).
+           05  LAW-LINE4     PIC X(20).
+           05  LAW-NUMBER    PIC 9(06)V999.
+           05  LAW-GOV1      PIC XX.
+           05  LAW-CURVAL1   PIC 9(09).
+           05  LAW-GOV2      PIC XX.
+           05  LAW-CURVAL2   PIC 9(09).
+           05  LAW-GOV3      PIC XX.
+           05  LAW-CURVAL3   PIC 9(09).
+           05  LAW-GOV4      PIC XX.
+           05  LAW-CURVAL4   PIC 9(09).
+           05  LAW-TABLE.
+               10  LAW-JURCD  PIC 9(02).
+               10  LAW-EXCDE1 PIC 9(02).
+               10  LAW-EXVAL1 PIC 9(9).
+               10  LAW-EXCDE2 PIC 9(02).
+               10  LAW-EXVAL2 PIC 9(9).
+               10  LAW-EXCDE3 PIC 9(02).
+               10  LAW-EXVAL3 PIC 9(9).
+               10  LAW-NETTAX PIC 9(06)V99.
+               10  LAW-RP     PIC 9(12)V99.
+

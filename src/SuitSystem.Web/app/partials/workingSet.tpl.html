@@ -1,0 +1,209 @@
+<form name="workingSetForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'workingSets'" title-1="'Working Sets'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    Working Set Name and Description<span class="left-padding-20"><span ng-if="item.SharedWorkingSet" class="label-primary label">Shared With Other Users</span></span>
+                                                    <span class="pull-right">
+                                                        <btn id="'edit_workingSetData'" ng-hide="edit" fn="editWorkingSet()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                                                        <btn id="'save_workingSetData'" ng-show="edit" fn="saveWorkingSet()" button-size="'small'" button-type="'save'"></btn>
+                                                        <btn id="'close_editWorkingSetData'" ng-show="edit" fn="cancel()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+                                                    </span>
+                </h3>
+            </div>
+
+            <div class="panel-body">
+                <div class="panel-padding">
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="workingSetName" class="control-label">Name: </label>
+                        </div>
+                        <div class="form-field">
+                            <span ng-show="edit">
+                                <input type="text" id="workingSetName" class="form-control textbox_600px" ng-model="item.Name" />
+                                <span class="error-block control-label"></span>
+                            </span>
+                            <span ng-hide="edit">
+                                <span class="bold">{{ item.Name | asRawHtml }}</span>
+                                <span ng-if="item.IsCurrent" class="left-padding-10"><span class="label label-primary">Active</span></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label">Working Set Type: </label>
+                        </div>
+                        <div class="form-field">
+                            <span class="bold">{{ item.WorkingSet.WorkingSetType | asRawHtml }}</span>
+                        </div>
+                    </div>
+                    <div class="form-container" ng-show="item.CurrentlySharedWith">
+                        <div class="form-label">
+                            <label class="control-label">Shared With: </label>
+                        </div>
+                        <div class="form-field">
+                            <span class="bold">{{ item.CurrentlySharedWith }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        Cases
+                        <span class="pull-right right-padding-5">
+                            <a class="btn btn-sm btn-default" id="lnkSortCases" data-toggle="modal" data-target="#selectSortEntities">Sort Cases</a>
+                            <delete-button id="'btnRemoveMultipleCasesFromWorkingSet'" button-size="'small'" ng-show="selectAction['cases']" fn="removeCasesFromWorkingSet()" entity-name="'selected case(s)'" custom-confirm-message="'Are you sure you want to remove selected cases from this working set?'" selected-items="true" button-type="'remove'" display-text="'Remove Cases'"></delete-button>
+                        </span>
+                    </h3>
+                </div>
+                <div id="panelWorkingSetCases" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingWorkingSetCases">
+                    <div class="panel-body">
+                        <div class="panel-padding left-padding-20 right-padding-20">
+                            <ul id="lstCases" class='sortable listings' ng-show="item.Cases.length > 0">
+                                <li class="ui-state-default animate-hide padding-10">
+                                    <div class="row">
+                                        <div class="col-md-1 md-1-quarter-width">
+                                            <input id="selectAll_cases" ng-model="selectAll" type="checkbox" select-all="item.Cases.Selected" select-action="cases" />
+                                        </div>
+                                        <div class="col-md-11">
+                                            Select All Cases
+                                            <span class="pull-right bold right-padding-20" ng-show="item.CasesCount > 0">{{ item.CasesCount }} case(s) in your working set</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li data-id="{{ record.Id }}" class='ui-state-default animate-hide' ng-repeat="record in item.Cases" style="padding: 10px;">
+                                    <div class="row bottom-padding-10">
+                                        <div class="col-md-1 md-1-quarter-width">
+                                            <input type='checkbox' name='cases' ng-model='record.Selected' data-id="{{ record.Id }}" />
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="row">
+                                                <div class="col-md-7"><span class="label-result">Styling: </span><a href="/#/suitCase/{{ record.ControlNumber }}" target="_blank">{{ record.PlaintiffStyling }} vs. {{ record.DefendantStyling }}</a></div>
+                                                <div class="col-md-5"><div ng-show="record.CaseStatus"><span class="label-result">Case Status: </span>{{ record.CaseStatus }} {{record.SuitType ? "(" + record.SuitType+")" : ""}}</div></div>
+                                            </div>
+                                            <div class="row top-padding-10">
+                                                <div class="col-md-2" style="width: 20%">
+                                                    <div class="table-tax-amounts">
+                                                        <div class="table-row-tax-amounts">
+                                                            <div class="table-col-tax-amounts">
+                                                                <div ng-show="record.CauseNumber" class="bold"><span class="label-result">Cause#: </span><span class="display-inline">{{ record.CauseNumber }}</span></div>
+                                                                <div><span class="label-result">Control#: </span><a href="/#/suitCase/{{ record.ControlNumber }}" target="_blank">{{ record.ControlNumber }}</a></div>
+                                                                <div ng-show="record.BankruptcyNumber"><span class="label-result">Bankruptcy#: </span><a href="/#/bankruptcy/{{ record.BankruptcyCaseId }}" target="_blank">{{ record.BankruptcyNumber }}</a></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2" style="width: 20%">
+                                                    <div class="table-tax-amounts">
+                                                        <div class="table-row-tax-amounts">
+                                                            <div class="table-col-tax-amounts">
+                                                                <div ng-show="record.DateFiled"><span class="label-result">Date Filed: </span><span ng-bind-html="::record.DateFiled | asRawHtml"></span></div>
+                                                                <div ng-show="record.CreateDate"><span class="label-result">Created: </span><span ng-bind-html="::record.CreateDate | asRawHtml"></span></div>
+                                                                <div ng-show="record.JudgmentDate"><span class="label-result">Jdg. Date: </span><span ng-bind-html="::record.JudgmentDate | asRawHtml"></span></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-8 pull-left" style="width: 60%">
+                                                    <div class="table-tax-amounts">
+                                                        <div class="table-row-tax-amounts" ng-repeat="description in record.AmountsDue">
+                                                            <div class="label-result tax-label">{{description.Label}}</div>
+                                                            <div class="tax-amount"><span ng-if="description.BaseTax">{{ description.BaseTax }} BT</span></div>
+                                                            <span class="tax-filler">&nbsp;</span>
+                                                            <div class="tax-amount"><span ng-if="description.TotalDue">{{ description.TotalDue }} TD</span></div>
+                                                            <span class="tax-filler">&nbsp;</span>
+                                                            <div class="tax-years"><span ng-if="description.YearsDue">({{ description.YearsDue }})</span></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" ng-show="record.AccountNumbers">
+                                                <div class="col-md-12 top-padding-10">
+                                                    <span class="label-result">Accounts:&nbsp;</span>{{ record.AccountNumbers }}
+                                                </div>
+                                            </div>
+                                            <div class="row" ng-show="record.CaseAlert">
+                                                <div class="col-md-12 top-padding-10">
+                                                    <span class="label-result">Case Alert:&nbsp;</span><span class="print-element-highlight">{{ record.CaseAlert }}</span>
+                                                </div>
+                                            </div>
+                                            <div ng-show="record.Defendants.length > 0">
+                                                <div class="row">
+                                                    <div class="col-md-12">&nbsp;</div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-1 md-1-half-width">&nbsp;</div>
+                                                    <div class="col-md-11" style="padding: 10px;">
+                                                        <div ng-repeat="defendant in record.Defendants">
+                                                            <table class="table table-condensed">
+                                                                <tr>
+                                                                    <td>
+                                                                        <div><span class="label-result">Defendant:</span>&nbsp;<a href="/#/defendant/{{ record.Id }}/{{ defendant.Id }}/edit" target="_blank">{{ defendant.Name }}</a></div>
+                                                                        <div style="padding-bottom: 5px;">{{ defendant.ServiceAddress }}</div>
+                                                                        <div class="row">
+                                                                            <div class="col-md-1 md-1-half-width">&nbsp;</div>
+                                                                            <div class="col-md-11">
+                                                                                <div class="label-result">Citation(s):</div>
+                                                                                <div ng-repeat="citation in defendant.Citations" ng-show="defendant.Citations.length != 0">
+                                                                                    <div style="padding-bottom: 5px;"><a href="/#/citation/{{ record.Id }}/{{ defendant.Id }}/{{ citation.Id }}/edit" target="_blank">{{ citation.Details }}</a></div>
+                                                                                    <div ng-show="citation.Comments">Comment: {{citation.Comments}}</div>
+                                                                                </div>
+                                                                                <div ng-show="defendant.Citations.length == 0">
+                                                                                    <div>No Citation Issued ({{defendant.ServiceType}})</div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="right right-padding-30" style="vertical-align: middle;">
+                                                <span class="badge">{{ record.DisplayOrderNumber }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div style="clear: both"></div>
+    <sort-entities entity-id="item.WorkingSet.Id" sort-order="item.CaseOrder.SortOrder" order-direction="item.CaseOrder.OrderDirection" url="'/CaseSet/Order/'" custom-sort-url="'workingSet/' + item.WorkingSet.Id + '/sort'"></sort-entities>
+    <div id="buttons" class="buttons">
+        <div id="download" class="btn-group dropup" ng-show="item.Cases.length > 0">
+            <button id="btnDownload" type="button" data-toggle="dropdown" class="btn btn-default"><i class="fa fa-download"></i> Download ...</button>
+            <ul class="dropdown-menu">
+                <li><a id="btnDownloadDocument" ng-click="generateAndDownloadToWord()" ng-show="item.Cases.length > 0 && !selectAction['cases']">to Word</a></li>
+                <li><a id="btnDownloadCsv" ng-click="generateAndDownloadToCsv()" selected-items="true" ng-show="item.Cases.length > 0 && !selectAction['cases']">to CSV (by case)</a></li>
+                <li><a id="btnDownloadLinePerAccountCsv" ng-click="generateAndDownloadLinePerAccountToCsv()" selected-items="true" ng-show="item.Cases.length > 0 && !selectAction['cases']">to CSV (by account)</a></li>
+                <li><a id="btnDownloadSelectedDocument" ng-click="generateAndDownloadSelectedToWord()" ng-show="item.Cases.length > 0 && selectAction['cases']">to Word</a></li>
+                <li><a id="generateAndDownloadSelectedExport" ng-click="generateAndDownloadSelectedToCsv()" selected-items="true" ng-show="item.Cases.length > 0 && selectAction['cases']">to CSV (by case)</a></li>
+                <li><a id="btnDownloadSelectedLinePerAccountCsv" ng-click="generateAndDownloadSelectedLinePerAccountToCsv()" selected-items="true" ng-show="item.Cases.length > 0 && selectAction['cases']">to CSV (by account)</a></li>
+            </ul>
+        </div>
+        <btn selected-items="true" ng-show="selectAction['cases'] && IsAdmin" display-text="'Export to RavenDB'" fn="exportSelectedCasesToRavenDb()"></btn>
+        <btn selected-items="true" ng-show="selectAction['cases'] && !item.CanGenerateReleaseOfLisPendensOnly" display-text="'Update Taxes'" link="'workingSet/UpdateTaxes/'+item.WorkingSet.Id"></btn>
+        <btn selected-items="true" ng-show="selectAction['cases'] && !item.CanGenerateReleaseOfLisPendensOnly" display-text="'Select Documents'" fn="selectCaseSetDocuments()"></btn>
+        <btn selected-items="true" ng-show="selectAction['cases'] && item.CanGenerateReleaseOfLisPendensOnly" class="'track-alert'" display-text="'Generate Release of Lis Pendens'" fn="generateLisPendens()"></btn>
+        <add-cases-to-another-working-set></add-cases-to-another-working-set>
+        <btn id="'btnShareWorkingSetWith'" modal-target="'shareWorkingSetsWithModal'" button-type="'assign'" display-text="'Share'" controls="controls"></btn>
+        <delete-button fn="removeFromMyWorkingSets()" button-type="'remove'" custom-confirm-message="'Are you sure you want to remove the working set from my working set list?'" entity-name="'working set'" display-text="'Remove from My Working Sets'"></delete-button>
+        <btn button-type="'back'" class="'track-alert'" display-text="'My Working Sets'" link="'workingSets'"></btn>
+    </div>
+    <share-working-set></share-working-set>
+</fieldset>
+</form>

@@ -1,0 +1,150 @@
+<form name="holdReportForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <div class="top-padding-5">
+            <div class="panel panel-default bottom-padding-20">
+                <div class="panel-heading">
+                    <span class="h4 bold right-padding-30">Report Options</span>
+                </div>
+                <div class="panel-body">
+                    <div class="top-padding-20">
+                        <div class="form-container" show-errors="item.Validation">
+                            <div class="form-label">
+                                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+                            </div>
+                            <div class="form-field">
+                                <select id="jurisdiction" class="form-control textbox_400px" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Key" ng-model="item.Jurisdiction.SelectedValue">
+                                    <option value="">Select</option>
+                                </select>
+                                <span class="error-block control-label"></span>
+                            </div>
+                        </div>
+                        <div class="form-container" show-errors="item.Validation">
+                            <mvba-multi-select id="'user'" label="'Hold Users'" all-options="item.Users.Values" selected-options="item.Users.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+                            <span class="error-block control-label"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Holds:</label>
+                    </div>
+                    <div class="form-field">
+                        <div class="form-field">
+                            <div class="bottom-padding-20">
+                                <span ng-show="showExcludeAllHolds && !showIncludeAllHolds"><span id="excludeAllHolds" ng-click="excludeAllHolds()" class="btn btn-default btn-xs">Exclude All</span><span class="left-padding-5"></span></span>
+                                <span id="includeAllHolds" ng-click="includeAllHolds()" class="btn btn-default btn-xs" ng-show="showIncludeAllHolds">Include All</span>
+                            </div>
+
+                            <table class="no-border">
+                                <tr ng-repeat="value in rows">
+                                    <td ng-repeat="item in item.Holds | limitTo:value | limitTo:-3" class="grid-checkbox">
+                                        <bi-state-button btn-id="item.Key" btn-name="'hold'" label="item.Value" ng-model="item" call-back="toggleHold(item)"></bi-state-button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td ng-repeat="item in item.Holds | limitTo:lastRow | limitTo:remaining" class="grid-checkbox">
+                                        <bi-state-button btn-id="item.Key" btn-name="'hold'" label="item.Value" ng-model="item" call-back="toggleHold(item)"></bi-state-button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="top-padding-20">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label">Base Tax range:</label>
+                        </div>
+                        <div class="form-field">
+                            from <input id="rangeFrom" type="text" ng-model="item.RangeFrom" class="textbox_100px"> to <input id="rangeTo" type="text" ng-model="item.RangeTo" class="textbox_100px">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="top-padding-20" ng-show="isJurisdictionSelected()">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label">Sort by:</label>
+                        </div>
+                        <div class="form-field">
+                            <span class="right-padding-5">
+                                <select id="sortBy1" ng-options="item.Value for item in item.SortBy1.Values track by item.Key" ng-model="item.SortBy1.SelectedValue" class="form-control" ng-change="getSortByValues(item.SortBy1.SelectedValue.Key, item.SortBy1.Values, 1)">
+                                    <option value="">Select</option>
+                                </select>
+                            </span>
+                            <span class="right-padding-5" ng-show="item.SortBy1.SelectedValue.Key">
+                                <select id="sortBy2" ng-options="item.Value for item in sortBy2 track by item.Key" ng-model="item.SortBy2" class="form-control" ng-change="getSortByValues(item.SortBy2.Key, sortBy2, 2)">
+                                    <option value="">Then by</option>
+                                </select>
+                            </span>
+                            <span class="right-padding-5" ng-show="item.SortBy2.Key">
+                                <select id="sortBy3" ng-options="item.Value for item in sortBy3 track by item.Key" ng-model="item.SortBy3" class="form-control" ng-change="getSortByValues(item.SortBy3.Key, sortBy3, 3)">
+                                    <option value="">Then by</option>
+                                </select>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label class="control-label">Order by:</label>
+                        </div>
+                        <div class="form-field">
+                            <span ng-repeat="order in item.OrderBy.Values">
+                                <span class="right-padding-20"><input type="radio" id="holdOrder_{{ order.Key }}" name="caseOrder" ng-model="item.OrderBy.SelectedKey" ng-value="order.Key" /><label class="radio-btn-label-right no-width">{{ order.Value }}</label></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-results-header">
+            <span class="left-padding-32"></span><span id="searchResultsMessage" class="bold searchResultsMessage" ng-show="item.ReturnResultsMessage" ng-bind-html="item.ReturnResultsMessage | asRawHtml"></span>
+        </div>
+        <p>&nbsp;</p>
+        <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+
+        <div class="row search-results-select-all" ng-show="list.length > 0">
+            <hr />
+            <div class="col-md-1 md-1-half-width">
+                <input id="selectAll_accounts" ng-model="selectAll" type="checkbox" select-all="list.Selected" select-action="accounts" />
+            </div>
+            <div class="col-md-11">Select All Accounts</div>
+        </div>
+       
+        <!-- this is referenced by tag named property-accounts-by-jurisdiction -->
+        <ul id="lstHolds" class='sortable listings' ng-show="list.length > 0">
+            <li data-id="{{ record.EnterprisePropertyAccountId }}" class='ui-state-default animate-hide' ng-repeat="record in list" style="padding: 10px;">
+                <!-- this is referenced by html tag property-account-by-jurisdiction -->
+                <div class="property-acount-by-jurisdiction-row row">
+                    <div class="col-md-1 md-1-half-width">
+                        <input type='checkbox' name='accounts' ng-model='record.Selected' data-id="{{ record.EnterprisePropertyAccountId }}" />
+                    </div>
+                    <div class="col-md-3">
+                        <div><span class="label-result">Acct No: </span><a id="viewAccount_{{ record.EnterprisePropertyAccountId }}" href="/#/account/{{ record.EnterprisePropertyAccountId }}/details" target="_blank">{{ ::record.AccountNumber }}</a></div>
+                    </div>
+                    <div class="col-md-3">
+                        <span ng-show="::record.HoldDescription"><span class="label-result">Hold: </span><span ng-bind-html="record.HoldDescription"></span><br /></span>
+                        <span ng-show="::record.HoldDateStr"><span class="label-result">Hold Date: </span><span ng-bind-html="record.HoldDateStr"></span><br /></span>
+                        <div ng-show="record.HoldUser"><span class="label-result">User: </span>{{ ::record.HoldUser }}</div>
+                    </div>
+                    <div class="col-md-5" style="padding-left: 1px; padding-right: 1px;">
+                        <div><span class="label-result">Years Due: </span><span class="yearsDue">{{ ::record.YearsDue }}</span></div>
+                        <div><span class="label-result">Base Tax: </span><span class="baseTax">{{ ::record.BaseTax | currency }}</span></div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <scroll page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'scroll'"></scroll>
+        <page page-url="pageUrl" list="list" post="true" show="DefaultPagerType == 'page'"></page>
+        <div class="listings"></div>
+        <div id="buttons" class="buttons">
+            <btn fn="searchAccounts()" ng-show="isJurisdictionSelected()" button-type="'search'" id="'btnSearch'"></btn>
+            <btn fn="downloadAccountHolds()" ng-show="isJurisdictionSelected()" button-type="'download'" id="'btnDownloadAccountHolds'"></btn>
+            <a class="btn btn-default" id="'btnRemoveHolds'" data-target="#removeHolds" data-toggle="modal" ng-show="selectAction['accounts']">Remove Holds</a>
+            <add-to-batch></add-to-batch>
+        </div>
+        <modal title="'Remove Holds!'" body="'Are you sure you want to remove the holds?'" confirm-fn="removeHolds()" modal-id="'removeHolds'"></modal>
+    </fieldset>
+</form>

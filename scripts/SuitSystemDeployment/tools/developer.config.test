@@ -1,0 +1,5 @@
+<appSettings>
+	<add key="SuitSystem.DatabaseName" value="SuitSystemTest"/>
+	<add key="AccuMailServiceUrl" value="http://entwebtst2/" />        
+    <add key="Enterprise.Messages" value="\\entwebtst2\Enterprise.Messages\" />
+</appSettings>

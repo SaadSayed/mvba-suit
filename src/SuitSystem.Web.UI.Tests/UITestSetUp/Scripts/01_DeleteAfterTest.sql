@@ -1,0 +1,89 @@
+-- for speed, use Truncate instead of Delete whenever possible
+
+Truncate table dbo.CoPlaintiffStatistic;
+Truncate table dbo.DefendantAnswer;
+Truncate table dbo.WorkingSet;
+Truncate table dbo.Statistic;
+Truncate table dbo.DefendantTract;
+Truncate table dbo.Statistic;
+Truncate table dbo.SaleEvent;
+Truncate table dbo.SaleTract;
+Truncate table dbo.SaleCase;
+delete from dbo.Sale;
+Truncate table dbo.CaseSetCase;
+delete from dbo.CaseSet;
+delete from dbo.SuitBankruptcy;
+delete from dbo.Answer;
+Truncate table dbo.Citation;
+Truncate table dbo.CaseEvent;
+Truncate table dbo.TractTaxRecord;
+Truncate table dbo.JudgmentTaxRecord;
+delete from dbo.TractPropertyAccount;
+Truncate table dbo.NonMvbaClientTract;
+Truncate table dbo.TractCoPlaintiffAmount;
+delete from dbo.TractCoPlaintiff;
+delete from dbo.Tract;
+Truncate table dbo.CaseFee;
+delete from dbo.Party;
+delete from dbo.Defendant;
+Truncate table dbo.SettingCase;
+Truncate table dbo.[UserSelectedCase];
+Truncate table dbo.[SettingEvent];
+delete from dbo.Setting;
+delete from dbo.EFileTexasCaseFilingEnvelopeServiceContact
+delete from dbo.EFileTexasCaseFilingEnvelopeSubsequentFilingParticipant
+delete from dbo.EFileTexasLeadDocumentOptionalService;
+delete from dbo.EFileTexasDocument;
+delete from dbo.EFileTexasDocumentFiling;
+delete from dbo.EFileTexasCaseFilingEnvelope;
+delete from dbo.EFileTexasFilingComponentConfiguration;
+delete from dbo.EFileTexasFilingCodeConfiguration;
+delete from dbo.EFileTexasPartyTypeConfiguration;
+delete from dbo.EFileTexasConfiguration;
+delete from dbo.[Case];
+Truncate table dbo.BankruptcyStatistic;
+Truncate table dbo.BankruptcyClaimTaxRecord;
+Truncate table dbo.BankruptcyClaim;
+delete from dbo.BankruptcyCaseEvent;
+Truncate table dbo.BankruptcyTaxRecord;
+delete from dbo.BankruptcyPropertyAccount;
+delete from dbo.BankruptcyTract;
+Truncate table dbo.BankruptcyAttorney;
+Truncate table dbo.OtherBusinessName;
+Truncate table dbo.OtherName;
+delete from dbo.Participant;
+delete from dbo.Claimant;
+delete from dbo.BankruptcyCase;
+delete from dbo.BankruptcyPacerNameCorrection where PacerName = 'pacerName' or PacerName = 'pacerName2';
+delete from dbo.CommonDefendantFile;
+
+
+/*
+-- run the following to clear data that gets loaded from messages so you can test message loading
+delete from JurisdictionDataloadNotificationRecipient
+delete from JurisdictionSummaryReportRecipient
+delete from LawOfficer
+delete from SubjurisdictionCollectionFee
+delete from Subjurisdiction
+delete from JurisdictionCollectionCounties
+delete from JurisdictionPropertyType
+delete from Entity
+delete from Jurisdiction
+delete from Attorney
+delete from LegalAssistant
+delete from Clerk
+delete from [user]
+delete from Office
+delete from CommonCoPlaintiffCounty
+delete from Newspaper
+delete from StateCourtCounty
+delete from StateCourt
+delete from TeaData
+delete from SchoolDistrict
+delete from EFileTexasDamageAmountTypeConfiguration
+delete from EFileTexasPartyTypeConfiguration
+delete from EFileTexasConfiguration
+delete from County
+delete from Hold
+delete from FederalAttorney
+*/

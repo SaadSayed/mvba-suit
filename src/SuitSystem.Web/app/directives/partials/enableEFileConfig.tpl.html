@@ -1,0 +1,114 @@
+<div>
+    <div ng-hide="edit">
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label bold">E-Filing: </label>
+            </div>
+            <div class="form-field">
+                <span class="font-green display-text" ng-show="item.EFilingEnabled">Enabled</span>
+                <span class="font-red display-text" ng-show="!item.EFilingEnabled">Disabled</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label bold">E-Filing API: </label>
+            </div>
+            <div class="form-field">
+                <span class="font-green display-text">{{item.EFilingApi.SelectedValue.Value}}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label bold">E-Filing link (Case page): </label>
+            </div>
+            <div class="form-field">
+                <span class="font-green display-text" ng-show="item.EFilingLinkEnabled">Enabled</span>
+                <span class="font-red display-text" ng-show="!item.EFilingLinkEnabled">Disabled</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label bold">Cause Number search: </label>
+            </div>
+            <div class="form-field">
+                <span class="font-green display-text" ng-show="item.RemovePunctuationForCauseNumberSearch">Remove punctuation</span>
+                <span class="font-red display-text" ng-show="!item.RemovePunctuationForCauseNumberSearch">Leave punctuation</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label bold">Filing Capitalization: </label>
+            </div>
+            <div class="form-field">
+                <span class="font-green display-text" ng-show="item.CapitalizePartyNamesAndAddressesWhenFiling">Capitalize</span>
+                <span class="font-red display-text" ng-show="!item.CapitalizePartyNamesAndAddressesWhenFiling">Leave as entered</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label bold">Filing Punctuation: </label>
+            </div>
+            <div class="form-field">
+                <span class="font-green display-text" ng-show="item.RemovePunctuationFromPartyNamesAndAddressesWhenFiling">Remove punctuation</span>
+                <span class="font-red display-text" ng-show="!item.RemovePunctuationFromPartyNamesAndAddressesWhenFiling">Leave as entered</span>
+            </div>
+        </div>
+    </div>
+    <div ng-show="edit">
+	    <div class="form-container">
+		    <div class="form-label">
+			    <label></label>
+		    </div>
+		    <div class="form-field">
+			    <input type='checkbox' id='eFilingEnabled' name='eFilingEnabled' ng-model="item.EFilingEnabled"/>
+			    <label class='no-width control-label bold'>Enable E-Filing</label>
+		    </div>
+	    </div>
+	    <div class="form-container">
+		    <div class="form-label">
+			    <label for="eFilingApi" class="control-label">E-Filing API: </label>
+		    </div>
+		    <div class="form-field">
+			    <select id="eFilingApi" ng-options="item.Value for item in item.EFilingApi.Values track by item.Key" ng-model="item.EFilingApi.SelectedValue" class="form-control">
+				    <option value="">Select</option>
+			    </select>
+		    </div>
+	    </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label></label>
+            </div>
+            <div class="form-field">
+                <input type='checkbox' id='eFilingLinkEnabled' name='eFilingLinkEnabled' ng-model="item.EFilingLinkEnabled"/>
+                <label class='no-width control-label bold'>Enable E-Filing link from Case Details page</label>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label></label>
+            </div>
+            <div class="form-field">
+                <input type='checkbox' id='causeNumberSearch' name='causeNumberSearch' ng-model="item.RemovePunctuationForCauseNumberSearch"/>
+                <label class='no-width control-label bold'>Remove punctuation from CauseNumber when searching eFileTexas</label>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label></label>
+            </div>
+            <div class="form-field">
+                <input type='checkbox' id='capitalizePartyNamesAndAddressesWhenFiling' name='capitalizePartyNamesAndAddressesWhenFiling' ng-model="item.CapitalizePartyNamesAndAddressesWhenFiling"/>
+                <label class='no-width control-label bold'>Capitalize party names and addresses when filing</label>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label></label>
+            </div>
+            <div class="form-field">
+                <input type='checkbox' id='removePunctuationFromPartyNamesAndAddressesWhenFiling' name='removePunctuationFromPartyNamesAndAddressesWhenFiling' ng-model="item.RemovePunctuationFromPartyNamesAndAddressesWhenFiling"/>
+                <label class='no-width control-label bold'>Remove punctuation from party names and addresses when filing</label>
+            </div>
+        </div>
+    </div>
+</div>

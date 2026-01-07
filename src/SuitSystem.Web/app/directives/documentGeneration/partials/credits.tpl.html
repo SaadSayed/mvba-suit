@@ -1,0 +1,19 @@
+<div ng-if="item.HasCredits && item.CreditsForCases.length > 0">
+    <h3 class="mvba-header">Credits</h3>
+    <table class="table table-striped table-condensed table-hover">
+        <thead>
+        <tr>
+            <th>Case</th>
+            <th>Credit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr ng-repeat="credit in item.CreditsForCases" class="ui-state-default">
+            <td>{{ credit.CaseDetails }}</td>
+            <td>
+                <input type="text" ng-model="credit.Credits" class="form-control textbox_100px" />
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>

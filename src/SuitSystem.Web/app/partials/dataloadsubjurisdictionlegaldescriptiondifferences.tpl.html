@@ -1,0 +1,48 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">File Name: </label>
+            </div>
+            <div class="form-field">
+                {{item.FileName}}
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Subjurisdiction Code: </label>
+            </div>
+            <div class="form-field">
+                {{item.SubjurisdictionCode}}
+            </div>
+        </div>
+
+        <div class="listings" ng-show="item.Changes">
+            <h2>Tax records with changed legal descriptions</h2>
+            <div class="pull-right">
+                <input type="checkbox" ng-model="ignoreAcreageDifferences" ng-value="true" ng-init="ignoreAcreageDifferences==true || $routeParams.filter === 'true'" /><label class="no-width left-padding-10">Ignore acreage differences.</label>
+            </div>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th class="align-center">Existing Legal&nbsp;Description</th>
+                        <th class="align-center">File Legal&nbsp;Description</th>
+                        <th>Account Numbers</th>
+                        <th class="align-center">Tax Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="row in filteredItems = (item.Changes | filter: searchFilter)">
+                        <td class="align-left">{{row.ExistingLegalDescription}}</td>
+                        <td class="align-left">{{row.LegalDescription}}</td>
+                        <td>
+                            <span ng-repeat="account in row.AccountNumbers"><a id="viewAccount_{{ account.EnterprisePropertyAccountId }}" href="/#/account/{{ account.EnterprisePropertyAccountId }}/details" target="_blank">{{ account.AccountNumber }}</a> </span>
+                        </td>
+                        <td class="align-center" style="width: 100px;">{{row.TaxYear}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+</form>

@@ -1,0 +1,20 @@
+<form name="yearTotalsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="jurisdictionId" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <select id="jurisdictionId" ng-options="item.Value for item in item.Jurisdictions track by item.Id" ng-model="item.Jurisdiction" class="form-control">
+                    <option value=''>Select</option>
+                </select>
+            </div>
+            <span class="error-block control-label"></span>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn fn="generateWord()" ng-show="item.Jurisdiction.Id != ''" button-type="'download'" display-text="'Download Word'"></btn>
+            <btn fn="generateCsv()" ng-show="item.Jurisdiction.Id != ''" button-type="'download'" display-text="'Download Excel'"></btn>
+        </div>
+    </fieldset>
+</form>

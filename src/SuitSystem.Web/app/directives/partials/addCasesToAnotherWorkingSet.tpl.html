@@ -1,0 +1,12 @@
+<span class="angular-buttons">
+    <div id="addToWorkingSet" class="btn-group dropup" ng-show="selectAction['cases'] && item.HasSelectedWorkingSetToAdd">
+        <button id="btnAddToWorkingSet" type="submit" ng-click="addCases(item.SelectedWorkingSetToAdd)" class="btn btn-default"><i class="fa fa-copy"></i> Add to {{ item.SelectedWorkingSetToAdd.Value }}</button>
+        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ng-show="item.OtherWorkingSetsToAdd.length > 0">
+            <span class="caret"></span>
+            <span class="sr-only">Toggle Dropdown</span>
+        </button>
+        <ul class="dropdown-menu" ng-show="item.OtherWorkingSetsToAdd.length > 0">
+            <li ng-repeat="workingSet in item.OtherWorkingSetsToAdd"><a ng-click="addCases(workingSet)">{{ workingSet.Value }}</a></li>
+        </ul>
+    </div>
+</span>

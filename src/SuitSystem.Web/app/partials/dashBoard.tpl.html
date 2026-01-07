@@ -1,0 +1,228 @@
+<fieldset ng-show="CanChangeLookupData">
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div>
+        <span ng-show="response != undefined && response != null && response.Type === 'success'" style="color: blue" class="button-glowing-warning">{{response.Text}}</span>
+        <span ng-show="response != undefined && response != null && response.Type === 'failure'" style="color: blue" class="button-glowing-error">{{response.Text}}</span>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Accumail</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;">
+            <div>
+                Accumail expires {{item.AccumailExpirationDate}}
+            </div>
+        </div>
+    </div>    
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Reports</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;">
+            <div class="row">
+                <div class="col-md-3">
+                    <a id="lnkSummaryReport" class="btn btn-default" href="/#/summaryReport" target="_blank">Summary Report</a>
+                </div>
+                <div class="col-md-3">
+                    <a id="btnDownloadDuplicateSuits" class="btn btn-default" target="_blank" href="/#/duplicateSuits">Duplicate Suits</a>
+                </div>
+                <div class="col-md-3">
+                    <a id="btnDownloadSuitsMissingFilingCounty" class="btn btn-default" target="_blank" href="/#/missingCountySuits">Suits Missing Filing County</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <a id="lnkDownloadInsolventTaxRecords" class="btn btn-default" href="/#/downloadInsolventTaxRecords" target="_blank">Insolvent Tax Records</a>
+                </div>
+                <div class="col-md-3">
+                    <btn fn="downloadAccountsWithEarlyJudgmentsReport()" button-type="'download'" display-text="'Accounts with Outdated Judgments Report'" id="'btnDownloadAccountsWithEarlyJudgmentsReport'"></btn>
+                </div>
+                <div class="col-md-3">
+                </div>
+            </div>
+        </div>
+    </div>    
+    <div class="panel panel-default">
+        <div class="panel-body" style="padding: 10px 10px;">
+            <div class="row">
+                <div class="col-md-4">
+                    <a id="btnProcessMobileHomeLiens" class="btn btn-default" target="_blank" href="/#/processMobileHomeLiens">Process Mobile Home Liens</a>
+                </div>
+                <div class="col-md-4">
+                    <a id="btnAuditAccountSuitReferences" class="btn btn-default" target="_blank" href="/#/auditAccountSuitReferences">Audit Account-Suit References</a>
+                </div>
+                <div class="col-md-4">
+                    <a id="btnAuditAccountSuitMissingTpaEpaIdReferences" class="btn btn-default" target="_blank" href="/#/auditAccountSuitMissingTpaEpaIdReferences">Audit Account-Suit Missing Tpa EpaId References</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <a id="btnAuditAccountSuitJudgmentReferences" class="btn btn-default" target="_blank" href="/#/auditAccountSuitJudgmentReferences">Audit Account-Suit Judgment References</a>
+                </div>
+                <div class="col-md-4">
+                    <a id="btnAuditAccountBankruptcyReferences" class="btn btn-default" target="_blank" href="/#/auditAccountBankruptcyReferences">Audit Account-Bankruptcy References</a>
+                </div>
+                <div class="col-md-4">
+                    <a id="btnAuditAccountBankruptcyMissingTpaEpaIdReferences" class="btn btn-default" target="_blank" href="/#/auditAccountBankruptcyMissingTpaEpaIdReferences">Audit Account-Bankruptcy Missing Tpa EpaId References</a>
+                </div>
+                <div class="col-md-4">
+                    <a id="btnNewSuitAccountAudit" class="btn btn-default" target="_blank" href="/#/newSuitAccountAudit">New Suit Account Audit</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <a id="btnAuditSuitsInSqlServerVsSuitsInRavenDb" class="btn btn-default" target="_blank" href="/#/auditSuitsInSqlServerVsSuitsInRavenDb">Audit Suits in SqlServer vs Suits In RavenDB</a>
+                </div>
+                <div class="col-md-4">
+                    <btn fn="removeEarlyJudgmentsFromAccounts()" button-type="'save'" display-text="'Remove Outdated Judgments from Accounts'" id="'btnRemoveEarlyJudgmentsFromAccounts'"></btn>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Export to RavenDB</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;">
+            <div class="row">
+                <div class="col-md-3">
+                    <button id="exportBankruptcies" class="btn btn-default" ng-click="exportBankruptcies()">Export Bankruptcies</button>
+                </div>
+                <div class="col-md-3">
+                    <button id="forceExportBankruptcies" class="btn btn-default" ng-click="forceExportBankruptcies()">Force Export Bankruptcies</button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;">
+            <div class="row">
+                <div class="col-md-3">
+                    <button id="exportSuits" class="btn btn-default" ng-click="exportSuits()">Export Suits</button>
+                </div>
+                <div class="col-md-3">
+                    <button id="exportSuitsWithEfilings" class="btn btn-default" ng-click="exportSuitsWithEfilings()">
+                        Export Suits with Recent EFilings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Rebuild RavenDB indexes</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;">
+            <div class="row">
+                <div class="col-md-4">
+                    <button id="rebuildIndex" class="btn btn-default" ng-click="rebuildIndex()">Rebuild</button>
+                </div>
+                <div class="col-md-4">
+                </div>
+                <div class="col-md-4">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Data that only lives in RavenDB</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;"> <!-- alphabetical -->
+            <div class="row bottom-padding-10">
+                <div class="col-md-2">
+                    <span class="pull-right" style="font-size: large;vertical-align: bottom">Accounts: </span>
+                </div>
+                <div class="col-md-1">
+                    <button id="backupAccounts" class="btn btn-default" ng-click="backupAccounts()">Backup</button><span class="left-padding-5"></span>
+                    <button id="restoreAccounts" class="btn btn-default" ng-click="restoreAccounts()">Restore</button>
+                </div>
+                <div class="col-md-2">
+                    <span class="pull-right" style="font-size: large;vertical-align: bottom">Batches: </span>
+                </div>
+                <div class="col-md-1">
+                    <button id="backupBatches" class="btn btn-default" ng-click="backupBatches()">Backup</button><span class="left-padding-5"></span>
+                    <button id="restoreBatches" class="btn btn-default" ng-click="restoreBatches()">Restore</button>
+                </div>
+                <div class="col-md-2">
+                    <span class="pull-right" style="font-size: large;vertical-align: bottom">Jurisdiction Mass Mail Defaults: </span>
+                </div>
+                <div class="col-md-1">
+                    <button id="backupJurisdictionMassMailDefaults" class="btn btn-default" ng-click="backupJurisdictionMassMailDefaults()">Backup</button><span class="left-padding-5"></span>
+                    <button id="restoreJurisdictionMassMailDefaults" class="btn btn-default" ng-click="restoreJurisdictionMassMailDefaults()">Restore</button>
+                </div>
+            </div>
+            <div class="row bottom-padding-10">
+                <div class="col-md-2">
+                    <span class="pull-right" style="font-size: large;vertical-align: bottom">Letter Templates: </span>
+                </div>
+                <div class="col-md-1">
+                    <button id="backupLetterTemplates" class="btn btn-default" ng-click="backupLetterTemplates()">Backup</button><span class="left-padding-5"></span>
+                    <button id="restoreLetterTemplates" class="btn btn-default" ng-click="restoreLetterTemplates()">Restore</button>
+                </div>
+                <div class="col-md-2">
+                    <span class="pull-right" style="font-size: large;vertical-align: bottom">Work Orders: </span>
+                </div>
+                <div class="col-md-1">
+                    <button id="exportWorkOrders" class="btn btn-default" ng-click="exportWorkOrders()">Export</button><span class="left-padding-5"></span>
+                    <button id="importWorkOrders" class="btn btn-default" ng-click="importWorkOrders()">Import</button>
+                </div>
+            </div>
+        </div> <!-- alphabetical -->
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Migration</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;"> <!-- alphabetical -->
+            <div class="row">
+                <div class="col-md-3">
+                    <button id="migrateRavenDbData" class="btn btn-default" ng-click="migrateRavenDbData()">Migrate RavenDB Data</button>
+                </div>
+                <div class="col-md-3">
+                    <button id="populateDataloadSummaryData" class="btn btn-default" ng-click="populateDataloadSummaryData()">Populate Dataload Summary Data</button>
+                </div>
+            </div>
+        </div> <!-- alphabetical -->
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">EFiling</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;"> <!-- alphabetical -->
+            <div class="row">
+                <div class="col-md-3">
+                    <button id="disableEfiling" class="btn btn-default" ng-click="disableEfiling()" ng-show="item.CanEFile">Disable eFiling</button>
+                    <button id="enableEfiling" class="btn btn-default" ng-click="enableEfiling()" ng-show="!item.CanEFile">Enable eFiling</button>
+                </div>
+                <div class="col-md-3">
+                    <button id="repopulateEfileTexasCodes" class="btn btn-default" ng-click="repopulateEfileTexasCodes()">Repopulate eFileTexas Codes</button>
+                </div>
+            </div>
+        </div> <!-- alphabetical -->
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Update taxes on all accounts in RavenDB</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;"> <!-- alphabetical -->
+            <div class="row">
+                <div class="col-md-3">
+                    <button id="updateRavenDbTaxes" class="btn btn-default" ng-click="updateRavenDbTaxes()">Update RavenDB taxes</button>
+                </div>
+            </div>
+        </div> <!-- alphabetical -->
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Export test setup data</h3>
+        </div>
+        <div class="panel-body" style="padding: 10px 10px;">
+            <!-- in dependency order -->
+            <div class="row">
+                <div class="col-md-3">
+                    <button id="generateTestDataScripts" class="btn btn-default" ng-click="generateTestDataScripts()">Generate Test Data Import Scripts</button>
+                </div>
+            </div>
+        </div> <!-- in dependency order -->
+    </div>
+</fieldset>

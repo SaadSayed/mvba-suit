@@ -1,0 +1,204 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-container" ng-show="item.DataloadEventKey">
+                    <div class="form-label">
+                        <label class="control-label">ID: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.DataloadEventKey}}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.Status">
+                    <div class="form-label">
+                        <label class="control-label">Status: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.Status}}
+                    </div>
+                </div>
+
+                <div class="form-container" ng-show="item.FileName">
+                    <div class="form-label">
+                        <label class="control-label">Physical File: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.FileName}}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.Jurisdiction">
+                    <div class="form-label">
+                        <label class="control-label">Jurisdiction: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.Jurisdiction.SelectedValue.Value}}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.DataloadFileName">
+                    <div class="form-label">
+                        <label class="control-label">File Name: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.DataloadFileName}}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.DataloadFileDate">
+                    <date-input ng-model="item.DataloadFileDate" label="'File Date'" display="true"></date-input>
+                </div>
+                <div class="form-container" ng-show="item.DateReceived">
+                    <date-input ng-model="item.DateReceived" label="'Date Received'" display="true"></date-input>
+                </div>
+                <div class="form-container" ng-show="item.PrimaryOrSecondary">
+                    <div class="form-label">
+                        <label class="control-label">Type: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.PrimaryOrSecondary.SelectedValue.Value}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="form-container" ng-show="item.DateLoaded">
+                    <div class="form-label">
+                        <label class="control-label">Date Loaded: </label>
+                    </div>
+                    <div class="form-field">
+                        {{ item.DateLoaded | date : "MM/dd/yyyy hh:mm:ss a"  }}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.Source">
+                    <div class="form-label">
+                        <label class="control-label">Source: </label>
+                    </div>
+                    <div class="form-field">
+                        {{ item.Source}}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.YearsInFile">
+                    <div class="form-label">
+                        <label class="control-label">Years in File: </label>
+                    </div>
+                    <div class="form-field">
+                        {{ item.YearsInFile }}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.PurposeOfFile">
+                    <div class="form-label">
+                        <label class="control-label">Purpose of File: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.PurposeOfFile}}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.TypeOfFile">
+                    <div class="form-label">
+                        <label class="control-label">Type of File: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.TypeOfFile}}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.LoadComments">
+                    <div class="form-label">
+                        <label class="control-label">Load Comments: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.LoadComments}}
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Manual Entry: </label>
+                    </div>
+                    <div class="form-label">
+                        {{item.IsManualEntry}}
+                    </div>
+                </div>
+                <div class="form-container" ng-show="item.TotalBaseTax">
+                    <div class="form-label">
+                        <label class="control-label">Total Base Tax: </label>
+                    </div>
+                    <div class="form-field">
+                        {{item.TotalBaseTax}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="listings" ng-show="item.Log.length">
+            <h2>History</h2>
+            <div ng-show="item.CanFilterLogEntries">
+                <input id="includeFilteredLogEntries" type="checkbox" ng-model="includeFilteredLogEntries" ng-click="updateLogEntries()" />
+                <span class="left-padding-5">Show all log entries</span>
+            </div>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th class="align-center">Start Time</th>
+                        <th class="align-center">End Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in item.Log">
+                        <td>{{item.Name}}</td>
+                        <td style="width: 180px;">{{item.StartTime}}</td>
+                        <td style="width: 180px;">{{item.EndTime}}</td>
+                        <td>{{item.Status}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn modal-target="'notify'" display-text="'Notify'" button-type="'new'" ng-show="item != undefined && item != null && (item.Status === 'Loaded as Primary' || item.Status === 'Loaded as Secondary' || item.Status === 'Online as Primary' || item.Status === 'Online as Secondary')"></btn>
+            <btn button-type="'new'" display-text="'New'" link="'dataloads/files/'"></btn>
+            <btn id="btnPutOnline" modal-target="'putonline-areyousure'" display-text="'Put Online'" button-type="'new'" ng-show="item != undefined && item !== null && (item.Status === 'Loaded')"></btn>
+            <btn id="btnEdit" display-text="'Edit'" button-type="'edit'" fn="edit()"></btn>
+            <btn fn="downloadSubstantialList()" button-type="'refresh'" display-text="'Download Substantial List'" ng-show="item != undefined && item.DataloadFileName != null && 8 <= item.DataloadFileName.length && 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(item.DataloadFileName[item.DataloadFileName.length -1]) != -1 && item.Status !== undefined && item.Status !== null && (item.Status === 'Loaded as Primary' || item.Status === 'Loaded as Secondary' || item.Status === 'Online as Primary' || item.Status === 'Online as Secondary') "></btn>
+            <btn id="btnPurge" modal-target="'purge-areyousure'" display-text="'Purge'" button-type="'new'" ng-show="item != undefined && item !== null && (item.Status === 'Loaded as Secondary' || item.Status === 'Online as Secondary')"></btn>
+        </div>
+    </fieldset>
+<modal title="'Purge'" body="'Are you sure?'" confirm-fn="purge()" modal-id="'purge-areyousure'" controls="controls"></modal>
+<modal title="'Put Online'" body="'Are you sure?'" confirm-fn="putOnline()" modal-id="'putonline-areyousure'" controls="controls"></modal>
+    <div class="modal fade" id="notify" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h4 class="modal-title">Notify</h4>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        <mvba-multi-select id="'users'" label="'To'" all-options="item.Notification.Users.Values" selected-options="item.Notification.Users.SelectedValues" value="'Id'" display-value="'Value'"></mvba-multi-select>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="subject" class="control-label">Subject: </label>
+                        </div>
+                        <div class="form-field">
+                            <quick-input>
+                                <input type="text" id="subject" ng-model="item.Notification.Subject" style="width: 350px" value="item.Notification.Subject" class="form-control" />
+                            </quick-input>
+                            <span class="error-block control-label"></span>
+                        </div>
+                    </div>
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label class="control-label" for="message">Message: </label>
+                        </div>
+                        <div class="form-field">
+                            <textarea id="message" ng-model="item.Notification.Message" class="form-control" style="width: 350px" rows="5"></textarea>
+                            <span class="error-block control-label"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCloseNotify" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <btn id="'btnSend'" fn="sendNotification()" class="'btn-primary'" button-type="'save'" display-text="'Send'"></btn>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

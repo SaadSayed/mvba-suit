@@ -1,0 +1,14 @@
+<div class="form-container" show-errors="item.Validation" ng-if="item.HasReturnDate">
+    <div class="form-label">
+        <label class="control-label">Return Date: </label>
+    </div>
+    <div class="form-field">
+        <select id="returnDay" ng-options="item.Value for item in item.ReturnDay.Values track by item.Id" ng-model="item.ReturnDay.SelectedValue" class="form-control">
+            <option value>Select</option>
+        </select>
+        <select id="returnMonth" ng-options="item.Value for item in item.ReturnMonth.Values track by item.Key" ng-model="item.ReturnMonth.SelectedValue" class="form-control">
+            <option value>Select</option>
+        </select>
+        <span style="padding-left: 2px"><input id="returnYear" type="text" class="zip_box form-control" number maxlength="4" ng-model="item.ReturnYear" /></span>
+    </div>
+</div>

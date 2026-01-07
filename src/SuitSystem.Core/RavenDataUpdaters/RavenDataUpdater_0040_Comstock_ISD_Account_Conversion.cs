@@ -1,0 +1,2482 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using JetBrains.Annotations;
+
+using MediatR;
+
+using SuitSystem.Core.Common.Messaging.SuitSystem.Messages;
+using SuitSystem.Core.Domain;
+using SuitSystem.Core.Domain.Query;
+using SuitSystem.Core.Extensions;
+using SuitSystem.Core.Infrastructure.Messaging;
+using SuitSystem.Core.Persistence;
+using SuitSystem.Core.Persistence.RavenDb;
+using SuitSystem.Core.Service.EnterpriseData;
+
+namespace SuitSystem.Core.RavenDataUpdaters
+{
+	[UsedImplicitly]
+	public class RavenDataUpdater_0040_Comstock_ISD_Account_Conversion : IRavenDataUpdater
+	{
+		private readonly IRavenDbRepository _ravenDbRepository;
+		private readonly IRepository _repository;
+		private readonly IMediator _mediator;
+
+		[System.Diagnostics.DebuggerStepThrough]
+		public RavenDataUpdater_0040_Comstock_ISD_Account_Conversion(
+			IRavenDbRepository ravenDbRepository,
+			IRepository repository,
+			IMediator mediator)
+		{
+			_ravenDbRepository = ravenDbRepository;
+			_repository = repository;
+			_mediator = mediator;
+		}
+
+		public bool CanBeReRun => false;
+
+		public void Update()
+		{
+			Console.WriteLine(GetType().Name + " starts...");
+
+			const string jurisdictionKey = "L233S1";
+
+			var newAccountNumbers = LoadNewAccountNumbers();
+
+			UpdateSuitAccounts(jurisdictionKey, newAccountNumbers);
+			UpdateBankruptcyAccounts(jurisdictionKey, newAccountNumbers);
+			UpdateRavenDbAccounts(jurisdictionKey, newAccountNumbers);
+
+			Console.WriteLine(GetType().Name + " ends...");
+		}
+
+		private void UpdateRavenDbAccounts(string jurisdictionKey, IDictionary<string, AccountInfo> newAccountNumbers)
+		{
+			var numAccountCollisions = 0;
+			var numAccountsNotFound = 0;
+			var numAccountsNotChanged = 0;
+			var numMatchedAccountsUnchanged = 0;
+			var numMatchedAccountsChanged = 0;
+			var numAccountsOnlyGeoChanged = 0;
+			var numMatchedAccountsOnlyGeoChanged = 0;
+			var numAccountNumbersChanged = 0;
+			var numUnmatchedAccountsChanged = 0;
+			var numUnmatchedAccountsNotChanged = 0;
+
+			List<EnterprisePropertyAccount> accounts;
+			using (var session = _ravenDbRepository.OpenSessionForQuery)
+			{
+				var query = session
+					.Query<EnterprisePropertyAccount, PropertyAccountIndex>()
+					.Where(x => x.JurisdictionKey == jurisdictionKey)
+					.OrderBy(x => x.AccountNumber);
+				accounts = session
+					.GetAllFrom(query)
+					.ToList();
+			}
+
+			var existingAccountNumbers = accounts
+				.Select(x => new AccountInfo { AccountNumber = x.AccountNumber, GeoNumber = x.GeoNumber })
+				.ToDictionary(x => x.AccountNumber);
+
+			using (var session = _ravenDbRepository.OpenSessionForUpdate)
+			{
+				session.Advanced.WaitForIndexesAfterSaveChanges(TimeSpan.FromMinutes(2));
+				foreach (var account in accounts)
+				{
+					var updatedAccountNumber = GetUpdatedAccountNumber(account.AccountNumber);
+
+					if (updatedAccountNumber != account.AccountNumber && existingAccountNumbers.TryGetValue(updatedAccountNumber, out var existingAccount))
+					{
+						numAccountCollisions++;
+						if (numAccountCollisions <= 10)
+						{
+							Console.Error.WriteLine($"Account Number Collision: There is already an account in RavenDB with that account number {existingAccount.AccountNumber}");
+						}
+
+						continue;
+					}
+
+					if (!newAccountNumbers.TryGetValue(updatedAccountNumber, out var newAccount))
+					{
+						numAccountsNotFound++;
+						// when an account is not in the dataload we're using for migration
+						// Aeridy wants us to update the account number
+						// according to the pattern in the dataload anyway.
+
+						// account number changed which changes the ravendb key
+						// so we have to remove the old one and then save the new one
+
+						if (account.AccountNumber == updatedAccountNumber)
+						{
+							numUnmatchedAccountsNotChanged++;
+							continue;
+						}
+
+						session.Delete<EnterprisePropertyAccount>(account.Id);
+
+						account.AccountNumber = updatedAccountNumber;
+						session.Store(account, account.Id);
+						numUnmatchedAccountsChanged++;
+						numAccountNumbersChanged++;
+						continue;
+					}
+
+					if (newAccount.AccountNumber == account.AccountNumber)
+					{
+						if (newAccount.GeoNumber == account.GeoNumber)
+						{
+							numAccountsNotChanged++;
+							numMatchedAccountsUnchanged++;
+							continue; //no change
+						}
+
+						numAccountsOnlyGeoChanged++;
+						numMatchedAccountsOnlyGeoChanged++;
+						account.GeoNumber = newAccount.GeoNumber;
+						session.Store(account);
+						continue;
+					}
+
+					// account number changed which changes the ravendb key
+					// so we have to remove the old one and then save the new one
+
+					session.Delete<EnterprisePropertyAccount>(account.Id);
+
+					account.AccountNumber = newAccount.AccountNumber;
+					account.GeoNumber = newAccount.GeoNumber;
+					numAccountNumbersChanged++;
+					numMatchedAccountsChanged++;
+					session.Store(account);
+				}
+
+				session.SaveChanges("perform Comstock ISD account number conversion");
+			}
+
+			Console.Error.WriteLine($"Num account with account number collisions: {numAccountCollisions}");
+			Console.WriteLine($"Num accounts not found in RavenDb: {numAccountsNotFound}");
+			Console.WriteLine($"Num matched accounts changed in RavenDB: {numMatchedAccountsChanged}");
+			Console.WriteLine($"Num matched accounts not changed in RavenDb: {numMatchedAccountsUnchanged}");
+			Console.WriteLine($"Num matched accounts where only geo number changed in RavenDB: {numMatchedAccountsOnlyGeoChanged}");
+			Console.WriteLine($"Num unmatched accounts changed in RavenDB: {numUnmatchedAccountsChanged}");
+			Console.WriteLine($"Num unmatched accounts not changed in RavenDB: {numUnmatchedAccountsNotChanged}");
+			Console.WriteLine($"Num accounts not changed in RavenDB {numAccountsNotChanged}");
+			Console.WriteLine($"Num accounts where account number changed in RavenDB: {numAccountNumbersChanged}");
+			Console.WriteLine($"Num accounts where only geo number changed in RavenDB {numAccountsOnlyGeoChanged}");
+		}
+
+		private static IDictionary<string, AccountInfo> LoadNewAccountNumbers()
+		{
+			var accountInfos = NewAccountNumbers
+				.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+				.Select(x =>
+				{
+					var parts = x.Split(',');
+					return new AccountInfo { AccountNumber = parts[0].Trim(), GeoNumber = parts[1].Trim() };
+				})
+				.ToDictionary(x => x.AccountNumber);
+			return accountInfos;
+		}
+
+		private void UpdateBankruptcyAccounts(string jurisdictionKey, IDictionary<string, AccountInfo> newAccountNumbers)
+		{
+			var numAccountsNotFound = 0;
+			var numAccountsUnchanged = 0;
+			var numAccountsOnlyGeoChanged = 0;
+			var numAccountNumbersChanged = 0;
+			var numMatchedAccountNumbersChanged = 0;
+			var numUnmatchedAccountNumbersChanged = 0;
+			var numTractAccountNumbersChanged = 0;
+			var numTractAccountNumbersThatCouldNotBeChanged = 0;
+
+			var bankruptcyAccounts = _repository
+				.ExecuteRawSqlQuery(new BankruptcyAccountsInJurisdictionRawSqlQuery(jurisdictionKey))
+				.Select(x => new AccountInfo
+				{
+					Id = int.Parse(x[nameof(AccountInfo.Id)]),
+					AccountNumber = x[nameof(AccountInfo.AccountNumber)],
+					GeoNumber = x[nameof(AccountInfo.GeoNumber)]
+				})
+				.ToList();
+
+			foreach (var bankruptcyAccount in bankruptcyAccounts)
+			{
+				var propertyAccount = _mediator.GetBankruptcyPropertyAccount(bankruptcyAccount.Id);
+				var updatedAccountNumber = GetUpdatedAccountNumber(bankruptcyAccount.AccountNumber);
+				if (!newAccountNumbers.TryGetValue(updatedAccountNumber, out var newAccount))
+				{
+					numAccountsNotFound++;
+					propertyAccount.MigrationStatus = "Account Number not found in new accounts";
+
+					if (propertyAccount.AccountNumber == updatedAccountNumber)
+					{
+						propertyAccount.MigrationStatus += " - account unchanged";
+
+						_mediator.SaveToSqlServer(propertyAccount);
+						numAccountsUnchanged++;
+						continue;
+					}
+
+					// when a suit/bankruptcy account is not in the dataload we're using for migration
+					// Aeridy wants us to update the suit/bankruptcy account number, tract account number,
+					// and ravendb link according to the pattern in the dataload anyway.
+					propertyAccount.OldAccountNumber = propertyAccount.AccountNumber;
+					propertyAccount.AccountNumber = GetUpdatedAccountNumber(propertyAccount.AccountNumber);
+
+					propertyAccount.MigrationStatus += " - removed leading alphas and zeroes";
+
+					// Only update the link to the EnterprisePropertyAccount if one already exists.
+					if (!(propertyAccount.EnterprisePropertyAccountId is null))
+					{
+						propertyAccount.EnterprisePropertyAccountId = PropertyAccount.TryCreateEnterprisePropertyAccountId(jurisdictionKey, propertyAccount.AccountNumber);
+					}
+
+					if (UpdateBankruptcyTract(propertyAccount))
+					{
+						numTractAccountNumbersChanged++;
+						propertyAccount.MigrationStatus += " - updated Tract AccountNumber";
+					}
+					else
+					{
+						numTractAccountNumbersThatCouldNotBeChanged++;
+						propertyAccount.MigrationStatus += " - could not update Tract AccountNumber";
+						if (numTractAccountNumbersThatCouldNotBeChanged <= 10)
+						{
+							Console.Error.WriteLine($"Bankruptcy Tract not updated. The bankruptcy account number is not in the bankruptcy tract account number:  {propertyAccount.AccountNumber}");
+						}
+					}
+
+					numUnmatchedAccountNumbersChanged++;
+					_mediator.SaveToSqlServer(propertyAccount);
+					continue;
+				}
+
+				propertyAccount.MigrationStatus = "Account Number found in new accounts";
+
+				if (propertyAccount.AccountNumber == newAccount.AccountNumber)
+				{
+					if (propertyAccount.GeoNumber == newAccount.GeoNumber)
+					{
+						numAccountsUnchanged++;
+						propertyAccount.MigrationStatus += " - not changed";
+					}
+					else
+					{
+						propertyAccount.OldGeoNumber = propertyAccount.GeoNumber;
+						numAccountsOnlyGeoChanged++;
+						propertyAccount.MigrationStatus += " - only Geo Number changed";
+					}
+
+					numMatchedAccountNumbersChanged++;
+					_mediator.SaveToSqlServer(propertyAccount);
+					continue;
+				}
+
+				propertyAccount.OldAccountNumber = propertyAccount.AccountNumber;
+				propertyAccount.OldGeoNumber = propertyAccount.GeoNumber;
+
+				propertyAccount.AccountNumber = newAccount.AccountNumber;
+				propertyAccount.GeoNumber = newAccount.GeoNumber;
+
+				// Only update the link to the EnterprisePropertyAccount if one already exists.
+				if (!(propertyAccount.EnterprisePropertyAccountId is null))
+				{
+					propertyAccount.EnterprisePropertyAccountId = PropertyAccount.TryCreateEnterprisePropertyAccountId(jurisdictionKey, newAccount.AccountNumber);
+				}
+				propertyAccount.MigrationStatus += " - removed leading alphas and zeroes";
+
+				if (UpdateBankruptcyTract(propertyAccount))
+				{
+					numTractAccountNumbersChanged++;
+					propertyAccount.MigrationStatus += " - updated Tract AccountNumber";
+				}
+				else
+				{
+					numTractAccountNumbersThatCouldNotBeChanged++;
+					propertyAccount.MigrationStatus += " - could not update Tract AccountNumber";
+					if (numTractAccountNumbersThatCouldNotBeChanged <= 10)
+					{
+						Console.Error.WriteLine($"Bankruptcy Tract not updated. The bankruptcy account number is not in the bankruptcy tract account number:  {propertyAccount.AccountNumber}");
+					}
+				}
+
+				numMatchedAccountNumbersChanged++;
+				numAccountNumbersChanged++;
+				_mediator.SaveToSqlServer(propertyAccount);
+			}
+
+			Console.WriteLine($"Num client accounts not found in bankruptcies: {numAccountsNotFound}");
+			Console.WriteLine($"Num bankruptcy accounts unchanged: {numAccountsUnchanged}");
+			Console.WriteLine($"Num bankruptcy accounts where only geo number changed: {numAccountsOnlyGeoChanged}");
+			Console.WriteLine($"Num bankruptcy accounts where account number changed: {numAccountNumbersChanged}");
+			Console.WriteLine($"Num matched bankruptcy accounts where account number changed: {numMatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num unmatched bankruptcy accounts where the account number changed: {numUnmatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num bankruptcy Tract account numbers updated: {numTractAccountNumbersChanged}");
+			Console.Error.WriteLine($"Num bankruptcy Tract account numbers that could not be updated: {numTractAccountNumbersThatCouldNotBeChanged}");
+			Console.WriteLine();
+		}
+
+		private static string GetUpdatedAccountNumber(string propertyAccountAccountNumber)
+		{
+			return propertyAccountAccountNumber.RemoveLeadingAlphaZeroes();
+		}
+
+		private void UpdateSuitAccounts(string jurisdictionKey, IDictionary<string, AccountInfo> newAccountNumbers)
+		{
+			var numAccountsNotFound = 0;
+			var numAccountsUnchanged = 0;
+			var numAccountsOnlyGeoChanged = 0;
+			var numAccountNumbersChanged = 0;
+			var numMatchedAccountNumbersChanged = 0;
+			var numUnmatchedAccountNumbersChanged = 0;
+			var numTractAccountNumbersChanged = 0;
+			var numTractAccountNumbersThatCouldNotBeChanged = 0;
+
+			var suitAccounts = _repository
+				.ExecuteRawSqlQuery(new SuitAccountsInJurisdictionRawSqlQuery(jurisdictionKey))
+				.Select(x => new AccountInfo
+				{
+					Id = int.Parse(x[nameof(AccountInfo.Id)]),
+					AccountNumber = x[nameof(AccountInfo.AccountNumber)],
+					GeoNumber = x[nameof(AccountInfo.GeoNumber)]
+				})
+				.ToList();
+
+			foreach (var suitAccountInfo in suitAccounts)
+			{
+				var propertyAccount = _mediator.GetTractPropertyAccount(suitAccountInfo.Id);
+				var updatedAccountNumber = GetUpdatedAccountNumber(suitAccountInfo.AccountNumber);
+				if (!newAccountNumbers.TryGetValue(updatedAccountNumber, out var newAccount))
+				{
+					numAccountsNotFound++;
+					propertyAccount.MigrationStatus = "Account Number not found in new accounts";
+
+					if (propertyAccount.AccountNumber == updatedAccountNumber)
+					{
+						propertyAccount.MigrationStatus += " - account unchanged";
+						_mediator.SaveToSqlServer(propertyAccount);
+						numAccountsUnchanged++;
+						continue;
+					}
+
+					// when a suit/bankruptcy account is not in the dataload we're using for migration
+					// Aeridy wants us to update the suit/bankruptcy account number, tract account number,
+					// and ravendb link according to the pattern in the dataload anyway.
+					propertyAccount.OldAccountNumber = propertyAccount.AccountNumber;
+					propertyAccount.AccountNumber = GetUpdatedAccountNumber(propertyAccount.AccountNumber);
+					propertyAccount.MigrationStatus += " - removed leading alphas and zeroes";
+					
+					// Only update the link to the EnterprisePropertyAccount if one already exists.
+					if (!(propertyAccount.EnterprisePropertyAccountId is null))
+					{
+						propertyAccount.EnterprisePropertyAccountId = PropertyAccount.TryCreateEnterprisePropertyAccountId(jurisdictionKey, propertyAccount.AccountNumber);
+					}
+
+					if (UpdateSuitTract(propertyAccount))
+					{
+						numTractAccountNumbersChanged++;
+						propertyAccount.MigrationStatus += " - updated Tract AccountNumber";
+					}
+					else
+					{
+						numTractAccountNumbersThatCouldNotBeChanged++;
+						propertyAccount.MigrationStatus += " - could not update Tract AccountNumber";
+						if (numTractAccountNumbersThatCouldNotBeChanged <= 10)
+						{
+							Console.Error.WriteLine($"Suit tract not updated. The property account number is not in the tract account number:  {propertyAccount.AccountNumber}");
+						}
+					}
+
+					numUnmatchedAccountNumbersChanged++;
+					_mediator.SaveToSqlServer(propertyAccount);
+					continue;
+				}
+
+				propertyAccount.MigrationStatus = "Account Number found in new accounts";
+
+				if (propertyAccount.AccountNumber == newAccount.AccountNumber)
+				{
+					if (propertyAccount.GeoNumber == newAccount.GeoNumber)
+					{
+						numAccountsUnchanged++;
+						propertyAccount.MigrationStatus += " - not changed";
+					}
+					else
+					{
+						propertyAccount.OldGeoNumber = propertyAccount.GeoNumber;
+						numAccountsOnlyGeoChanged++;
+						propertyAccount.MigrationStatus += " - only Geo Number changed";
+					}
+
+					numMatchedAccountNumbersChanged++;
+					_mediator.SaveToSqlServer(propertyAccount);
+					continue;
+				}
+
+				propertyAccount.OldAccountNumber = propertyAccount.AccountNumber;
+				propertyAccount.OldGeoNumber = propertyAccount.GeoNumber;
+
+				propertyAccount.AccountNumber = newAccount.AccountNumber;
+				propertyAccount.GeoNumber = newAccount.GeoNumber;
+				
+				// Only update the link to the EnterprisePropertyAccount if one already exists.
+				if (!(propertyAccount.EnterprisePropertyAccountId is null))
+				{
+					propertyAccount.EnterprisePropertyAccountId = PropertyAccount.TryCreateEnterprisePropertyAccountId(jurisdictionKey, newAccount.AccountNumber);
+				}
+				propertyAccount.MigrationStatus += " - removed leading alphas and zeroes";
+
+				if (UpdateSuitTract(propertyAccount))
+				{
+					numTractAccountNumbersChanged++;
+					propertyAccount.MigrationStatus += " - updated Tract AccountNumber";
+				}
+				else
+				{
+					numTractAccountNumbersThatCouldNotBeChanged++;
+					propertyAccount.MigrationStatus += " - could not update Tract AccountNumber";
+					if (numTractAccountNumbersThatCouldNotBeChanged <= 10)
+					{
+						Console.Error.WriteLine($"Suit tract not updated. The property account number is not in the tract account number:  {propertyAccount.AccountNumber}");
+					}
+				}
+
+				numMatchedAccountNumbersChanged++;
+				numAccountNumbersChanged++;
+				_mediator.SaveToSqlServer(propertyAccount);
+			}
+
+			Console.WriteLine($"Num client accounts not found in suits: {numAccountsNotFound}");
+			Console.WriteLine($"Num suit accounts unchanged: {numAccountsUnchanged}");
+			Console.WriteLine($"Num suit accounts where only geo number changed: {numAccountsOnlyGeoChanged}");
+			Console.WriteLine($"Num suit accounts where account number changed: {numAccountNumbersChanged}");
+			Console.WriteLine($"Num matched suit accounts where account number changed: {numMatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num unmatched suits where the account number changed: {numUnmatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num suit Tract account numbers updated: {numTractAccountNumbersChanged}");
+			Console.Error.WriteLine($"Num suit Tract account numbers that could not be updated: {numTractAccountNumbersThatCouldNotBeChanged}");
+			Console.WriteLine();
+		}
+
+		private bool UpdateBankruptcyTract(BankruptcyPropertyAccount propertyAccount)
+		{
+			var tract = propertyAccount.BankruptcyTract;
+			var parts = tract.AccountNumber.Split('/');
+			var updatedOldAccountNumber = GetUpdatedAccountNumber(propertyAccount.OldAccountNumber);
+			var key = parts.FirstOrDefault(x => GetUpdatedAccountNumber(x) == updatedOldAccountNumber);
+			if (key is null)
+			{
+				// old number is not in the tract account number
+				return false;
+			}
+
+			var idx = parts.IndexOf(key);
+			if (idx == -1)
+			{
+				// old number is not in the tract account number
+				return false;
+			}
+
+			parts[idx] = GetUpdatedAccountNumber(propertyAccount.AccountNumber);
+			tract.AccountNumber = parts.Join("/");
+			_mediator.SaveToSqlServer(tract);
+
+			// successfully updated
+			return true;
+		}
+
+		private bool UpdateSuitTract(TractPropertyAccount propertyAccount)
+		{
+			var tract = propertyAccount.Tract;
+			var parts = tract.AccountNumber.Split('/');
+			var updatedOldAccountNumber = GetUpdatedAccountNumber(propertyAccount.OldAccountNumber);
+			var key = parts.FirstOrDefault(x => GetUpdatedAccountNumber(x) == updatedOldAccountNumber);
+			if (key is null)
+			{
+				// old number is not in the tract account number
+				return false;
+			}
+
+			var idx = parts.IndexOf(key);
+			if (idx == -1)
+			{
+				// old number is not in the tract account number
+				return false;
+			}
+
+			parts[idx] = GetUpdatedAccountNumber(propertyAccount.AccountNumber);
+			tract.AccountNumber = parts.Join("/");
+			_mediator.SaveToSqlServer(tract);
+
+			// successfully updated
+			return true;
+		}
+
+		private class AccountInfo
+		{
+			public int Id { get; set; }
+			public string AccountNumber { get; set; }
+			public string GeoNumber { get; set; }
+		}
+
+		private const string NewAccountNumbers = @"10957,000813000269
+12064,005900450020
+121093,90529000100913275O
+121098,90529000100421939O
+121111,90529000100913489O
+121142,90529000100913410R
+121167,90878000100913228R
+121169,90878000100913220R
+121171,90878000100913352R
+121173,90878000100913410R
+121174,90878000100913351R
+121177,90878000100913229R
+121179,90878000100913444R
+121184,90878000100913353R
+121190,90878000100913360R
+121192,90878000100913227R
+121194,90878000100913221R
+121203,04730000100913411W
+121204,05972000100913411W
+121205,07525000100913411W
+121252,50232000100913497R
+121259,57238000100913228R
+121261,57238000100913220R
+121265,57238000100913410R
+121269,57238000100913229R
+121271,57238000100913444R
+121282,57238000100913360R
+121284,57238000100913227R
+121286,57238000100913221R
+121291,59575000100913411W
+121292,60490000100915336R
+121304,61273000100005077R
+121307,61274000100325012R
+121309,61274000100877015R
+121311,61274000100270612R
+121312,61274000100005077R
+121313,61274000100405740R
+121326,61637000100913410R
+121350,62040000100276343R
+121351,62040000100915336R
+121352,62040000100899890R
+121353,62040000100913328R
+121354,62040000100913503R
+121355,62040000100337181R
+121356,62040000100913471R
+121358,62040000100913325R
+121362,62040000100913326R
+121364,62040000100913417R
+121365,62040000100913282R
+121366,62040000100913504R
+121367,62040000100512866R
+121370,62040000100913327R
+121372,62040000100913283R
+121374,62040000100442312R
+121378,62040000100913396R
+121380,62040000100915337R
+121384,62042000100915336R
+121391,62042000100913325R
+121397,62042000100913417R
+121411,62042000100913396R
+121416,62573000100913275O
+121434,62573000100913489O
+121465,62573000100913410R
+121490,63942000100276343R
+121491,63942000100915336R
+121492,63942000100899890R
+121498,63942000100913325R
+121502,63942000100913326R
+121504,63942000100913417R
+121505,63942000100913282R
+121507,63942000100512866R
+121510,63942000100913327R
+121512,63942000100913283R
+121514,63942000100442312R
+121518,63942000100913396R
+121520,63942000100915337R
+121523,64559000100276343R
+121524,64559000100915336R
+121525,64559000100899890R
+121526,64559000100913328R
+121527,64559000100913503R
+121529,64559000100913471R
+121531,64559000100913325R
+121535,64559000100913326R
+121537,64559000100913417R
+121538,64559000100913282R
+121539,64559000100913504R
+121540,64559000100512866R
+121543,64559000100913327R
+121545,64559000100913283R
+121547,64559000100442312R
+121551,64559000100913396R
+121553,64559000100915337R
+121556,66177000100276343R
+121557,66177000100915336R
+121558,66177000100899890R
+121564,66177000100913325R
+121568,66177000100913326R
+121570,66177000100913417R
+121571,66177000100913282R
+121573,66177000100512866R
+121576,66177000100913327R
+121578,66177000100913283R
+121580,66177000100442312R
+121584,66177000100913396R
+121586,66177000100915337R
+121590,66554000100915336R
+121597,66554000100913325R
+121603,66554000100913417R
+121617,66554000100913396R
+121623,67369000100913275O
+121628,67369000100421939O
+121641,67369000100913489O
+121672,67369000100913410R
+121698,68126000100276343R
+121699,68126000100915336R
+121700,68126000100899890R
+121706,68126000100913325R
+121710,68126000100913326R
+121712,68126000100913417R
+121713,68126000100913282R
+121715,68126000100512866R
+121718,68126000100913327R
+121720,68126000100913283R
+121722,68126000100442312R
+121726,68126000100913396R
+121728,68126000100915337R
+121731,68658000100913448R
+121732,68658000100913424R
+121736,68658000100583182R
+121738,68658000100175026R
+121747,69113000100915336R
+121754,69113000100913325R
+121760,69113000100913417R
+121774,69113000100913396R
+121780,69924000100276343R
+121781,69924000100915336R
+121788,69924000100913325R
+121792,69924000100913326R
+121794,69924000100913417R
+121795,69924000100913282R
+121797,69924000100512866R
+121800,69924000100913327R
+121802,69924000100913283R
+121804,69924000100442312R
+121808,69924000100913396R
+121810,69924000100915337R
+121813,69927000100276343R
+121814,69927000100915336R
+121821,69927000100913325R
+121827,69927000100913417R
+121841,69927000100913396R
+121843,69927000100915337R
+121847,70648000100276343R
+121848,70648000100915336R
+121855,70648000100913325R
+121861,70648000100913417R
+121864,70648000100512866R
+121871,70648000100442312R
+121875,70648000100913396R
+121877,70648000100915337R
+121881,71800000100913275O
+121899,71800000100913489O
+121930,71800000100913410R
+121934,71800000100913229R
+121955,72137000100913275O
+121960,72137000100421939O
+121974,72137000100913489O
+122001,72137000100913220R
+122005,72137000100913410R
+122022,72137000100913360R
+122026,72137000100913221R
+122029,73134000100913448R
+122030,73134000100913424R
+122032,73134000100913459R
+122034,73134000100583182R
+122036,73134000100175026R
+122037,73134000100913460R
+122048,73360000100913410R
+122056,73360000100913276R
+122147,74457000100913275O
+122152,74457000100421939O
+122157,74457000100355162O
+122165,74457000100913489O
+122182,74457000100913490O
+122190,74457000100913228R
+122192,74457000100913220R
+122196,74457000100913410R
+122200,74457000100913229R
+122202,74457000100913444R
+122213,74457000100913360R
+122215,74457000100913227R
+122217,74457000100913221R
+122222,77215000100913241R
+122223,77215000100913278R
+122227,77476000100913448R
+122229,77476000100913505R
+122232,77476000100583182R
+122234,77476000100175026R
+122241,78471000100913497R
+122248,78535000100913228R
+122251,78535000100913352R
+122253,78535000100913410R
+122254,78535000100913351R
+122257,78535000100913229R
+122259,78535000100913444R
+122264,78535000100913353R
+122270,78535000100913360R
+122272,78535000100913227R
+122274,78535000100913221R
+122277,78552000100913275O
+122282,78552000100421939O
+122296,78552000100913489O
+122321,78552000100913228R
+122323,78552000100913220R
+122327,78552000100913410R
+122331,78552000100913229R
+122344,78552000100913360R
+122346,78552000100913227R
+122348,78552000100913221R
+122350,79294000100913448R
+122351,79294000100913424R
+122353,79294000100913459R
+122355,79294000100583182R
+122357,79294000100175026R
+122358,79294000100913460R
+122363,81049000100915336R
+122369,81049000100913325R
+122375,81049000100913417R
+122388,81049000100583179R
+122389,81049000100913396R
+122410,82815000100276343R
+122411,82815000100915336R
+122412,82815000100899890R
+122414,82815000100337181R
+122417,82815000100913325R
+122421,82815000100913326R
+122423,82815000100913417R
+122424,82815000100913282R
+122426,82815000100512866R
+122429,82815000100913327R
+122431,82815000100913283R
+122433,82815000100442313R
+122437,82815000100913396R
+122439,82815000100915337R
+122472,83915000100913448R
+122473,83915000100913424R
+122475,83915000100913459R
+122477,83915000100583182R
+122479,83915000100175026R
+122480,83915000100913460R
+122485,84776000100915336R
+122491,84776000100913325R
+122497,84776000100913417R
+122507,84776000100442313R
+122510,84776000100583179R
+122511,84776000100913396R
+122516,84777000100276343R
+122517,84777000100915336R
+122523,84777000100913325R
+122529,84777000100913417R
+122530,84777000100913282R
+122532,84777000100512866R
+122537,84777000100913283R
+122539,84777000100442313R
+122542,84777000100583179R
+122543,84777000100913396R
+122545,84777000100915337R
+122548,84831000100913275O
+122566,84831000100913489O
+122597,84831000100913410R
+122714,85983000100913448R
+122715,85983000100913424R
+122717,85983000100913459R
+122719,85983000100583182R
+122721,85983000100175026R
+122722,85983000100913460R
+122729,89039000100913448R
+122730,89039000100913424R
+122734,89039000100583182R
+122736,89039000100175026R
+122740,91348000100913448R
+122746,91348000100583182R
+122748,91348000100175026R
+122759,93488000100913448R
+122760,93488000100913424R
+122762,93488000100913459R
+122764,93488000100583182R
+122766,93488000100175026R
+122767,93488000100913460R
+122778,96271000100881286W
+122785,96272000100881286W
+122788,97971000100299779R
+122797,02546000100881286W
+122816,02986000100125003R
+122826,02986000100913956R
+122848,02986000100913216R
+122852,02986000100913960R
+122854,02986000100913962R
+122855,02986000100913963R
+122856,02986000100913367R
+122858,02986000100913479R
+122866,02986000100913447R
+122871,02986000100913964R
+122880,02986000100881286W
+122963,03272000100881286W
+123046,03274000100881286W
+123047,03296000100881286W
+123052,04701000100299779R
+123061,04703000100299779R
+123119,07226000100881286W
+123126,07616000100881286W
+123209,08530000100881286W
+123219,09211000100881286W
+12322,007201010020
+123221,09357000100913382R
+123222,09357000100157480R
+123315,09736000100881286W
+123322,09799000100881286W
+123405,11333000100881286W
+123412,12106000100881286W
+12345,007400970010
+123494,12160000100881286W
+123506,13038000100881286W
+123519,14219000100913410R
+123610,32712000100005077R
+123630,39336000100913410R
+123633,42273000100913410R
+123643,88564000100006923W
+123652,214150000100200849484
+123653,223050000100200847113
+12366,008100980010
+12370,008200990010
+12372,008301000010
+12374,008301000020
+12382,008401020020
+12413,009501390010
+12415,009601400010
+12416,009601400020
+12417,009701410010
+12418,009701410020
+12419,009801420020
+12421,009901430010
+124331,04730000100913408R
+124378,50759000100918186O
+124394,61987000100918186O
+12440,010700010020
+12468,012500110010
+12469,012500110020
+124933,020050000010200847507
+124963,62619000100915336O
+124970,62619000100913424R
+124971,62619000100157480R
+124972,62619000100175026R
+124974,62619000100913448R
+124975,62619000100913459R
+124976,62619000100913460R
+124978,62619000100583182R
+125644,33669000100915336O
+125649,33669000100913448R
+125657,33669000100157480R
+125719,705800000110
+125724,705800000160
+125725,705800000170
+125770,373800680058
+125801,705900000070
+125808,705900000140
+125809,705900000150
+125810,705900000160
+125855,300000000070
+125872,300000000240
+125873,300000000250
+125983,274500160073
+126126,111063679000R001037
+126129,111063679000R001040
+126132,111063679000R001043
+126203,111075468000R001004
+126206,111075468000R001007
+126209,111075468000R001010
+126253,111094155000R001004
+126256,111094155000R001007
+126259,111094155000R001010
+126265,111094155000W001001
+126271,111094437000R001033
+126272,111094437000R001034
+126273,111094437000R001035
+126275,111094437000R001037
+126276,111094437000R001038
+126277,111094437000R001039
+126278,111094437000R001040
+126279,111094437000R001041
+126280,111094437000R001042
+126284,111094437000W001001
+126330,111114792000R001012
+126381,111116047000R001011
+126383,111118020000R001002
+126410,111118020000R001034
+126432,111121194000R001006
+126434,111121194000W001001
+126464,111161570000R001001
+126466,111161570000R001003
+126468,111161570000R001005
+126469,111161570000R001006
+126470,111161570000R001007
+126497,111165374000R001040
+126500,111165374000R001043
+126503,111165374000R001046
+126515,111166561000R001006
+126516,111166561000R001007
+126517,111166706000R001001
+126518,111166706000R001002
+126522,111166706000R001006
+126523,111166706000R001007
+126525,111166706000R001009
+126567,111168280000R001002
+126568,111168280000R001003
+126569,111168280000R001004
+126572,111168280000R001007
+126575,111168280000R001010
+126579,111168280000R001014
+126581,111168280000R001016
+126582,111168280000R001017
+126584,111168280000R001019
+126587,111168280000R001022
+126589,111168280000R001024
+126592,111168280000R001027
+126595,111168280000R001030
+126596,111168280000R001031
+126598,111168280000R001033
+126600,111169107000R001001
+126601,111169107000R001002
+126604,111169107000R001005
+126605,111169107000R001006
+126606,111169107000R001007
+126608,111169107000R001009
+126609,111169107000R001010
+126611,111169113000R001021
+126612,111169832000R001001
+126617,111169832000R001006
+126626,111171115000R001001
+126627,111171115000R001002
+126630,111171115000R001005
+126631,111171115000R001006
+126632,111171115000R001007
+126634,111171115000R001009
+126635,111171115000R001010
+126662,111171896000R001003
+126664,111171896000R001005
+126667,111171896000R001009
+126671,111171896000R001013
+126684,111171896000R001026
+126686,111171896000R001028
+126688,111171896000R001030
+126702,111173132000R001001
+126703,111173132000R001002
+126706,111173132000R001005
+126707,111173132000R001006
+126708,111173132000R001007
+126710,111173132000R001009
+126711,111173132000R001010
+126785,111177153000R001001
+126786,111177153000R001002
+126789,111177153000R001005
+126790,111177153000R001006
+126791,111177153000R001007
+126793,111177153000R001009
+126794,111177153000R001010
+126796,111177215000R001005
+126798,111177475000R001006
+126799,111177475000R001007
+126802,111178535000R001006
+126843,111182815000R001025
+126881,111184777000R001025
+126942,111187732000R001009
+127033,111197265000R001001
+127034,111197265000R001002
+127036,111197265000R001005
+127037,111197265000R001006
+127038,111197265000R001007
+127040,111197265000R001009
+127041,111197265000R001010
+127085,111201028000R001009
+127088,111201547000R001011
+127089,111201547000R001012
+127102,111202986000R001059
+127104,111203271000R001011
+127504,111222228000R001008
+127560,111232713000R001001
+127562,111232713000R001003
+127564,111232713000R001005
+127565,111232713000R001006
+127566,111232713000R001007
+127567,111233668000R001011
+127709,2000596000200
+127711,2000596000220
+127714,2000596000250
+127716,2000596000270
+127718,2000596000290
+127751,2021005000010
+127834,111290290000W001001
+127835,111290398000W001001
+127836,176102504000W001001
+127945,194600060022
+12795,019100410010
+127961,385601000012
+127962,095400190021
+127964,157600270011
+128170,080700250011
+128171,233500160011
+128172,150600050011
+128173,233400060011
+128174,152000330011
+128175,216000020011
+128176,358100340008
+128177,137800890008
+128178,203600950011
+128179,358300960011
+128180,150600050012
+128181,238500040011
+128264,000820220067
+128797,755100000035
+128805,755100000043
+128808,755100000046
+128809,755100000047
+128844,755200000016
+128845,755200000017
+128858,755200000030
+128873,755200000043
+128892,755200000062
+128914,111000376000R001003
+128917,111000376000R001016
+128952,111000497000R001003
+128953,111000497000R001004
+128956,111000497000R001007
+128957,111000497000R001008
+128960,111000501000R001003
+128961,111000501000R001004
+128964,111000501000R001007
+128965,111000501000R001008
+128992,111000502000O001078
+128995,111000502000R001003
+128996,111000502000R001004
+128999,111000502000R001007
+129000,111000502000R001008
+12901,026100090030
+129035,111059867000R001003
+129036,111059867000R001004
+129039,111059867000R001007
+129040,111059867000R001008
+129076,111063679000R001046
+129077,111063679000R001047
+129078,111063679000R001048
+129086,111075468000O001009
+129088,111075468000R001013
+129089,111075468000R001014
+129090,111075468000R001015
+129095,111079224000R001002
+129124,111084357000R001003
+129125,111084357000R001004
+129128,111084357000R001007
+129129,111084357000R001008
+129168,111090529000R001011
+129170,111090529000R001024
+129171,111090529000R001025
+129172,111090529000R001029
+129175,111090878000R001011
+129177,111090878000R001024
+129178,111090878000R001025
+129179,111090878000R001029
+129181,111094155000R001013
+129182,111094155000R001014
+129183,111094155000R001015
+129207,111094437000R001043
+129208,111094437000R001044
+129209,111094437000R001045
+129211,111099242000R001003
+129212,111099242000R001004
+129215,111104730000R001004
+129216,111104730000R001005
+129217,111105972000R001004
+129219,111107525000R001004
+129221,111113570000O001013
+129226,111113570000O001018
+129227,111113570000R001002
+129228,111113570000R001003
+129229,111113570000R001004
+129231,111113570000R001006
+129232,111113570000R001007
+129233,111113570000R001008
+129234,111113570000R001009
+129235,111113570000R001010
+129239,111113570000R001017
+129240,111113570000R001018
+129241,111113570000R001020
+129247,111116047000R001004
+129254,111120515000R001002
+129258,111150759000O001053
+129262,111150759000R001006
+129263,111150759000R001011
+129266,111150759000R001018
+129268,111150759000R001052
+129272,111157238000R001011
+129274,111157238000R001024
+129275,111157238000R001025
+129276,111157238000R001029
+129316,111157635000R001006
+129317,111157635000R001011
+129322,111157635000R001018
+129324,111159575000R001004
+129365,111161637000R001011
+129367,111161637000R001024
+129368,111161637000R001025
+129369,111161637000R001029
+129371,111161987000O001014
+129373,111162040000R001033
+129411,111162573000R001024
+129412,111162573000R001025
+129413,111162573000R001029
+129415,111162577000O001007
+129416,111162577000O001008
+129418,111162577000R001003
+129419,111162577000R001004
+129421,111162577000R001006
+129423,111162619000O001002
+129427,111162619000R001005
+129428,111162619000R001015
+129429,111162619000R001016
+129430,111162619000R001018
+129470,111163942000R001033
+129537,111164559000R001034
+129538,111165989000O001053
+129542,111165989000R001006
+129543,111165989000R001011
+129546,111165989000R001018
+129548,111165989000R001052
+129551,111166177000R001033
+129558,111166561000R001033
+129560,111166706000R001008
+129562,111166706000R001014
+129563,111166706000R001015
+129564,111166706000R001017
+129599,111167369000R001011
+129601,111167369000R001024
+129602,111167369000R001025
+129603,111167369000R001029
+129626,111167621000O001076
+129627,111167621000R001003
+129628,111167621000R001004
+129631,111167621000R001007
+129632,111167621000R001008
+129635,111168126000R001034
+129638,111168280000R001034
+129639,111168658000R001007
+129641,111168658000R001013
+129642,111168658000R001014
+129643,111168658000R001016
+129644,111169107000R001008
+129646,111169107000R001014
+129647,111169107000R001015
+129648,111169107000R001017
+129651,111169832000R001008
+129657,111169924000R001033
+129662,111171115000R001008
+129664,111171115000R001014
+129665,111171115000R001015
+129666,111171115000R001017
+129668,111171896000R001011
+129670,111171896000R001024
+129671,111171896000R001025
+129672,111171896000R001029
+129707,111172137000R001011
+129709,111172137000R001024
+129710,111172137000R001025
+129711,111172137000R001029
+129713,111173132000R001008
+129714,111173132000R001012
+129715,111173132000R001014
+129716,111173132000R001015
+129717,111173132000R001017
+129718,111173134000R001007
+129720,111173134000R001013
+129721,111173134000R001014
+129722,111173134000R001016
+129730,111173360000R001011
+129732,111173360000R001024
+129733,111173360000R001025
+129734,111173360000R001029
+129818,111173879000R001003
+129819,111173879000R001004
+129822,111173879000R001007
+129823,111173879000R001008
+129853,111174457000R001011
+129855,111174457000R001024
+129856,111174457000R001025
+129857,111174457000R001029
+129931,111177153000R001008
+129933,111177153000R001014
+129934,111177153000R001015
+129935,111177153000R001017
+129941,111177475000R001033
+129943,111177476000R001007
+129949,111178535000R001011
+129951,111178535000R001024
+129952,111178535000R001025
+129953,111178535000R001029
+129987,111178552000R001011
+129989,111178552000R001024
+129990,111178552000R001025
+129991,111178552000R001029
+129993,111179294000R001007
+129995,111179294000R001013
+129996,111179294000R001014
+129997,111179294000R001016
+130002,111182475000R001003
+130005,111182475000R001016
+130009,111182815000R001032
+13004,033400830010
+130042,111183314000R001003
+130046,111183314000R001007
+130047,111183314000R001008
+130049,111183915000R001007
+130051,111183915000R001013
+130052,111183915000R001014
+130053,111183915000R001016
+130058,111185983000R001007
+130060,111185983000R001013
+130061,111185983000R001014
+130062,111185983000R001016
+130064,111187732000R001011
+130066,111187732000R001024
+130067,111187732000R001025
+130068,111187732000R001029
+130071,111189039000R001007
+130073,111189039000R001013
+130074,111189039000R001014
+130075,111189039000R001016
+130076,111191348000R001008
+130081,111193488000R001007
+130083,111193488000R001013
+130084,111193488000R001014
+130085,111193488000R001016
+130096,111196277000O001042
+130097,111196277000O001044
+130108,111196277000O001057
+130119,111196277000O001072
+130120,111196277000O001073
+130124,111196277000R001003
+130125,111196277000R001004
+130128,111196277000R001007
+130129,111196277000R001008
+130135,111196277000R001026
+130138,111197265000R001008
+130141,111197265000R001016
+130142,111197265000R001017
+130143,111197265000R001019
+130162,111201027000R001002
+130164,111201027000R001004
+130166,111201027000R001006
+130167,111201027000R001007
+130168,111201027000R001008
+130169,111201027000R001009
+130171,111201027000R001012
+130173,111201027000R001014
+130174,111201028000R001003
+130177,111201547000R001003
+130178,111201547000R001014
+130197,111202986000R001029
+130219,111202986000R001053
+130233,111202986000R001081
+130235,111203271000R001003
+130237,111203659000O001053
+130241,111203659000R001006
+130242,111203659000R001011
+130245,111203659000R001017
+130247,111203659000R001019
+130327,111213633000R001003
+130328,111213633000R001004
+130331,111213633000R001007
+130332,111213633000R001008
+130334,111213951000O001006
+130340,111214219000R001011
+130342,111214219000R001024
+130343,111214219000R001025
+130344,111214219000R001029
+130363,111219173000R001003
+130366,111219173000R001016
+130369,111220005000O001006
+130374,111221692000R001006
+130375,111222228000R001002
+130381,111222926000R001003
+130382,111222926000R001004
+130385,111222926000R001007
+130386,111222926000R001008
+130388,111226485000R001003
+130394,111226608000R001009
+130413,111231906000R001003
+130416,111231906000R001006
+130421,111231906000R001011
+130424,111231906000R001014
+130425,111231906000R001015
+130442,111233669000R001011
+130446,111240096000R001002
+130450,111242844000R001003
+130452,111242844000R001011
+130453,111242844000R001016
+130456,111255988000R001006
+130463,176109399000R001002
+130471,176139336000R001006
+130472,176139336000R001007
+130474,176139336000R001009
+130475,176139336000R001022
+130525,176142273000R001007
+130526,176142273000R001009
+130527,176142273000R001011
+130528,176142273000R001012
+130530,176142273000R001014
+130531,176142273000R001015
+130532,176142273000R001016
+130533,176142273000R001017
+130534,176142273000R001018
+130536,176142273000R001020
+130537,176142273000R001021
+130538,176142273000R001023
+130539,176142273000R001024
+130540,176142273000R001025
+130541,176142273000R001026
+130542,176142273000R001027
+130543,176142273000R001028
+130545,176142273000R001030
+130546,176142273000R001031
+130547,176142273000R001032
+130548,176142273000R001033
+130582,176255001000O001006
+130597,111000376000R001021
+130605,111231906000R001020
+130607,111242844000R001021
+131117,999920230022
+13320,042200050010
+13407,047600150010
+13413,047800030030
+13438,049500030030
+13439,049600670010
+13440,049600670011
+13825,071100530035
+13831,071500570010
+13836,072000670010
+13837,072100690010
+13845,072800770048
+13847,073000870010
+13854,073600470010
+13856,073800050010
+13857,073800050020
+13865,074500150010
+13867,074600170010
+13870,074800210010
+13948,080200150010
+13966,081700210010
+13988,082700410020
+14002,083500570010
+14004,083600590010
+14008,083800630010
+14011,083900650010
+14013,084000670020
+14022,084600790010
+14023,084700810010
+14027,084800830040
+14033,084900850020
+14036,084900850060
+14048,085000850010
+14049,085100890010
+14051,085200910020
+14060,085701010010
+14061,085801030010
+14062,085901050010
+14074,086201110020
+14076,086301130020
+14190,093801480043
+14191,093801480045
+14234,095901380015
+14235,095901380016
+14239,095901380024
+14242,095901380027
+14245,096001320020
+14248,096201340015
+14250,096201340030
+14258,096501370012
+14259,096501370014
+14262,096501370017
+14263,096501370020
+14264,096501370025
+14316,098704300060
+14367,101101700050
+15044,115900340040
+15108,119100210012
+15117,119200200007
+15126,119200200025
+15281,123400170020
+15333,125800190009
+15337,125800190013
+15344,125800190030
+15346,125900180009
+15354,125900180030
+15367,126200150020
+15839,133100190010
+15876,134500100010
+15903,135206190050
+15911,135406200000
+15913,135406200020
+15915,135406200040
+15954,137800890010
+15980,139500210028
+15982,139500210040
+15983,139500210050
+15984,139600230012
+15989,139600230026
+15993,139700250020
+16007,140800210010
+16059,143600130010
+16072,144500010040
+16192,150400430010
+16193,150500030010
+16203,151200170010
+16207,151300190010
+16235,152200330050
+16281,154901450008
+16284,154901450020
+16287,154901450050
+16289,155001490010
+16290,155001490011
+16291,155001490020
+16304,155700090020
+16327,157000150010
+16333,157500250010
+16335,157500250030
+16349,158700730020
+16351,158700730040
+16352,158700730050
+16855,172210410010
+16888,173700450010
+17094,186400110010
+17140,189400210020
+17142,189500220020
+17174,191701270010
+17196,194100660010
+17197,194200800010
+17198,194300880010
+17203,194400840040
+17397,203600950010
+17425,206100030010
+17457,208200280020
+17522,212200100030
+17561,214800020010
+17749,227400680020
+17757,228200080010
+17762,228500060010
+17790,231000440010
+17794,231300460010
+17829,233600260010
+17838,234300580010
+17893,238500040010
+17897,238901820010
+17950,241800240010
+17971,243000340031
+17978,243900140010
+18003,245800460020
+18011,246601500010
+18068,253801020010
+18069,253901120010
+18082,255300040010
+18086,255300040040
+18107,256400260010
+18143,258200200010
+18170,260300560010
+18175,260800900010
+18185,261500450020
+18233,266600300015
+18323,272400060010
+18375,277600040010
+18401,283000180020
+18431,286600080010
+18459,289000300011
+18475,290400360020
+18493,291800150010
+18499,292400020010
+18529,294800260010
+18531,295000440020
+18554,297800440010
+18561,298400050010
+18640,306500200020
+18710,311700020010
+18712,311900040010
+18771,321800220010
+18779,322101180015
+18789,322501040010
+18935,338700360010
+18940,339900280010
+19082,357200960020
+19091,358200900010
+19092,358300960010
+19111,359500070010
+19119,360400900010
+19145,361600020025
+19167,363700460010
+19271,371600030010
+19310,373900160020
+19311,374000140020
+19312,374100040010
+19313,374100040030
+19325,375100640011
+19346,377100580010
+19458,385700400010
+19483,387700900010
+19492,388200600010
+19497,388302200030
+19511,389002200030
+19513,389100600010
+19514,389100600020
+19582,394402200010
+19586,394402200028
+19587,394402200030
+19596,394701460024
+19604,394800300016
+19609,394900200013
+19611,394900200020
+19615,394900200050
+19622,395300200010
+19623,291700020015
+19624,395400200015
+19625,395500200010
+19627,395600300010
+19628,395700300010
+19699,402104200010
+19709,403101000010
+19714,403408600010
+19715,403500400010
+19738,405400200015
+19739,405500200010
+19754,407000040010
+19771,408515830020
+19777,409000200010
+19796,409500100050
+19807,409500100150
+19813,409500100210
+19819,409600000060
+32369,648000100010
+32370,648000100020
+32395,648000200220
+32396,648000200230
+32406,648000300090
+32407,648000300100
+32414,648000300170
+32442,648000500130
+32455,648000600050
+32456,648000600070
+32460,648000600110
+32461,648000600120
+32499,648000800020
+32503,648000800060
+32536,648000900170
+32539,648000900191
+32545,648001000060
+32546,648001000070
+32572,648001000340
+32573,648001000350
+32578,648001100010
+32579,648001100020
+32609,648001300090
+32610,648001300100
+32633,649000100020
+32690,649000100620
+32760,649001100670
+33197,655000100110
+33199,655000100130
+33200,655000100140
+33206,655000100190
+33207,655000100200
+33208,655000100210
+33223,655000200110
+33244,655000200320
+33253,655000300050
+33259,655000400040
+33296,655000500180
+33308,655000600040
+33318,655000600140
+33320,655000600160
+33370,655000700030
+33384,655000800030
+33395,655000800140
+33397,655000800160
+33464,656000100060
+33466,656000100080
+33467,656000100090
+33468,656000100100
+33469,656000100110
+33470,656000100120
+33471,656000100130
+33472,656000100140
+33476,656000100180
+33477,656000100190
+33478,656000100200
+33480,656000100220
+33481,656000100230
+33484,656000100270
+33485,656000100280
+33487,656000100300
+33488,656000100310
+33489,656000100320
+33490,656000100330
+33491,656000100340
+33492,656000100350
+33496,656000200030
+33503,656000200080
+33504,656000200090
+33505,656000200100
+33506,656000200110
+33507,656000200120
+33508,656000200130
+33509,656000200140
+33513,656000200180
+33514,656000200190
+33517,656000200220
+33518,656000200230
+33519,656000200240
+33520,656000200250
+33521,656000200260
+33522,656000200270
+33524,656000200290
+33526,656000200310
+33535,656000200390
+33540,656000200440
+33541,656000200450
+33542,656000200460
+33543,656000200470
+33544,656000200480
+33545,656000200490
+33546,656000200500
+33547,656000200510
+33548,656000200520
+34756,660000100019
+34763,660000100103
+34764,660000100105
+34765,660000100107
+34772,660000300060
+34807,660001000070
+34818,660001400010
+34819,660001500010
+34820,660001600010
+34821,660001600100
+34822,660001600110
+34823,660001600120
+34824,660001600130
+34831,660001700080
+34834,660001700120
+34865,660002300010
+34866,660002300070
+34867,660002300080
+34872,660002500010
+34879,660002500080
+34887,660002600080
+34888,660002600090
+34889,660002600100
+34893,660002700070
+34898,660002800020
+34900,660002800050
+34904,660002900010
+34907,660002900040
+34912,660003000060
+34913,660003000090
+34914,660003000100
+34915,660003100010
+34917,660003100080
+34918,660003100100
+34920,660003200030
+34926,660003300020
+34930,660003300090
+34932,660003400020
+34938,660003500051
+34949,660003800010
+34954,660004000030
+34955,660004000040
+34958,660004000090
+34967,660004200010
+34970,660004200040
+34979,660004300070
+34980,660004300080
+34981,660004300090
+34989,660004500010
+35000,660004700010
+35003,660004700040
+35004,660004700060
+35013,660004900010
+35014,660004900020
+35534,669000000050
+35556,669000000270
+35559,669000000300
+35560,669000000310
+35562,669000000330
+35576,669000000470
+35579,669000000500
+35590,669000000610
+35591,669000000620
+35594,669000000650
+35596,669000000670
+35600,669000000710
+35604,669000000750
+35606,669000000770
+35608,669000000790
+35612,669000000830
+35616,669000000870
+35622,669000000930
+35626,669000000970
+35627,669000000980
+35629,669000001000
+35633,669000001040
+35645,669000001160
+35646,669000001170
+35698,673000000025
+35729,673000000420
+35730,673000000430
+36422,680001000010
+36431,680001400050
+36432,680001400060
+36433,680001400070
+36434,680001400080
+36437,680001400110
+36440,680001400150
+36443,680001500180
+36447,680001800010
+36449,680001800060
+36451,680001900080
+36457,680002000110
+36461,680002100030
+36462,680002100050
+36463,680002100060
+36468,680002100140
+36476,680002200150
+36487,680002700090
+36491,680002800030
+36492,680002800040
+36495,680002800070
+36497,680002800090
+36498,680002800100
+36499,680002800110
+36500,680002800140
+36501,680002800150
+36502,680002800170
+36506,680002900060
+36515,680003400025
+36516,680003400030
+36517,680003400040
+36518,680003400050
+37311,687000100010
+37312,687000100020
+37319,687000100090
+37321,687000100110
+37324,687000100150
+37340,687000100330
+37429,690000000100
+37435,690000000160
+37455,690000000360
+37463,690000000440
+37465,690000000460
+40503,902000000070
+40538,924000000230
+40670,999900000578
+40788,999900000803
+40815,924000000200
+41133,096201340031
+41291,119100210043
+42023,000897000161
+42176,263300220019
+42211,075800410020
+43785,672000100020
+43788,672000100050
+43789,672000100060
+44532,049400010011
+44661,672200000040
+44718,206300100040
+44811,198300060013
+50168,67077000100493239R
+50214,B50006055000RI
+50272,B52005360000RI
+50295,B52256151750RI
+50300,B52256160050RI
+50383,B70002770000RI
+50397,B70502770000RI
+50423,22593000100913488W
+50504,42273000100905814R
+50519,C38504345800RI
+50561,39336000100905814R
+50568,39336000100913221R
+50603,D40004345800RI
+50620,D40000598100OR
+50626,00498000100913489O
+50633,00498000100905814R
+50634,D40006700000OR
+50651,D41004345800RI
+50700,57635000100913221R
+50722,D41254345800RI
+50740,57635000100913421O
+50747,57635000100905814R
+50754,57635000100913489O
+50755,D41256700000OR
+50763,57635000100421939O
+50771,D41504345800RI
+50791,65989000100913444R
+50804,65989000100913221R
+50817,E50002617000RI
+50823,00501000100905814R
+50825,00501000100913220R
+50829,00501000100913221R
+50834,00497000100913221R
+50839,00497000100913220R
+50841,00497000100905814R
+50866,00497000100421939O
+50868,00497000100913489O
+50908,00502000100905814R
+50911,00502000100913220R
+50915,00502000100913221R
+50934,67621000100905814R
+50941,67621000100913221R
+50944,67621000100913220R
+50961,59867000100913221R
+50966,59867000100905814R
+50968,59867000100913220R
+50989,84357000100905814R
+51004,61987000100913481O
+51005,H05005764000OR
+51069,57579000100913417R
+51078,66561000100276343R
+51080,66561000100337181R
+51082,66561000100913471R
+51083,66561000100913503R
+51085,66561000100913504R
+51097,66561000100913417R
+51105,60853000100442565R
+51121,21194000100913455R
+51138,J65000000012RI
+51142,J65000000008RI
+51153,J65000000099RI
+51169,J70000000034RI
+51176,J70000000012RI
+51183,J70000000008RI
+51198,J70000000022RI
+51227,J83004547000RI
+51245,70687000100008554R
+51246,K01004547000RI
+51260,K10200401000RI
+51414,19021000100913455R
+51467,60611000100442565R
+51476,60610000100005077O
+51477,60610000100442565R
+51482,K30006163000RI
+51483,K30005851000RI
+51486,K30003583400RI
+51502,66927000100445905R
+51503,66927000100913485R
+51514,68565000100442565R
+51553,94437000100913461R
+51556,94437000100913472R
+51558,94437000100913486R
+51559,94437000100913479R
+51562,94437000100913447R
+51568,94437000100913449R
+51604,L12202595000RI
+51612,00505000100421939O
+51616,00505000100913489O
+51638,00505000100913421O
+51659,61504000100913489O
+51670,61504000100913421O
+51699,63603000100913489O
+51708,63603000100913421O
+51737,M70003423375RI
+51738,M70003423750RI
+51739,M70003424125RI
+51752,M70000260900OR
+51755,M70000401000RI
+51763,16047000100913448R
+51765,M70053423750RI
+51766,M70053423375RI
+51769,M70053610000RI
+51773,16047000100175026R
+51776,M70050401000RI
+51782,M70050260900OR
+51784,M70053424125RI
+51810,99210000100913219R
+51812,99210000100913497R
+51817,52294000100442565R
+54753,096401360030
+54807,035901030013
+54811,290600980013
+55191,73987000100166807R
+55200,73987000100493239R
+55204,B30000000128OR
+55209,00376000100913235R
+55221,B53000000128OR
+55277,39336000100913227R
+55278,39336000100913228R
+55279,39336000100913229R
+55294,D40000000121OR
+55310,57635000100913227R
+55311,57635000100913228R
+55312,57635000100913229R
+55319,D41250000121OR
+55324,65989000100913227R
+55325,65989000100913228R
+55326,65989000100913229R
+55329,00501000100913227R
+55330,00501000100913228R
+55331,00501000100913229R
+55334,00497000100913227R
+55335,00497000100913228R
+55336,00497000100913229R
+55343,00502000100913227R
+55344,00502000100913228R
+55345,00502000100913229R
+55382,00502000100421939O
+55383,00502000100913489O
+55384,00502000100913490O
+55388,67621000100913227R
+55389,67621000100913228R
+55390,67621000100913229R
+55412,67621000100226271O
+55420,67621000100355152O
+55427,67621000100421939O
+55428,67621000100913489O
+55429,67621000100913490O
+55502,59867000100913227R
+55503,59867000100913228R
+55504,59867000100913229R
+55605,77475000100913417R
+55615,77475000100276343R
+55629,73135000100913417R
+55651,75468000100022357W
+56157,047300190020
+56158,227200040020
+56190,096201340017
+56221,227300100015
+56259,294600460025
+56564,77182000100913244R
+56565,77182000100913245R
+56585,13633000100913220R
+56586,13633000100913221R
+56588,13633000100913227R
+56589,13633000100913228R
+56590,13633000100913229R
+56686,J65000000196RI
+56688,J65000000198RI
+56692,J70000000099RI
+56695,J70000000196RI
+56697,J70000000198RI
+56818,K30000000171RI
+56820,K30000000173RI
+56825,66927000100292951R
+56827,66927000100405151R
+56849,02469000100913243R
+57374,409800000010
+57375,409800000020
+57376,409800000030
+57389,409900100010
+57397,409900100090
+57477,672200100081
+57500,374600540031
+57528,583500100150
+57540,730000000040
+57567,190701140030
+57641,271100660025
+57741,660003400030
+58075,82475000100913235R
+58254,83314000100913489O
+58690,395700300020
+58708,594500100080
+58710,594500100100
+58781,037900610020
+58824,00505000100913260O
+58825,61504000100913260O
+58826,63603000100913260O
+58880,96277000100913229R
+58938,095901380004
+58944,095901380035
+59072,M40000000121OR
+59073,M40100000121OR
+59074,M40200000121OR
+59141,00505000100913244R
+59142,61504000100913244R
+59144,63603000100913244R
+59198,I10000000306WI
+59210,00505000100913245R
+59211,61504000100913245R
+59212,63603000100913245R
+59292,K76000000317RI
+59322,96277000100913489O
+59391,594500100120
+59552,393000200015
+59570,096501370022
+59593,397100060010
+59653,095901380140
+59686,240600180030
+65218,03659000100913221R
+65223,03659000100913227R
+65224,03659000100913228R
+65225,03659000100913229R
+65247,03659000100913444R
+65252,D41604345800RI
+65266,00501000100913444R
+65267,E50004345800RI
+65273,00497000100913275O
+65285,00502000100913275O
+65289,00502000100913444R
+65295,67621000100913275O
+65299,67621000100913444R
+65360,96277000100913275O
+65364,96277000100905814R
+65577,66561000100913280R
+65580,66561000100913282R
+65581,66561000100913283R
+65582,66561000100913414R
+65586,77475000100913282R
+65587,77475000100913283R
+65610,01028000100175026R
+65612,01028000100913455R
+65698,01547000100913426R
+65699,01547000100175026R
+65709,03271000100175026R
+65729,K80000000322RI
+65744,K80000000351RI
+65771,00505000100255941O
+65785,61504000100255941O
+65799,63603000100255941O
+65933,15000000009999
+66658,008600840010
+66660,008700830010
+66662,008800810010
+66664,008900820010
+66693,069700430010
+66695,069800470010
+66718,137100750010
+66721,151100150010
+66723,151200170010
+66725,151300190010
+66727,151400210010
+66729,151500230010
+66731,151600250010
+66733,151700270010
+66760,205000280010
+66770,223800740010
+66783,256300220010
+66785,256400260010
+66787,256400260015
+66789,256600180010
+66791,256700200010
+66793,256800240010
+66798,286400060010
+66800,286500040010
+66802,286600080010
+66804,286800060010
+66814,337300760010
+66816,337500020010
+66817,339600440010
+66819,358600510020
+66822,360900040010
+66824,361000060010
+66826,361100080010
+66836,404304000010
+67150,909000000080
+67151,909000000020
+67470,245000140011
+67535,705500100020
+67537,705500100040
+67538,705500100050
+67540,705500100070
+67552,705500100190
+67553,705500100200
+67554,705500100210
+67559,705600200260
+67563,705600200300
+67586,705700300530
+67634,705700301010
+67715,409500100155
+67765,093500050011
+67767,202400080011
+68302,B30000000434OR
+68310,B31000000434RI
+68323,B31008472500RI
+68325,B53000000434OR
+68386,00498000100255941O
+68396,57635000100255941O
+68660,96157000100371179R
+68677,K80100000351RI
+68679,96157000100913288R
+68680,96157000100913289R
+68846,319300260030
+68857,371100200020
+68942,141300410015
+68992,295100480040
+68993,295200440040
+68994,075100270020
+68996,243800180030
+68997,262100140030
+68998,074700190020
+68999,244000120020
+69000,074400130020
+69045,073500450068
+69046,372600440068
+69142,096401360040
+69519,072800770053
+69579,005300390040
+69581,155200030030
+69583,999920070225
+69652,660003800020
+69692,362600020011
+72366,63679000100913216R
+72367,65374000100913216R
+72497,73879000100913275O
+72542,K75000000406RI
+72543,L12200000406RI
+72545,65374000100913289R
+72795,63679000100913302R
+72796,65374000100913302R
+72910,77215000100166807R
+72982,B52606160050RI
+72987,73879000100913489O
+73005,77215000100493239R
+73034,B31200000434RI
+73048,B31208472500RI
+73278,137100750010
+73279,151100150010
+73280,151200170010
+73281,151300190010
+73282,151400210010
+73283,151500230010
+73284,151600250010
+73285,151700270010
+73286,205000280010
+73287,205200160010
+73288,223800740010
+73289,256300220010
+73290,256400260010
+73291,256400260015
+73292,256600180010
+73293,256700200010
+73294,256800240010
+73295,286400060010
+73296,286500040010
+73297,286600080010
+73298,286800060010
+73299,337300760010
+73300,337500020010
+73301,360900040010
+73302,361000060010
+73303,361100080010
+73511,071900650059
+73684,101101700043
+74035,19173000100913235R
+74038,26485000100913235R
+74153,94437000100913288R
+74154,94437000100913289R
+74315,63679000100913312R
+74409,09283000100913424R
+74499,20810000100409957R
+74512,20810000100913484R
+74521,20810000100016437R
+74550,355100030020
+74672,191900640025
+74673,306900820020
+74848,000820090053
+74938,16047000100913321O
+74970,13570000100913321O
+75003,047600150012
+75005,005400350015
+75010,005800490015
+75094,326000100020
+75178,101001800040
+75227,999920090210
+75229,999920070370
+75245,999920090330
+75333,230200160015
+75403,010200160011
+75433,42844000100913235R
+75547,57579000100913325R
+75548,66561000100913325R
+75549,77475000100913325R
+75550,73135000100913325R
+75553,66561000100913326R
+75554,77475000100913326R
+75558,66561000100913327R
+75559,77475000100913327R
+75563,66561000100913328R
+75583,82475000100913329R
+75701,139000110011
+75793,648000900200
+76021,402600690012
+76031,096401360011
+76188,374600540030
+76189,374600540034
+76196,071200550029
+76197,071200550030
+76200,375200660010
+76207,072000670012
+76212,375600780017
+76213,375600780018
+76215,071100530037
+76240,407200680047
+76245,407800680047
+76253,072800770047
+76254,072800770049
+76260,372600440072
+76319,072900830020
+76330,999920100200
+76335,999920080210
+76369,123300180001
+76426,000282000120200000122
+76433,000282000170200000122
+76441,000282000230200000122
+76520,14792000100157480R
+76524,16047000100157480R
+76525,33668000100157480R
+76550,K80100000600RI
+76578,22228000100913448R
+76579,33668000100913448R
+76604,999920110004
+76606,091600210011
+76609,999920110006
+78201,0032.7540.0540.001
+80264,0032.7535.0535.001
+80889,5945.0010.0100.001
+83166,0728.0077.0011.001
+88203,75468000100063494O
+88204,65374000100063494O
+88447,73135000100913338R
+88515,207600280013
+91618,072700750011
+91774,680003300100
+91775,680003300111
+91907,655000600510
+91909,655000600520
+91911,655000600430
+92045,000527000130200003136
+92278,322900660040
+92511,190701140011
+92691,N5000000068WI
+92720,83314000100913275O
+92884,02985000100157480R
+92934,000644000100200847823
+93075,N50000000668WI
+93084,IND00006725000500
+93221,999920130001
+93594,000527000150200003136
+93675,83314000100018190R
+93864,079100470030
+93865,042300190012
+93873,999920140002
+94059,999920140025
+94335,00501000100913351R
+94364,00501000100913352R
+94393,00501000100913353R
+94418,I10000000736WI
+94419,K10350000736OR
+94420,K10500000736OR
+94487,11767000100913488W
+94488,09283000100913488W
+94489,71142000100913488W
+94490,66927000100913488W
+94587,334100000030
+94589,334100000050
+94590,334100000060
+94593,334100000090
+94594,334100000100
+94597,334100000130
+94599,334100000150
+94602,334100000180
+94606,334100000220
+94607,334100000230
+94609,334100000250
+94610,334100000260
+94611,334100000270
+94613,334100000290
+94614,334100000300
+94616,334100000320
+94623,334100000390
+94631,334100000470
+94650,999920150016
+94657,999920150025
+94658,999920150014
+94659,999920150018
+94665,999920150024
+94666,999920150026
+94855,000820150042
+94970,000820150134
+94996,000820150162
+95137,52352000100913359O
+95144,39336000100913360R
+95147,57635000100913360R
+95148,65989000100913360R
+95149,03659000100913360R
+95150,00501000100913360R
+95151,00497000100913360R
+95152,00502000100913360R
+95153,67621000100913360R
+95157,59867000100913360R
+95158,13633000100913360R
+95192,I10000000755OR
+95193,I10000000755WI
+95202,55001000100913363W
+95203,20515000100913363W
+95204,87461000100913363W
+95209,99242000100913363W
+95211,09399000100913363W
+95270,096501370002
+95277,081100330011
+95353,334300000050
+95356,334300000080
+95357,334300000090
+95368,334300000200
+95369,334300000210
+95370,334300000220
+95371,334300000230
+95373,334300000250
+95380,334300000320
+95383,334300000350
+95384,334300000360
+95386,334300000370
+95401,334400000100
+95402,334400000110
+95407,334400000160
+95408,334400000170
+95587,245900440020
+95607,035600870015
+95812,13268000100913363W
+95814,12890000100913363W
+95828,01028000100583182R
+95830,01547000100583182R
+95831,03271000100583182R
+95838,57579000100583179R
+95840,77475000100583179R
+95841,73135000100583179R
+95849,52352000100913371O
+95860,01028000100913373R
+95865,97971000100913373R
+95875,75208000100913374O
+95894,65688000100913376R
+95895,70687000100913376R
+95896,65688000100913377R
+95897,70687000100913377R
+95919,I10000000800WI
+95962,01547000100913381R
+95966,02985000100913382R
+95968,14792000100913382R
+95970,01547000100913382R
+95972,03271000100913382R
+95978,01547000100913383R
+95986,01547000100913384R
+95992,B31000000812RI
+96328,090800000040
+96331,090800000070
+96333,090800000090
+96334,090800000100
+96335,090800000110
+96336,090800000120
+96345,090800000200
+96348,090800000230
+96349,090800000240
+96350,090800000250
+96351,090800000260
+96361,090800000360
+96364,090800000390
+96423,374700560381
+96588,000820170104
+96620,67077000100913241R
+96622,73987000100913241R
+96625,50759000100913241R
+96626,57635000100913241R
+96627,65989000100913241R
+96628,03659000100913241R
+96788,65688000100333803R
+96789,70687000100333803R
+96818,00505000100913411W
+96976,154901450060
+96977,154901450060
+96978,154901450060
+97004,335300160010
+97005,335300160010
+97006,335300160010
+97144,57579000100002016R
+97145,66561000100002016R
+97146,77475000100002016R
+97147,73135000100002016R
+97381,231200040020
+97471,173400010030
+97472,101101700115
+97670,16047000100583182R
+97734,66561000100913396R
+97735,77475000100913396R
+97744,B31200000859RI
+97794,03271000100913405O
+97984,50759000100882652O
+97985,65989000100882652O
+97986,03659000100882652O
+97987,61987000100882652O
+98151,093400030009
+98219,128601210011
+98493,N50600000885RI
+98512,00498000100913410R
+98514,57635000100913410R
+98515,65989000100913410R
+98517,00501000100913410R
+98518,00497000100913410R
+98519,00502000100913410R
+98520,67621000100913410R
+98521,73879000100913410R
+98522,83314000100913410R
+98524,59867000100913410R
+98525,13633000100913410R
+98526,22926000100913410R
+98527,84357000100913410R
+98528,96277000100913410R
+98536,96012000100881286W
+98537,96157000100881286W
+98538,09207000100881286W
+98556,61504000100913411W
+98557,63603000100913411W
+98559,50571000100913411W
+98560,65571000100913411W
+98563,000897000100200002123
+98668,13951000100913293O
+98669,20005000100913293O
+98675,20005000100481127O
+98685,13951000100913330O
+98686,20005000100913330O
+98801,20005000100913397O
+98847,13951000100913412R
+98848,20005000100913412R
+98849,79224000100913412R
+98851,68565000100913412R
+98852,21692000100913412O
+98853,21692000100913412R
+98854,55988000100913412O
+98855,55988000100913412R
+98875,13951000100094955O
+98881,13951000100227178O
+98882,20005000100227178O
+98896,190701140025
+99284,334000000040
+99286,334000000060
+99294,334000000140
+99295,334000000150
+99301,334000000210
+99320,334000000390
+99323,334000000420
+99325,334000000440
+99327,334000000460
+99330,334000000490
+99334,334000000530
+99335,334000000540
+99338,334000000570
+99339,334000000580
+99546,999920200023
+99574,207700340032";
+	}
+}

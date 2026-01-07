@@ -1,0 +1,42 @@
+{
+  "name": "mvba-suit",
+  "version": "1.0.0",
+  "description": "",
+  "main": "",
+  "directories": {},
+  "dependencies": {
+    "grunt-contrib-clean": "^2.0.0",
+    "grunt-contrib-concat": "^1.0.1",
+    "grunt-contrib-cssmin": "^3.0.0",
+    "grunt-contrib-uglify": "^4.0.1"
+  },
+  "devDependencies": {
+    "grunt": "^1.4.1",
+    "grunt-cli": "^1.3.2",
+    "grunt-contrib-csslint": "^2.0.0",
+    "grunt-contrib-jshint": "^2.1.0",
+    "grunt-karma": "^4.0.0",
+    "karma": "^5.1.0",
+    "karma-jasmine": "^3.3.1",
+    "karma-junit-reporter": "^2.0.1",
+    "karma-ng-html2js-preprocessor": "^1.0.0",
+    "karma-phantomjs-launcher": "^1.0.4",
+    "webpack": "4.44.2",
+    "webpack-cli": "^3.3.12"
+  },
+  "scripts": {
+    "prep": "grunt default",
+    "test": "grunt jasmine"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mvbalaw/mvba-suit.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mvbalaw/mvba-suit/issues"
+  },
+  "homepage": "https://github.com/mvbalaw/mvba-suit#readme"
+}

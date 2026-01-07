@@ -1,0 +1,13 @@
+chromedriver:
+
+	https://sites.google.com/a/chromium.org/chromedriver/
+	http://chromedriver.storage.googleapis.com/index.html
+
+
+MicrosoftWebDriver:
+
+	https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/
+	https://msedgewebdriverstorage.blob.core.windows.net/edgewebdriver/LATEST_STABLE
+
+	var browserContext = With.Browser<EdgeDriver>(BrowserTestBase.BaseUrl);
+									  ^^^^^^^^^^

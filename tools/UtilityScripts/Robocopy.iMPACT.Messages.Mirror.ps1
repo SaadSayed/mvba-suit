@@ -1,0 +1,1 @@
+robocopy C:\WebSites\SuitSystem.Messages\ \\fsa\static\impact\production\Archive\iMPACT\iMPACT.Messages\_Today /ndl /nfl /mir /tee /log+:\\fsa\static\impact\production\Archive\iMPACT\Logs\Robocopy.iMPACT.Messages.Mirror.suitwebprd.to.FSA-$(Get-Date -F yyyy.MM.dd).log

@@ -1,0 +1,88 @@
+<form name="settingDocumentsForm" class="mvba_form">
+    <fieldset class="listings">
+        <breadcrumbs current-page-title="title" link-1="'setting/'+ settingId + '/edit'" title-1="'Setting'"></breadcrumbs>
+        <select-documents ng-show="display === 'select'"></select-documents>
+        <doc-gen-results ng-show="display === 'result'"></doc-gen-results>
+        <div ng-show="display === 'generate'">
+            <doc-gen-title></doc-gen-title>
+            <judgment-date></judgment-date>
+            <letter-date></letter-date>
+            <dismiss-date></dismiss-date>
+            <set-date></set-date>
+            <sign-date></sign-date>
+            <clerk-or-attorney-signature></clerk-or-attorney-signature>
+            <tax-calc-month-year></tax-calc-month-year>
+            <signing-attorney></signing-attorney>
+            <secondary-attorney></secondary-attorney>
+            <generate></generate>
+            <notary></notary>
+            <override-trial-court></override-trial-court>
+            <certificate-of-service></certificate-of-service>
+            <select-reasons-to-retain></select-reasons-to-retain>
+            <select-defendants-and-attorneys></select-defendants-and-attorneys>
+            <div ng-if="item.HasSetList">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">County: </label>
+                    </div>
+                    <div class="form-field">
+                        <span ng-bind="item.County"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Court: </label>
+                    </div>
+                    <div class="form-field">
+                        <span ng-bind="item.Court"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Set Date: </label>
+                    </div>
+                    <div class="form-field">
+                        <span ng-bind="item.SettingDate"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">Set Time: </label>
+                    </div>
+                    <div class="form-field">
+                        <span ng-bind="item.SettingTime"></span>
+                    </div>
+                </div>
+                <p>&nbsp;</p>
+            </div>
+            <include-account-numbers></include-account-numbers>
+            <div ng-show="item.HasOrderedCases && item.OrderedCases.length > 0">
+                <h3 class="mvba-header">Selected Cases</h3>
+                <ul id='lstCases' class='sortable'>
+                    <li class='ui-state-default' ng-repeat="item in item.OrderedCases">
+                        <div class='container-text'>
+                            <div>{{ item.CaseDetails }}</div>
+                            <div ng-if="item.AdLitemAttorney"><span class="right-padding-5">AdLitem Attorneys:</span>{{ item.AdLitemAttorney }}</div>
+                            <div ng-if="item.NonMvbaClientAttorneys"><span class="right-padding-5">NonClient Attorneys:</span>{{ item.NonMvbaClientAttorneys }}</div>
+                            <div ng-if="item.DefendantAttorneys"><span class="right-padding-5">Defendant Attorneys:</span>{{ item.DefendantAttorneys }}</div>
+                            <div ng-if="item.Defendants"><span class="right-padding-5">Defendants</span>{{ item.Defendants }}</div>
+                            <div ng-if="item.Tracts"><span class="right-padding-5">Tracts:</span>{{ item.Tracts }}</div>
+                            <div ng-if="item.MilitaryServiceAffidavitDefendants"><span class="right-padding-5">Military Service Defendants:</span>{{ item.MilitaryServiceAffidavitDefendants }}</div>
+                            <div ng-if="item.CtaTracts"><span class="right-padding-5">Certified Tax Affidavit For:</span>{{ item.CtaTracts }}</div>
+                            <div ng-if="item.NonMvbaClients">{{ item.NonMvbaClients }}</div>
+                            <div ng-if="item.JudgmentStatus">{{ item.JudgmentStatus }}</div>
+                            <div ng-if="item.CitationByPostingOrPublication">{{ item.CitationByPostingOrPublication }}</div>
+                            <div ng-if="item.Answers"><pre>{{ item.Answers }}</pre></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn display-text="'Continue'" ng-show="display === 'select'" fn="continue()"></btn>
+            <btn id="'btnGenerate'" display-text="'Generate'" ng-show="display === 'generate'" fn="generate()"></btn>
+            <btn display-text="'Select Documents'" ng-show="display === 'generate' || display === 'result'" fn="backToSelectDocuments()"></btn>
+            <btn button-type="'back'" id="'btnReturnToSetting'" display-text="'Setting'" link="'setting/'+ settingId + '/edit'"></btn>
+        </div>
+    </fieldset>
+</form>

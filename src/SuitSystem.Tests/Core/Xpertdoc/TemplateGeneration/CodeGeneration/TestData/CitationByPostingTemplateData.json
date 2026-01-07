@@ -1,0 +1,1082 @@
+{
+  "AttorneyFirmContactDetails": {
+    "City": "Longview",
+    "FaxNumber": "(903) 753-7374",
+    "PhoneNumber": "(903) 757-5757",
+    "State": {
+      "Name": "Texas",
+      "StateCode": "TX"
+    },
+    "Street": "140 E. Tyler, Suite 280",
+    "ZipCode": "75601",
+    "ZipPlus": "7241"
+  },
+  "AttorneyFirmName": "McCreary Veselka Bragg & Allen, P.C.",
+  "AttorneyRepresents": "Plaintiff",
+  "CitationsFor": [],
+  "ClerkContactDetails": {
+    "City": "Marshall",
+    "FaxNumber": "(903) 927-1918",
+    "PhoneNumber": "(903) 935-8409",
+    "State": {
+      "Name": "Texas",
+      "StateCode": "TX"
+    },
+    "Street": "200 W. Houston Street, Ste. 234",
+    "ZipCode": "75670",
+    "ZipPlus": "4027"
+  },
+  "ClerkName": "Sherry Griffis",
+  "CountySeat": "Marshall",
+  "Defendants": [
+    "450 Storage LLC",
+    "John Smith",
+    "Sandra Smith",
+    "Mickey Mouse"
+  ],
+  "DefendantsList": [
+    {
+      "AddPageBreak": true,
+      "AssociatedTractNumbers": "1-2",
+      "Attorney": {
+        "Address": {
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {}
+        },
+        "PartiesRepresented": {}
+      },
+      "Description": "450 Storage LLC, a Texas corporation",
+      "DescriptionWithCapacity": "450 Storage LLC, a Texas corporation (Personal Liability)",
+      "ExecutingOfficerName": "Sheriff/Constable",
+      "ExecutionCountyName": "",
+      "HasAnswer": true,
+      "HasAttorney": false,
+      "HasLienReference": false,
+      "HasPersonalLiability": true,
+      "HasPhoneNumber": false,
+      "HasServiceAddress": false,
+      "HasServiceParty": false,
+      "HasServicePartyDescription": true,
+      "IsBeingServedByCertifiedMail": false,
+      "IsBeingServedByPersonalService": true,
+      "IsBeingServedByPrivateProcessServer": false,
+      "IsBeingServedByRule106": false,
+      "IsBeingServedBySecretaryOfState": false,
+      "IsFederalGovernment": false,
+      "IsInactiveTexasCorporation": false,
+      "MailingAddress": "",
+      "Name": "450 Storage LLC",
+      "NameWithAlias": "450 Storage LLCcorporation",
+      "NeedSelectExecutingOfficer": true,
+      "NeedsAffidavit": true,
+      "PhoneNumber": "",
+      "SecretaryOfState": {
+        "IsCorporation": false,
+        "IsIndividual": false,
+        "IsLLC": false,
+        "IsLP": false,
+        "IsOutOfState": false,
+        "RegisteredAgentInactiveOrRevoked": false,
+        "RegisteredAgentNotAppointed": false,
+        "RegisteredAgentNotFound": false,
+        "RegisteredAgentNotRequired": false
+      },
+      "ServiceAddress": {
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {}
+      },
+      "ServiceDescription": "450 Storage LLC, is a Texas corporation (Personal Liability)",
+      "ServicePartyDescription": "Registered Agent",
+      "Tracts": [
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "LOT: 2 PT 1, BLK: 45, SUBD: RAILROAD & CLOSED REPOSE LANE, WHSE ACRES:0.721",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000023254"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas",
+                  "TotalAmountDue": 229.94,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Marshall Independent School District",
+                  "TotalAmountDue": 1331.45,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Marshall, Texas",
+                  "TotalAmountDue": 609.44,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas",
+              "TotalAmountDue": 229.94,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Marshall Independent School District",
+              "TotalAmountDue": 1331.45,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Marshall, Texas",
+              "TotalAmountDue": 609.44,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 2170.83000,
+          "TractNumber": 1
+        },
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "ABST: 304 R HOOPER, B ACRES:0.489",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000050736"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+                  "TotalAmountDue": 264.4,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Hallsville Independent School District",
+                  "TotalAmountDue": 1022.2,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Hallsville, Texas",
+                  "TotalAmountDue": 202.79,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+              "TotalAmountDue": 264.4,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Hallsville Independent School District",
+              "TotalAmountDue": 1022.2,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Hallsville, Texas",
+              "TotalAmountDue": 202.79,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 1489.39000,
+          "TractNumber": 2
+        }
+      ]
+    },
+    {
+      "AddPageBreak": true,
+      "AssociatedTractNumbers": "1-2",
+      "Attorney": {
+        "Address": {
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {}
+        },
+        "PartiesRepresented": {}
+      },
+      "Description": "John Smith",
+      "DescriptionWithCapacity": "John Smith (Personal Liability)",
+      "ExecutingOfficerName": "Constable",
+      "ExecutionCountyName": "",
+      "HasAnswer": true,
+      "HasAttorney": false,
+      "HasLienReference": false,
+      "HasPersonalLiability": true,
+      "HasPhoneNumber": false,
+      "HasServiceAddress": false,
+      "HasServiceParty": false,
+      "HasServicePartyDescription": false,
+      "IsBeingServedByCertifiedMail": false,
+      "IsBeingServedByPersonalService": true,
+      "IsBeingServedByPrivateProcessServer": false,
+      "IsBeingServedByRule106": false,
+      "IsBeingServedBySecretaryOfState": false,
+      "IsFederalGovernment": false,
+      "IsInactiveTexasCorporation": false,
+      "MailingAddress": "",
+      "Name": "John Smith",
+      "NameWithAlias": "John Smith",
+      "NeedSelectExecutingOfficer": false,
+      "NeedsAffidavit": false,
+      "PhoneNumber": "",
+      "SecretaryOfState": {
+        "IsCorporation": false,
+        "IsIndividual": false,
+        "IsLLC": false,
+        "IsLP": false,
+        "IsOutOfState": false,
+        "RegisteredAgentInactiveOrRevoked": false,
+        "RegisteredAgentNotAppointed": false,
+        "RegisteredAgentNotFound": false,
+        "RegisteredAgentNotRequired": false
+      },
+      "ServiceAddress": {
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {}
+      },
+      "ServiceDescription": "John Smith (Personal Liability)",
+      "ServicePartyDescription": "",
+      "Tracts": [
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "LOT: 2 PT 1, BLK: 45, SUBD: RAILROAD & CLOSED REPOSE LANE, WHSE ACRES:0.721",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000023254"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas",
+                  "TotalAmountDue": 229.94,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Marshall Independent School District",
+                  "TotalAmountDue": 1331.45,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Marshall, Texas",
+                  "TotalAmountDue": 609.44,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas",
+              "TotalAmountDue": 229.94,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Marshall Independent School District",
+              "TotalAmountDue": 1331.45,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Marshall, Texas",
+              "TotalAmountDue": 609.44,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 2170.83000,
+          "TractNumber": 1
+        },
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "ABST: 304 R HOOPER, B ACRES:0.489",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000050736"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+                  "TotalAmountDue": 264.4,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Hallsville Independent School District",
+                  "TotalAmountDue": 1022.2,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Hallsville, Texas",
+                  "TotalAmountDue": 202.79,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+              "TotalAmountDue": 264.4,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Hallsville Independent School District",
+              "TotalAmountDue": 1022.2,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Hallsville, Texas",
+              "TotalAmountDue": 202.79,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 1489.39000,
+          "TractNumber": 2
+        }
+      ]
+    },
+    {
+      "AddPageBreak": true,
+      "AssociatedTractNumbers": "1-2",
+      "Attorney": {
+        "Address": {
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {}
+        },
+        "PartiesRepresented": {}
+      },
+      "Description": "Sandra Smith",
+      "DescriptionWithCapacity": "Sandra Smith (Personal Liability)",
+      "ExecutingOfficerName": "Constable",
+      "ExecutionCountyName": "",
+      "HasAnswer": true,
+      "HasAttorney": false,
+      "HasLienReference": false,
+      "HasPersonalLiability": true,
+      "HasPhoneNumber": false,
+      "HasServiceAddress": false,
+      "HasServiceParty": false,
+      "HasServicePartyDescription": false,
+      "IsBeingServedByCertifiedMail": false,
+      "IsBeingServedByPersonalService": true,
+      "IsBeingServedByPrivateProcessServer": false,
+      "IsBeingServedByRule106": false,
+      "IsBeingServedBySecretaryOfState": false,
+      "IsFederalGovernment": false,
+      "IsInactiveTexasCorporation": false,
+      "MailingAddress": "",
+      "Name": "Sandra Smith",
+      "NameWithAlias": "Sandra Smith",
+      "NeedSelectExecutingOfficer": false,
+      "NeedsAffidavit": false,
+      "PhoneNumber": "",
+      "SecretaryOfState": {
+        "IsCorporation": false,
+        "IsIndividual": false,
+        "IsLLC": false,
+        "IsLP": false,
+        "IsOutOfState": false,
+        "RegisteredAgentInactiveOrRevoked": false,
+        "RegisteredAgentNotAppointed": false,
+        "RegisteredAgentNotFound": false,
+        "RegisteredAgentNotRequired": false
+      },
+      "ServiceAddress": {
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {}
+      },
+      "ServiceDescription": "Sandra Smith (Personal Liability)",
+      "ServicePartyDescription": "",
+      "Tracts": [
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "LOT: 2 PT 1, BLK: 45, SUBD: RAILROAD & CLOSED REPOSE LANE, WHSE ACRES:0.721",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000023254"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas",
+                  "TotalAmountDue": 229.94,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Marshall Independent School District",
+                  "TotalAmountDue": 1331.45,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Marshall, Texas",
+                  "TotalAmountDue": 609.44,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas",
+              "TotalAmountDue": 229.94,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Marshall Independent School District",
+              "TotalAmountDue": 1331.45,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Marshall, Texas",
+              "TotalAmountDue": 609.44,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 2170.83000,
+          "TractNumber": 1
+        },
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "ABST: 304 R HOOPER, B ACRES:0.489",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000050736"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+                  "TotalAmountDue": 264.4,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Hallsville Independent School District",
+                  "TotalAmountDue": 1022.2,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Hallsville, Texas",
+                  "TotalAmountDue": 202.79,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+              "TotalAmountDue": 264.4,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Hallsville Independent School District",
+              "TotalAmountDue": 1022.2,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Hallsville, Texas",
+              "TotalAmountDue": 202.79,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 1489.39000,
+          "TractNumber": 2
+        }
+      ]
+    },
+    {
+      "AddPageBreak": false,
+      "AssociatedTractNumbers": "1-2",
+      "Attorney": {
+        "Address": {
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {}
+        },
+        "PartiesRepresented": {}
+      },
+      "Description": "Mickey Mouse",
+      "DescriptionWithCapacity": "Mickey Mouse (Personal Liability)",
+      "ExecutingOfficerName": "Sheriff/Constable",
+      "ExecutionCountyName": "",
+      "HasAnswer": true,
+      "HasAttorney": false,
+      "HasLienReference": false,
+      "HasPersonalLiability": true,
+      "HasPhoneNumber": false,
+      "HasServiceAddress": false,
+      "HasServiceParty": false,
+      "HasServicePartyDescription": false,
+      "IsBeingServedByCertifiedMail": false,
+      "IsBeingServedByPersonalService": true,
+      "IsBeingServedByPrivateProcessServer": false,
+      "IsBeingServedByRule106": false,
+      "IsBeingServedBySecretaryOfState": false,
+      "IsFederalGovernment": false,
+      "IsInactiveTexasCorporation": false,
+      "MailingAddress": "",
+      "Name": "Mickey Mouse",
+      "NameWithAlias": "Mickey Mouse",
+      "NeedSelectExecutingOfficer": true,
+      "NeedsAffidavit": true,
+      "PhoneNumber": "",
+      "SecretaryOfState": {
+        "IsCorporation": false,
+        "IsIndividual": false,
+        "IsLLC": false,
+        "IsLP": false,
+        "IsOutOfState": false,
+        "RegisteredAgentInactiveOrRevoked": false,
+        "RegisteredAgentNotAppointed": false,
+        "RegisteredAgentNotFound": false,
+        "RegisteredAgentNotRequired": false
+      },
+      "ServiceAddress": {
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {}
+      },
+      "ServiceDescription": "Mickey Mouse (Personal Liability)",
+      "ServicePartyDescription": "",
+      "Tracts": [
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "LOT: 2 PT 1, BLK: 45, SUBD: RAILROAD & CLOSED REPOSE LANE, WHSE ACRES:0.721",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000023254"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas",
+                  "TotalAmountDue": 229.94,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Marshall Independent School District",
+                  "TotalAmountDue": 1331.45,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Marshall, Texas",
+                  "TotalAmountDue": 609.44,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas",
+              "TotalAmountDue": 229.94,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Marshall Independent School District",
+              "TotalAmountDue": 1331.45,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Marshall, Texas",
+              "TotalAmountDue": 609.44,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 2170.83000,
+          "TractNumber": 1
+        },
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "ABST: 304 R HOOPER, B ACRES:0.489",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000050736"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+                  "TotalAmountDue": 264.4,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Hallsville Independent School District",
+                  "TotalAmountDue": 1022.2,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Hallsville, Texas",
+                  "TotalAmountDue": 202.79,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+              "TotalAmountDue": 264.4,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Hallsville Independent School District",
+              "TotalAmountDue": 1022.2,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Hallsville, Texas",
+              "TotalAmountDue": 202.79,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 1489.39000,
+          "TractNumber": 2
+        }
+      ]
+    }
+  ],
+  "HasIntervenors": false,
+  "Intervenors": [],
+  "Plaintiffs": [
+    "Harrison Central Appraisal District",
+    "The County of Harrison, Texas"
+  ],
+  "TaxRecordSummaryTemplateData": {
+    "CaseFees": [],
+    "DisplayIntervenorTaxes": false,
+    "IntervenorSummaryTotals": [],
+    "SummaryTotals": [
+      {
+        "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+        "TotalAmountDue": 494.34,
+        "YearsDue": "2009"
+      },
+      {
+        "Name": "Marshall Independent School District",
+        "TotalAmountDue": 1331.45,
+        "YearsDue": "2008-2009"
+      },
+      {
+        "Name": "The City of Marshall, Texas",
+        "TotalAmountDue": 609.44,
+        "YearsDue": "2008-2009"
+      },
+      {
+        "Name": "Hallsville Independent School District",
+        "TotalAmountDue": 1022.2,
+        "YearsDue": "2008-2009"
+      },
+      {
+        "Name": "The City of Hallsville, Texas",
+        "TotalAmountDue": 202.79,
+        "YearsDue": "2008-2009"
+      }
+    ],
+    "TaxCalculationMonthYear": "11/2010",
+    "TotalDue": 3660.22,
+    "Tracts": [
+      {
+        "AssessedName": "450 STORAGE LLC ",
+        "Description": "LOT: 2 PT 1, BLK: 45, SUBD: RAILROAD & CLOSED REPOSE LANE, WHSE ACRES:0.721",
+        "HasDeedReference": false,
+        "HasSitusAddress": false,
+        "IntervenorTaxSummaries": [],
+        "MarketValue": 0.00000,
+        "PropertyAccountNumbers": [
+          "R000023254"
+        ],
+        "PropertyAccounts": [
+          {
+            "AccountNumber": "R000023254",
+            "TaxRecordSummaries": [
+              {
+                "Name": "The County of Harrison, Texas",
+                "TotalAmountDue": 229.94,
+                "YearsDue": "2009"
+              }
+            ]
+          },
+          {
+            "AccountNumber": "R000023254",
+            "TaxRecordSummaries": [
+              {
+                "Name": "Marshall Independent School District",
+                "TotalAmountDue": 1331.45,
+                "YearsDue": "2008-2009"
+              },
+              {
+                "Name": "The City of Marshall, Texas",
+                "TotalAmountDue": 609.44,
+                "YearsDue": "2008-2009"
+              }
+            ]
+          }
+        ],
+        "SitusAddress": "",
+        "TaxRecordSummaries": [
+          {
+            "Name": "The County of Harrison, Texas",
+            "TotalAmountDue": 229.94,
+            "YearsDue": "2009"
+          },
+          {
+            "Name": "Marshall Independent School District",
+            "TotalAmountDue": 1331.45,
+            "YearsDue": "2008-2009"
+          },
+          {
+            "Name": "The City of Marshall, Texas",
+            "TotalAmountDue": 609.44,
+            "YearsDue": "2008-2009"
+          }
+        ],
+        "TotalDue": 2170.83000,
+        "TractNumber": 1
+      },
+      {
+        "AssessedName": "450 STORAGE LLC ",
+        "Description": "ABST: 304 R HOOPER, B ACRES:0.489",
+        "HasDeedReference": false,
+        "HasSitusAddress": false,
+        "IntervenorTaxSummaries": [],
+        "MarketValue": 0.00000,
+        "PropertyAccountNumbers": [
+          "R000050736"
+        ],
+        "PropertyAccounts": [
+          {
+            "AccountNumber": "R000050736",
+            "TaxRecordSummaries": [
+              {
+                "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+                "TotalAmountDue": 264.4,
+                "YearsDue": "2009"
+              }
+            ]
+          },
+          {
+            "AccountNumber": "R000050736",
+            "TaxRecordSummaries": [
+              {
+                "Name": "Hallsville Independent School District",
+                "TotalAmountDue": 1022.2,
+                "YearsDue": "2008-2009"
+              },
+              {
+                "Name": "The City of Hallsville, Texas",
+                "TotalAmountDue": 202.79,
+                "YearsDue": "2008-2009"
+              }
+            ]
+          }
+        ],
+        "SitusAddress": "",
+        "TaxRecordSummaries": [
+          {
+            "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+            "TotalAmountDue": 264.4,
+            "YearsDue": "2009"
+          },
+          {
+            "Name": "Hallsville Independent School District",
+            "TotalAmountDue": 1022.2,
+            "YearsDue": "2008-2009"
+          },
+          {
+            "Name": "The City of Hallsville, Texas",
+            "TotalAmountDue": 202.79,
+            "YearsDue": "2008-2009"
+          }
+        ],
+        "TotalDue": 1489.39000,
+        "TractNumber": 2
+      }
+    ]
+  },
+  "TitleStylingTemplateData": {
+    "CountyName": "Harrison",
+    "CourtNumber": "71st",
+    "DefendantStyling": "450 Storage LLC",
+    "IsInCountyCourtAtLaw": false,
+    "IsInDistrictCourt": true,
+    "PlaintiffStyling": "Harrison Central Appraisal District"
+  },
+  "CitationsByPostingFor": [
+    {
+      "AddPageBreak": false,
+      "AssociatedTractNumbers": "1-2",
+      "Attorney": {
+        "Address": {
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {}
+        },
+        "PartiesRepresented": {}
+      },
+      "Description": "John Smith",
+      "DescriptionWithCapacity": "John Smith (Personal Liability)",
+      "ExecutingOfficerName": "Constable",
+      "ExecutionCountyName": "",
+      "HasAnswer": true,
+      "HasAttorney": false,
+      "HasLienReference": false,
+      "HasPersonalLiability": true,
+      "HasPhoneNumber": false,
+      "HasServiceAddress": false,
+      "HasServiceParty": false,
+      "HasServicePartyDescription": false,
+      "IsBeingServedByCertifiedMail": false,
+      "IsBeingServedByPersonalService": true,
+      "IsBeingServedByPrivateProcessServer": false,
+      "IsBeingServedByRule106": false,
+      "IsBeingServedBySecretaryOfState": false,
+      "IsFederalGovernment": false,
+      "IsInactiveTexasCorporation": false,
+      "MailingAddress": "",
+      "Name": "John Smith",
+      "NameWithAlias": "John Smith",
+      "NeedSelectExecutingOfficer": false,
+      "NeedsAffidavit": false,
+      "PhoneNumber": "",
+      "SecretaryOfState": {
+        "IsCorporation": false,
+        "IsIndividual": false,
+        "IsLLC": false,
+        "IsLP": false,
+        "IsOutOfState": false,
+        "RegisteredAgentInactiveOrRevoked": false,
+        "RegisteredAgentNotAppointed": false,
+        "RegisteredAgentNotFound": false,
+        "RegisteredAgentNotRequired": false
+      },
+      "ServiceAddress": {
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {}
+      },
+      "ServiceDescription": "John Smith (Personal Liability)",
+      "ServicePartyDescription": "",
+      "Tracts": [
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "LOT: 2 PT 1, BLK: 45, SUBD: RAILROAD & CLOSED REPOSE LANE, WHSE ACRES:0.721",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000023254"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas",
+                  "TotalAmountDue": 229.94,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000023254",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Marshall Independent School District",
+                  "TotalAmountDue": 1331.45,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Marshall, Texas",
+                  "TotalAmountDue": 609.44,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas",
+              "TotalAmountDue": 229.94,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Marshall Independent School District",
+              "TotalAmountDue": 1331.45,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Marshall, Texas",
+              "TotalAmountDue": 609.44,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 2170.83000,
+          "TractNumber": 1
+        },
+        {
+          "AssessedName": "450 STORAGE LLC ",
+          "Description": "ABST: 304 R HOOPER, B ACRES:0.489",
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": [],
+          "MarketValue": 0.00000,
+          "PropertyAccountNumbers": [
+            "R000050736"
+          ],
+          "PropertyAccounts": [
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+                  "TotalAmountDue": 264.4,
+                  "YearsDue": "2009"
+                }
+              ]
+            },
+            {
+              "AccountNumber": "R000050736",
+              "TaxRecordSummaries": [
+                {
+                  "Name": "Hallsville Independent School District",
+                  "TotalAmountDue": 1022.2,
+                  "YearsDue": "2008-2009"
+                },
+                {
+                  "Name": "The City of Hallsville, Texas",
+                  "TotalAmountDue": 202.79,
+                  "YearsDue": "2008-2009"
+                }
+              ]
+            }
+          ],
+          "SitusAddress": "",
+          "TaxRecordSummaries": [
+            {
+              "Name": "The County of Harrison, Texas and Harrison County Emergency Services District #5",
+              "TotalAmountDue": 264.4,
+              "YearsDue": "2009"
+            },
+            {
+              "Name": "Hallsville Independent School District",
+              "TotalAmountDue": 1022.2,
+              "YearsDue": "2008-2009"
+            },
+            {
+              "Name": "The City of Hallsville, Texas",
+              "TotalAmountDue": 202.79,
+              "YearsDue": "2008-2009"
+            }
+          ],
+          "TotalDue": 1489.39000,
+          "TractNumber": 2
+        }
+      ]
+    }
+  ],
+  "SignDate": "16th day of November, 2010",
+  "ReturnDate": "16th day of November, A.D., 2010",
+  "IssueDate": "16th day of November, A.D., 2010",
+  "SecondaryAttorneyBarNumber": "",
+  "SecondaryAttorneySignatureName": "",
+  "HasSecondaryAttorney": false,
+  "SigningAttorneyBarNumber": "24015067",
+  "SigningAttorneySignatureName": "M. Elizabeth Vaughn",
+  "NotaryExpirationDate": "\/Date(1291442400000-0600)\/",
+  "NotaryName": "Patricia B. Aguirre"
+}

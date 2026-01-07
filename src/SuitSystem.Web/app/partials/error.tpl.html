@@ -1,0 +1,33 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="error-template">
+                <h1>Oops!</h1>
+                <h2 ng-if="code == '401'">401 Unauthorized</h2>
+                <h2 ng-if="code == '404'">404 Not Found</h2>
+                <h2 ng-if="code == '500'">500 Server error</h2>
+                <h2 ng-if="code == 'notFound'">404 Not Found</h2>
+                <div class="error-details" ng-if="code == '401'">
+                    <i class="fa fa-hand-stop-o"></i> Sorry, an error has occurred, Authorization denied!
+                </div>
+                <div class="error-details" ng-if="code == '404'">
+                    <i class="fa fa-ban"></i>&nbsp;&nbsp;Sorry, an error has occurred, Requested page not found!
+                </div>
+                <div class="error-details" ng-if="code == '500'">
+                    <i class="fa fa-ban"></i>&nbsp;&nbsp;Sorry, an error has occurred.
+                </div>
+                <div class="error-details" ng-if="code == 'notFound'">
+                    <i class="fa fa-ban"></i>&nbsp;&nbsp;Sorry, an error has occurred, Requested page not found! Please check your url and try again.
+                </div>
+                <div id="errorPageAlert" ng-if="code !== 'notFound'" class="alert alert-{{ error.Type }}" style="position: relative;" role="alert">
+                    <span id="errorPageMessage" style="font-size: 24px;" ng-bind="error.Text"></span>
+                </div>
+                <p>&nbsp;</p>
+                <div class="error-actions">
+                    <a id="lnkHomePage" href="/#/" class="btn btn-default btn-lg"><i class="fa fa-home"></i> Return to Home page</a>
+                    <btn ng-if="code !== 'notFound'" button-type="'back'" ng-click="back()" button-size="'large'" display-text="'Take me back to previous page'"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

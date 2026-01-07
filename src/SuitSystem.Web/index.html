@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+    <html ng-app="iMPACT">
+    <head>
+        <base href="/app/">
+        <title>{{ title }}</title>
+    </head>
+    <body ng-controller="AppCtrl" ng-class="{'testServer': IsTestServer }">
+        <script src="impactVersion.js" type="text/javascript"></script>
+        <input type="hidden" id="pageLoadStatus" value="Page Load Complete" />
+        <link href="css/vendor/bootstrap.css" rel="stylesheet" type="text/css" />
+        <link href="css/vendor/jquery-ui-1.11.custom.css" rel="stylesheet" type="text/css" />
+        <link href="css/vendor/font-awesome.css" rel="stylesheet" media="all" type="text/css" />
+        <link href="css/vendor/tablesort.css" rel="stylesheet" type="text/css" />
+        <link href="css/vendor/bootstrap-datepicker.css" rel="stylesheet" type="text/css" />
+        <link href="css/vendor/angular-multi-select.css" rel="stylesheet" type="text/css" />
+        <link href="css/vendor/mvbaMultiSelect.css" rel="stylesheet" type="text/css" />
+        <link href="css/layout.css" rel="stylesheet" type="text/css" />
+        <link href="css/layout_angular.css" rel="stylesheet" type="text/css" />
+        <link href="css/bootstrap_overrides.css" rel="stylesheet" type="text/css" />
+
+        <script src="https://code.jquery.com/jquery-2.2.4.min.js"
+                integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44="
+                crossorigin="anonymous"></script>
+
+        <script src="vendor/lib/angular.js" type="text/javascript"></script>
+        <script src="vendor/lib/angular-sanitize.js" type="text/javascript"></script>
+        <script src="vendor/lib/angular-route.js" type="text/javascript"></script>
+        <script src="vendor/lib/angular-animate.js" type="text/javascript"></script>
+
+        <script src="vendor/jquery-ui-1.11.custom.js" type="text/javascript"></script>
+        <script src="vendor/underscore.js" type="text/javascript"></script>
+        <script src="vendor/bootstrap.js" type="text/javascript"></script>
+        <script src="vendor/moment.js" type="text/javascript"></script>
+        <script src="vendor/bootstrap-datepicker.js" type="text/javascript"></script>
+        <script src="vendor/typeahead.bundle.js" type="text/javascript"></script>
+        <script src="vendor/mask.js" type="text/javascript"></script>
+        <script src="vendor/angular-multi-select.js" type="text/javascript"></script>
+
+        <script src="routes.js" type="text/javascript"></script>
+        <script src="register.js" type="text/javascript"></script>
+
+        <script src="directives/core/validations.js" type="text/javascript"></script>
+        <script src="directives/core/ngEnter.js" type="text/javascript"></script>
+        <script src="directives/core/selectAll.js" type="text/javascript"></script>
+        <script src="directives/sideMenuDisplay.js" type="text/javascript"></script>
+        <script src="directives/core/spinner.js" type="text/javascript"></script>
+        <script src="directives/core/alert.js" type="text/javascript"></script>
+        <script src="directives/core/collapse.js" type="text/javascript"></script>
+        <script src="directives/core/collapseHorizontal.js" type="text/javascript"></script>
+        <script src="directives/core/dateInput.js" type="text/javascript"></script>
+        <script src="directives/core/dateRange.js" type="text/javascript"></script>
+        <script src="directives/core/fileUpload.js" type="text/javascript"></script>
+        <script src="directives/core/focusOnBlur.js" type="text/javascript"></script>
+        <script src="directives/core/navigate.js" type="text/javascript"></script>
+        <script src="directives/core/modal.js" type="text/javascript"></script>
+        <script src="directives/core/numberMask.js" type="text/javascript"></script>
+        <script src="directives/core/btn.js" type="text/javascript"></script>
+        <script src="directives/core/archiveButton.js" type="text/javascript"></script>
+        <script src="directives/core/deleteButton.js" type="text/javascript"></script>
+        <script src="directives/core/breadcrumbs.js" type="text/javascript"></script>
+        <script src="directives/core/goto.js" type="text/javascript"></script>
+        <script src="directives/core/modalAttr.js" type="text/javascript"></script>
+        <script src="directives/core/navigateModal.js" type="text/javascript"></script>
+        <script src="directives/core/serverSort.js" type="text/javascript"></script>
+        <script src="directives/core/sort.js" type="text/javascript"></script>
+        <script src="directives/core/canClick.js" type="text/javascript"></script>
+        <script src="directives/core/confirmClick.js" type="text/javascript"></script>
+        <script src="directives/core/trackChanges.js" type="text/javascript"></script>
+        <script src="directives/core/scroll.js" type="text/javascript"></script>
+        <script src="directives/core/page.js" type="text/javascript"></script>
+        <script src="directives/core/draggableSorter.js" type="text/javascript"></script>
+        <script src="directives/core/sortable.js" type="text/javascript"></script>
+        <script src="directives/core/typeaheadBloodhound.js" type="text/javascript"></script>
+        <script src="directives/core/mvbaMultiSelect.js" type="text/javascript"></script>
+        <script src="directives/core/inputChangeHighlighter.js" type="text/javascript"></script>
+
+        <script src="directives/addEFileTexasServiceContactGuid.js" type="text/javascript"></script>
+        <script src="directives/address.js" type="text/javascript"></script>
+        <script src="directives/addressDisplay.js" type="text/javascript"></script>
+        <script src="directives/addNewWorkingSet.js" type="text/javascript"></script>
+        <script src="directives/addHold.js" type="text/javascript"></script>
+        <script src="directives/addReturn.js" type="text/javascript"></script>
+        <script src="directives/addToBatch.js" type="text/javascript"></script>
+        <script src="directives/addToWorkingSet.js" type="text/javascript"></script>
+        <script src="directives/accountData.js" type="text/javascript"></script>
+        <script src="directives/addBatch.js" type="text/javascript"></script>
+        <script src="directives/addCasesToAnotherWorkingSet.js" type="text/javascript"></script>
+        <script src="directives/assignBatch.js" type="text/javascript"></script>
+        <script src="directives/shareWorkingSet.js" type="text/javascript"></script>
+        <script src="directives/bankruptcyAddress.js" type="text/javascript"></script>
+        <script src="directives/bankruptcyAttorneys.js" type="text/javascript"></script>
+        <script src="directives/bankruptcyEntities.js" type="text/javascript"></script>
+        <script src="directives/bankruptcyCaseSearchList.js" type="text/javascript"></script>
+        <script src="directives/bankruptcyTracts.js" type="text/javascript"></script>
+        <script src="directives/caseSearchList.js" type="text/javascript"></script>
+        <script src="directives/defendants.js" type="text/javascript"></script>
+        <script src="directives/enableEFileConfig.js" type="text/javascript"></script>
+        <script src="directives/eFileConfig.js" type="text/javascript"></script>
+        <script src="directives/eFileConfigCustom.js" type="text/javascript"></script>
+        <script src="directives/eFileConfigCaseType.js" type="text/javascript"></script>
+        <script src="directives/eFileConfigDamageType.js" type="text/javascript"></script>
+        <script src="directives/eFileConfigPartyTypes.js" type="text/javascript"></script>
+        <script src="directives/eFileConfigPartyType.js" type="text/javascript"></script>
+        <script src="directives/eFileConfigFilingTypes.js" type="text/javascript"></script>
+        <script src="directives/eFileConfigFilingType.js" type="text/javascript"></script>
+        <script src="directives/history.js" type="text/javascript"></script>
+        <script src="directives/jurisdictionData.js" type="text/javascript"></script>
+        <script src="directives/legalStatus.js" type="text/javascript"></script>
+        <script src="directives/legalDocumentFilingType.js" type="text/javascript"></script>
+        <script src="directives/menuSearch.js" type="text/javascript"></script>
+        <script src="directives/mobileHomeLien.js" type="text/javascript"></script>
+        <script src="directives/calculationData.js" type="text/javascript"></script>
+        <script src="directives/massMailData.js" type="text/javascript"></script>
+        <script src="directives/mvbaData.js" type="text/javascript"></script>
+        <script src="directives/nonMvbaAttorney.js" type="text/javascript"></script>
+        <script src="directives/nonMvbaClient.js" type="text/javascript"></script>
+        <script src="directives/participants.js" type="text/javascript"></script>
+        <script src="directives/propertyAccountsByJurisdiction.js" type="text/javascript"></script>
+        <script src="directives/propertyAccountByJurisdiction.js" type="text/javascript"></script>
+        <script src="directives/propertyOwnerByJurisdiction.js" type="text/javascript"></script>
+        <script src="directives/propertyAccountHistory.js" type="text/javascript"></script>
+        <script src="directives/propertyAccountsOfTract.js" type="text/javascript"></script>
+        <script src="directives/removeHold.js" type="text/javascript"></script>
+        <script src="directives/removeTract.js" type="text/javascript"></script>
+        <script src="directives/removeReturn.js" type="text/javascript"></script>
+        <script src="directives/searchPropertyAccountsModal.js" type="text/javascript"></script>
+        <script src="directives/suitEntities.js" type="text/javascript"></script>
+        <script src="directives/substantialReportQuery.js" type="text/javascript"></script>
+        <script src="directives/substantialReportFilters.js" type="text/javascript"></script>
+        <script src="directives/sortEntities.js" type="text/javascript"></script>
+        <script src="directives/massMailStatisticPanel.js" type="text/javascript"></script>
+        <script src="directives/phone.js" type="text/javascript"></script>
+        <script src="directives/phoneDisplay.js" type="text/javascript"></script>
+        <script src="directives/saleHistory.js" type="text/javascript"></script>
+        <script src="directives/statisticPanel.js" type="text/javascript"></script>
+        <script src="directives/suitData.js" type="text/javascript"></script>
+        <script src="directives/taxRecord.js" type="text/javascript"></script>
+        <script src="directives/taxRecords.js" type="text/javascript"></script>
+        <script src="directives/taxData.js" type="text/javascript"></script>
+        <script src="directives/tracts.js" type="text/javascript"></script>
+        <script src="directives/subjurisdictionListing.js" type="text/javascript"></script>
+        <script src="directives/updateCaseTaxes.js" type="text/javascript"></script>
+        <script src="directives/biStateButton.js" type="text/javascript"></script>
+        <script src="directives/triStateButton.js" type="text/javascript"></script>
+
+        <script src="directives/documentGeneration/alternateServiceMethod.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/clerkOrAttorneySignature.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/certificateOfService.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/docGenResults.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/docGenTitle.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/selectReasonsToRetain.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/selectDefendantsAndAttorneys.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/selectDocuments.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/defendantsFor.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/attorneysFor.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/tractsFor.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/taxCalcMonthYear.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/overrideTrialCourt.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/dismissEntities.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/dismissDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/generate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/deadlineDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/fileDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/judgmentDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/includeAccountNumbers.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/includeCoverLetter.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/letterDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/newspaper.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/notary.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/premises.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/credits.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/returnDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/recordingInfo.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/saleDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/saleOfficer.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/setDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/seizureDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/signingAttorney.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/secondaryAttorney.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/signDate.js" type="text/javascript"></script>
+        <script src="directives/documentGeneration/issueDate.js" type="text/javascript"></script>
+
+        <script src="services/batchService.js" type="text/javascript"></script>
+        <script src="services/iMPACTUtilities.js" type="text/javascript"></script>
+        <script src="services/caseSearchService.js" type="text/javascript"></script>
+        <script src="services/bankruptcySearchService.js" type="text/javascript"></script>
+        <script src="services/dataLoadService.js" type="text/javascript"></script>
+        <script src="services/dataService.js" type="text/javascript"></script>
+        <script src="services/defendantService.js" type="text/javascript"></script>
+        <script src="services/documentSelectionService.js" type="text/javascript"></script>
+        <script src="services/httpService.js" type="text/javascript"></script>
+        <script src="services/editService.js" type="text/javascript"></script>
+        <script src="services/fileUploadService.js" type="text/javascript"></script>
+        <script src="services/participantService.js" type="text/javascript"></script>
+        <script src="services/partyService.js" type="text/javascript"></script>
+        <script src="services/repositoryService.js" type="text/javascript"></script>
+        <script src="services/queryService.js" type="text/javascript"></script>
+        <script src="services/eFileConfigurationService.js" type="text/javascript"></script>
+        <script src="services/substantialListService.js" type="text/javascript"></script>
+        <script src="services/workingSetService.js" type="text/javascript"></script>
+        <script src="services/updateTaxService.js" type="text/javascript"></script>
+
+        <script src="ctrls/appCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/errorCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/menuCtrl.js" type="text/javascript"></script>
+        <!-- alphabetical -->
+        <script src="ctrls/accountCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/answerCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/attorneyCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/auditAccountBankruptcyMissingTpaEpaIdReferencesCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/auditAccountBankruptcyReferencesCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/auditAccountSuitJudgmentReferencesCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/auditAccountSuitMissingTpaEpaIdReferencesCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/auditAccountSuitReferencesCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/auditSuitsInSqlServerVsSuitsInRavenDbCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bTotalsCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bankruptcyAttorneyCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bankruptcyCaseCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bankruptcyCaseHistoryCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bankruptcyDocumentsCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bankruptcyInstructionCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bankruptcyPropertyAccountCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bankruptcySearchCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/bankruptcyTractCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/batchCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/caseCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/caseDocumentsCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/caseFeeCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/caseHistoryCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/caseSearchCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/caseSetDocumentsCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/causeListCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/citationCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/claimantCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/coPlaintiffTypeCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/commonDefendantCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/commonServicePartyCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/countyCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/dashBoardCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/dashBoardReportCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/dataloadCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/debtorOtherBusinessNamesCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/defendantCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/eFileTexasFilingCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/eFileTexasSettingsCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/eFilingEnvelopeCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/entityCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/formCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/holdReportCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/homeCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/intervenorCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/jurisdictionCodeMapperCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/jurisdictionCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/lawOfficerCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/legalDocumentCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/massMailDefaultCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/newSuitAccountAudit.js" type="text/javascript"></script>
+        <script src="ctrls/officeCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/participantCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/penaltyAndInterestRateCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/plaintiffCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/processMobileHomeLiensCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/saleCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/saleDocumentsCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/saleHistoryCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/settingCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/settingDocumentsCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/settingHistoryCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/stateCourtCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/statisticCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/subjurisdictionCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/substantialListCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/suitActivityCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/suitCoPlaintiffCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/suitProcessingInstructionCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/summaryReportCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/teaReportCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/tractCoPlaintiffCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/tractCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/tractPropertyAccountCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/trendsCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/usAttorneyCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/userCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/workingSetCtrl.js" type="text/javascript"></script>
+        <script src="ctrls/yearTotalsCtrl.js" type="text/javascript"></script>
+        <!-- alphabetical -->
+
+        <script src="app.js" type="text/javascript"></script>
+        <style>
+            @media print {
+                a[href]:after {
+                    content: none
+                }
+
+                .buttons {
+                    content: none !important;
+                    display: none;
+                    visibility: hidden;
+                }
+
+                .btn {
+                    content: none !important;
+                    display: none;
+                    visibility: hidden;
+                }
+
+                breadcrumbs {
+                    content: none !important;
+                    display: none;
+                    visibility: hidden;
+                }
+
+                @page {
+                    margin: 0 auto;
+                }
+            }
+        </style>
+
+        <div ng-include="'partials/menu.tpl.html'"></div>
+        <alert></alert>
+        <spinner></spinner>
+        <div id="main" class="page">
+            <div style="padding-top: 60px;"></div>
+            <validate></validate>
+            <ng-view></ng-view>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,8 @@
+*.xml
+/ICSharpCode.SharpZipLib.pdb
+/ICSharpCode.SharpZipLib.xml
+/System.Buffers.xml
+/System.Memory.xml
+/System.Numerics.Vectors.xml
+/System.Runtime.CompilerServices.Unsafe.xml
+/System.Threading.Tasks.Extensions.xml

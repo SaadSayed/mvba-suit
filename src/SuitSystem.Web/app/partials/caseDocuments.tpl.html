@@ -1,0 +1,65 @@
+<form name="caseDocumentsForm" class="mvba_form">
+    <fieldset class="listings">
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ caseId" title-1="'Case'"></breadcrumbs>
+        <doc-gen-results results="documentGenerationResults" ng-show="display === 'result'"></doc-gen-results>
+        <div ng-show="display === 'generate'">
+            <doc-gen-title></doc-gen-title>
+            <include-account-numbers></include-account-numbers>
+            <div class="form-container" ng-if="item.HasInterventionAmendNumber">
+                <div class="form-label">
+                    <label for="interventionAmendNumber"class="control-label">Intervention Amend Number: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="interventionAmendNumber" ng-model="item.InterventionAmendNumber" class="form-control textbox_25px" />
+                </div>
+            </div>
+            <div class="form-container" ng-if="item.HasPetitionAmendNumber">
+                <div class="form-label">
+                    <label for="petitionAmendNumber"class="control-label">Petition Amend Number: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="petitionAmendNumber" ng-model="item.PetitionAmendNumber" class="form-control textbox_25px" />
+                </div>
+            </div>
+            <certificate-of-service></certificate-of-service>
+            <seizure-date></seizure-date>
+            <sale-officer></sale-officer>
+            <sale-date></sale-date>
+            <premises></premises>
+            <credits></credits>
+            <judgment-date></judgment-date>
+            <letter-date></letter-date>
+            <dismiss-date></dismiss-date>
+            <deadline-date></deadline-date>
+            <set-date></set-date>
+            <sign-date></sign-date>
+            <clerk-or-attorney-signature></clerk-or-attorney-signature>
+            <tax-calc-month-year></tax-calc-month-year>
+            <signing-attorney></signing-attorney>
+            <secondary-attorney></secondary-attorney>
+            <issue-date></issue-date>
+            <return-date></return-date>
+            <include-cover-letter></include-cover-letter>
+            <newspaper></newspaper>
+            <alternate-service-method></alternate-service-method>
+            <file-date></file-date>
+            <recording-info></recording-info>
+            <generate></generate>
+            <notary></notary>
+            <override-trial-court></override-trial-court>
+            <select-reasons-to-retain></select-reasons-to-retain>
+            <select-defendants-and-attorneys></select-defendants-and-attorneys>
+            <defendants-for></defendants-for>
+            <tracts-for></tracts-for>
+            <attorneys-for></attorneys-for>
+            <dismiss-entities></dismiss-entities>
+        </div>
+        <select-documents ng-show="display === 'select'"></select-documents>
+        <div id="buttons" class="buttons">
+            <btn display-text="'Continue'" ng-show="display === 'select'" fn="continue()"></btn>
+            <btn id="'btnGenerate'" display-text="'Generate'" ng-show="display === 'generate'" fn="generate()"></btn>
+            <btn display-text="'Select Documents'" ng-show="showReturnToSelectDocuments && (display === 'generate' || display === 'result')" fn="backToSelectDocuments()"></btn>
+            <btn button-type="'back'" id="'btnReturnToCase'" display-text="'Case'" link="'suitCase/'+ caseId"></btn>
+        </div>
+    </fieldset>
+</form>

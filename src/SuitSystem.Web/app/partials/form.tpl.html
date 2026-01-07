@@ -1,0 +1,83 @@
+<form name="formForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset ng-disabled="item.Inactive">
+        <breadcrumbs current-page-title="title" link-1="'formsBank'" title-1="'Forms Bank'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="formName" class="control-label">Form Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="formName" ng-model="item.Name" class="form-control textbox_400px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="description" class="control-label">Description: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="description" ng-model="item.Description" class="form-control textbox_800px" rows="8"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="attorney" class="control-label">Attorney: </label>
+            </div>
+            <div class="form-field">
+                <select id="attorney" class="form-control" ng-options="item.Value for item in item.Attorney.Values track by item.Id" ng-model="item.Attorney.SelectedValue">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <p>&nbsp;</p>
+        <div class="form-container" ng-show="item.Id && !item.HasFile">
+            <div class="form-label">
+                <label for="file" class="control-label">Select a File: </label>
+            </div>
+            <div class="form-field">
+                <input id="file" type="file" file-upload="uploadFile" class="form-control" />
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.Id && item.HasFile">
+            <div class="form-label">
+                <label for="file" class="control-label">File: </label>
+            </div>
+            <div class="form-field">
+                <span class="right-padding-10"><a ng-click="downloadFile()" class="cursor">{{ item.FileName }}</a></span>
+                <span class="left-padding-10">
+                    <delete-button id="'delete_form_bank_file'" fn="deleteFormFile()" display-text="''" entity-name="'file'" button-size="'small'"></delete-button>
+                </span>
+            </div>
+        </div>
+        <p>&nbsp;</p>
+        <div id="divLastUpdated" class="form-container" ng-show="item.Id && item.HasBeenUpdated">
+            <div class="form-label">
+                <label for="spanLastUpdated" class="control-label">Last Updated: </label>
+            </div>
+            <div class="form-field">
+                <span id="spanLastUpdated" ng-bind="item.LastUpdated"></span>
+            </div>
+        </div>
+        <div id="divCreatedBy" class="form-container" ng-show="item.Id">
+            <div class="form-label">
+                <label for="spanCreatedBy" class="control-label">Created By: </label>
+            </div>
+            <div class="form-field">
+                <span id="spanCreatedBy" ng-bind="item.CreateDetails"></span>
+            </div>
+        </div>
+        <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the form?'" confirm-fn="deactivateForm()" modal-id="'deactivateForm'"></modal>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn ng-show="CanChangeLookupData" fn="saveForm()" button-type="'save'" class="'track'" ng-if="!item.Inactive"></btn>
+        <btn button-type="'deactivate'" ng-if="item.Id && !item.Inactive" modal-target="'deactivateForm'"></btn>
+        <btn button-type="'reactivate'" ng-if="item.Inactive" fn="reactivateForm()"></btn>
+        <delete-button ng-show="CanChangeLookupData" ng-if="item.Id" fn="deleteForm()" entity-name="'form'"></delete-button>
+        <btn ng-show="item.Id && CanChangeLookupData" link="'form/new'" button-type="'new'"></btn>
+    </div>
+</form>

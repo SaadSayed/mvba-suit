@@ -1,0 +1,10 @@
+<form name="bankruptcyCaseHistoryForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'bankruptcy/'+ item.EntityId" title-1="'Bankruptcy Case'"></breadcrumbs>
+        <input type="hidden" id="id" name="id" ng-model="item.EntityId" data-value="{{ item.EntityId }}">
+        <history ctrl="'BankruptcyCaseHistory'" ng-model="item" filtered-events = "filteredEvents"></history>
+        <div id="buttons" class="buttons">
+            <btn button-type="'back'" id="'btnReturnToBankruptcyCase'" display-text="'Bankruptcy Case'" link="'bankruptcy/'+ item.EntityId"></btn>
+        </div>
+    </fieldset>
+</form>

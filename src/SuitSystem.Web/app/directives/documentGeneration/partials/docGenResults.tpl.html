@@ -1,0 +1,19 @@
+<div>
+    <div class="center">Only document(s) marked Success below will be generated.</div>
+    <table id="documentGenerationResults" class="table table-striped table-condensed table-hover">
+        <thead>
+        <tr>
+            <th class="tablesort-sortable align-left" ng-show="hasEntity">Case</th>
+            <th class="tablesort-sortable align-left">Document Type</th>
+            <th class="tablesort-sortable align-left">Result</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr ng-repeat="item in documentGenerationResults" class="ui-state-default">
+            <td ng-show="hasEntity"><a href="/#/suitCase/{{ item.Entity.Id }}" target="_blank">{{ item.Entity.Value }}</a></td>
+            <td>{{ item.DocumentType.Value }}</td>
+            <td><span class="text-{{item.Alert.Type}}">{{ item.Alert.Text }}</span></td>
+        </tr>
+        </tbody>
+    </table>
+</div>

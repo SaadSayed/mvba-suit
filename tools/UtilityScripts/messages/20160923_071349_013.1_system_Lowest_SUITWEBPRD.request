@@ -1,0 +1,11 @@
+{
+  "$id": "1",
+  "$type": "MvbaCore.ThirdParty.Messaging.MessageRequest, MvbaCore.ThirdParty",
+  "CreatedBy": "system",
+  "Priority": 10000,
+  "SourceSystem": 1,
+  "TaskType": 60,
+  "TimeStamp": "2016-09-23T07:13:49.0135752-05:00",
+  "RunAfter": null,
+  "TypeOfData": "SuitSystem.Core.Service.eFileTexas.Model.CheckEFileTexasConfigurationRequest, SuitSystem.Core, Version=16.9.2.14, Culture=neutral, PublicKeyToken=null"
+}

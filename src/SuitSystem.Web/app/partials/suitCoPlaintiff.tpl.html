@@ -1,0 +1,29 @@
+<form name="suitCoPlaintiffForm" class="mvba_form">
+    <breadcrumbs current-page-title="title" link-1="'suitCase/'+ item.CaseId" title-1="'Case'"></breadcrumbs>
+    <track-changes item="item"></track-changes>
+    <fieldset ng-disabled="item.IsDeactivated">
+        <div class="case-styling">{{ item.CaseDetails}}</div>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="client" class="control-label">Co-Plaintiff: </label>
+            </div>
+            <div class="form-field">
+                <select id="client" ng-options="item.Value for item in item.CoPlaintiff.Values track by item.Id" ng-model="item.CoPlaintiff.SelectedValue" class="form-control textbox_600px">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Previous.Show" display-text="item.Previous.Value" link="'suitCoPlaintiff/'+ caseId + '/' + item.Previous.Id +'/edit'"></btn>
+        <btn fn="saveCoPlaintiff()" ng-if="!item.IsDeactivated" button-type="'save'" class="'track'"></btn>
+        <delete-button ng-if="item.Id > 0 && ((item.CanBeDeleted && !item.IsDeactivated) || IsAdmin)" fn="deleteCoPlaintiff()" entity-name="suitCoPlaintiff"></delete-button>
+        <btn ng-show="item.Id > 0 && !item.IsDeactivated" link="'suitCoPlaintiff/'+caseId+'/new'" button-type="'new'"></btn>
+        <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ caseId"></btn>
+        <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Next.Show" display-text="item.Next.Value" link="'suitCoPlaintiff/'+ caseId + '/' + item.Next.Id +'/edit'"></btn>
+    </div>
+</form>

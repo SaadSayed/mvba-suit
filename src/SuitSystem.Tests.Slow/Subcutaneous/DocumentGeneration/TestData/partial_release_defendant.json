@@ -1,0 +1,378 @@
+{
+-- $type removed --
+  "AnyDefendantNeedsCertificateOfService": false,
+  "AbstractOfJudgmentRecordingInformation": null,
+  "ActiveDefendants": {
+-- $type removed --
+    "$values": []
+  },
+  "ActiveDefendantDescriptionsWithCapacity": {
+-- $type removed --
+    "$values": []
+  },
+  "ActiveDefendantNames": {
+-- $type removed --
+    "$values": []
+  },
+  "Answers": "",
+  "HasAnswers": false,
+  "Attorneys": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "Address": {
+-- $type removed --
+          "CareOf": null,
+          "City": "Round Rock",
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": "Texas",
+            "StateCode": "TX"
+          },
+          "Street": "700 Jeffrey Way",
+          "ZipCode": "78665",
+          "ZipPlus": null,
+          "CountryName": null,
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "BarNumber": "--guid removed--",
+        "EmailAddress": "--guid removed--@mvbalaw.com",
+        "FirmName": "McCreary, Veselka, Bragg & Allen, P.C.",
+        "HasSignatureFont": true,
+        "IncludeSignatureFont": false,
+        "Initials": "mvb",
+        "Name": "--id removed--",
+        "PartiesRepresented": {
+-- $type removed --
+          "Defendants": {
+-- $type removed --
+            "$values": []
+          },
+          "DefendantsServedByPosting": {
+-- $type removed --
+            "$values": []
+          },
+          "DefendantsServedByPublication": {
+-- $type removed --
+            "$values": []
+          }
+        },
+        "SignatureClientsRepresented": "Plaintiff",
+        "SignatureClientsRepresentedExcludingPotentialIntervenors": "Plaintiff",
+        "PhoneNumber": "",
+        "FaxNumber": "",
+        "SignatureFont": "z",
+        "SignatureName": "--guid removed--",
+        "Email": "--guid removed--@mvbalaw.com",
+        "SignatureEmail": null,
+        "ServiceContactEmail": null,
+        "HasServiceContactEmail": false,
+        "HasAddress": true,
+        "Gender": "her",
+        "PartiesRepresentedAsSentence": "Plaintiff",
+        "PartiesRepresentedWithIntervenorsAsSentence": "Plaintiff",
+        "PartiesRepresentedWithIntervenorsExcludingPotentialIntervenorsAsSentence": "Plaintiff",
+        "AttorneysForText": "Attorneys for Plaintiff",
+        "PhoneNumberExtension": null
+      }
+    ]
+  },
+  "FileDate": null,
+  "IsIntervention": false,
+  "JudgmentDate": null,
+  "LisPendensRecordingInformation": null,
+  "MvbaIntervenorNames": {
+-- $type removed --
+    "$values": []
+  },
+  "MvbaPartyNames": {
+-- $type removed --
+    "$values": [
+      "Plaintiff"
+    ]
+  },
+  "MvbaCollectingForList": {
+-- $type removed --
+    "$values": [
+      "Plaintiff, collecting property taxes for SuitName---id removed--"
+    ]
+  },
+  "MvbaPlaintiffNames": {
+-- $type removed --
+    "$values": [
+      "Plaintiff"
+    ]
+  },
+  "NotaryCounty": null,
+  "HasSelectedDefendants": true,
+  "SelectedDefendantDescriptionsWithCapacity": {
+-- $type removed --
+    "$values": [
+      "--id removed-- (Personal Liability)"
+    ]
+  },
+  "SelectedDefendantDescriptions": {
+-- $type removed --
+    "$values": [
+      "--id removed--"
+    ]
+  },
+  "SelectedDefendantNames": {
+-- $type removed --
+    "$values": [
+      "--id removed--"
+    ]
+  },
+  "SelectedDefendants": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "AddPageBreak": false,
+        "Alias": null,
+        "AssociatedTractLiabilityIsInterestIn": true,
+        "AssociatedTractNumbers": "",
+        "AssociatedTracts": null,
+        "Attorney": null,
+        "BusinessIncorporationState": "",
+        "DefendantType": "individual",
+        "Description": "--id removed--",
+        "DescriptionWithCapacity": "--id removed-- (Personal Liability)",
+        "District": null,
+        "Division": null,
+        "ExecutingOfficerName": "Sheriff/Constable",
+        "ExecutionCountyName": "",
+        "HasAnswer": true,
+        "HasAttorney": false,
+        "HasLienReference": false,
+        "HasMailingAddress": true,
+        "HasPersonalLiability": true,
+        "HasPhoneNumber": false,
+        "HasServiceAddress": false,
+        "HasServiceParty": false,
+        "HasServicePartyDescription": false,
+        "IsBeingServedByCertifiedMail": false,
+        "IsBeingServedByPersonalService": true,
+        "IsBeingServedByPosting": false,
+        "IsBeingServedByPrivateProcessServer": false,
+        "IsBeingServedByPublication": false,
+        "IsBeingServedByRule106": false,
+        "IsBeingServedBySecretaryOfState": false,
+        "IsFederalGovernment": false,
+        "IsForeignCorporateFiduciary": false,
+        "IsInactiveForeignCorporation": false,
+        "IsInactiveForeignLLC": false,
+        "IsInactiveTexasCorporation": false,
+        "IsInactiveTexasLLC": false,
+        "IsIndividual": true,
+        "IsPropertyLienholder": false,
+        "IsPropertyOwner": true,
+        "IsPurchaser": false,
+        "IsStateOfTexas": false,
+        "LienReference": null,
+        "MailingAddress": {
+-- $type removed --
+          "CareOf": null,
+          "City": "Round Rock",
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": "Texas",
+            "StateCode": "TX"
+          },
+          "Street": "700 Jeffrey Way",
+          "ZipCode": "78665",
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "MailingAddressAsString": "700 Jeffrey Way\r\nRound Rock, Texas 78665",
+        "Name": "--id removed--",
+        "NameWithAlias": "--id removed--",
+        "NeedSelectExecutingOfficer": true,
+        "NeedsAffidavit": true,
+        "PhoneNumber": "",
+        "SecretaryOfState": "",
+        "ServiceAddress": {
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "ServiceAddressNoCounty": {
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "ServiceAddressState": "",
+        "ServiceDescription": "--id removed-- (Personal Liability)",
+        "ServiceParty": null,
+        "ServicePartyDescription": "",
+        "ServicePartyType": "None",
+        "ShortServiceDescription": "--id removed-- (Personal Liability)",
+        "Tracts": {
+-- $type removed --
+          "$values": []
+        },
+        "DescriptionWithCapacityAndServiceType": "--id removed-- (Personal Liability) - Personal Service"
+      }
+    ]
+  },
+  "SelectedTracts": {
+-- $type removed --
+    "$values": []
+  },
+  "HasSelectedTracts": false,
+  "SignDate": "______ day of ___________________, 2011",
+  "SignYear": "2011",
+  "SigningAttorney": {
+  },
+  "TitleStylingTemplateData": {
+-- $type removed --
+    "CauseNumber": null,
+    "CountyName": "--id removed--",
+    "CourtNumber": null,
+    "DefendantStyling": null,
+    "IsInCountyCourtAtLaw": false,
+    "IsInDistrictCourt": true,
+    "IsTaxWarrant": false,
+    "PlaintiffNames": {
+-- $type removed --
+      "$values": [
+        "--id removed--",
+        "Plaintiff"
+      ]
+    },
+    "PlaintiffStyling": null
+  },
+  "TemplateClassName": "SuitSystem_PartialRelease",
+  "TemplateDllPath": "SuitSystem_PartialRelease.dll",
+-- output path removed --
+  "HasSecondaryAttorney": false,
+  "SecondaryAttorney": null,
+  "ClerkContactDetails": {
+-- $type removed --
+    "CareOf": null,
+    "City": null,
+    "County": null,
+    "FaxNumber": "",
+    "PhoneNumber": "",
+    "State": {
+-- $type removed --
+      "Name": null,
+      "StateCode": null
+    },
+    "Street": null,
+    "ZipCode": null,
+    "ZipPlus": null,
+    "CountryName": null,
+    "PostalCode": null,
+    "IsForeign": false
+  },
+  "ClerkName": null,
+  "ClerkHandlesCiteByPost": false,
+  "IsSuit": true,
+  "Intervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "ActualIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "PotentialIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "MvbaIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "Parties": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "CollectingFor": "--id removed--",
+        "CollectingForNameList": {
+-- $type removed --
+          "$values": []
+        },
+        "IsIntervenor": false,
+        "IsPlaintiff": true,
+        "Name": "--id removed--",
+        "IsClient": false
+      },
+      {
+-- $type removed --
+        "CollectingFor": "Plaintiff, collecting property taxes for SuitName---id removed--",
+        "CollectingForNameList": {
+-- $type removed --
+          "$values": [
+            "SuitName---id removed--"
+          ]
+        },
+        "IsIntervenor": false,
+        "IsPlaintiff": true,
+        "Name": "Plaintiff",
+        "IsClient": true
+      }
+    ]
+  },
+  "PartiesExcludingPotentialIntervenors": {
+-- $type removed --
+    "$values": [
+      {
+      },
+      {
+      }
+    ]
+  },
+  "PartyType": "Plaintiff",
+  "PlaintiffNames": null,
+  "Plaintiffs": {
+-- $type removed --
+    "$values": [
+      {
+      },
+      {
+      }
+    ]
+  },
+  "IrsIsAParty": false
+}

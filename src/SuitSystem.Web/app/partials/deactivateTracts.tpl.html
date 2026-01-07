@@ -1,0 +1,26 @@
+<fieldset>
+    <breadcrumbs current-page-title="title" link-1="caseType +'/'+ caseId" title-1="caseTitle"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box" ng-show="items.length > 0">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Tract ..."/>
+        </div>
+        <div class="form-container" ng-show="(items | filter: searchFilter).length > 0 && !isDeactivated">
+            <span class="selectAll-align"><input type="checkbox" select-all="filteredItems.Selected" select-action="tracts" /></span>
+            <span class="right-padding-10"></span>
+            <label class="no-width">Select All Tracts</label>
+        </div>
+        <ul class='sortable' ng-show="(items | filter: searchFilter).length > 0">
+            <li ng-repeat="item in filteredItems = (items | filter: searchFilter)"  data-id="{{ item.Id }}" class='ui-state-default animate-hide' ng-hide="item.hide">
+                <div class="container-text">
+                    <span class="right-padding-10" ng-hide="isDeactivated"><input type='checkbox' name='tractIds' ng-model='item.Selected' data-id="{{ item.Id }}" /></span>
+                    <a href="/#/{{ tractType }}/{{caseId}}/{{item.Id}}/edit" target="_blank">{{ item.AccountNumber }}</a> <span ng-show="item.LegalDescription"> : {{ item.LegalDescription }}</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="buttons" class="buttons">
+        <btn button-type="'deactivate'" id="'deactivateTracts'" modal-target="'modalDeactivateTracts'" ng-show="selectAction['tracts']"></btn>
+        <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="caseTitle" link="caseType +'/'+ caseId"></btn>
+    </div>
+    <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the selected tracts?'" confirm-fn="deactivateSelectedTracts()" modal-id="'modalDeactivateTracts'"></modal>
+</fieldset>

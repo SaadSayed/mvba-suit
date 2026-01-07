@@ -1,0 +1,22 @@
+<div style="padding-top: 5px;">
+    <div class="row">
+        <div class="col-md-3">
+            <select id="filterBySubjurisdiction" class="form-control textbox_200px" ng-options="item.Value for item in item.FilterBySubjurisdiction.Values track by item.Key" ng-model="item.FilterBySubjurisdiction.SelectedValue">
+                <option value="">Select Subjurisdictions</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select id="filterByHold" class="form-control textbox_200px" ng-options="item.Value for item in item.FilterByHold.Values track by item.Key" ng-model="item.FilterByHold.SelectedValue">
+                <option value="">Select Holds</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select id="filterByPropertyType" class="form-control textbox_200px" ng-options="item.Value for item in item.FilterByPropertyType.Values track by item.Key" ng-model="item.FilterByPropertyType.SelectedValue">
+                <option value="">Select Property Types</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <btn id="'btnFilter'" fn="filterAccounts()" button-type="'filter'" disable-on-click="false" button-size="'small'"></btn>
+        </div>
+    </div>
+</div>

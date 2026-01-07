@@ -1,0 +1,62 @@
+{
+  "AttorneyFirmContactDetails": "P.O. Box 1669\r\nWaco, TX 76703-1669\r\n(254) 756-7755\r\nFax: (254) 756-0333",
+  "AttorneyFirmName": "McCreary Veselka Bragg & Allen, P.C.",
+  "DefendantNames": [
+    "John Doe",
+    "Sam John"
+  ],
+  "InActiveDefendants": [
+    "Sam John (Personal Liability)"
+  ],
+  "InActiveTracts": [
+    {
+      "AssessedName": "SMITH DONALD LACY ETUX ROSEMARIE ",
+      "Description": "A0002 ADAMS  JOHN BLOCK 1152  TRACT 10  56.91 ACRES",
+      "HasDeedReference": false,
+      "HasSitusAddress": false,
+      "IntervenorTaxSummaries": [],
+      "MarketValue": 0.00000,
+      "PropertyAccountNumbers": [
+        "R10194"
+      ],
+      "PropertyAccounts": [],
+      "SitusAddress": "",
+      "TaxRecordSummaries": [],
+      "TotalDue": 0.0,
+      "TractNumber": 2
+    }
+  ],
+  "HasInActiveDefendants": true,
+  "HasInActiveTracts": true,
+  "IsIntervention": false,
+  "Parties": [
+    "County of Anderson",
+    "Bob P Wednesday"
+  ],
+  "SignDate": "10th day of November, 2010",
+  "SigningAttorney": {
+    "Address": {
+      "City": "Waco",
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "P.O. Box 1669",
+      "ZipCode": "76703",
+      "ZipPlus": "1669"
+    },
+    "BarNumber": "14003900",
+    "FirmName": "McCreary Veselka Bragg & Allen, P.C.",
+    "Name": "Meyers, Robert L.",
+    "PartiesRepresented": {},
+    "SignatureName": "Robert L. Meyers"
+  },
+  "TitleStylingTemplateData": {
+    "CountyName": "Anderson",
+    "IsInCountyCourtAtLaw": false,
+    "IsInDistrictCourt": true,
+    "PlaintiffStyling": "County of Anderson"
+  }
+}

@@ -1,0 +1,429 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+        <div class="form-container" ng-show="item.DataloadEventKey">
+            <div class="form-label">
+                <label class="control-label">ID: </label>
+            </div>
+            <div class="form-field">
+                {{item.DataloadEventKey}}
+            </div>
+        </div>
+
+        <div class="form-container" ng-show="item.Status">
+            <div class="form-label">
+                <label for="totalBaseTax" class="control-label">Status: </label>
+            </div>
+            <div class="form-field">
+                <span id="totalBaseTax" class="bold">{{item.Status}}</span>
+            </div>
+        </div>
+
+        <div class="form-container" ng-show="item.FileName">
+            <div class="form-label">
+                <label class="control-label">Physical File: </label>
+            </div>
+            <div class="form-field">
+                {{item.FileName}}
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.Jurisdiction != null">
+            <div class="form-label">
+                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <select id="jurisdiction" class="form-control textbox_400px" ng-change="edit = true;" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Id" ng-model="item.Jurisdiction.SelectedValue" ng-hide="item.DataloadEventKey">
+                    <option>All</option>
+                </select>
+                <span ng-show="item.DataloadEventKey"><a href="/#/jurisdiction/{{ item.Jurisdiction.SelectedValue.Id }}/edit/" id="lnkJurisdiction_{{ item.Jurisdiction.SelectedValue.Id }}">{{ item.Jurisdiction.SelectedValue.Value }}</a></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-show="item.DataloadFileName">
+            <div class="form-label">
+                <label for="dataloadFileName" class="control-label">File Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="dataloadFileName" class="form-control textbox_200px" ng-change="edit = true;" ng-model="item.DataloadFileName" />
+                <span ng-show="item.MostRecentDataloadFileName"> (current: {{item.MostRecentDataloadFileName}})</span>
+                <span class="error-block control-label"></span>
+                <span ng-show="item.DataloadFileName == null || item.DataloadFileName == undefined || item.DataloadFileName.length < 8">
+                    <span style="color: red">* please complete the file name</span>
+                </span>
+                <span ng-show="item.DataloadFileName != null && item.DataloadFileName != undefined && item.DataloadFileName.length >= 8 && 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(item.DataloadFileName[item.DataloadFileName.length -1]) == -1">
+                    <span style="color: red">* last character must be in the range A-Z</span>
+                </span>
+                <span ng-show="item.DataloadFileName != null && item.DataloadFileName != undefined && item.DataloadFileName.length >= 8 && 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(item.DataloadFileName[item.DataloadFileName.length -1]) != -1 && item.MostRecentDataloadFileName != null && item.MostRecentDataloadFileName != undefined && item.MostRecentDataloadFileName.length > 0 && item.DataloadFileName[item.DataloadFileName.length -1] < item.MostRecentDataloadFileName[item.MostRecentDataloadFileName.length -1]">
+                    <span style="color: orange">* last letter should be in the range {{item.MostRecentDataloadFileName[item.MostRecentDataloadFileName.length -1]}}-Z. </span>
+                </span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.DataloadFileDate">
+            <date-input input-id="'dataloadFileDate'" ng-model="item.DataloadFileDate" label="'File Date'" when-changed="edited()" on-blur="validateFileDate()"></date-input>
+            <span ng-hide="item.DataloadEventKey"> (current: {{item.MostRecentDataloadFileDate}})</span>
+            <span class="warning-block control-label text-warning left-padding-20">{{ oldDataloadFileDateMessage }}</span>
+            <span class="error-block control-label text-danger">{{ oldDataloadFileDateErrorMessage }}</span>
+        </div>
+        <div class="form-container" ng-show="item">
+            <date-input input-id="'dateReceived'" ng-model="item.DateReceived" label="'Date Received'" when-changed="edited()" on-blur="validateReceivedDate()"></date-input>
+            <span class="warning-block control-label text-warning left-padding-20">{{ oldDateReceivedMessage }}</span>
+            <span class="error-block control-label text-danger">{{ oldDateReceivedErrorMessage }}</span>
+        </div>
+
+        <div class="form-container" ng-show="item.PrimaryOrSecondary">
+            <div class="form-label">
+                <label for="primaryOrSecondary" class="control-label">Type: </label>
+            </div>
+            <div class="form-field">
+                <select ng-hide="item.DataloadEventKey" id="primaryOrSecondary" class="form-control textbox_400px" ng-change="edit = true;" ng-options="item.Value for item in item.PrimaryOrSecondary.Values track by item.Key" ng-model="item.PrimaryOrSecondary.SelectedValue">
+                    <option>Select</option>
+                </select>
+                <span ng-show="item.DataloadEventKey">{{item.PrimaryOrSecondary.SelectedValue.Value}}</span>
+            </div>
+        </div>
+
+        <div class="form-container" ng-show="item.HaveDateLoaded">
+            <div class="form-label">
+                <label class="control-label">Date Loaded: </label>
+            </div>
+            <div class="form-field">
+                <span ng-show="item.DataloadEventKey">{{ item.DateLoaded | date : "MM/dd/yyyy hh:mm:ss a"  }}</span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.DataloadFileDate">
+            <div class="form-label">
+                <label for="source" class="control-label">Source: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="source" ng-model="item.Source" ng-change="edit = true;" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.DataloadFileDate">
+            <div class="form-label">
+                <label for="yearsInFile" class="control-label">Years in File: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="yearsInFile" ng-model="item.YearsInFile" ng-change="edit = true;" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.DataloadFileDate">
+            <div class="form-label">
+                <label for="purposeOfFile" class="control-label">Purpose of File: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="purposeOfFile" ng-model="item.PurposeOfFile" ng-change="edit = true;" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.DataloadFileDate">
+            <div class="form-label">
+                <label for="typeOfFile" class="control-label">Type of File: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="typeOfFile" ng-model="item.TypeOfFile" ng-change="edit = true;" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.DataloadFileDate">
+            <div class="form-label">
+                <label for="loadComments" class="control-label">Load Comments: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="loadComments" ng-model="item.LoadComments" cols="50" rows="3" ng-change="edit = true;"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-hide="item.Jurisdiction == null || item.DataloadEventKey">
+            <div class="form-label">
+                <label for="isManualEntry" class="control-label">Manual Entry</label>
+            </div>
+            <div class="form-field">
+                <input id="isManualEntry" type="checkbox" ng-change="edit = true;" ng-model="item.IsManualEntry" />
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.DataloadEventKey && item.IsManualEntry">
+            <div class="form-label">
+                <label class="control-label"></label>
+            </div>
+            <div class="form-field">
+                <span>"Manual Entry"</span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.TotalBaseTax && !item.SumsAndCounts">
+            <div class="form-label">
+                <label for="totalBaseTax" class="control-label">Total Base Tax: </label>
+            </div>
+            <div class="form-field">
+                <span class="bold">{{item.TotalBaseTax}}</span>
+            </div>
+        </div>
+
+        <div class="listings" ng-show="item.PreVerifyErrorMessages && item.PreVerifyErrorMessages.length > 0">
+            <h2>Pre-verify results</h2>
+            <div class="form-container">
+                <input type="checkbox" ng-model="onlyShowErrors" ng-value="true" /><label class="no-width left-padding-10">Only show errors</label>
+            </div>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th>Severity</th>
+                        <th>Account Number</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in filteredItems = (item.PreVerifyErrorMessages | filter: filterPreVerifyErrorMessages)">
+                        <td ng-class="{'font-blue': item.Severity === 'Error'}">{{item.Severity}}</td>
+                        <td ng-class="{'font-blue': item.Severity === 'Error'}">{{item.AccountNumber}}</td>
+                        <td ng-class="{'font-blue': item.Severity === 'Error'}">{{item.Message}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="listings" ng-show="item.SumsAndCounts && item.SumsAndCounts.length > 0 && !item.DataloadEventKey">
+            <h2>Counts and totals</h2>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Owners</th>
+                        <th>Accounts</th>
+                        <th>New&nbsp;Accounts</th>
+                        <th>Tax&nbsp;Years</th>
+                        <th>Tax&nbsp;Records</th>
+                        <th>Total Base&nbsp;Tax</th>
+                        <th ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">Total M&amp;O</th>
+                        <th ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">Total I&amp;S</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="row in item.SumsAndCounts">
+                        <td>{{row.Label}}</td>
+                        <td class="align-right">
+                            <span ng-class="{'font-blue': row.NumOwners < item.SumsAndCounts[0].NumOwners,'font-red': row.NumOwners > item.SumsAndCounts[0].NumOwners}">{{row.NumOwners| number}}</span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-class="{'font-blue': row.NumAccounts < item.SumsAndCounts[0].NumAccounts, 'font-red': row.NumAccounts > item.SumsAndCounts[0].NumAccounts}">{{row.NumAccounts| number}}</span>
+                        </td>
+                        <td class="align-right"><span ng-show="row.NumNewAccounts == 0">{{row.NumNewAccounts| number}}</span>
+                            <span ng-show="row.NumNewAccounts > 0"><a id="viewNewAccounts_{{ row.Label }}" href="/#/dataload/{{ item.FileName }}/newAccounts" target="_blank" ng-class="{'font-red': row.NumNewAccounts !== item.SumsAndCounts[0].NumNewAccounts}">{{row.NumNewAccounts| number}}</a></span>
+                            <span ng-show="row.NumNewAccounts < 0"><a id="viewNewAccounts_{{ row.Label }}" href="/#/dataload/{{ item.FileName }}/newAccounts" target="_blank" ng-class="{'font-blue': row.NumNewAccounts !== item.SumsAndCounts[0].NumNewAccounts}">{{row.NumNewAccounts| number}}</a></span>
+                        </td>
+                        <td class="align-center" ng-class="{'font-blue': row.TaxYearRange !== item.SumsAndCounts[0].TaxYearRange}">{{row.TaxYearRange}}</td>
+                        <td class="align-right">
+                            <span ng-class="{'font-blue': row.NumTaxRecords < item.SumsAndCounts[0].NumTaxRecords, 'font-red': row.NumTaxRecords > item.SumsAndCounts[0].NumTaxRecords}">{{row.NumTaxRecords| number}}</span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-class="{'font-blue': row.TotalBaseTaxDecimal < item.SumsAndCounts[0].TotalBaseTaxDecimal, 'font-red': row.TotalBaseTaxDecimal > item.SumsAndCounts[0].TotalBaseTaxDecimal}">{{row.TotalBaseTax}}</span>
+                        </td>
+                        <td class="align-right" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">
+                            <span ng-class="{'font-blue': row.TotalMaintenanceOperationsTaxDecimal < item.SumsAndCounts[0].TotalMaintenanceOperationsTaxDecimal, 'font-red': row.TotalMaintenanceOperationsTaxDecimal > item.SumsAndCounts[0].TotalMaintenanceOperationsTaxDecimal}">{{row.TotalMaintenanceOperationsTax}}</span>
+                        </td>
+                        <td class="align-right" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">
+                            <span ng-class="{'font-blue': row.TotalInterestSinkingTaxDecimal < item.SumsAndCounts[0].TotalInterestSinkingTaxDecimal, 'font-red': row.TotalInterestSinkingTaxDecimal > item.SumsAndCounts[0].TotalInterestSinkingTaxDecimal}">{{row.TotalInterestSinkingTax}}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="listings" ng-show="item.SubjurisdictionSums && item.SubjurisdictionSums.length > 0 && !item.DataloadEventKey">
+            <h2>Subjurisdiction totals</h2>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <!-- Code/Name/File Base/Existing Base/#Base Changed/#Owners/#Owners Changed/Legal Changed-->
+                    <tr>
+                        <th class="align-center">Code</th>
+                        <th class="align-center">Name</th>
+                        <th class="align-center">Existing Base&nbsp;Tax</th>
+                        <th class="align-center">File Base&nbsp;Tax</th>
+                        <th class="align-center" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">Existing M&amp;O</th>
+                        <th class="align-center" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">File M&amp;O</th>
+                        <th class="align-center" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">Existing I&amp;S</th>
+                        <th class="align-center" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">File I&amp;S</th>
+                        <th class="align-center">Owners</th>
+                        <th class="align-center" title="Number of Owners that Changed">Owner Changed</th>
+                        <th class="align-center" title="Number of Legal Descriptions that Changed">Legal&nbsp;Desc Changed</th>
+                        <th class="align-center" title="Number of Base Taxes that Changed">Base&nbsp;Tax Changed</th>
+                        <th class="align-center" title="Number of Base Taxes that Increased">Base&nbsp;Tax Increased</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="row in item.SubjurisdictionSums">
+                        <td class="align-center">{{row.SubjurisdictionCode}}</td>
+                        <td>{{row.SubjurisdictionName}}</td>
+                        <td class="align-right">{{row.TotalExistingBaseTax}}</td>
+                        <td class="align-right">
+                            <span ng-class="{'font-blue': row.TotalBaseTaxDecimal < row.TotalExistingBaseTaxDecimal, 'font-red': row.TotalBaseTaxDecimal > row.TotalExistingBaseTaxDecimal}">{{row.TotalBaseTax}}</span>
+                        </td>
+                        <td class="align-right" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">{{row.TotalExistingMaintenanceOperationsTax}}</td>
+                        <td class="align-right" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">
+                           <span ng-class="{'font-blue': row.TotalMaintenanceOperationsTaxDecimal < row.TotalExistingMaintenanceOperationsTaxDecimal, 'font-red': row.TotalMaintenanceOperationsTaxDecimal > row.TotalExistingMaintenanceOperationsTaxDecimal}">{{row.TotalMaintenanceOperationsTax}}</span>
+                        </td>
+                        <td class="align-right" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">{{row.TotalExistingInterestSinkingTax}}</td>
+                        <td class="align-right" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">
+                            <span ng-class="{'font-blue': row.TotalInterestSinkingTaxDecimal < row.TotalExistingInterestSinkingTaxDecimal,'font-red': row.TotalInterestSinkingTaxDecimal > row.TotalExistingInterestSinkingTaxDecimal}">{{row.TotalInterestSinkingTax}}</span>
+                        </td>
+                        <td class="align-right">{{row.TotalOwners| number}}</td>
+                        <td class="align-right">
+                            <span ng-show="row.NumOwnersThatChanged == 0">{{row.NumOwnersThatChanged| number}}</span>
+                           <span ng-show="row.NumOwnersThatChanged != 0"><a id="viewsubjurisdictionownerdifferences_{{ row.SubjurisdictionCode }}" href="/#/dataload/{{ item.FileName }}/{{row.SubjurisdictionCode}}/subjurisdictionownerdifferences?filter=true" target="_blank">{{row.NumOwnersThatChanged| number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumLegalDescriptionsThatChanged == 0">{{row.NumLegalDescriptionsThatChanged| number}}</span>
+                           <span ng-show="row.NumLegalDescriptionsThatChanged != 0"><a id="viewsubjurisdictionlegaldescriptiondifferences_{{ row.SubjurisdictionCode }}" href="/#/dataload/{{ item.FileName }}/{{row.SubjurisdictionCode}}/subjurisdictionlegaldescriptiondifferences" target="_blank">{{row.NumLegalDescriptionsThatChanged| number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumBaseTaxesThatChanged == 0">{{row.NumBaseTaxesThatChanged| number}}</span>
+                           <span ng-show="row.NumBaseTaxesThatChanged != 0"><a id="viewsubjurisdictionbasetaxdifferences_{{ row.SubjurisdictionCode }}" href="/#/dataload/{{ item.FileName }}/{{row.SubjurisdictionCode}}/subjurisdictionbasetaxdifferences?filter=false" target="_blank">{{row.NumBaseTaxesThatChanged| number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumBaseTaxesThatIncreased == 0">{{row.NumBaseTaxesThatIncreased| number}}</span>
+                           <span ng-show="row.NumBaseTaxesThatIncreased != 0"><a id="viewsubjurisdictionbasetaxdifferences_increased_{{ row.SubjurisdictionCode }}" href="/#/dataload/{{ item.FileName }}/{{row.SubjurisdictionCode}}/subjurisdictionbasetaxdifferences?filter=true" target="_blank">{{row.NumBaseTaxesThatIncreased| number}}</a></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="listings" ng-show="item.PropertyTypeSums && item.PropertyTypeSums.length > 0 && !item.DataloadEventKey">
+            <h2>Property Type totals</h2>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Description</th>
+                        <th>Existing Base&nbsp;Tax</th>
+                        <th>File Base&nbsp;Tax</th>
+                        <th ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">Existing M&amp;O</th>
+                        <th ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">File M&amp;O</th>
+                        <th ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">Existing I&amp;S</th>
+                        <th ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">File I&amp;S</th>
+                        <th>Owners</th>
+                        <th title="Number of Owners that Changed">Owner Changed</th>
+                        <th title="Number of Legal Descriptions that Changed">Legal&nbsp;Desc Changed</th>
+                        <th title="Number of Base Taxes that Changed">Base&nbsp;Tax Changed</th>
+                        <th title="Number of Base Taxes that Increased">Base&nbsp;Tax Increased</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="row in item.PropertyTypeSums">
+                        <td class="align-center">{{row.PropertyTypeCode}}</td>
+                        <td>{{row.PropertyTypeDescription}}</td>
+                        <td class="align-right">{{row.TotalExistingBaseTax}}</td>
+                        <td class="align-right">
+                            <span ng-class="{'font-blue': row.TotalBaseTaxDecimal < row.TotalExistingBaseTaxDecimal, 'font-red': row.TotalBaseTaxDecimal > row.TotalExistingBaseTaxDecimal}">{{row.TotalBaseTax}}</span>
+                        </td>
+                        <td class="align-right" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">{{row.TotalExistingMaintenanceOperationsTax}}</td>
+                        <td class="align-right" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">
+                            <span ng-class="{'font-blue': row.TotalMaintenanceOperationsTaxDecimal < row.TotalExistingMaintenanceOperationsTaxDecimal, 'font-red': row.TotalMaintenanceOperationsTaxDecimal > row.TotalExistingMaintenanceOperationsTaxDecimal}">{{row.TotalMaintenanceOperationsTax}}</span>
+                        </td>
+                        <td class="align-right" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">{{row.TotalExistingInterestSinkingTax}}</td>
+                        <td class="align-right" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">
+                            <span ng-class="{'font-blue': row.TotalInterestSinkingTaxDecimal < row.TotalExistingInterestSinkingTaxDecimal, 'font-red': row.TotalInterestSinkingTaxDecimal > row.TotalExistingInterestSinkingTaxDecimal}">{{row.TotalInterestSinkingTax}}</span>
+                        </td>
+                        <td class="align-right">{{row.TotalOwners| number}}</td>
+                        <td class="align-right">
+                            <span ng-show="row.NumOwnersThatChanged == 0">{{row.NumOwnersThatChanged| number}}</span>
+                            <span ng-show="row.NumOwnersThatChanged != 0"><a id="viewpropertytypeownerdifferences_{{ row.PropertyTypeCode }}" href="/#/dataload/{{ item.FileName }}/{{row.PropertyTypeCode}}/propertytypeownerdifferences?filter=true" target="_blank">{{row.NumOwnersThatChanged| number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumLegalDescriptionsThatChanged == 0">{{row.NumLegalDescriptionsThatChanged| number}}</span>
+                            <span ng-show="row.NumLegalDescriptionsThatChanged != 0"><a id="viewpropertytypelegaldescriptiondifferences_{{ row.PropertyTypeCode }}" href="/#/dataload/{{ item.FileName }}/{{row.PropertyTypeCode}}/propertytypelegaldescriptiondifferences" target="_blank">{{row.NumLegalDescriptionsThatChanged| number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumBaseTaxesThatChanged == 0">{{row.NumBaseTaxesThatChanged| number}}</span>
+                            <span ng-show="row.NumBaseTaxesThatChanged != 0"><a id="viewpropertytypebasetaxdifferences_{{ row.PropertyTypeCode }}" href="/#/dataload/{{ item.FileName }}/{{row.PropertyTypeCode}}/propertytypebasetaxdifferences?filter=false" target="_blank">{{row.NumBaseTaxesThatChanged| number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumBaseTaxesThatIncreased == 0">{{row.NumBaseTaxesThatIncreased| number}}</span>
+                            <span ng-show="row.NumBaseTaxesThatIncreased != 0"><a id="viewpropertytypebasetaxdifferences_increased_{{ row.PropertyTypeCode }}" href="/#/dataload/{{ item.FileName }}/{{row.PropertyTypeCode}}/propertytypebasetaxdifferences?filter=true" target="_blank">{{row.NumBaseTaxesThatIncreased| number}}</a></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="listings" ng-show="item.SumsByYear && item.SumsByYear.length > 0 && !item.DataloadEventKey">
+            <h2>Year totals</h2>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th>Tax Year</th>
+                        <th>Existing Base&nbsp;Tax</th>
+                        <th>File Base&nbsp;Tax</th>
+                        <th ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">Existing M&amp;O</th>
+                        <th ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">File M&amp;O</th>
+                        <th ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">Existing I&amp;S</th>
+                        <th ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">File I&amp;S</th>
+                        <th>Owners</th>
+                        <th title="Number of Owners that Changed">Owner Changed</th>
+                        <th title="Number of Legal Descriptions that Changed">Legal&nbsp;Desc Changed</th>
+                        <th title="Number of Base Taxes that Changed">Base&nbsp;Tax Changed</th>
+                        <th title="Number of Base Taxes that Increased">Base&nbsp;Tax Increased</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="row in item.SumsByYear">
+                        <td class="align-center">{{row.TaxYear}}</td>
+                        <td class="align-right">{{row.TotalExistingBaseTax}}</td>
+                        <td class="align-right">
+                            <span ng-class="{'font-blue': row.TotalBaseTaxDecimal < row.TotalExistingBaseTaxDecimal, 'font-red': row.TotalBaseTaxDecimal > row.TotalExistingBaseTaxDecimal}">{{row.TotalBaseTax}}</span>
+                        </td>
+                        <td class="align-right" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">{{row.TotalExistingMaintenanceOperationsTax}}</td>
+                        <td class="align-right" ng-hide="item.TotalMaintenanceOperationsTaxDecimal == 0 && item.TotalExistingMaintenanceOperationsTaxDecimal == 0">
+                            <span ng-class="{'font-blue': row.TotalMaintenanceOperationsTaxDecimal < row.TotalExistingMaintenanceOperationsTaxDecimal, 'font-red': row.TotalMaintenanceOperationsTaxDecimal > row.TotalExistingMaintenanceOperationsTaxDecimal}">{{row.TotalMaintenanceOperationsTax}}</span>
+                        </td>
+                        <td class="align-right" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">{{row.TotalExistingInterestSinkingTax}}</td>
+                        <td class="align-right" ng-hide="item.TotalInterestSinkingTaxDecimal == 0 && item.TotalExistingInterestSinkingTaxDecimal == 0">
+                            <span ng-class="{'font-blue': row.TotalInterestSinkingTaxDecimal < row.TotalExistingInterestSinkingTaxDecimal, 'font-red': row.TotalInterestSinkingTaxDecimal > row.TotalExistingInterestSinkingTaxDecimal}">{{row.TotalInterestSinkingTax}}</span>
+                        </td>
+                        <td class="align-right">{{row.TotalOwners| number}}</td>
+                        <td class="align-right">
+                            <span ng-show="row.NumOwnersThatChanged == 0">{{row.NumOwnersThatChanged| number}}</span>
+                            <span ng-show="row.NumOwnersThatChanged != 0"><a id="viewtaxyearownerdifferences_{{ row.TaxYear }}" href="/#/dataload/{{ item.FileName }}/{{row.TaxYear}}/taxyearownerdifferences?filter=true" target="_blank">{{row.NumOwnersThatChanged| number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumLegalDescriptionsThatChanged == 0">{{row.NumLegalDescriptionsThatChanged| number}}</span>
+                            <span ng-show="row.NumLegalDescriptionsThatChanged != 0"><a id="viewtaxyearlegaldescriptiondifferences_{{ row.TaxYear }}" href="/#/dataload/{{ item.FileName }}/{{row.TaxYear}}/taxyearlegaldescriptiondifferences" target="_blank">{{row.NumLegalDescriptionsThatChanged| number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumBaseTaxesThatChanged == 0">{{row.NumBaseTaxesThatChanged| number}}</span>
+                            <span ng-show="row.NumBaseTaxesThatChanged != 0"><a id="viewtaxyearbasetaxdifferences_{{ row.TaxYear }}" href="/#/dataload/{{ item.FileName }}/{{row.TaxYear}}/taxyearbasetaxdifferences?filter=false" target="_blank">{{ row.NumBaseTaxesThatChanged | number}}</a></span>
+                        </td>
+                        <td class="align-right">
+                            <span ng-show="row.NumBaseTaxesThatIncreased == 0">{{row.NumBaseTaxesThatIncreased| number}}</span>
+                            <span ng-show="row.NumBaseTaxesThatIncreased != 0"><a id="viewtaxyearbasetaxdifferences_increased_{{ row.TaxYear }}" href="/#/dataload/{{ item.FileName }}/{{row.TaxYear}}/taxyearbasetaxdifferences?filter=true" target="_blank">{{ row.NumBaseTaxesThatIncreased | number}}</a></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="listings" ng-show="item.ErrorMessages && item.ErrorMessages.length > 0">
+            <h2>Errors</h2>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Error Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in item.ErrorMessages" class="ui-state-default">
+                        <td>{{item.Severity}}</td>
+                        <td>{{item.Description}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn modal-target="'load-areyousure'" display-text="'Load'" button-type="'new'" ng-show="8 <= item.DataloadFileName.length && 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(item.DataloadFileName[item.DataloadFileName.length -1]) != -1 && !item.DataloadEventKey && item.AllowLoad && IsValidDate"></btn>
+            <btn button-type="'new'" display-text="'New'" link="'dataloads/files/'"></btn>
+            <btn fn="reverify()" button-type="'refresh'" display-text="'Re-Verify'"></btn>
+        </div>
+    </fieldset>
+    <modal title="'Load'" body="'Are you sure?'" confirm-fn="createDataloadEvent()" modal-id="'load-areyousure'" controls="controls"></modal>
+</form>

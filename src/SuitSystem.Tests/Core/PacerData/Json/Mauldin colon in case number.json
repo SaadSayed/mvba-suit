@@ -1,0 +1,351 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Texarkana",
+        "State": "tx",
+        "Street": "1915 Mall Drive",
+        "ZipCode": "75503",
+        "ZipPlus": null
+      },
+      "Email": "davidvruff@yahoo.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "9037925405"
+      },
+      "FirmName": "Attorney at Law",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "David V. Ruff, II",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "9037925313"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "No asset",
+  "CaseNumber": "12-70721",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "7",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Western",
+    "Division": "Texarkana",
+    "State": "ar",
+    "Inactive": false,
+    "Id": 100005
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2012-02-25T00:00:00-06:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Texarkana",
+        "State": "ar",
+        "Street": "2218 Grand",
+        "ZipCode": "71854",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Texarkana",
+            "State": "tx",
+            "Street": "1915 Mall Drive",
+            "ZipCode": "75503",
+            "ZipPlus": null
+          },
+          "Email": "davidvruff@yahoo.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "9037925405"
+          },
+          "FirmName": "Attorney at Law",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David V. Ruff, II",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9037925313"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Micah J Mauldin",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-2175",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Texarkana",
+        "State": "ar",
+        "Street": "2218 Grand",
+        "ZipCode": "71854",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Texarkana",
+            "State": "tx",
+            "Street": "1915 Mall Drive",
+            "ZipCode": "75503",
+            "ZipPlus": null
+          },
+          "Email": "davidvruff@yahoo.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "9037925405"
+          },
+          "FirmName": "Attorney at Law",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David V. Ruff, II",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9037925313"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Carrie L Mauldin",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-5115",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [
+    {
+      "Name": "ArkLaTex Computer Solutions",
+      "NameType": "dba",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Name": "Jaden Transportation",
+      "NameType": "fdba",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Texarkana",
+        "State": "ar",
+        "Street": "2218 Grand",
+        "ZipCode": "71854",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Texarkana",
+            "State": "tx",
+            "Street": "1915 Mall Drive",
+            "ZipCode": "75503",
+            "ZipPlus": null
+          },
+          "Email": "davidvruff@yahoo.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "9037925405"
+          },
+          "FirmName": "Attorney at Law",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David V. Ruff, II",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9037925313"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Micah J Mauldin",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-2175",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Texarkana",
+        "State": "ar",
+        "Street": "2218 Grand",
+        "ZipCode": "71854",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Texarkana",
+            "State": "tx",
+            "Street": "1915 Mall Drive",
+            "ZipCode": "75503",
+            "ZipPlus": null
+          },
+          "Email": "davidvruff@yahoo.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "9037925405"
+          },
+          "FirmName": "Attorney at Law",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "David V. Ruff, II",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9037925313"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Carrie L Mauldin",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-5115",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Hot Springs",
+        "State": "ar",
+        "Street": "Chapter 7 Panel Trustee 125 Roberts Ridge Terrace",
+        "ZipCode": "71901",
+        "ZipPlus": "7286"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Renee S. Williams",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "5016244330"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Hot Springs",
+      "State": "ar",
+      "Street": "Chapter 7 Panel Trustee 125 Roberts Ridge Terrace",
+      "ZipCode": "71901",
+      "ZipPlus": "7286"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Renee S. Williams",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "5016244330"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 3,
+    "Id": 0
+  },
+  "USTrustee": null,
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "James G. Mixon",
+  "Id": 0
+}

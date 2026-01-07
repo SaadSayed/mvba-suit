@@ -1,0 +1,50 @@
+<form name="commonServicePartyForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'commonServiceParties'" title-1="'Common Service Party List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div id="divDescription" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="description" class="control-label">Description: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="description" name="description" class="form-control textbox_400px" ng-model="item.Description" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <fieldset id="divService">
+            <legend>Service</legend>
+            <div id="divServiceParty" class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="serviceParty" class="control-label">Service Party: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="serviceParty" name="serviceParty" class="form-control textbox_400px" ng-model="item.ServiceParty" focus-on-blur="'careOf'"/>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="servicePartyType" class="control-label">Service Party Type: </label>
+                </div>
+                <div class="form-field">
+                    <select id="servicePartyType" name="servicePartyType" ng-disabled="action === 'edit'"
+                            ng-options="item.Value for item in item.ServicePartyType.Values track by item.Key"
+                            ng-model="item.ServicePartyType.SelectedValue" class="form-control" focus-on-blur="'careOf'">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </fieldset>
+        <address ng-model="item.ServiceAddress" label="'Service Address'" prefix="''" show-county="true" show-country="true"></address>
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeLookupData" fn="saveCommonServiceParty()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-show="CanChangeLookupData" fn="deleteCommonServiceParty()" entity-name="'common service party'"></delete-button>
+            <btn ng-show="item.Id > 0 && CanChangeLookupData" link="'commonServiceParty/new'" button-type="'new'"></btn>
+            <btn fn="printItem()" display-text="'Download Label'" button-type="'download'"></btn>
+        </div>
+    </fieldset>
+</form>

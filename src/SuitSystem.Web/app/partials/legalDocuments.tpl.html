@@ -1,0 +1,24 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Legal Document..."/>
+        </div>
+        <ul id='lstLegalDocuments' class='sortable'>
+            <li data-id="{{ item.Id }}" class='ui-state-default animate-hide' ng-hide="item.hide" ng-repeat="item in filteredItems = (items | filter: searchFilter)">
+                <div class='container-text'>
+                    <sortable sort-order="$index" items="itemIds" update-url="sortUrl"></sortable>
+                    <a id="legalDocument_{{ item.Name | removeSpaces }}" href="/#/legalDocument/{{ item.Id }}/edit/" can-click="CanChangeLookupData">
+                        <div>{{ item.Name }}</div>
+                        <div>Filing Type: {{ item.FilingType }}</div>
+                        <div>Case Types: {{ item.CaseTypes }}</div>
+                        <div>File Name: {{ item.FileName }}</div>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="buttons" class="buttons">
+        <btn ng-show="CanChangeLookupData" link="'legalDocument/new'" button-type="'new'"></btn>
+    </div>
+</fieldset>

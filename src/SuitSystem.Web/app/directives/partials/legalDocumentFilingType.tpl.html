@@ -1,0 +1,53 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <h3 class="panel-title">{{ filingTypeTitle }} Filing Codes
+                <span class="pull-right">
+                    <btn fn="editForm()" ng-hide="edit" id="id+'_edit'" ng-show="canChangeLookupData" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                    <span class="left-padding-10" ng-show="edit"></span>
+                    <btn fn="closeForm()" id="id+'_close'" ng-show="edit" button-size="'small'" button-type="'close'" display-text="''"></btn>
+                </span></h3>
+    </div>
+    <div class="panel-body listings">
+        <div ng-repeat="filingCode in items" ng-hide="edit">
+            <div class="form-container">
+                <div class="form-label">
+                    <label class='control-label bold'>{{ filingCode.Description }}: </label>
+                </div>
+                <div class="form-field">
+                    <span class="display-text" ng-show="filingCode.DocumentType.Code.Value == null">{{ filingCode.Code.Value }} </span>
+                    <span class="display-text" ng-show="filingCode.DocumentType.Code.Value != null">{{ filingCode.Code.Value }} ({{ filingCode.DocumentType.Code.Value }})</span>
+                    <span class="display-text" ng-class="{'text-danger': hasFilingTypeError(filingCode.Code)}">{{getFilingType(filingCode.Code.Alert.Text, filingCode.DocumentType.Code.Alert.Text)}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div ng-repeat="filingCode in items" ng-show="edit">
+            <div class="clear" style="padding-top: 10px;" ng-class="{'has-error': hasFilingTypeError(filingCode.Code), 'has-success': filingCode.Saved }">
+                <div class="col-lg-7">
+                    <label for="{{ filingTypeTitle | lettersOnly }}_county_{{ filingCode.County.Id }}_stateCourt_{{ filingCode.StateCourt.Id }}" class="control-label no-width dual-column-label-width">{{ filingCode.Description }}: </label>
+                    <span class="left-padding-5">
+                        <select class="form-control" id="{{ filingTypeTitle | lettersOnly }}_county_{{ filingCode.County.Id }}_stateCourt_{{ filingCode.StateCourt.Id }}"
+                                ng-options="item.Value for item in filingCode.Values track by item.Key"
+                                ng-model="items[$index].Code" ng-change="populateOnFilingCodeChange(filingCode)">
+                            <option value="">Select</option>
+                        </select>
+                        <btn fn="resetFilingType(items[$index])" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                        <span class="error-block control-label"></span>
+                    </span>
+                </div>
+                <div class="col-lg-5">
+                    <label for='documentType_{{ filingTypeTitle | lettersOnly }}_{{ filingCode.County.Id }}_{{ filingCode.StateCourt.Id }}' class="control-label no-width align-right">Type: </label>
+                    <span class="left-padding-5">
+                        <select class="form-control" id="documentType_{{ filingTypeTitle | lettersOnly }}_{{ filingCode.County.Id }}_{{ filingCode.StateCourt.Id }}"
+                                ng-options="item.Value for item in filingCode.DocumentType.Values track by item.Key"
+                                ng-model="items[$index].DocumentType.Code" ng-change="saveFilingType(items[$index])">
+                            <option value="">Select</option>
+                        </select>
+                        <btn fn="resetDocumentType(items[$index])" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                        <span class="error-block control-label"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

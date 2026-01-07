@@ -1,0 +1,794 @@
+{
+  "$type": "SuitSystem.Core.Xpertdoc.Model.TemplateData.JudgmentTemplateData, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "DefendantsInSets": {
+    "$type": "System.Collections.Generic.List`1[[System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+        "$values": [
+          {
+            "$type": "SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "AddPageBreak": false,
+            "AssociatedTractLiabilityIsInterestIn": true,
+            "AssociatedTractNumbers": "1",
+            "Attorney": {
+              "$type": "SuitSystem.Core.Xpertdoc.Model.Attorney, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "Address": {
+                "$type": "Mvba.Common.Xpertdoc.Model.ContactDetails, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "FaxNumber": "",
+                "PhoneNumber": "",
+                "State": {
+                  "$type": "Mvba.Common.Xpertdoc.Model.ContactDetailsState, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                }
+              },
+              "HasSignatureFont": false,
+              "IncludeSignatureFont": false,
+              "PartiesRepresented": {
+                "$type": "SuitSystem.Core.Xpertdoc.Model.PartiesRepresented, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+              }
+            },
+            "BusinessIncorporationState": "",
+            "DefendantType": "individual",
+            "Description": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+            "DescriptionWithCapacity": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+            "ExecutingOfficerName": "Sheriff/Constable",
+            "ExecutionCountyName": "",
+            "HasAnswer": true,
+            "HasAttorney": false,
+            "HasLienReference": false,
+            "HasPersonalLiability": true,
+            "HasPhoneNumber": false,
+            "HasServiceAddress": false,
+            "HasServiceParty": false,
+            "HasServicePartyDescription": false,
+            "IsBeingServedByCertifiedMail": false,
+            "IsBeingServedByPersonalService": true,
+            "IsBeingServedByPosting": false,
+            "IsBeingServedByPrivateProcessServer": false,
+            "IsBeingServedByPublication": false,
+            "IsBeingServedByRule106": false,
+            "IsBeingServedBySecretaryOfState": false,
+            "IsFederalGovernment": false,
+            "IsForeignCorporateFiduciary": false,
+            "IsInactiveForeignCorporation": false,
+            "IsInactiveForeignLLC": false,
+            "IsInactiveTexasCorporation": false,
+            "IsInactiveTexasLLC": false,
+            "IsIndividual": true,
+            "IsStateOfTexas": false,
+            "MailingAddress": "",
+            "Name": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+            "NameWithAlias": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+            "NeedSelectExecutingOfficer": true,
+            "NeedsAffidavit": true,
+            "PhoneNumber": "",
+            "SecretaryOfState": "",
+            "ServiceAddress": {
+              "$type": "Mvba.Common.Xpertdoc.Model.ContactDetails, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "FaxNumber": "",
+              "PhoneNumber": "",
+              "State": {
+                "$type": "Mvba.Common.Xpertdoc.Model.ContactDetailsState, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+              }
+            },
+            "ServiceAddressState": "",
+            "ServiceDescription": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+            "ServicePartyDescription": "",
+            "ServicePartyType": "None",
+            "ShortServiceDescription": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+            "Tracts": {
+              "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+              "$values": [
+                {
+                  "$type": "SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                  "AccountNumber": "57820158-c8d9-4062-b5a2-fadb47e20582",
+                  "AllIntervenorsHaveTaxesDue": true,
+                  "CauseNumber": "QHFKTL",
+                  "HasSitusAddress": false,
+                  "IntervenorTaxSummaries": {
+                    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                    "$values": []
+                  },
+                  "MarketValue": 0.00,
+                  "MinimumBid": 0.0,
+                  "PropertyAccountNumbers": {
+                    "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                    "$values": [
+                      "83b00b03-1c24-4cb7-8b63-8055fcf7168b"
+                    ]
+                  },
+                  "PropertyAccounts": {
+                    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                    "$values": [
+                      {
+                        "$type": "SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                        "AccountNumber": "83b00b03-1c24-4cb7-8b63-8055fcf7168b",
+                        "TaxRecordSummaries": {
+                          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                          "$values": [
+                            {
+                              "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                              "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+                              "TotalAmountDue": 0.0,
+                              "YearsDue": "2009",
+                              "AllIntervenorsHaveTaxesDue": false
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "SitusAddress": "",
+                  "TaxRecordSummaries": {
+                    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                    "$values": [
+                      {
+                        "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                        "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+                        "TotalAmountDue": 0.0,
+                        "YearsDue": "2009",
+                        "AllIntervenorsHaveTaxesDue": false
+                      }
+                    ]
+                  },
+                  "TotalDue": 0.00,
+                  "TractNumber": 1,
+                  "YearsDue": "2009",
+                  "HasDeedReference": false
+                }
+              ]
+            }
+          },
+          {
+            "$type": "SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "AddPageBreak": true,
+            "AssociatedTractLiabilityIsInterestIn": false,
+            "HasAnswer": false,
+            "HasAttorney": false,
+            "HasLienReference": false,
+            "HasPersonalLiability": false,
+            "HasPhoneNumber": false,
+            "HasServiceAddress": false,
+            "HasServiceParty": false,
+            "HasServicePartyDescription": false,
+            "IsBeingServedByCertifiedMail": false,
+            "IsBeingServedByPersonalService": false,
+            "IsBeingServedByPosting": false,
+            "IsBeingServedByPrivateProcessServer": false,
+            "IsBeingServedByPublication": false,
+            "IsBeingServedByRule106": false,
+            "IsBeingServedBySecretaryOfState": false,
+            "IsFederalGovernment": false,
+            "IsForeignCorporateFiduciary": false,
+            "IsInactiveForeignCorporation": false,
+            "IsInactiveForeignLLC": false,
+            "IsInactiveTexasCorporation": false,
+            "IsInactiveTexasLLC": false,
+            "IsIndividual": false,
+            "IsStateOfTexas": false,
+            "NeedSelectExecutingOfficer": false,
+            "NeedsAffidavit": false,
+            "Tracts": {
+              "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+              "$values": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "DefendantAndAttorneysInSets": {
+    "$type": "System.Collections.Generic.List`1[[System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.NameAddress, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.NameAddress, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+        "$values": [
+          {
+            "$type": "SuitSystem.Core.Xpertdoc.Model.NameAddress, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "MailingAddress": "",
+            "Name": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7"
+          },
+          {
+            "$type": "SuitSystem.Core.Xpertdoc.Model.NameAddress, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          }
+        ]
+      }
+    ]
+  },
+  "ActiveDefendants": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "AddPageBreak": false,
+        "AssociatedTractLiabilityIsInterestIn": true,
+        "AssociatedTractNumbers": "1",
+        "Attorney": {
+          "$type": "SuitSystem.Core.Xpertdoc.Model.Attorney, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Address": {
+            "$type": "Mvba.Common.Xpertdoc.Model.ContactDetails, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "FaxNumber": "",
+            "PhoneNumber": "",
+            "State": {
+              "$type": "Mvba.Common.Xpertdoc.Model.ContactDetailsState, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+            }
+          },
+          "HasSignatureFont": false,
+          "IncludeSignatureFont": false,
+          "PartiesRepresented": {
+            "$type": "SuitSystem.Core.Xpertdoc.Model.PartiesRepresented, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          }
+        },
+        "BusinessIncorporationState": "",
+        "DefendantType": "individual",
+        "Description": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+        "DescriptionWithCapacity": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+        "ExecutingOfficerName": "Sheriff/Constable",
+        "ExecutionCountyName": "",
+        "HasAnswer": true,
+        "HasAttorney": false,
+        "HasLienReference": false,
+        "HasPersonalLiability": true,
+        "HasPhoneNumber": false,
+        "HasServiceAddress": false,
+        "HasServiceParty": false,
+        "HasServicePartyDescription": false,
+        "IsBeingServedByCertifiedMail": false,
+        "IsBeingServedByPersonalService": true,
+        "IsBeingServedByPosting": false,
+        "IsBeingServedByPrivateProcessServer": false,
+        "IsBeingServedByPublication": false,
+        "IsBeingServedByRule106": false,
+        "IsBeingServedBySecretaryOfState": false,
+        "IsFederalGovernment": false,
+        "IsForeignCorporateFiduciary": false,
+        "IsInactiveForeignCorporation": false,
+        "IsInactiveForeignLLC": false,
+        "IsInactiveTexasCorporation": false,
+        "IsInactiveTexasLLC": false,
+        "IsIndividual": true,
+        "IsStateOfTexas": false,
+        "MailingAddress": "",
+        "Name": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+        "NameWithAlias": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+        "NeedSelectExecutingOfficer": true,
+        "NeedsAffidavit": true,
+        "PhoneNumber": "",
+        "SecretaryOfState": "",
+        "ServiceAddress": {
+          "$type": "Mvba.Common.Xpertdoc.Model.ContactDetails, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+            "$type": "Mvba.Common.Xpertdoc.Model.ContactDetailsState, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          }
+        },
+        "ServiceAddressState": "",
+        "ServiceDescription": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+        "ServicePartyDescription": "",
+        "ServicePartyType": "None",
+        "ShortServiceDescription": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+        "Tracts": {
+          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": [
+            {
+              "$type": "SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "AccountNumber": "57820158-c8d9-4062-b5a2-fadb47e20582",
+              "AllIntervenorsHaveTaxesDue": true,
+              "CauseNumber": "QHFKTL",
+              "HasSitusAddress": false,
+              "IntervenorTaxSummaries": {
+                "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                "$values": []
+              },
+              "MarketValue": 0.00,
+              "MinimumBid": 0.0,
+              "PropertyAccountNumbers": {
+                "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                "$values": [
+                  "83b00b03-1c24-4cb7-8b63-8055fcf7168b"
+                ]
+              },
+              "PropertyAccounts": {
+                "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                "$values": [
+                  {
+                    "$type": "SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                    "AccountNumber": "83b00b03-1c24-4cb7-8b63-8055fcf7168b",
+                    "TaxRecordSummaries": {
+                      "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                      "$values": [
+                        {
+                          "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                          "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+                          "TotalAmountDue": 0.0,
+                          "YearsDue": "2009",
+                          "AllIntervenorsHaveTaxesDue": false
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "SitusAddress": "",
+              "TaxRecordSummaries": {
+                "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                "$values": [
+                  {
+                    "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                    "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+                    "TotalAmountDue": 0.0,
+                    "YearsDue": "2009",
+                    "AllIntervenorsHaveTaxesDue": false
+                  }
+                ]
+              },
+              "TotalDue": 0.00,
+              "TractNumber": 1,
+              "YearsDue": "2009",
+              "HasDeedReference": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ActiveDefendantDescriptionsWithCapacity": {
+    "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)"
+    ]
+  },
+  "ActiveDefendantNames": {
+    "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7"
+    ]
+  },
+  "ActiveTracts": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "AccountNumber": "57820158-c8d9-4062-b5a2-fadb47e20582",
+        "AllIntervenorsHaveTaxesDue": false,
+        "CauseNumber": "QHFKTL",
+        "HasSitusAddress": false,
+        "IntervenorTaxSummaries": {
+          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": []
+        },
+        "MarketValue": 0.00,
+        "MinimumBid": 0.0,
+        "PropertyAccountNumbers": {
+          "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": [
+            "83b00b03-1c24-4cb7-8b63-8055fcf7168b"
+          ]
+        },
+        "PropertyAccounts": {
+          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": []
+        },
+        "SitusAddress": "",
+        "TaxRecordSummaries": {
+          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": []
+        },
+        "TotalDue": 0.0,
+        "TractNumber": 1,
+        "YearsDue": "2009",
+        "HasDeedReference": false
+      }
+    ]
+  },
+  "HasAdLitemAttorney": false,
+  "AdLitemAttorney": {
+    "$type": "SuitSystem.Core.Xpertdoc.Model.Attorney, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "HasSignatureFont": false,
+    "IncludeSignatureFont": false,
+    "PartiesRepresented": {
+      "$type": "SuitSystem.Core.Xpertdoc.Model.PartiesRepresented, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    }
+  },
+  "CitationType": "",
+  "AdLitemDefendants": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": []
+  },
+  "Attorneys": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Attorney, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": []
+  },
+  "CourtCosts": "",
+  "HasCourtCosts": false,
+  "TitleResearchExpenses": "$0.00",
+  "HasTitleResearchExpenses": false,
+  "CourtCostsWithTitleResearchExpenses": "$0.00",
+  "CtaTaxScheduleTracts": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "AccountNumber": "57820158-c8d9-4062-b5a2-fadb47e20582",
+        "AllIntervenorsHaveTaxesDue": false,
+        "CauseNumber": "QHFKTL",
+        "HasSitusAddress": false,
+        "IntervenorTaxSummaries": {
+          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": []
+        },
+        "MarketValue": 0.00,
+        "MinimumBid": 0.0,
+        "PropertyAccountNumbers": {
+          "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": [
+            "83b00b03-1c24-4cb7-8b63-8055fcf7168b"
+          ]
+        },
+        "PropertyAccounts": {
+          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": []
+        },
+        "SitusAddress": "",
+        "TaxRecordSummaries": {
+          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": []
+        },
+        "TotalDue": 0.0,
+        "TractNumber": 1,
+        "YearsDue": "2009",
+        "HasDeedReference": false
+      }
+    ]
+  },
+  "ExecutingOfficerName": "Constable",
+  "LeadPlaintiffAddress": "d7235793-0a0d-4c58-bd5f-0d403508686b, ",
+  "LiableDefendants": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "AddPageBreak": false,
+        "AssociatedTractLiabilityIsInterestIn": true,
+        "AssociatedTractNumbers": "1",
+        "Attorney": {
+          "$type": "SuitSystem.Core.Xpertdoc.Model.Attorney, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Address": {
+            "$type": "Mvba.Common.Xpertdoc.Model.ContactDetails, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "FaxNumber": "",
+            "PhoneNumber": "",
+            "State": {
+              "$type": "Mvba.Common.Xpertdoc.Model.ContactDetailsState, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+            }
+          },
+          "HasSignatureFont": false,
+          "IncludeSignatureFont": false,
+          "PartiesRepresented": {
+            "$type": "SuitSystem.Core.Xpertdoc.Model.PartiesRepresented, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          }
+        },
+        "BusinessIncorporationState": "",
+        "DefendantType": "individual",
+        "Description": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+        "DescriptionWithCapacity": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+        "ExecutingOfficerName": "Sheriff/Constable",
+        "ExecutionCountyName": "",
+        "HasAnswer": true,
+        "HasAttorney": false,
+        "HasLienReference": false,
+        "HasPersonalLiability": true,
+        "HasPhoneNumber": false,
+        "HasServiceAddress": false,
+        "HasServiceParty": false,
+        "HasServicePartyDescription": false,
+        "IsBeingServedByCertifiedMail": false,
+        "IsBeingServedByPersonalService": true,
+        "IsBeingServedByPosting": false,
+        "IsBeingServedByPrivateProcessServer": false,
+        "IsBeingServedByPublication": false,
+        "IsBeingServedByRule106": false,
+        "IsBeingServedBySecretaryOfState": false,
+        "IsFederalGovernment": false,
+        "IsForeignCorporateFiduciary": false,
+        "IsInactiveForeignCorporation": false,
+        "IsInactiveForeignLLC": false,
+        "IsInactiveTexasCorporation": false,
+        "IsInactiveTexasLLC": false,
+        "IsIndividual": true,
+        "IsStateOfTexas": false,
+        "MailingAddress": "",
+        "Name": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+        "NameWithAlias": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7",
+        "NeedSelectExecutingOfficer": true,
+        "NeedsAffidavit": true,
+        "PhoneNumber": "",
+        "SecretaryOfState": "",
+        "ServiceAddress": {
+          "$type": "Mvba.Common.Xpertdoc.Model.ContactDetails, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+            "$type": "Mvba.Common.Xpertdoc.Model.ContactDetailsState, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          }
+        },
+        "ServiceAddressState": "",
+        "ServiceDescription": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+        "ServicePartyDescription": "",
+        "ServicePartyType": "None",
+        "ShortServiceDescription": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7 (Personal Liability)",
+        "Tracts": {
+          "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+          "$values": [
+            {
+              "$type": "SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "AccountNumber": "57820158-c8d9-4062-b5a2-fadb47e20582",
+              "AllIntervenorsHaveTaxesDue": true,
+              "CauseNumber": "QHFKTL",
+              "HasSitusAddress": false,
+              "IntervenorTaxSummaries": {
+                "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                "$values": []
+              },
+              "MarketValue": 0.00,
+              "MinimumBid": 0.0,
+              "PropertyAccountNumbers": {
+                "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                "$values": [
+                  "83b00b03-1c24-4cb7-8b63-8055fcf7168b"
+                ]
+              },
+              "PropertyAccounts": {
+                "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                "$values": [
+                  {
+                    "$type": "SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                    "AccountNumber": "83b00b03-1c24-4cb7-8b63-8055fcf7168b",
+                    "TaxRecordSummaries": {
+                      "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                      "$values": [
+                        {
+                          "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                          "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+                          "TotalAmountDue": 0.0,
+                          "YearsDue": "2009",
+                          "AllIntervenorsHaveTaxesDue": false
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "SitusAddress": "",
+              "TaxRecordSummaries": {
+                "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                "$values": [
+                  {
+                    "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                    "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+                    "TotalAmountDue": 0.0,
+                    "YearsDue": "2009",
+                    "AllIntervenorsHaveTaxesDue": false
+                  }
+                ]
+              },
+              "TotalDue": 0.00,
+              "TractNumber": 1,
+              "YearsDue": "2009",
+              "HasDeedReference": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "HasNonLiableDefendants": false,
+  "NameAddresses": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.NameAddress, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "SuitSystem.Core.Xpertdoc.Model.NameAddress, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "MailingAddress": "",
+        "Name": "e78553bd-eb91-4f70-bbab-f9c0e7fbcca7"
+      }
+    ]
+  },
+  "NonLiableDefendants": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Defendant, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": []
+  },
+  "Intervenors": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Party, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": []
+  },
+  "Parties": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Party, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "SuitSystem.Core.Xpertdoc.Model.Party, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "CollectingFor": "d7235793-0a0d-4c58-bd5f-0d403508686b",
+        "IsIntervenor": false,
+        "IsPlaintiff": true,
+        "Name": "d7235793-0a0d-4c58-bd5f-0d403508686b"
+      }
+    ]
+  },
+  "Plaintiffs": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Party, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "SuitSystem.Core.Xpertdoc.Model.Party, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "CollectingFor": "d7235793-0a0d-4c58-bd5f-0d403508686b",
+        "IsIntervenor": false,
+        "IsPlaintiff": true,
+        "Name": "d7235793-0a0d-4c58-bd5f-0d403508686b"
+      }
+    ]
+  },
+  "PlaintiffNames": {
+    "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      "d7235793-0a0d-4c58-bd5f-0d403508686b"
+    ]
+  },
+  "IntervenorNames": {
+    "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": []
+  },
+  "PartyType": "Plaintiff",
+  "IntervenorAmountsDue": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PartyAmount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": []
+  },
+  "AllIntervenorsHaveTaxesDue": true,
+  "PlaintiffAmountsDue": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PartyAmount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": [
+      {
+        "$type": "SuitSystem.Core.Xpertdoc.Model.PartyAmount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "Balance": "$0.00",
+        "TaxAmount": "$0.00"
+      }
+    ]
+  },
+  "HasIntervenors": false,
+  "TotalBalanceDue": "$\t\t",
+  "IsCitationByPosting": false,
+  "IsCitationByPublication": false,
+  "SignDate": "______ day of ___________________, 2011",
+  "SigningAttorney": {
+    "$type": "SuitSystem.Core.Xpertdoc.Model.Attorney, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "Address": {
+      "$type": "Mvba.Common.Xpertdoc.Model.ContactDetails, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+        "$type": "Mvba.Common.Xpertdoc.Model.ContactDetailsState, Mvba.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+      }
+    },
+    "BarNumber": "5f99cac5-bc72-48c8-9880-c7054c9c8742",
+    "HasSignatureFont": false,
+    "IncludeSignatureFont": false,
+    "PartiesRepresented": {
+      "$type": "SuitSystem.Core.Xpertdoc.Model.PartiesRepresented, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    "PartiesRepresentedAsString": "ATTORNEY FOR PLAINTIFF",
+    "SignatureFont": "",
+    "SignatureName": ""
+  },
+  "HasTaxMaster": false,
+  "TaxMasterTemplateData": {
+    "$type": "SuitSystem.Core.Xpertdoc.Model.TemplateData.TaxMasterTemplateData, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "SignDate": "______ day of ___________________, 2011"
+  },
+  "TaxOffices": {
+    "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxOffice, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "$values": []
+  },
+  "TaxRecordSummaryTemplateData": {
+    "$type": "SuitSystem.Core.Xpertdoc.Model.TemplateData.TaxRecordSummaryTemplateData, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "CaseFees": {
+      "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.CaseFee, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "$values": []
+    },
+    "DisplayIntervenorTaxes": true,
+    "IntervenorSummaryTotals": {
+      "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "$values": []
+    },
+    "PlaintiffAmountsDue": {
+      "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PartyAmount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "$values": [
+        {
+          "$type": "SuitSystem.Core.Xpertdoc.Model.PartyAmount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Balance": "$0.00",
+          "TaxAmount": "$0.00"
+        }
+      ]
+    },
+    "SummaryTotals": {
+      "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "$values": [
+        {
+          "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+          "TotalAmountDue": 0.0,
+          "YearsDue": "2009",
+          "AllIntervenorsHaveTaxesDue": false
+        }
+      ]
+    },
+    "TaxCalculationMonthYear": "05/2011",
+    "TotalDue": 0.0,
+    "Tracts": {
+      "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "$values": [
+        {
+          "$type": "SuitSystem.Core.Xpertdoc.Model.Tract, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "AccountNumber": "57820158-c8d9-4062-b5a2-fadb47e20582",
+          "AllIntervenorsHaveTaxesDue": true,
+          "CauseNumber": "QHFKTL",
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": {
+            "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "$values": []
+          },
+          "MarketValue": 0.00,
+          "MinimumBid": 0.0,
+          "PropertyAccountNumbers": {
+            "$type": "System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "$values": [
+              "83b00b03-1c24-4cb7-8b63-8055fcf7168b"
+            ]
+          },
+          "PropertyAccounts": {
+            "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "$values": [
+              {
+                "$type": "SuitSystem.Core.Xpertdoc.Model.PropertyAccount, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "AccountNumber": "83b00b03-1c24-4cb7-8b63-8055fcf7168b",
+                "TaxRecordSummaries": {
+                  "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                  "$values": [
+                    {
+                      "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                      "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+                      "TotalAmountDue": 0.0,
+                      "YearsDue": "2009",
+                      "AllIntervenorsHaveTaxesDue": false
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "SitusAddress": "",
+          "TaxRecordSummaries": {
+            "$type": "System.Collections.Generic.List`1[[SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "$values": [
+              {
+                "$type": "SuitSystem.Core.Xpertdoc.Model.TaxRecordSummary, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "Name": "SuitName-853a69c3-1ce0-421d-83d2-00a0f7ee600b",
+                "TotalAmountDue": 0.0,
+                "YearsDue": "2009",
+                "AllIntervenorsHaveTaxesDue": false
+              }
+            ]
+          },
+          "TotalDue": 0.00,
+          "TractNumber": 1,
+          "YearsDue": "2009",
+          "HasDeedReference": false
+        }
+      ]
+    },
+    "AllIntervenorsHaveTaxesDue": true
+  },
+  "TitleStylingTemplateData": {
+    "$type": "SuitSystem.Core.Xpertdoc.Model.TemplateData.TitleStylingTemplateData, SuitSystem.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "CountyName": "_________",
+    "IsInCountyCourtAtLaw": false,
+    "IsInDistrictCourt": true
+  },
+  "IsSuit": false
+}

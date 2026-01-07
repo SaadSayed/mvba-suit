@@ -1,0 +1,17 @@
+to debug a change,
+manage packages for sln
+change drop down in top right corner to mvba package feed
+select installed
+uninstall from ui.efiling.tests and ui.tests
+copy your compiled dll to lib
+add it as as reference for both packages above
+
+
+when done, remove the reference from both packages
+checkin your change, this will update the package number
+wait for build
+copy the nupkg from C:\projects\fluentbrowserautomation\dist to \\fsa\shares2\DEV\MvbaNuGetFeed
+manage packages for sln
+change drop down in top right corner to mvba package feed
+it should see the available list
+install it for both packages

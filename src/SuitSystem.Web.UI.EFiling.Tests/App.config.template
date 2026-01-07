@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <appSettings>
+    <add key="SourceApp" value="TestRunner" />
+    <add key="SuitSystem.DatabaseServerName" value="<%=database_server_name%>"/>
+    <add key="SuitSystem.DatabaseName" value="<%=database_name%>"/>
+    <add key="SuitSystem.LegalDocumentsDirectory" value="<%= legal_documents_directory %>" />
+    <add key="SuitSystem.CaseIndexWebServiceBaseUrl" value="http://localhost:15432/caseindex" />
+    <add key="SuitSystem.UploadSuitDocumentsDirectory" value="<%= suitfiles_upload_directory %>"/>
+    <add key="SuitSystem.TestUploadSuitDocumentSourceDirectory" value="<%= test_upload_suit_document_source_directory %>"/>
+    <add key="AccumailEnabled" value="<%=accumail_enabled%>"/>
+    <add key="UseLocalAccumail" value="<%=accumail_is_local%>"/>
+    <add key="ShowSql" value="<%=show_sql%>"/>
+    <add key="Environment" value="<%=environment%>"/>
+    <add key="AccuMailDir" value="<%= accumail_acmdata_dir %>" />
+    <add key="AccuMailServiceUrl" value="<%=accumail_service_url%>"/>
+    <add key="EFileTexas.SslKeyFilePath" value="<%= texfile_sslkeyfilepath %>"/>
+    <add key="EFileTexas.SslKeyFilePassword" value="<%= texfile_sslkeyfilepassword %>"/>
+    <add key="EFileTexas.ServiceUserName" value="<%= texfile_serviceusername %>"/>
+    <add key="EFileTexas.ServiceUserPassword" value="<%= texfile_serviceuserpassword %>"/>
+    <add key="ServiceBaseUrl" value="<%=service_base_url%>"/>
+    <add key="WebServerBaseUrl" value="<%=web_server_base_url%>"/>
+    <add key="EFileTexas.SslKeyFilePath" value="<%= texfile_sslkeyfilepath %>"/>
+    <add key="EFileTexas.SslKeyFilePassword" value="<%= texfile_sslkeyfilepassword %>"/>
+      <add key="USLegalPro.BaseUrl" value="<%= uslegalpro_base_url %>"/>
+      <add key="USLegalPro.ClientToken" value="<%= uslegalpro_client_token %>"/>
+      <add key="SuitSystem.RavenDb.Url" value="<%= suitsystem_ravendb_url %>"/>
+    <add key="SuitSystem.RavenDb.ClientCertificateFileName" value="<%= iMPACT_ravendb_client_certificate_file_name %>"/>
+    <add key="SuitSystem.RavenDb.DatabaseName" value="<%= iMPACT_ravendb_database%>" />
+    <add key="CheckRavenPropertyAccountsForTaxes" value="false" />
+    <add key="app_base" value="<%= app_base %>" /><!-- e.g. c:\project\mvba-suit or c:\websites -->
+	<add key="SuitSystem.PfxCertificatesDir" value="<%= raven_certificates_dir %>" />
+  </appSettings>
+  <system.serviceModel>
+    <!--diagnostics>
+      <messageLogging
+         logEntireMessage="true"
+         logMalformedMessages="false"
+         logMessagesAtServiceLevel="true"
+         logMessagesAtTransportLevel="true"
+         maxMessagesToLog="3000"
+         maxSizeOfMessageToLog="2000000"/>
+    </diagnostics-->
+    <bindings>
+      <basicHttpBinding>
+        <binding name="BasicHttpBinding_IEfmUserService" messageEncoding="Mtom" closeTimeout="00:01:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+          <security mode="TransportWithMessageCredential">
+            <message clientCredentialType="Certificate" />
+          </security>
+        </binding>
+        <binding name="BasicHttpBinding_IEfmFirmService" messageEncoding="Mtom" maxReceivedMessageSize="20000000" maxBufferSize="20000000" maxBufferPoolSize="20000000" closeTimeout="00:01:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+          <readerQuotas maxDepth="32" maxArrayLength="200000000" maxStringContentLength="200000000" />
+          <security mode="TransportWithMessageCredential">
+            <message clientCredentialType="Certificate" />
+          </security>
+        </binding>
+        <binding name="BasicHttpBinding_FilingReviewMDEService" messageEncoding="Mtom" closeTimeout="00:01:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+          <security mode="TransportWithMessageCredential">
+            <message clientCredentialType="Certificate" />
+          </security>
+        </binding>
+        <binding name="BasicHttpBinding_CourtRecordMDEService" messageEncoding="Mtom" closeTimeout="00:01:00" maxReceivedMessageSize="20000000" maxBufferSize="20000000" maxBufferPoolSize="20000000" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+          <security mode="TransportWithMessageCredential">
+            <message clientCredentialType="Certificate" />
+          </security>
+        </binding>
+      </basicHttpBinding>
+    </bindings>
+    <client>
+      <endpoint address="<%=service_base_url%>/EFMUserService.svc"
+      binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_IEfmUserService"
+      contract="TexFileUserService.IEfmUserService" name="BasicHttpBinding_IEfmUserService" />
+      <endpoint address="<%=service_base_url%>/EFMFirmService.svc"
+      binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_IEfmFirmService"
+      contract="TexFileFirmService.IEfmFirmService" name="BasicHttpBinding_IEfmFirmService" />
+      <endpoint address="<%=service_base_url%>/FilingReviewMDEPort.svc"
+      binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_FilingReviewMDEService"
+      contract="SpringBoard.FilingReviewMDEPort"
+      name="BasicHttpBinding_FilingReviewMDEService" />
+      <endpoint address="<%=service_base_url%>/CourtRecordMDEPort.svc"
+      binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_CourtRecordMDEService"
+      contract="SpringBoard.CourtRecordMDEPort"
+      name="BasicHttpBinding_CourtRecordMDEService" />
+    </client>
+  </system.serviceModel>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Bcl.AsyncInterfaces" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Threading.Tasks.Extensions" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.2.4.0" newVersion="4.2.4.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Memory" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.5.0" newVersion="4.0.5.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Buffers" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.5.0" newVersion="4.0.5.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.3.0" newVersion="6.0.3.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="NHibernate" publicKeyToken="aa95f207798dfdb4" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-5.6.0.0" newVersion="5.6.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Web.Infrastructure" publicKeyToken="31bf3856ad364e35" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-2.0.0.0" newVersion="2.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Linq.Async" publicKeyToken="94bc3704cddfc263" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Iesi.Collections" publicKeyToken="aa95f207798dfdb4" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.0.0" newVersion="4.1.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Text.Json" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Numerics.Vectors" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.6.0" newVersion="4.1.6.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Bcl.HashCode" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Collections.Immutable" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.AspNetCore.JsonPatch" publicKeyToken="adb9793829ddae60" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.1.0" newVersion="10.0.1.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Formats.Asn1" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Text.Encodings.Web" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.IO.Pipelines" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.1" />
+  </startup>
+</configuration>

@@ -1,0 +1,25 @@
+<div class="modal fade" id="selectSortEntities" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h3 class="modal-title">Sort Order</h3>
+            </div>
+            <div class="modal-body">
+                <div ng-repeat="sort in sortOrder.Values">
+                    <div><input type="radio" id="tractSort_{{ sort.Key }}" name="entitySort" ng-model="sortOrder.SelectedKey" ng-value="sort.Key" /><label class="radio-btn-label-right no-width">{{ sort.Value }}</label></div>
+                </div>
+                <div ng-hide="sortOrder.SelectedKey == 'custom'">
+                    <h3></h3>
+                    <div ng-repeat="order in orderDirection.Values">
+                        <div><input type="radio" id="tractOrder_{{ order.Key }}" name="entityOrder" ng-model="orderDirection.SelectedKey" ng-value="order.Key" /><label class="radio-btn-label-right no-width">{{ order.Value }}</label></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <btn button-type="'list'" class="'btn-primary'" display-text="'Sort'" id="'btnSortEntities'" fn="orderEntities()"></btn>
+            </div>
+        </div>
+    </div>
+</div>

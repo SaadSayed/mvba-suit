@@ -1,0 +1,23 @@
+<form name="coPlaintiffTypeForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'coPlaintiffTypes'" title-1="'Co-Plaintiff Type List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div id="divName" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="name" class="control-label">Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="name" class="form-control textbox_400px"  ng-model="item.Name" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeLookupData" fn="saveCoPlaintiffType()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-show="CanChangeLookupData" fn="deleteCoPlaintiffType()" entity-name="'co-plaintiff type'"></delete-button>
+            <btn ng-show="item.Id > 0 && CanChangeLookupData" link="'coPlaintiffType/new'" button-type="'new'"></btn>
+        </div>
+    </fieldset>
+</form>

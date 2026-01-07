@@ -1,0 +1,51 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <div class="listings">
+            <div class="pull-left">
+                <input id="includeInactive" type="checkbox" ng-model="includeInactive" ng-click="updateList()" />
+                <span class="left-padding-5">Include inactive jurisdictions</span>
+            </div>
+
+            <div class="list-search-box">
+                <span ng-show="searchTerm != undefined && searchTerm != null && searchTerm.length > 0 || item.Jurisdiction != undefined && item.Jurisdiction !== null"><input type="checkbox" ng-model="showPurged" ng-click="updateList()" /> Show Purged</span>
+                <select id="jurisdictionId" ng-options="item.Value for item in item.Jurisdictions track by item.Id" ng-model="item.Jurisdiction" class="form-control" ng-change="updateList();">
+                    <option value=''>Select</option>
+                </select>
+                <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Jurisdictions..." ng-change="updateList();" />
+            </div>
+            <div ng-show="item.Items.length > 0">
+                <div>
+                    <table class="table table-striped table-condensed table-hover">
+                        <thead>
+                            <tr>
+                                <th class="tablesort-sortable align-left" sort="tKey">Key (ID)</th>
+                                <th class="tablesort-sortable align-left" sort="JurisdictionKey">Code</th>
+                                <th class="tablesort-sortable align-left" sort="JurisdictionName">Jurisdiction Name</th>
+                                <th class="tablesort-sortable align-left" sort="FileDate">File Date</th>
+                                <th class="tablesort-sortable align-left" sort="FileName">File Name</th>
+                                <th class="tablesort-sortable align-left" sort="TotalBaseTaxStr">Total Base Tax</th>
+                                <th class="tablesort-sortable align-left" sort="StatusDescription">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in filteredItems = (item.Items | orderBy:sort.column:sort.descending)" non-angular="true" class="ui-state-default">
+                                <td><a href="/#/dataload/{{ item.Key }}/details/" id="lnkDataload_{{ item.Key }}">{{ item.Key }}</a></td>
+                                <td><a href="/#/dataload/{{ item.Key }}/details/" id="lnkDataload_{{ item.Key }}">{{ item.JurisdictionKey }}</a></td>
+                                <td><a href="/#/dataload/{{ item.Key }}/details/" id="lnkDataload_{{ item.Key }}">{{ item.JurisdictionName }}</a></td>
+                                <td>{{ item.FileDate | date:'MM/dd/yyyy' }}</td>
+                                <td>{{ item.FileName }}</td>
+                                <td>{{ item.TotalBaseTaxStr }}</td>
+                                <td>{{ item.StatusDescription }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn button-type="'new'" display-text="'New'" link="'dataloads/files/'"></btn>
+            <btn fn="reload()" button-type="'refresh'" display-text="'Refresh'"></btn>
+        </div>
+    </fieldset>
+</form>

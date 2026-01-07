@@ -1,0 +1,39 @@
+<div class="modal fade" id="addHold" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">Add Hold</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="holdType" class="control-label">Hold Type:</label>
+                    </div>
+                    <div class="form-field">
+                        <select id="holdType" ng-model="item.AddHold.HoldType.SelectedValue"
+                                ng-options="item.Value for item in item.AddHold.HoldType.Values track by item.Key" class="form-control" ng-change="clearAlert()">
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                </div>
+                <date-input ng-model="item.AddHold.HoldDate" input-id="'holdDate'" label="'Hold Date'"></date-input>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label class="control-label">
+                            Apply to all accounts for this owner (in this Jurisdiction):
+                        </label>
+                    </div>
+                    <div class="form-field">
+                        <span class="left-padding-5"></span>
+                        <input id="applyToAllAccountsForThisOwner" type="checkbox" ng-model="item.AddHold.ApplyToAllAccountsForThisOwner" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseHold" class="btn btn-default" data-dismiss="modal">Close</button>
+                <btn id="'btnSaveHold'" fn="addHoldsToAccounts()" class="'btn-primary'" button-type="'save'"></btn>
+            </div>
+        </div>
+    </div>
+</div>

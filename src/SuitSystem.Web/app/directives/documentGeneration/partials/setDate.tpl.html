@@ -1,0 +1,13 @@
+<div>
+    <div class="form-container" ng-if="item.HasSetDateTime">
+        <date-input ng-model="item.SettingDate" label="'Set Date'"></date-input>
+    </div>
+    <div class="form-container" ng-if="item.HasSetDateTime">
+        <div class="form-label">
+            <label for="settingTime"class="control-label">Set Time: </label>
+        </div>
+        <div class="form-field">
+            <input type="text" id="settingTime" ng-model="item.SettingTime" class="form-control textbox_100px" />
+        </div>
+    </div>
+</div>

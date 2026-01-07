@@ -1,0 +1,40 @@
+<form name="configureLegalDocumentForm" class="mvba_form">
+    <fieldset class="listings">
+        <breadcrumbs current-page-title="title" link-1="'legalDocuments'" title-1="'Legal Document List'" link-2="'legalDocument/'+item.Id+'/edit'" title-2="'Edit Legal Document'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for='legalDocument' class='control-label'>Legal Document: </label>
+            </div>
+            <div class="form-field">
+                <span id='legalDocument'>{{item.Name }}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for='document' class='control-label'>Document: </label>
+            </div>
+            <div class="form-field">
+                <span id='document'>{{item.DocumentType.Value }}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for='filingType' class='control-label'>Filing Type: </label>
+            </div>
+            <div class="form-field">
+                <span id='filingType'>{{item.FilingType.Value }}</span>
+            </div>
+        </div>
+        <div ng-show="item.SuitFilingCodes != null">
+            <div class="page-header">
+                <h1 ng-hide="item.IsSubsequent">Counties</h1>
+                <h1 ng-show="item.IsSubsequent">State Courts</h1>
+            </div>
+            <legal-Document-filing-type id="'suitintervention_filing'" ng-model="item.SuitFilingCodes" filing-type-title="'Suit/Intervention'" e-file-config-type ="'suitcasetype'" filing-type="item.FilingType" edit="editSuitFilingType" can-change-lookup-data="CanChangeLookupData"></legal-Document-filing-type>
+            <legal-Document-filing-type id="'taxwarrant_filing'" ng-model="item.TaxWarrantFilingCodes" filing-type-title="'Tax Warrant'" e-file-config-type ="'taxwarrantcasetype'" filing-type="item.FilingType" edit="editTaxWarrantFilingType" can-change-lookup-data="CanChangeLookupData"></legal-Document-filing-type>
+        </div>
+    </fieldset>
+</form>

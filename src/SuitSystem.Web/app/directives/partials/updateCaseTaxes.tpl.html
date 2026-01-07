@@ -1,0 +1,82 @@
+<div class="listings">
+    <div class="row" ng-if="item.CanUpdateTaxes">
+        <div class="col-md-12">
+            <span class="left-padding-11 right-padding-5"><input type="checkbox" name="allTracts" ng-click="checkAllCaseTaxRecords()" ng-model="selectCase.all" /></span>
+            <span class="bold">Update Case taxes</span>
+        </div>
+    </div>
+    <div ng-repeat="tract in item.Tracts">
+        <div class="row">
+            <div class="col-md-12">
+                    <span class="left-padding-11 right-padding-5">
+                        <span ng-if="tract.CanUpdateTaxes"><input type="checkbox" name="tracts" ng-click="checkAllTractTaxRecords(tract)" ng-model="tract.all"/></span>
+                    </span>
+                <span class="bold">{{ tract.Description }}</span>
+            </div>
+        </div>
+        <div class="row top-padding-10 bottom-padding-10" ng-if="tract.PropertyAccounts.length == 0">
+            <div class="col-md-1 md-1-quarter-width"></div>
+            <div class="col-md-11"><span class="update-taxes-warning-1">No Accounts Exist for this Tract</span></div>
+        </div>
+        <div ng-repeat="propertyAccount in tract.PropertyAccounts">
+            <div class="row">
+                <div class="col-md-1 md-1-quarter-width"></div>
+                <div class="col-md-3">
+                    <div class="form-container">
+                        <div><label for="accountNumber" class="control-label no-width">Account Number: </label></div>
+                        <div class="form-field">
+                            <a ng-show="propertyAccount.EnterprisePropertyAccountId" ng-href="/#/account/{{propertyAccount.EnterprisePropertyAccountId}}/details" target="_account"><span class="bold" id="accountNumber" ng-bind="propertyAccount.AccountNumber"></span></a>
+                            <span class="bold" ng-bind="propertyAccount.AccountNumber" ng-show="!propertyAccount.EnterprisePropertyAccountId"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-container">
+                        <div><label for="jurisdiction" class="control-label">Jurisdiction: </label></div>
+                        <div class="form-field"><span class="bold" id="jurisdiction" ng-bind="propertyAccount.JurisdictionDescription"></span></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-container">
+                        <div class="form-label"><label for="enterpriseLastUpdateDate" class="control-label">Dataload Date: </label></div>
+                        <div class="form-field" id="enterpriseLastUpdateDate">{{propertyAccount.DataLoadDate|date: "MM/dd/yyyy"}}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row top-padding-10 bottom-padding-10">
+                <div class="col-md-1 md-1-quarter-width"></div>
+                <div class="col-md-11">
+                    <div ng-if="propertyAccount.Message.MessageType === 'warning-1'"><span class="update-taxes-warning-1">{{ propertyAccount.Message.Message }}</span></div>
+                    <div ng-if="propertyAccount.Message.MessageType === 'warning-2'"><span class="update-taxes-warning-2">{{ propertyAccount.Message.Message }}</span></div>
+                </div>
+            </div>
+            <div ng-if="propertyAccount.CanUpdateTaxes && propertyAccount.Message.MessageType === 'success'" >
+                <table class="table table-condensed table-hover">
+                    <thead>
+                    <tr>
+                        <th><input type="checkbox" ng-model="tract.SelectAll" select-all="propertyAccount.TaxRecords.Selected" select-action="taxRecords" /></th>
+                        <th>Subjurisdiction</th>
+                        <th>Tax Year</th>
+                        <th>Current Base</th>
+                        <th>Updated Base</th>
+                        <th>Current Delinquency Date</th>
+                        <th>Updated Delinquency Date</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="record in propertyAccount.TaxRecords" class="{{ record.TaxRecordState }}">
+                        <td><input type='checkbox' name='taxRecordId' ng-model="record.Selected" data-id="{{ taxRecord.Id }}" /></td>
+                        <td>{{ record.SubjurisdictionName }}</td>
+                        <td>{{ record.TaxYear }}</td>
+                        <td>{{ record.DisplayBaseTax }}</td>
+                        <td>{{ record.DisplayUpdatedBaseTax }}</td>
+                        <td>{{ record.DisplayDelinquencyDate }}</td>
+                        <td>{{ record.DisplayUpdatedDelinquencyDate }}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="top-padding-5">&nbsp;</div>
+        </div>
+    </div>
+</div>

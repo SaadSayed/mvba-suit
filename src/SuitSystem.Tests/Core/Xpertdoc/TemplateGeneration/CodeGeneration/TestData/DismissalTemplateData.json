@@ -1,0 +1,54 @@
+{
+  "AttorneyFirmContactDetails": {
+    "City": "Waco",
+    "FaxNumber": "(254) 756-0333",
+    "PhoneNumber": "(254) 756-7755",
+    "State": {
+      "Name": "Texas",
+      "StateCode": "TX"
+    },
+    "Street": "P.O. Box 1669",
+    "ZipCode": "76703",
+    "ZipPlus": "1669"
+  },
+  "AttorneyFirmName": "McCreary Veselka Bragg & Allen, P.C.",
+  "DefendantNames": [
+    "John Doe",
+    "Sam John"
+  ],
+  "InActiveDefendants": [],
+  "InActiveTracts": [],
+  "HasInActiveDefendants": false,
+  "HasInActiveTracts": false,
+  "IsIntervention": false,
+  "Parties": [
+    "County of Anderson",
+    "Bob P Wednesday"
+  ],
+  "SignDate": "10th day of November, 2010",
+  "SigningAttorney": {
+    "Address": {
+      "City": "Waco",
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "P.O. Box 1669",
+      "ZipCode": "76703",
+      "ZipPlus": "1669"
+    },
+    "BarNumber": "14003900",
+    "FirmName": "McCreary Veselka Bragg & Allen, P.C.",
+    "Name": "Meyers, Robert L.",
+    "PartiesRepresented": {},
+    "SignatureName": "Robert L. Meyers"
+  },
+  "TitleStylingTemplateData": {
+    "CountyName": "Anderson",
+    "IsInCountyCourtAtLaw": false,
+    "IsInDistrictCourt": true,
+    "PlaintiffStyling": "County of Anderson"
+  }
+}

@@ -1,0 +1,103 @@
+<form name="uploadCaseFileForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="entityType+'/'+ item.Id" title-1="entityDisplayType"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="bold center bottom-padding-10">{{ item.Details }}</div>
+
+        <div class="listings" ng-show="addNew">
+            <fieldset>
+                <h3 class="mvba-header">UploadFile New File</h3>
+
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="file" class="control-label">Select a File: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="file" type="file" file-upload="uploadFile" class="form-control" required="true" />
+                    </div>
+                </div>
+                <div class="form-container" show-errors="item.AddNew.Validation">
+                    <div class="form-label">
+                        <label for="fileType" class="control-label">File Type: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="fileType" ng-options="item.Value for item in item.FileType.Values track by item.Id" ng-model="item.AddNew.FileType" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="form-container" show-errors="item.AddNew.Validation">
+                    <div class="form-label">
+                        <label for="fileDescription" class="control-label">File Description (75 chars): </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="fileDescription" ng-model="item.AddNew.FileDescription" maxlength="75" class="form-control textbox_600px" />
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="form-container" show-errors="item.AddNew.Validation">
+                    <div class="form-label">
+                        <label for="isStamped" class="control-label">File-Stamped: </label>
+                    </div>
+                    <div class="form-field">
+                        <input id="isStamped" type="checkbox" ng-model="item.AddNew.Stamped">
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="listings">
+            <table class="table table-striped table-condensed table-hover" ng-show="item.Files.length > 0">
+                <thead>
+                <tr>
+                    <th ng-show="item.PermissionToDeleteUploadedFiles"><input type="checkbox" select-all="item.Files.Selected" select-action="files" /></th>
+                    <th class="align-left tablesort-sortable" server-sort="File">Description</th>
+                    <th class="align-left">Stamped</th>
+                    <th class="align-left tablesort-sortable" server-sort="FileType">File Type</th>
+                    <th class="align-left tablesort-sortable" server-sort="LastUpdatedBy">Last Updated By</th>
+                    <th class="align-left tablesort-sortable" server-sort="LastUpdatedAt">Last Updated At</th>
+                    <th class="align-left"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="file in item.Files" class="ui-state-default">
+                    <td ng-show="item.PermissionToDeleteUploadedFiles"><input type='checkbox' name='files' ng-model='file.Selected' data-id="{{ file.Name }}" /></td>
+                    <td>
+                        <span ng-hide="file.Edit"><a ng-click="downloadFile(file)" class="cursor">{{ file.Name }}</a></span>
+                        <span ng-show="file.Edit"><input type="text" ng-model="file.FileDescription" maxlength="75" class="editFileDescription form-control textbox_700px" /></span>
+                    </td>
+                    <td>
+                        <span ng-show="file.Stamped && !file.Edit" class="left-padding-5"><i class="fa fa-picture-o"></i></span>
+                        <span ng-show="file.Edit"><input type="checkbox" name="stamped" ng-model="file.Stamped"></span>
+                    </td>
+                    <td>
+                        <span ng-hide="file.Edit">{{ file.FileType }}</span>
+                        <span ng-show="file.Edit">
+                            <select ng-options="item.Value for item in item.FileType.Values track by item.Id" ng-model="file.FileTypeSelectedValue" class="editFileType form-control">
+                                <option value="">Select</option>
+                            </select>
+                        </span>
+                    </td>
+                    <td>{{ file.LastUpdatedBy }}</td>
+                    <td>{{ file.LastUpdatedAt }}</td>
+                    <td>
+                        <btn ng-hide="file.Edit" button-type="'edit'" button-size="'small'" fn="editUploadedFile(file)" class="'edit'" display-text="''"></btn>
+                        <btn ng-show="file.Edit" button-type="'save'" button-size="'small'" fn="updateUploadedFile(file)" class="'save'" display-text="''"></btn>
+                        <span ng-show="file.Edit" class="left-padding-5"><btn button-type="'close'" button-size="'small'" class="'close_edit'" fn="cancelUploadedFile(file)" display-text="''"></btn></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="buttons" class="buttons">
+            <delete-button ng-show="selectAction['files']  && item.PermissionToDeleteUploadedFiles" fn="deleteUploadedFiles()" entity-name="'selected file(s)'" display-text="'Delete Checked'"></delete-button>
+            <btn button-type="'new'" id="'addNewFile'" ng-hide="addNew" fn="addNewFile()"></btn>
+            <btn button-type="'save'" id="'saveNewFile'" ng-show="addNew" fn="uploadNewFile()"></btn>
+            <btn display-text="'Cancel'" ng-show="addNew" fn="refresh()"></btn>
+            <btn button-type="'back'" id="'btnReturnToCase'" display-text="entityDisplayType" link="entityType+'/'+ item.Id"></btn>
+        </div>
+    </fieldset>
+</form>

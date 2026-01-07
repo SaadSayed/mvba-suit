@@ -1,0 +1,232 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "NASHVILLE",
+        "State": "tn",
+        "Street": "300 JAMES ROBERTSON PKWY",
+        "ZipCode": "37201",
+        "ZipPlus": "1107"
+      },
+      "Email": "rhwaldschmidt@aol.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "6152592179"
+      },
+      "FirmName": "HOWELL & FISHER",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "ROBERT H WALDSCHMIDT",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "6152443370"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "No asset",
+  "CaseNumber": "12-01147",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "7",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "MIDDLE",
+    "Division": "Nashville",
+    "State": "tn",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2012-02-08T00:00:00-06:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "FRANKLIN",
+        "State": "tn",
+        "Street": "1004 CANDYTUFT CT",
+        "ZipCode": "37067",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "NASHVILLE",
+            "State": "tn",
+            "Street": "300 JAMES ROBERTSON PKWY",
+            "ZipCode": "37201",
+            "ZipPlus": "1107"
+          },
+          "Email": "rhwaldschmidt@aol.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "6152592179"
+          },
+          "FirmName": "HOWELL & FISHER",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "ROBERT H WALDSCHMIDT",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "6152443370"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "DAVID MARK CAREY",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-9808",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "FRANKLIN",
+        "State": "tn",
+        "Street": "1004 CANDYTUFT CT",
+        "ZipCode": "37067",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "NASHVILLE",
+            "State": "tn",
+            "Street": "300 JAMES ROBERTSON PKWY",
+            "ZipCode": "37201",
+            "ZipPlus": "1107"
+          },
+          "Email": "rhwaldschmidt@aol.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "6152592179"
+          },
+          "FirmName": "HOWELL & FISHER",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "ROBERT H WALDSCHMIDT",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "6152443370"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "DAVID MARK CAREY",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-9808",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "NASHVILLE",
+        "State": "tn",
+        "Street": "SUSAN R LIMOR, ATTY AT LAW, A PROF CORP 2814 DOGWOOD PL",
+        "ZipCode": "37204",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "SUSAN R LIMOR",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "6157421304"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "NASHVILLE",
+      "State": "tn",
+      "Street": "SUSAN R LIMOR, ATTY AT LAW, A PROF CORP 2814 DOGWOOD PL",
+      "ZipCode": "37204",
+      "ZipPlus": null
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "SUSAN R LIMOR",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "6157421304"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 2,
+    "Id": 0
+  },
+  "USTrustee": null,
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Marian F Harrison",
+  "Id": 0
+}

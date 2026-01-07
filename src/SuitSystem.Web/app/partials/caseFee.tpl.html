@@ -1,0 +1,67 @@
+<form name="caseFeeForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ caseId" title-1="'Case'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="bold center bottom-padding-10">{{ item.CaseDetails }}</div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="caseFeeType" class="control-label">Case Fee Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="caseFeeType" ng-options="item.Value for item in item.CaseFeeType.Values track by item.Key" ng-model="item.CaseFeeType.SelectedValue" ng-change="getCaseFeeDetails(item.CaseFeeType.SelectedValue)" class="form-control">
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="description" class="control-label">Description: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="description" ng-model="item.Description" class="form-control textbox_600px" rows="5"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="payee" class="control-label">Payee: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="payee" ng-model="item.Payee" class="form-control textbox_400px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="amount" class="control-label">Amount: </label>
+            </div>
+            <div class="form-field">
+                <div class="input-group textbox_150px">
+                    <div class="input-group-addon">$</div>
+                    <input type="text" id="amount" ng-model="item.Amount" class="form-control textbox_100px" format="currency" />
+                </div>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="paid" class="control-label">Paid: </label>
+            </div>
+            <div class="form-field">
+                <input type='checkbox' id="paid" ng-model="item.Paid" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </fieldset>
+    <div id="buttons" class="buttons"  ng-disabled="item.IsDeactivated">
+        <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Id > 0 && item.Previous.Show" display-text="item.Previous.Value" link="'caseFee/'+ caseId + '/' + item.Previous.Id +'/edit'"></btn>
+        <btn fn="saveCaseFee()" button-type="'save'" class="'track'"></btn>
+        <delete-button fn="deleteCaseFee()" ng-if="item.Id > 0 && (!item.IsDeactivated || IsAdmin)" entity-name="'case fee'"></delete-button>
+        <btn ng-show="item.Id > 0 && !item.IsDeactivated" link="'caseFee/'+ caseId +'/new'" button-type="'new'"></btn>
+        <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ caseId"></btn>
+        <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Id > 0 && item.Next.Show" display-text="item.Next.Value" link="'caseFee/'+ caseId + '/' + item.Next.Id +'/edit'"></btn>
+    </div>
+</form>

@@ -1,0 +1,38 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">File Name: </label>
+            </div>
+            <div class="form-field">
+                {{item.FileName}}
+            </div>
+        </div>
+
+        <div class="listings" ng-show="item.Added">
+            <h2>Accounts that will be added</h2>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                <tr>
+                    <th class="align-center">Owner</th>
+                    <th>Account Number</th>
+                    <th class="align-right">Base Tax</th>
+                    <th class="align-center">Tax Years</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="row in filteredItems = (item.Added | filter: searchFilter)">
+                    <td class="align-left"><pre>{{row.OwnerFormatted}}</pre></td>
+                    <td>{{row.AccountNumber}}</td>
+                    <td class="align-right">{{row.BaseTax}}</td>
+                    <td class="align-center">{{row.TaxYear}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn fn="downloadNewAccountsList()" button-type="'refresh'" display-text="'Download as CSV'"></btn>
+        </div>
+    </fieldset>
+</form>

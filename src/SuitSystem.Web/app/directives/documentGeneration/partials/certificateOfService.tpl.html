@@ -1,0 +1,18 @@
+<div>
+    <div class="form-container" ng-show="item.HasReference">
+        <div class="form-label">
+            <label for="reference"class="control-label">Reference: </label>
+        </div>
+        <div class="form-field">
+            <input type="text" id="reference" ng-model="item.Reference" class="form-control" />
+        </div>
+    </div>
+    <div class="form-container" ng-show="item.HasReference">
+        <div class="form-label">
+            <label for="generateCertificateOfService"class="control-label">Generate Certificate of Service Document: </label>
+        </div>
+        <div class="form-field">
+            <input type="checkbox" id="generateCertificateOfService" ng-model="item.GenerateCertificateOfService" class="form-control" />
+        </div>
+    </div>
+</div>

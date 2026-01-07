@@ -1,0 +1,7262 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using JetBrains.Annotations;
+
+using MediatR;
+
+using MvbaCore;
+
+using SuitSystem.Core.Common.Messaging.SuitSystem.Messages;
+using SuitSystem.Core.Domain;
+using SuitSystem.Core.Domain.Query;
+using SuitSystem.Core.Extensions;
+using SuitSystem.Core.Infrastructure.Messaging;
+using SuitSystem.Core.Persistence;
+using SuitSystem.Core.Persistence.NHibernate;
+using SuitSystem.Core.Persistence.RavenDb;
+using SuitSystem.Core.Service.CaseIndexWindowsService.Domain;
+using SuitSystem.Core.Service.EnterpriseData;
+
+namespace SuitSystem.Core.RavenDataUpdaters
+{
+	[UsedImplicitly]
+	public class RavenDataUpdater_0082_Erath_County_Account_Conversion : IRavenDataUpdater
+	{
+		private readonly IRavenDbRepository _ravenDbRepository;
+		private readonly IRepository _repository;
+		private readonly IUnitOfWork _unitOfWork;
+		private readonly IMediator _mediator;
+		private readonly IDomainEntityValidator _domainEntityValidator;
+
+		[System.Diagnostics.DebuggerStepThrough]
+		public RavenDataUpdater_0082_Erath_County_Account_Conversion(
+			IRavenDbRepository ravenDbRepository,
+			IRepository repository,
+			IUnitOfWork unitOfWork,
+			IMediator mediator,
+			IDomainEntityValidator domainEntityValidator)
+		{
+			_ravenDbRepository = ravenDbRepository;
+			_repository = repository;
+			_unitOfWork = unitOfWork;
+			_mediator = mediator;
+			_domainEntityValidator = domainEntityValidator;
+		}
+
+		public bool CanBeReRun => false;
+
+		public void Update()
+		{
+
+			const string jurisdictionKey = "L072";
+			const bool setDefaultGeoNumberToNull = true;
+
+			Console.WriteLine(GetType().Name + " starts...");
+
+			var newAccountNumbers = LoadNewAccountNumbers();
+			var accountsMappedManually = LoadAccountsMappedManually();
+
+			var accounts = ExistingEnterprisePropertyAccounts(jurisdictionKey);
+
+			var existingAccountNumbers = accounts
+				.Select(x => new AccountInfo { AccountNumber = x.AccountNumber, GeoNumber = x.GeoNumber })
+				.ToDictionary(x => x.AccountNumber);
+
+			if (!AnyAccountNumberCollisions(jurisdictionKey, existingAccountNumbers, accountsMappedManually))
+			{
+				UpdateSuitAccounts(jurisdictionKey, newAccountNumbers, accountsMappedManually, setDefaultGeoNumberToNull);
+				UpdateBankruptcyAccounts(jurisdictionKey, newAccountNumbers, accountsMappedManually, setDefaultGeoNumberToNull);
+				UpdateBatchAccounts(jurisdictionKey, newAccountNumbers, accountsMappedManually);
+				UpdateRavenDbAccounts(jurisdictionKey, newAccountNumbers, accounts, existingAccountNumbers, accountsMappedManually);
+			}
+
+			Console.WriteLine(GetType().Name + " ends...");
+		}
+
+		private static bool AnyAccountNumberCollisions(string jurisdictionKey, Dictionary<string,AccountInfo> existingAccountNumbers,
+			IDictionary<string, ManualAccountNumberMap> accountsMappedManually)
+		{
+			var updatedExistingAccountNumbers = existingAccountNumbers
+				.Select(x => GetUpdatedAccountNumber(x.Value.AccountNumber, accountsMappedManually).NewAccountNumber)
+				.ToList();
+
+			var duplicateUpdatedAccountNumbers = updatedExistingAccountNumbers
+				.GroupBy(x => x)
+				.Where(g => g.Count() > 1)
+				.Select(g => g.Key)
+				.ToList();
+
+			var accountNumberCollisionCount = duplicateUpdatedAccountNumbers.Count;
+			if (accountNumberCollisionCount == 0)
+			{
+				return false;
+			}
+
+			Console.WriteLine($"There would be account number collisions if we updated the accounts for {jurisdictionKey}.");
+			Console.Error.WriteLine($"There would be {updatedExistingAccountNumbers.Count} updated accounts");
+			Console.Error.WriteLine($"There were {accountNumberCollisionCount} account number collisions");
+			Console.Error.WriteLine("The following updated accounts would cause collisions:");
+			foreach (var duplicateAccountNumber in duplicateUpdatedAccountNumbers)
+			{
+				Console.Error.WriteLine(duplicateAccountNumber);
+			}
+			Console.Error.WriteLine();
+			return true;
+		}
+
+		private void UpdateBatchAccounts(string jurisdictionKey, IDictionary<string, AccountInfo> newAccountNumbers,
+			IDictionary<string, ManualAccountNumberMap> accountsMappedManually)
+		{
+			var numAccountsNotFound = 0;
+			var numAccountNumbersChanged = 0;
+			var numAccountNumbersNotChanged = 0;
+			var numMatchedAccountNumbersNotChanged = 0;
+			var numMatchedAccountNumbersChanged = 0;
+			var numUnmatchedAccountNumbersChanged = 0;
+			var numUnmatchedAccountNumbersNotChanged = 0;
+
+			List<RavenBatch> batches;
+			using (var session = _ravenDbRepository.OpenSessionForQuery)
+			{
+				var query = session
+					.Query<ThisBatchRow, BatchPropertyAccountIdsIndex>()
+					.Where(x => x.EnterprisePropertyAccountId.StartsWith(jurisdictionKey))
+					.Select(x => x.BatchId);
+
+				var batchIds = session.GetAllFrom(query).ToList().Distinct();
+
+				batches = session.Load<RavenBatch>(batchIds).Values.ToList();
+			}
+
+			using (var session = _ravenDbRepository.OpenSessionForUpdate)
+			{
+				session.Advanced.WaitForIndexesAfterSaveChanges(TimeSpan.FromMinutes(2));
+				foreach (var batch in batches)
+				{
+
+					foreach (var batchPropertyAccount in batch.PropertyAccounts)
+					{
+						var enterprisePropertyAccountId = new EnterprisePropertyAccountId(batchPropertyAccount.EnterprisePropertyAccountId);
+
+						if (enterprisePropertyAccountId.JurisdictionKey != jurisdictionKey)
+						{
+							continue;
+						}
+
+						var updatedAccountNumber = GetUpdatedAccountNumber(enterprisePropertyAccountId.AccountNumber, accountsMappedManually);
+
+						if (!(updatedAccountNumber.NewAccountNumber is null) &&
+						    !newAccountNumbers.ContainsKey(updatedAccountNumber.NewAccountNumber))
+						{
+							numAccountsNotFound++;
+
+							// when an account is not in the dataload we're using for migration
+							// Aeridy wants us to update the account number
+							// according to the pattern in the dataload anyway.
+
+							// account number changed, which changes the ravendb key,
+							// so we have to remove the old one and then save the new one
+
+							if (enterprisePropertyAccountId.AccountNumber == updatedAccountNumber.NewAccountNumber)
+							{
+								numUnmatchedAccountNumbersNotChanged++;
+								numAccountNumbersNotChanged++;
+								continue;
+							}
+
+							batchPropertyAccount.EnterprisePropertyAccountId = PropertyAccount.TryCreateEnterprisePropertyAccountId(jurisdictionKey, updatedAccountNumber.NewAccountNumber);
+							numUnmatchedAccountNumbersChanged++;
+							numAccountNumbersChanged++;
+							continue;
+						}
+
+						if (enterprisePropertyAccountId.AccountNumber == updatedAccountNumber.NewAccountNumber)
+						{
+							numMatchedAccountNumbersNotChanged++;
+							numAccountNumbersNotChanged++;
+							continue;
+						}
+
+						batchPropertyAccount.EnterprisePropertyAccountId = PropertyAccount.TryCreateEnterprisePropertyAccountId(jurisdictionKey, updatedAccountNumber.NewAccountNumber);
+						numMatchedAccountNumbersChanged++;
+						numAccountNumbersChanged++;
+					}
+
+					session.Store(batch);
+				}
+				session.SaveChanges("perform Milam County account number conversion");
+			}
+
+			Console.WriteLine($"Num batch accounts not found in new dataload: {numAccountsNotFound}");
+			Console.WriteLine($"Num batch accounts where account number changed: {numAccountNumbersChanged}");
+			Console.WriteLine($"Num matched batch accounts where account number changed: {numMatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num unmatched batch accounts where account number changed: {numUnmatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num batch accounts not changed: {numAccountNumbersNotChanged}");
+			Console.WriteLine($"Num matched batch accounts where account number not changed: {numMatchedAccountNumbersNotChanged}");
+			Console.WriteLine($"Num unmatched batch accounts where the account number not changed: {numUnmatchedAccountNumbersNotChanged}");
+			Console.WriteLine();
+
+		}
+
+		private void UpdateRavenDbAccounts(string jurisdictionKey, IDictionary<string, AccountInfo> newAccountNumbers, 
+			List<EnterprisePropertyAccount> accounts, Dictionary<string,AccountInfo> existingAccountNumbers,
+			IDictionary<string, ManualAccountNumberMap> accountsMappedManually)
+		{
+			var numAccountCollisions = 0;
+			var numAccountsNotFound = 0;
+			var numAccountsNotChanged = 0;
+			var numMatchedAccountsUnchanged = 0;
+			var numMatchedAccountsChanged = 0;
+			var numAccountsOnlyGeoChanged = 0;
+			var numMatchedAccountsOnlyGeoChanged = 0;
+			var numAccountNumbersChanged = 0;
+			var numUnmatchedAccountsChanged = 0;
+			var numUnmatchedAccountsNotChanged = 0;
+
+			using (var session = _ravenDbRepository.OpenSessionForUpdate)
+			{
+				session.Advanced.WaitForIndexesAfterSaveChanges(TimeSpan.FromMinutes(2));
+				foreach (var account in accounts)
+				{
+					var updatedAccountNumber = GetUpdatedAccountNumber(account.AccountNumber, accountsMappedManually);
+
+					if (updatedAccountNumber.NewAccountNumber != account.AccountNumber && existingAccountNumbers.TryGetValue(updatedAccountNumber.NewAccountNumber, out var existingAccount))
+					{
+						numAccountCollisions++;
+						if (numAccountCollisions <= 25)
+						{
+							Console.Error.WriteLine($"Account Number Collision: There is already an account in RavenDB with that account number {existingAccount.AccountNumber}");
+						}
+
+						continue;
+					}
+
+					if (!newAccountNumbers.TryGetValue(updatedAccountNumber.NewAccountNumber, out var newAccount))
+					{
+						numAccountsNotFound++;
+						// when an account is not in the dataload we're using for migration
+						// Aeridy wants us to update the account number
+						// according to the pattern in the dataload anyway.
+
+						// account number changed which changes the ravendb key
+						// so we have to remove the old one and then save the new one
+
+						if (account.AccountNumber == updatedAccountNumber.NewAccountNumber)
+						{
+							numUnmatchedAccountsNotChanged++;
+							continue;
+						}
+
+						session.Delete<EnterprisePropertyAccount>(account.Id);
+
+						account.AccountNumber = updatedAccountNumber.NewAccountNumber;
+						account.EnterprisePropertyAccountId = EnterprisePropertyAccount.CreateEnterprisePropertyAccountId(jurisdictionKey, account.AccountNumber);
+						session.Store(account, account.Id);
+						numUnmatchedAccountsChanged++;
+						numAccountNumbersChanged++;
+						continue;
+					}
+
+					if (newAccount.AccountNumber == account.AccountNumber)
+					{
+						if (newAccount.GeoNumber == account.GeoNumber)
+						{
+							numAccountsNotChanged++;
+							numMatchedAccountsUnchanged++;
+							continue; //no change
+						}
+
+						numAccountsOnlyGeoChanged++;
+						numMatchedAccountsOnlyGeoChanged++;
+						account.GeoNumber = newAccount.GeoNumber;
+						session.Store(account);
+						continue;
+					}
+
+					// account number changed, which changes the ravendb key,
+					// so we have to remove the old one and then save the new one
+
+					session.Delete<EnterprisePropertyAccount>(account.Id);
+
+					account.AccountNumber = newAccount.AccountNumber;
+					account.EnterprisePropertyAccountId = EnterprisePropertyAccount.CreateEnterprisePropertyAccountId(jurisdictionKey, account.AccountNumber);
+					account.GeoNumber = newAccount.GeoNumber;
+					numAccountNumbersChanged++;
+					numMatchedAccountsChanged++;
+					session.Store(account);
+				}
+
+				session.SaveChanges("perform Comal County account number conversion");
+			}
+
+			Console.Error.WriteLine($"Num account with account number collisions: {numAccountCollisions}");
+			Console.WriteLine($"Num accounts not found in RavenDb: {numAccountsNotFound}");
+			Console.WriteLine($"Num matched accounts changed in RavenDB: {numMatchedAccountsChanged}");
+			Console.WriteLine($"Num matched accounts not changed in RavenDb: {numMatchedAccountsUnchanged}");
+			Console.WriteLine($"Num matched accounts where only geo number changed in RavenDB: {numMatchedAccountsOnlyGeoChanged}");
+			Console.WriteLine($"Num unmatched accounts changed in RavenDB: {numUnmatchedAccountsChanged}");
+			Console.WriteLine($"Num unmatched accounts not changed in RavenDB: {numUnmatchedAccountsNotChanged}");
+			Console.WriteLine($"Num accounts not changed in RavenDB {numAccountsNotChanged}");
+			Console.WriteLine($"Num accounts where account number changed in RavenDB: {numAccountNumbersChanged}");
+			Console.WriteLine($"Num accounts where only geo number changed in RavenDB {numAccountsOnlyGeoChanged}");
+		}
+
+		private List<EnterprisePropertyAccount> ExistingEnterprisePropertyAccounts(string jurisdictionKey)
+		{
+			List<EnterprisePropertyAccount> accounts;
+			using (var session = _ravenDbRepository.OpenSessionForQuery)
+			{
+				var query = session
+					.Query<EnterprisePropertyAccount, PropertyAccountIndex>()
+					.Where(x => x.JurisdictionKey == jurisdictionKey)
+					.OrderBy(x => x.AccountNumber);
+				accounts = session
+					.GetAllFrom(query)
+					.ToList();
+			}
+
+			return accounts;
+		}
+
+		private static List<string> LoadAccountsToIgnore()
+		{
+			var accountsToNotChange = AccountsToIgnore
+				.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+				.Select(x => x)
+				.ToList();
+
+			return accountsToNotChange;
+		}
+
+		private static IDictionary<string, ManualAccountNumberMap> LoadAccountsMappedManually()
+		{
+			var manualAccountNumberMap = AccountsManuallyMapped
+				.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+				.Select(x =>
+				{
+					var parts = x.Split(',');
+					return new ManualAccountNumberMap { OldAccountNumber = parts[0].Trim(), NewAccountNumber = parts[1].Trim() };
+				})
+				.ToDictionary(x => x.OldAccountNumber);
+
+			return manualAccountNumberMap;
+		}
+
+		private static IDictionary<string, AccountInfo> LoadNewAccountNumbers()
+		{
+			var accountInfos = NewAccountNumbers
+				.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+				.Select(x =>
+				{
+					var parts = x.Split(',');
+					return new AccountInfo { AccountNumber = parts[0].Trim(), GeoNumber = parts[1].Trim() };
+				})
+				.ToDictionary(x => x.AccountNumber);
+			return accountInfos;
+		}
+
+		private void UpdateBankruptcyAccounts(string jurisdictionKey, IDictionary<string, AccountInfo> newAccountNumbers,
+			IDictionary<string, ManualAccountNumberMap> accountsMappedManually, bool setDefaultGeoNumberToNull)
+		{
+			var numAccountsNotFound = 0;
+			var numAccountsUnchanged = 0;
+			var numAccountsOnlyGeoChanged = 0;
+			var numAccountNumbersChanged = 0;
+			var numMatchedAccountNumbersChanged = 0;
+			var numUnmatchedAccountNumbersChanged = 0;
+			var numTractAccountNumbersChanged = 0;
+			var numTractAccountNumbersThatCouldNotBeChanged = 0;
+			var accountsUpdated = 0;
+
+			var accounts = _repository
+				.ExecuteRawSqlQuery(new BankruptcyAccountsInJurisdictionRawSqlQuery(jurisdictionKey))
+				.Select(x => new AccountInfo
+				{
+					Id = int.Parse(x[nameof(AccountInfo.Id)]),
+					AccountNumber = x[nameof(AccountInfo.AccountNumber)],
+					GeoNumber = x[nameof(AccountInfo.GeoNumber)]
+				})
+				.ToList();
+
+			foreach (var accountInfo in accounts)
+			{
+				var propertyAccount = _mediator.GetBankruptcyPropertyAccount(accountInfo.Id);
+				var oldPropertyAccountNumber = propertyAccount.AccountNumber;
+				var updatedAccountNumber = GetUpdatedAccountNumber(accountInfo.AccountNumber, accountsMappedManually);
+				var accountNumberChanged = (propertyAccount.AccountNumber != updatedAccountNumber.NewAccountNumber);
+				var accountNumberInNewAccounts = newAccountNumbers.TryGetValue(updatedAccountNumber.NewAccountNumber, out var newAccount);
+				bool geoNumberChanged;
+
+				if (accountNumberInNewAccounts)
+				{
+					var geoNumbersBothNullOrEmpty = string.IsNullOrEmpty(propertyAccount.GeoNumber) && string.IsNullOrEmpty(newAccount.GeoNumber);
+					geoNumberChanged = (!geoNumbersBothNullOrEmpty) && (propertyAccount.GeoNumber != newAccount.GeoNumber);
+
+					if (accountNumberChanged)
+					{
+						propertyAccount.OldAccountNumber = propertyAccount.AccountNumber;
+						propertyAccount.AccountNumber = newAccount.AccountNumber;
+					}
+
+					if (geoNumberChanged)
+					{
+						propertyAccount.OldGeoNumber = propertyAccount.GeoNumber;
+						propertyAccount.GeoNumber = string.IsNullOrEmpty(newAccount.GeoNumber) ? null : newAccount.GeoNumber;
+					}
+
+				}
+				else
+				{
+					// when a suit/bankruptcy account is not in the dataload we're using for migration
+					// Aeridy wants us to update the suit/bankruptcy account number, tract account number,
+					// and ravendb link according to the pattern in the dataload anyway.
+
+					// If setting a default geoNumber, set it to null if it is not already null or empty
+					geoNumberChanged = setDefaultGeoNumberToNull && !string.IsNullOrEmpty(propertyAccount.GeoNumber);
+
+					if (accountNumberChanged)
+					{
+						propertyAccount.OldAccountNumber = propertyAccount.AccountNumber;
+						propertyAccount.AccountNumber = updatedAccountNumber.NewAccountNumber;
+					}
+
+					if (geoNumberChanged)
+					{
+						propertyAccount.OldGeoNumber = propertyAccount.GeoNumber;
+						propertyAccount.GeoNumber = null;
+					}
+				}
+
+				if (!accountNumberInNewAccounts)
+				{
+					numAccountsNotFound++;
+				}
+
+				if (!accountNumberChanged)
+				{
+					if (!geoNumberChanged)
+					{
+						numAccountsUnchanged++;
+					}
+					else
+					{
+						numAccountsOnlyGeoChanged++;
+					}
+				}
+
+				if (accountNumberChanged)
+				{
+					numAccountNumbersChanged++;
+				}
+
+				if (accountNumberChanged)
+				{
+					if (accountNumberInNewAccounts)
+					{
+						numMatchedAccountNumbersChanged++;
+					}
+					else
+					{
+						numUnmatchedAccountNumbersChanged++;
+					}
+				}
+
+				propertyAccount.MigrationStatus = SetMigrationStatus(accountNumberInNewAccounts, accountNumberChanged,
+					geoNumberChanged, updatedAccountNumber.ConversionMethod);
+
+				if (accountNumberChanged)
+				{
+					var notification = UpdateBankruptcyTract(propertyAccount, accountsMappedManually);
+					if (notification.IsValid)
+					{
+						numTractAccountNumbersChanged++;
+						propertyAccount.MigrationStatus += " - updated Tract AccountNumber";
+					}
+					else
+					{
+						numTractAccountNumbersThatCouldNotBeChanged++;
+						propertyAccount.MigrationStatus += " - could not update Tract AccountNumber";
+						if (numTractAccountNumbersThatCouldNotBeChanged <= 40)
+						{
+							Console.Error.WriteLine(notification.ErrorsAndWarnings);
+						}
+					}
+				}
+
+				// Only update the link to the EnterprisePropertyAccount if one already exists.
+				if (!(propertyAccount.EnterprisePropertyAccountId is null))
+				{
+					propertyAccount.EnterprisePropertyAccountId = PropertyAccount.TryCreateEnterprisePropertyAccountId(jurisdictionKey, propertyAccount.AccountNumber);
+				}
+
+				if (!ValidateAndSaveBankruptcyTractPropertyAccount(propertyAccount, oldPropertyAccountNumber))
+				{
+					continue;
+				}
+				accountsUpdated++;
+				if (accountsUpdated % 1000 == 0)
+				{
+					_unitOfWork.Commit();
+				}
+			}
+
+			_unitOfWork.Commit();
+
+			Console.WriteLine($"Num client accounts not found in bankruptcies: {numAccountsNotFound}");
+			Console.WriteLine($"Num bankruptcy accounts unchanged: {numAccountsUnchanged}");
+			Console.WriteLine($"Num bankruptcy accounts where only geo number changed: {numAccountsOnlyGeoChanged}");
+			Console.WriteLine($"Num bankruptcy accounts where account number changed: {numAccountNumbersChanged}");
+			Console.WriteLine($"Num matched bankruptcy accounts where account number changed: {numMatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num unmatched bankruptcy accounts where the account number changed: {numUnmatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num bankruptcy Tract account numbers updated: {numTractAccountNumbersChanged}");
+			Console.Error.WriteLine($"Num bankruptcy Tract account numbers that could not be updated: {numTractAccountNumbersThatCouldNotBeChanged}");
+			Console.WriteLine($"Total accounts updated: {accountsUpdated}");
+			Console.WriteLine();
+		}
+
+		private static UpdatedAccountNumber GetUpdatedAccountNumber(string accountNumber, IDictionary<string, ManualAccountNumberMap> accountsMappedManually)
+		{
+			var updatedAccountNumber = new UpdatedAccountNumber();
+			var accountsToIgnore = LoadAccountsToIgnore();
+			if (accountsToIgnore.Contains(accountNumber))
+			{
+				updatedAccountNumber.NewAccountNumber = accountNumber;
+				updatedAccountNumber.ConversionMethod = "account in ignore list, not changed";
+				return updatedAccountNumber;
+			}
+
+			if (accountsMappedManually.TryGetValue(accountNumber, out var manualAccountMap))
+			{
+				updatedAccountNumber.NewAccountNumber = manualAccountMap.NewAccountNumber;
+				updatedAccountNumber.ConversionMethod = "account manually mapped";
+				return updatedAccountNumber;
+			}
+
+			if (!accountNumber.All(char.IsDigit))
+			{
+				updatedAccountNumber.NewAccountNumber = accountNumber;
+				updatedAccountNumber.ConversionMethod = "account contains letters, not changed";
+				return updatedAccountNumber;
+			}
+
+			// updatedAccountNumber.NewAccountNumber = accountNumber.RemoveLeadingZeroes();
+			// updatedAccountNumber.ConversionMethod = "removed leading zeroes";
+
+			updatedAccountNumber.NewAccountNumber = accountNumber;
+			updatedAccountNumber.ConversionMethod = "no update";
+			
+			return updatedAccountNumber;
+		}
+
+		private void UpdateSuitAccounts(string jurisdictionKey,
+			IDictionary<string, AccountInfo> newAccountNumbers,
+			IDictionary<string, ManualAccountNumberMap> accountsMappedManually,
+			bool setDefaultGeoNumberToNull)
+		{
+			var numAccountsNotFound = 0;
+			var numAccountsUnchanged = 0;
+			var numAccountsOnlyGeoChanged = 0;
+			var numAccountNumbersChanged = 0;
+			var numMatchedAccountNumbersChanged = 0;
+			var numUnmatchedAccountNumbersChanged = 0;
+			var numTractAccountNumbersChanged = 0;
+			var numTractAccountNumbersThatCouldNotBeChanged = 0;
+			var accountsUpdated = 0;
+
+			var accounts = _repository
+				.ExecuteRawSqlQuery(new SuitAccountsInJurisdictionRawSqlQuery(jurisdictionKey))
+				.Select(x => new AccountInfo
+				{
+					Id = int.Parse(x[nameof(AccountInfo.Id)]),
+					AccountNumber = x[nameof(AccountInfo.AccountNumber)],
+					GeoNumber = x[nameof(AccountInfo.GeoNumber)]
+				})
+				.ToList();
+
+			foreach (var accountInfo in accounts)
+			{
+				var propertyAccount = _mediator.GetTractPropertyAccount(accountInfo.Id);
+				var oldPropertyAccountNumber = propertyAccount.AccountNumber;
+				var updatedAccountNumber = GetUpdatedAccountNumber(accountInfo.AccountNumber, accountsMappedManually);
+				var accountNumberChanged = (propertyAccount.AccountNumber != updatedAccountNumber.NewAccountNumber);
+				var accountNumberInNewAccounts = newAccountNumbers.TryGetValue(updatedAccountNumber.NewAccountNumber, out var newAccount);
+				bool geoNumberChanged;
+
+				if (accountNumberInNewAccounts)
+				{
+					var geoNumbersBothNullOrEmpty = string.IsNullOrEmpty(propertyAccount.GeoNumber) && string.IsNullOrEmpty(newAccount.GeoNumber);
+					geoNumberChanged = (!geoNumbersBothNullOrEmpty) && (propertyAccount.GeoNumber != newAccount.GeoNumber);
+
+					if (accountNumberChanged)
+					{
+						propertyAccount.OldAccountNumber = propertyAccount.AccountNumber;
+						propertyAccount.AccountNumber = newAccount.AccountNumber;
+					}
+
+					if (geoNumberChanged)
+					{
+						propertyAccount.OldGeoNumber = propertyAccount.GeoNumber;
+						propertyAccount.GeoNumber = string.IsNullOrEmpty(newAccount.GeoNumber) ? null : newAccount.GeoNumber;
+					}
+				}
+				else
+				{
+					// when a suit/bankruptcy account is not in the dataload we're using for migration
+					// Aeridy wants us to update the suit/bankruptcy account number, tract account number,
+					// and ravendb link according to the pattern in the dataload anyway.
+
+					// If setting a default geoNumber, set it to null if it is not already null or empty
+					geoNumberChanged = setDefaultGeoNumberToNull && !string.IsNullOrEmpty(propertyAccount.GeoNumber);
+
+					if (accountNumberChanged)
+					{
+						propertyAccount.OldAccountNumber = propertyAccount.AccountNumber;
+						propertyAccount.AccountNumber = updatedAccountNumber.NewAccountNumber;
+					}
+
+					if (geoNumberChanged)
+					{
+						propertyAccount.OldGeoNumber = propertyAccount.GeoNumber;
+						propertyAccount.GeoNumber = null;  // We no longer get the GeoNumber for Real County accounts.
+					}
+				}
+
+				if (!accountNumberInNewAccounts)
+				{
+					numAccountsNotFound++;
+				}
+
+				if (!accountNumberChanged)
+				{
+					if (!geoNumberChanged)
+					{
+						numAccountsUnchanged++;
+					}
+					else
+					{
+						numAccountsOnlyGeoChanged++;
+					}
+				}
+
+				if (accountNumberChanged)
+				{
+					numAccountNumbersChanged++;
+				}
+
+				if (accountNumberChanged)
+				{
+					if (accountNumberInNewAccounts)
+					{
+						numMatchedAccountNumbersChanged++;
+					}
+					else
+					{
+						numUnmatchedAccountNumbersChanged++;
+					}
+				}
+
+				propertyAccount.MigrationStatus = SetMigrationStatus(accountNumberInNewAccounts, accountNumberChanged,
+					geoNumberChanged, updatedAccountNumber.ConversionMethod);
+
+				if (accountNumberChanged)
+				{
+					var notification = UpdateSuitTract(propertyAccount, accountsMappedManually);
+					if (notification.IsValid)
+					{
+						numTractAccountNumbersChanged++;
+						propertyAccount.MigrationStatus += " - updated Tract AccountNumber";
+					}
+					else
+					{
+						numTractAccountNumbersThatCouldNotBeChanged++;
+						propertyAccount.MigrationStatus += " - could not update Tract AccountNumber";
+						if (numTractAccountNumbersThatCouldNotBeChanged <= 40)
+						{
+							Console.Error.WriteLine(notification.ErrorsAndWarnings);
+						}
+					}
+				}
+
+				// Only update the link to the EnterprisePropertyAccount if one already exists.
+				if (!(propertyAccount.EnterprisePropertyAccountId is null))
+				{
+					propertyAccount.EnterprisePropertyAccountId = PropertyAccount.TryCreateEnterprisePropertyAccountId(jurisdictionKey, propertyAccount.AccountNumber);
+				}
+
+				if (!ValidateAndSaveTractPropertyAccount(propertyAccount, oldPropertyAccountNumber))
+				{
+					continue;
+				}
+				accountsUpdated++;
+				if (accountsUpdated % 1000 == 0)
+				{
+					_unitOfWork.Commit();
+				}
+			}
+
+			_unitOfWork.Commit();
+
+			Console.WriteLine($"Num client accounts not found in suits: {numAccountsNotFound}");
+			Console.WriteLine($"Num suit accounts unchanged: {numAccountsUnchanged}");
+			Console.WriteLine($"Num suit accounts where only geo number changed: {numAccountsOnlyGeoChanged}");
+			Console.WriteLine($"Num suit accounts where account number changed: {numAccountNumbersChanged}");
+			Console.WriteLine($"Num matched suit accounts where account number changed: {numMatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num unmatched suits where the account number changed: {numUnmatchedAccountNumbersChanged}");
+			Console.WriteLine($"Num suit Tract account numbers updated: {numTractAccountNumbersChanged}");
+			Console.Error.WriteLine($"Num suit Tract account numbers that could not be updated: {numTractAccountNumbersThatCouldNotBeChanged}");
+			Console.WriteLine($"Total accounts updated: {accountsUpdated}");
+			Console.WriteLine();
+		}
+
+		private static string SetMigrationStatus(bool accountInNewAccounts, bool accountNumberChanged, bool geoNumberChanged, string conversionMethod)
+		{
+			var migrationStatus = accountInNewAccounts ? "Account Number found in new accounts" : "Account Number not found in new accounts";
+			migrationStatus += accountNumberChanged ? " - account changed" : geoNumberChanged ? "- only geo number changed" : " - account unchanged";
+			if (accountNumberChanged && !string.IsNullOrEmpty(conversionMethod))
+			{
+				migrationStatus += $" - {conversionMethod}";
+			}
+
+			return migrationStatus;
+		}
+
+		private bool ValidateAndSaveBankruptcyTractPropertyAccount(BankruptcyPropertyAccount propertyAccount, string oldPropertyAccountNumber)
+		{
+			if (propertyAccount is null)
+			{
+				Console.Error.WriteLine($"Error saving BankruptcyTractPropertyAccount after changing account number for old account number {oldPropertyAccountNumber}. Error: TractPropertyAccount is null");
+				return false;
+			}
+
+			var notification = _domainEntityValidator.Validate(propertyAccount);
+
+			if (!notification.IsValid)
+			{
+				Console.Error.WriteLine($"Error validating BankruptcyTractPropertyAccount after changing account number from {oldPropertyAccountNumber} to {propertyAccount.AccountNumber}. Error: {notification.ErrorsAndWarnings}");
+				return false;
+			}
+
+			notification = _mediator.SaveToSqlServer(propertyAccount).ToNotification();
+			if (!notification.IsValid)
+			{
+				Console.Error.WriteLine($"Error saving BankruptcyTractPropertyAccount after changing account number from {oldPropertyAccountNumber} to {propertyAccount.AccountNumber}. Error: {notification.ErrorsAndWarnings}");
+				return false;
+			}
+			return true;
+		}
+
+		private bool ValidateAndSaveTractPropertyAccount(TractPropertyAccount propertyAccount, string oldPropertyAccountNumber)
+		{
+			if (propertyAccount is null)
+			{
+				Console.Error.WriteLine($"Error saving TractPropertyAccount after changing account number for old account number {oldPropertyAccountNumber}. Error: TractPropertyAccount is null");
+				return false;
+			}
+
+			var notification = _domainEntityValidator.Validate(propertyAccount);
+
+			if (!notification.IsValid)
+			{
+				Console.Error.WriteLine($"Error validating TractPropertyAccount after changing account number from {oldPropertyAccountNumber} to {propertyAccount.AccountNumber}. Error: {notification.ErrorsAndWarnings}");
+				return false;
+			}
+
+			notification = _mediator.SaveToSqlServer(propertyAccount).ToNotification();
+			if (!notification.IsValid)
+			{
+				Console.Error.WriteLine($"Error saving TractPropertyAccount after changing account number from {oldPropertyAccountNumber} to {propertyAccount.AccountNumber}. Error: {notification.ErrorsAndWarnings}");
+				return false;
+			}
+			return true;
+		}
+
+		private Notification UpdateBankruptcyTract(BankruptcyPropertyAccount propertyAccount, IDictionary<string, ManualAccountNumberMap> accountsMappedManually)
+		{
+			var notification = new Notification();
+			var tract = propertyAccount.BankruptcyTract;
+			var oldTractAccountNumber = tract.AccountNumber;
+			var parts = tract.AccountNumber.Split('/');
+			var updatedOldAccountNumber = GetUpdatedAccountNumber(propertyAccount.OldAccountNumber, accountsMappedManually);
+			var key = parts.FirstOrDefault(x => GetUpdatedAccountNumber(x, accountsMappedManually).NewAccountNumber == updatedOldAccountNumber.NewAccountNumber);
+			if (key is null)
+			{
+				var tractInactiveLanguage = tract.Inactive ? " The tract is inactive." : string.Empty;
+				var propertyAccountInactiveLanguage = propertyAccount.Inactive ? " The property account is inactive." : string.Empty;
+
+				// old number is not in the tract account number
+				notification.Add(
+						Notification.ErrorFor(
+							$"Bankruptcy Case Number {tract.BankruptcyCase.CaseNumber} tract with Account Number {tract.AccountNumber} not updated. The property account number is not in the tract account number. Old Account Number: {propertyAccount.OldAccountNumber} New Account Number: { propertyAccount.AccountNumber }.{tractInactiveLanguage}{propertyAccountInactiveLanguage}"
+						));
+				return notification;
+			}
+
+			var idx = parts.IndexOf(key);
+			if (idx == -1)
+			{
+				var tractInactiveLanguage = tract.Inactive ? " The tract is inactive." : string.Empty;
+				var propertyAccountInactiveLanguage = propertyAccount.Inactive ? " The property account is inactive." : string.Empty;
+
+				// old number is not in the tract account number
+				notification.Add(
+                    Notification.ErrorFor(
+                            $"Bankruptcy Case Number {tract.BankruptcyCase.CaseNumber} tract with Account Number {tract.AccountNumber} not updated. The property account number is not in the tract account number. Old Account Number: {propertyAccount.OldAccountNumber} New Account Number: { propertyAccount.AccountNumber }.{tractInactiveLanguage}{propertyAccountInactiveLanguage}"
+						));
+				return notification;
+			}
+
+			parts[idx] = GetUpdatedAccountNumber(propertyAccount.AccountNumber, accountsMappedManually).NewAccountNumber;
+			tract.AccountNumber = parts.Join("/");
+
+			notification.Add(ValidateAndSaveBankruptcyTract(tract, oldTractAccountNumber));
+
+			return notification;
+		}
+
+		private Notification UpdateSuitTract(TractPropertyAccount propertyAccount, IDictionary<string, ManualAccountNumberMap> accountsMappedManually)
+		{
+			var notification = new Notification();
+			var tract = propertyAccount.Tract;
+			var oldTractAccountNumber = tract.AccountNumber;
+			var parts = tract.AccountNumber.Split('/');
+			var updatedOldAccountNumber = GetUpdatedAccountNumber(propertyAccount.OldAccountNumber, accountsMappedManually);
+			var key = parts.FirstOrDefault(x => GetUpdatedAccountNumber(x, accountsMappedManually).NewAccountNumber == updatedOldAccountNumber.NewAccountNumber);
+			if (key is null)
+			{
+				var tractInactiveLanguage = tract.Inactive ? " The tract is inactive." : string.Empty;
+				var propertyAccountInactiveLanguage = propertyAccount.Inactive ? " The property account is inactive." : string.Empty;
+
+				// old number is not in the tract account number
+				notification.Add(
+                    Notification.ErrorFor(
+                            $"Suit Control Number {tract.Case.ControlNumber} tract with Account Number {tract.AccountNumber} not updated. The property account number is not in the tract account number. Old Property Account Number: {propertyAccount.OldAccountNumber} New Property Account Number: { propertyAccount.AccountNumber }.{tractInactiveLanguage}{propertyAccountInactiveLanguage}"
+						));
+				return notification;
+			}
+
+			var idx = parts.IndexOf(key);
+			if (idx == -1)
+			{
+				var tractInactiveLanguage = tract.Inactive ? " The tract is inactive." : string.Empty;
+				var propertyAccountInactiveLanguage = propertyAccount.Inactive ? " The property account is inactive." : string.Empty;
+
+				// old number is not in the tract account number
+				notification.Add(
+                    Notification.ErrorFor(
+	                    $"Suit Control Number {tract.Case.ControlNumber} tract with Account Number {tract.AccountNumber} not updated. The property account number is not in the tract account number. Old Property Account Number: {propertyAccount.OldAccountNumber} New Property Account Number: { propertyAccount.AccountNumber }.{tractInactiveLanguage}{propertyAccountInactiveLanguage}"
+						));
+				return notification;
+			}
+
+			parts[idx] = GetUpdatedAccountNumber(propertyAccount.AccountNumber, accountsMappedManually).NewAccountNumber;
+			tract.AccountNumber = parts.Join("/");
+
+			notification.Add(ValidateAndSaveTract(tract, oldTractAccountNumber));
+
+			return notification;
+		}
+
+		private Notification ValidateAndSaveBankruptcyTract(BankruptcyTract tract, string oldTractAccountNumber)
+		{
+			var notification = new Notification();
+			var innerNotification = _domainEntityValidator.Validate(tract);
+
+			if (!innerNotification.IsValid)
+			{
+				return new Notification(new NotificationMessage(
+					NotificationSeverity.Error,
+					$"Error validating BankruptcyTract after changing Tract Account Number from {oldTractAccountNumber} to {tract.AccountNumber} in Case {tract.BankruptcyCase.CaseNumber}. Error: {innerNotification.ErrorsAndWarnings}")
+				);
+			}
+
+			innerNotification = _mediator.SaveToSqlServer(tract).ToNotification();
+
+			if (!innerNotification.IsValid)
+			{
+
+				return new Notification(new NotificationMessage(
+					NotificationSeverity.Error,
+					$"Error saving Bankruptcy Tract with Tract Account Number {tract.AccountNumber} in Case {tract.BankruptcyCase.CaseNumber}. Error: {innerNotification.ErrorsAndWarnings}")
+				);
+			}
+
+			return notification;
+		}
+
+		private Notification ValidateAndSaveTract(Tract tract, string oldTractAccountNumber)
+		{
+			var notification = new Notification();
+			var innerNotification = _domainEntityValidator.Validate(tract);
+
+			if (!innerNotification.IsValid)
+			{
+				return new Notification(new NotificationMessage(
+						NotificationSeverity.Error,
+						$"Error validating Tract after changing Tract Account Number from {oldTractAccountNumber} to {tract.AccountNumber} in Case {tract.Case.ControlNumber}. Error: {innerNotification.ErrorsAndWarnings}")
+					);
+			}
+
+			var alert = _mediator.SaveToSqlServer(tract);
+
+			if (!alert.IsSuccess())
+			{
+
+				return new Notification(new NotificationMessage(
+						NotificationSeverity.Error,
+						$"Error saving Tract with Tract Account Number {tract.AccountNumber} in Case {tract.Case.ControlNumber}. Error: {innerNotification.ErrorsAndWarnings}")
+					);
+			}
+
+			return notification;
+		}
+
+		private class AccountInfo
+		{
+			public int Id { get; set; }
+			public string AccountNumber { get; set; }
+			public string GeoNumber { get; set; }
+		}
+
+		private class ManualAccountNumberMap
+		{
+			public string OldAccountNumber { get; set; }
+			public string NewAccountNumber { get; set; }
+		}
+
+		private class UpdatedAccountNumber
+		{
+			public string NewAccountNumber { get; set; }
+			public string ConversionMethod { get; set; }
+		}
+
+		private const string AccountsToIgnore = "";
+
+		private const string AccountsManuallyMapped = @"G00021,N000001174
+G00066,N000000829
+G00414,N000001421
+G00720,N000000256
+G00978,N000000865
+G01089,N000000872
+G01167,N000000249
+G01182,N000000742
+G01209,N000076130
+G01233,N000000384
+G01236,N000000493
+G01242,N000000507
+G01245,N000000518
+G01248,N000092773
+G01257,N000001285
+G01260,N000001286
+G01263,N000001287
+G01266,N000001288
+G01272,N000000266
+G01293,N000000882
+G01719,N000000129
+G02064,N000000147
+G02130,N000000910
+G02244,N000000918
+G02247,N000000919
+G02403,N000000173
+G02406,N000001219
+G02448,N000000443
+G02631,N000000661
+G02688,N000091125
+G02691,N000000394
+G02757,N000000958
+G03006,N000000971
+G03024,N000075186
+G03048,N000001401
+G03051,N000001402
+G03054,N000001403
+G03237,N000092972
+G03441,N000000417
+G03468,N000000993
+G03537,N000000302
+G03540,N000000362
+G03543,N000000509
+G03546,N000000533
+G03750,N000000712
+G03783,N000081376
+G03789,N000001005
+G03876,N000083980
+G03996,N000001012
+G04056,N000092057
+G04059,N000000415
+G04062,N000000426
+G04218,N000078644
+G04308,N000000520
+G04314,N000000526
+G04320,N000001036
+G04341,N000001043
+G04458,N000001415
+G04467,N000092476
+G04749,N000000170
+G04752,N000001066
+G05037,N000000350
+G05064,N000000127
+G05211,N000000090
+G05223,N000000095
+G05229,N000000094
+G05232,N000000554
+G06141,N000000172
+G06345,N000000420
+G06567,N000077793
+G06573,N000001652
+G06576,N000077794
+G06678,N000000838
+G07143,N000093776
+G07203,N000001253
+G07245,N000001523
+G07500,N000001524
+G07638,N000000676
+G08073,N000093044
+G08103,N000000638
+G08241,N000000998
+G08289,N000093243
+G091099,N000091099
+G100008,N000085193
+G100209,N000089632
+G100215,N000093394
+G100413,N000085393
+G100428,N000085402
+G100995,N000085788
+G101046,N000085845
+G101202,N000085973
+G101265,N000086070
+G101418,N000086132
+G101466,N000086173
+G103227,N000086796
+G103419,N000086860
+G103503,N000086888
+G103530,N000086897
+G103584,N000086915
+G103587,N000086916
+G103593,N000086918
+G103596,N000086919
+G103602,N000086921
+G103608,N000086923
+G103617,N000086926
+G103626,N000086929
+G103629,N000086930
+G103632,N000086931
+G103638,N000086933
+G103674,N000086945
+G103713,N000086958
+G103734,N000086965
+G103737,N000086966
+G103752,N000086971
+G103872,N000087024
+G103893,N000087032
+G104721,N000087336
+G104745,N000092118
+G104889,N000089220
+G104964,N000087417
+G105012,N000087433
+G105039,N000087442
+G105066,N000087451
+G105069,N000087452
+G105234,N000093100
+G105237,N000087561
+G105498,N000087716
+G105573,N000087741
+G105603,N000087752
+G105627,N000087760
+G105654,N000087769
+G105663,N000092721
+G105669,N000092723
+G105681,N000094224
+G105693,N000094228
+G105708,N000087787
+G105762,N000092728
+G105774,N000087809
+G105798,N000092740
+G29846,N000002064
+G29888,N000075255
+G29894,N000002084
+G29897,N000001667
+G29906,N000003101
+G29933,N000002195
+G30008,N000001959
+G30011,N000075393
+G30131,N000003066
+G30134,N000001699
+G30164,N000001712
+G30224,N000090581
+G30227,N000075575
+G30404,N000075862
+G30413,N000092925
+G30566,N000076129
+G30728,N000001661
+G30884,N000076377
+G31028,N000002281
+G31037,N000093042
+G31217,N000002153
+G31397,N000001914
+G31400,N000002137
+G31403,N000002138
+G31412,N000076915
+G31415,N000002371
+G31424,N000076919
+G31427,N000002401
+G31859,N000002365
+G32066,N000002339
+G32069,N000002245
+G32126,N000077177
+G32129,N000002321
+G32132,N000002328
+G32180,N000002079
+G32261,N000079685
+G32348,N000002432
+G32441,N000077273
+G32555,N000077310
+G32624,N000088101
+G32753,N000077372
+G32756,N000077373
+G32759,N000077374
+G32762,N000077375
+G32765,N000077376
+G32768,N000077377
+G32786,N000077383
+G32807,N000077393
+G33038,N000077465
+G77771,N000002055
+G78528,N000078422
+G78597,N000079755
+G78600,N000094004
+G78935,N000075135
+G79034,N000075254
+G79127,N000075396
+G79214,N000075576
+G79376,N000075873
+G79697,N000076329
+G79712,N000076376
+G80141,N000077312
+G80660,N000077604
+G80737,N000078601
+G80835,N000092793
+G80853,N000077693
+G80970,N000084005
+G810060,N000089202
+G810066,N000087877
+G810075,N000087880
+G810111,N000087893
+G810246,N000087941
+G810261,N000087946
+G810330,N000087988
+G810339,N000087991
+G810348,N000087994
+G810357,N000087997
+G810363,N000087999
+G810372,N000088002
+G810405,N000088043
+G810414,N000088046
+G810426,N000088052
+G810435,N000088055
+G810444,N000088058
+G810453,N000088061
+G810462,N000088064
+G810540,N000088128
+G810549,N000088131
+G810558,N000088134
+G810567,N000088137
+G810576,N000088140
+G810588,N000088144
+G810618,N000093351
+G810624,N000088234
+G810630,N000088236
+G810633,N000088237
+G810672,N000088260
+G810687,N000088265
+G810690,N000088266
+G810738,N000088393
+G811089,N000088705
+G811119,N000088758
+G811185,N000088800
+G811242,N000088819
+G811266,N000088827
+G811383,N000088909
+G811401,N000088915
+G811437,N000088927
+G811467,N000088950
+G81149,N000082941
+G811542,N000089063
+G811545,N000089064
+G811563,N000089113
+G81165,N000077839
+G81168,N000077840
+G81171,N000077841
+G81174,N000077842
+G81177,N000077843
+G81180,N000077844
+G81270,N000088997
+G81420,N000077924
+G81429,N000077927
+G81438,N000077930
+G81504,N000084597
+G81537,N000077968
+G81546,N000077971
+G81564,N000084697
+G81570,N000077979
+G81579,N000077982
+G81642,N000078004
+G81648,N000078006
+G81708,N000078030
+G81711,N000078031
+G81759,N000078051
+G81840,N000078080
+G81870,N000078091
+G81897,N000078100
+G81903,N000078102
+G81924,N000078114
+G81936,N000078118
+G81939,N000078119
+G81948,N000078123
+G82002,N000078151
+G82014,N000078155
+G82035,N000079743
+G82062,N000078171
+G82083,N000078178
+G82212,N000078221
+G82242,N000078231
+G82251,N000078234
+G82446,N000078299
+G82476,N000078309
+G82497,N000078316
+G82581,N000078344
+G82590,N000078347
+G82596,N000078349
+G82602,N000078351
+G82617,N000078356
+G82623,N000078358
+G82629,N000078360
+G82749,N000089307
+G82752,N000089308
+G82755,N000078475
+G82899,N000089370
+G82904,N000082904
+G82909,N000082909
+G82923,N000078531
+G82926,N000078532
+G82933,N000082933
+G83091,N000078588
+G83124,N000092995
+G83163,N000092358
+G83199,N000078629
+G83202,N000087497
+G83208,N000078632
+G83259,N000084476
+G83508,N000078751
+G83527,N000083527
+G83637,N000078797
+G83640,N000093319
+G83703,N000078820
+G83709,N000078822
+G83712,N000078823
+G83715,N000078824
+G83718,N000078825
+G83739,N000078834
+G83745,N000078836
+G83748,N000078837
+G83751,N000078838
+G83760,N000078841
+G83817,N000078870
+G83820,N000078871
+G83856,N000078885
+G83880,N000083088
+G83886,N000078895
+G83889,N000078896
+G83901,N000078900
+G83904,N000078901
+G83907,N000078902
+G83928,N000078909
+G83937,N000078912
+G83943,N000078914
+G84147,N000078982
+G84150,N000078983
+G84216,N000079005
+G84219,N000079006
+G84240,N000089078
+G84255,N000079018
+G84258,N000079019
+G84264,N000089087
+G84285,N000089094
+G84288,N000089095
+G84363,N000079054
+G84387,N000079062
+G84471,N000079090
+G84495,N000085425
+G84525,N000079108
+G84549,N000079116
+G84606,N000079135
+G85578,N000079459
+G85629,N000079476
+G85632,N000079477
+G85686,N000079495
+G85716,N000079505
+G85719,N000079506
+G85734,N000079511
+G85737,N000089120
+G85890,N000079563
+G85917,N000079572
+G86133,N000079681
+G86139,N000079683
+G86202,N000079717
+G86454,N000079820
+G86469,N000079825
+G86700,N000079902
+G86709,N000079905
+G86715,N000079907
+G86721,N000079909
+G86730,N000079912
+G86739,N000079915
+G86745,N000079917
+G86748,N000079918
+G86751,N000079919
+G86763,N000079923
+G86775,N000079927
+G86787,N000079931
+G86796,N000085688
+G86802,N000085691
+G86805,N000085693
+G86808,N000079938
+G86811,N000079939
+G86814,N000085697
+G86820,N000079942
+G86829,N000085701
+G86838,N000085705
+G86874,N000079960
+G86901,N000079969
+G87012,N000080006
+G87045,N000080017
+G87066,N000080024
+G87090,N000080032
+G87120,N000080042
+G87144,N000080050
+G87228,N000080078
+G87339,N000080115
+G87342,N000080116
+G87414,N000080140
+G87438,N000080148
+G87525,N000080177
+G87528,N000080178
+G87546,N000080184
+G87648,N000080218
+G87651,N000080219
+G87657,N000080221
+G87660,N000080222
+G87840,N000080282
+G87843,N000080283
+G87846,N000080284
+G87852,N000080286
+G87858,N000080288
+G87861,N000080289
+G87873,N000080293
+G87885,N000080297
+G87957,N000080321
+G87975,N000080327
+G88071,N000080359
+G88173,N000085807
+G88176,N000080394
+G88185,N000085810
+G88218,N000080408
+G88344,N000094076
+G88356,N000080454
+G88392,N000080466
+G88410,N000080472
+G88527,N000080511
+G88560,N000080522
+G88641,N000080549
+G88812,N000080606
+G88818,N000080608
+G88911,N000080639
+G88932,N000080646
+G88995,N000080667
+G89061,N000080689
+G89142,N000080716
+G89202,N000080736
+G892520,N000089252
+G89262,N000080756
+G89269,N000089269
+G892710,N000092748
+G89283,N000094112
+G89288,N000093702
+G89370,N000080792
+G89424,N000080810
+G89448,N000080818
+G89532,N000080846
+G89583,N000080863
+G89586,N000080864
+G89607,N000080871
+G89622,N000080876
+G89625,N000080877
+G89631,N000080879
+G89781,N000080929
+G90000,N000081002
+G90210,N000081072
+G90294,N000091412
+G90444,N000089446
+G90450,N000089448
+G90579,N000081255
+G90645,N000081277
+G90807,N000081349
+G91107,N000088716
+G91374,N000081649
+G91494,N000081689
+G91506,N000081693
+G91683,N000081752
+G91746,N000081773
+G91821,N000081798
+G91899,N000081824
+G91995,N000081856
+G92049,N000093806
+G92058,N000081877
+G92067,N000093812
+G92073,N000081882
+G92406,N000081993
+G92415,N000081996
+G92823,N000082132
+G92913,N000082162
+G92937,N000093577
+G92943,N000082172
+G92967,N000082180
+G93057,N000093611
+G93060,N000093612
+G93063,N000082212
+G93078,N000082217
+G93108,N000082227
+G93132,N000082235
+G93222,N000082265
+G93225,N000082266
+G93228,N000082267
+G93318,N000082297
+G93390,N000082321
+G93393,N000082322
+G93741,N000082438
+G93969,N000082514
+G94011,N000089736
+G94107,N000082560
+G94533,N000089909
+G94542,N000082705
+G94860,N000082811
+G95007,N000082860
+G95031,N000082868
+G95064,N000080754
+G95067,N000081606
+G95142,N000082932
+G95220,N000082996
+G95250,N000083006
+G95259,N000083009
+G95286,N000083018
+G95379,N000083053
+G95391,N000089029
+G95430,N000083077
+G95541,N000083127
+G95619,N000083153
+G95634,N000083158
+G95652,N000083164
+G95763,N000083201
+G95778,N000083206
+G95793,N000083211
+G95877,N000089197
+G95910,N000089211
+G95931,N000094161
+G95955,N000083265
+G95985,N000083275
+G96009,N000083283
+G96039,N000083293
+G96072,N000083304
+G96102,N000083314
+G96351,N000083397
+G96384,N000083408
+G96393,N000083411
+G96594,N000083478
+G96597,N000083479
+G96687,N000083509
+G96690,N000090856
+G96930,N000083664
+G97131,N000092867
+G97146,N000083773
+G97695,N000084012
+G97704,N000084030
+G97713,N000084033
+G97806,N000084069
+G98454,N000084363
+G98577,N000089454
+G98631,N000084443
+G98679,N000084475
+G98814,N000089495
+G99351,N000084828
+G99612,N000093261
+M12698,M000012698
+M12727,M000012727
+M12755,M000012755
+M12757,M000012757
+M12762,M000012762
+M12920,M000012920
+M13174,M000013174
+M13190,M000013190
+M13202,M000013202
+M13277,M000013277
+M13281,M000013281
+M13318,M000013318
+M40584,M000040584
+M40942,M000040942
+M40973,M000040973
+M43621,M000043621
+M43627,M000043627
+M43628,M000043628
+M43637,M000043637
+M43649,M000043649
+M43666,M000043666
+M44087,M000044087
+M44527,M000044527
+M44954,M000044954
+M44962,M000044962
+M44963,M000044963
+M45017,M000045017
+M51065,M000051065
+M51079,M000051079
+M51204,M000051204
+M51258,M000051258
+M51482,M000051482
+M51502,M000051502
+M52803,M000052803
+M52809,M000052809
+M52839,M000052839
+M52897,M000052897
+M52954,M000052954
+M53193,M000053193
+M53205,M000053205
+M53226,M000053226
+M53240,M000053240
+M53276,M000053276
+M53277,M000053277
+M53280,M000053280
+M53283,M000053283
+M53285,M000053285
+M53302,M000053302
+M53304,M000053304
+M53342,M000053342
+M53360,M000053360
+M53418,M000053418
+M55664,M000055664
+M55926,M000055926
+M56087,M000056087
+M56099,M000056099
+M56100,M000056100
+M56117,M000056117
+M56118,M000056118
+M57745,M000057745
+M57750,M000057750
+M57826,M000057826
+M57833,M000057833
+M57860,M000057860
+M57861,M000057861
+M57957,M000057957
+M57965,M000057965
+M58021,M000058021
+M58031,M000058031
+M58079,M000058079
+M58155,M000058155
+M58163,M000058163
+M58208,M000058208
+M59119,M000059119
+M59299,M000059299
+M59300,M000059300
+M59357,M000059357
+M59388,M000059388
+M59420,M000059420
+M59479,M000059479
+M59612,M000059612
+M60484,M000060484
+M60530,M000060530
+M60920,M000060920
+M61654,M000061654
+M61677,M000061677
+M61726,M000061726
+M61749,M000061749
+M61782,M000061782
+M61783,M000061783
+M62676,M000062676
+M62816,M000062816
+M62838,M000062838
+M62897,M000062897
+M63057,M000063057
+M63059,M000063059
+M63073,M000063073
+M63120,M000063120
+M63142,M000063142
+M63179,M000063179
+M63236,M000063236
+M63237,M000063237
+M63272,M000063272
+M63318,M000063318
+M63880,M000063880
+M63890,M000063890
+M63912,M000063912
+M63922,M000063922
+M63925,M000063925
+M63949,M000063949
+M63986,M000063986
+M63987,M000063987
+M63994,M000063994
+M64016,M000064016
+M64022,M000064022
+M64052,M000064052
+M64154,M000064154
+M64337,M000064337
+M64386,M000064386
+M64395,M000064395
+M64405,M000064405
+M64444,M000064444
+M64445,M000064445
+M64523,M000064523
+M64529,M000064529
+M64533,M000064533
+M64980,M000064980
+M65007,M000065007
+M65054,M000065054
+M65098,M000065098
+M65150,M000065150
+M65185,M000065185
+M65191,M000065191
+M65286,M000065286
+M65360,M000065360
+M65374,M000065374
+M65376,M000065376
+M65474,M000065474
+M65509,M000065509
+M65510,M000065510
+M65542,M000065542
+M65645,M000065645
+M65654,M000065654
+M65667,M000065667
+M65712,M000065712
+M65720,M000065720
+M65725,M000065725
+M65747,M000065747
+M65751,M000065751
+M65754,M000065754
+M65765,M000065765
+M65776,M000065776
+M65798,M000065798
+M65803,M000065803
+M65804,M000065804
+M65808,M000065808
+M65811,M000065811
+M65856,M000065856
+M65859,M000065859
+M65883,M000065883
+M65884,M000065884
+M65891,M000065891
+M65906,M000065906
+M65908,M000065908
+M65922,M000065922
+M65927,M000065927
+M65929,M000065929
+M65934,M000065934
+M65936,M000065936
+M65937,M000065937
+M65954,M000065954
+M65960,M000065960
+M65961,M000065961
+M65963,M000065963
+M65972,M000065972
+M65994,M000065994
+M66010,M000066010
+M66022,M000066022
+M66043,M000066043
+M66046,M000066046
+M66066,M000066066
+M66079,M000066079
+M66081,M000066081
+M66091,M000066091
+M66095,M000066095
+M66116,M000066116
+M66121,M000066121
+M66137,M000066137
+M66140,M000066140
+M66145,M000066145
+M66147,M000066147
+M66177,M000066177
+M66179,M000066179
+M66183,M000066183
+M66185,M000066185
+M66193,M000066193
+M66197,M000066197
+M66201,M000066201
+M66204,M000066204
+M66209,M000066209
+M66217,M000066217
+M66218,M000066218
+M66222,M000066222
+M70399,M000070399
+M70400,M000070400
+M70441,M000070441
+M70443,M000070443
+M70800,M000070800
+M70820,M000070820
+M71325,M000071325
+M71493,M000071493
+M71704,M000071704
+M71808,M000071808
+M71894,M000071894
+M72325,M000072325
+M72443,M000072443
+M72461,M000072461
+M72463,M000072463
+M72476,M000072476
+M72486,M000072486
+M72508,M000072508
+M72523,M000072523
+M72529,M000072529
+M72531,M000072531
+M72535,M000072535
+M72543,M000072543
+M72546,M000072546
+M72563,M000072563
+M72566,M000072566
+M72568,M000072568
+M72572,M000072572
+M72576,M000072576
+M72579,M000072579
+M72584,M000072584
+M72586,M000072586
+M72617,M000072617
+M72620,M000072620
+M72625,M000072625
+M72626,M000072626
+M72627,M000072627
+M72640,M000072640
+M72643,M000072643
+M72647,M000072647
+M72648,M000072648
+M72654,M000072654
+M72656,M000072656
+M72663,M000072663
+M72664,M000072664
+M72667,M000072667
+M72674,M000072674
+M72678,M000072678
+M72686,M000072686
+M72690,M000072690
+M72698,M000072698
+M72699,M000072699
+M72704,M000072704
+M72705,M000072705
+M72707,M000072707
+M72711,M000072711
+M72712,M000072712
+M72714,M000072714
+M72716,M000072716
+M72717,M000072717
+M72718,M000072718
+M72719,M000072719
+M72721,M000072721
+M72727,M000072727
+M72728,M000072728
+M72729,M000072729
+N089297,N000089297
+N089322,N000089322
+N089323,N000089323
+N089326,N000089326
+N089328,N000089328
+N089395,N000089395
+N089400,N000089400
+N089450,N000089450
+N089928,N000089928
+N089930,N000089930
+N090235,N000090235
+N090236,N000090236
+N090241,N000090241
+N090243,N000090243
+N090245,N000090245
+N090247,N000090247
+N090269,N000090269
+N090278,N000090278
+N090346,N000090346
+N090467,N000090467
+N090493,N000090493
+N090854,N000090854
+N090860,N000090860
+N090861,N000090861
+N090862,N000090862
+N090863,N000090863
+N090864,N000090864
+N090865,N000090865
+N090866,N000090866
+N090868,N000090868
+N090869,N000092722
+N090870,N000093671
+N090903,N000090903
+N090936,N000090936
+N090980,N000091614
+N091038,N000091038
+N091089,N000091089
+N091141,N000092797
+N091155,N000091155
+N091156,N000091156
+N091384,N000091384
+N091546,N000091546
+N091548,N000091548
+N091551,N000091551
+N091675,N000091675
+N091988,N000091988
+N092592,N000092592
+N092594,N000092594
+N092701,N000092701
+N092821,N000092821
+N093594,N000093594
+N093596,N000093596
+N093670,N000093670
+N10069,N000010069
+N10071,N000010071
+N10072,N000010072
+N10190003,N010190003
+N10364410,N010364410
+N10544,N000010544
+N11451,N000011451
+N11457,N000011457
+N11597,N000011597
+N11770,N000011770
+N12010,N000012010
+N12011,N000012011
+N12293,N000012293
+N12324,N000012324
+N12439,N000012439
+N12466,N000012466
+N14010710,N014010710
+N20290007,N020290007
+N20830004,N020830004
+N22250007,N022250007
+N38479,N000038479
+N40765,N000040765
+N40773,N000040773
+N41280,N000041280
+N41437,N000041437
+N42463,N000042463
+N49511,N000049511
+N52334,N000052334
+N52385,N000052385
+N52393,N000052393
+N53137,N000053137
+N57665,N000057665
+N57667,N000057667
+N9000435,N009000435
+N9000438,N009000438
+N9001254,N009001254
+N9002703,N009002703
+N9004542,N009004542
+N9004545,N009004545
+N9004548,N009004548
+N9004551,N009004551
+N9005070,N009005070
+N9005073,N009005073
+N91549,N000091549
+N91552,N000091552
+N93863,N000094239
+N93864,N000094240
+N93865,N000094241
+P13451,P000013451
+P13456,P000013456
+P13475,P000013475
+P13486,P000013486
+P13506,P000013506
+P13552,P000013552
+P13729,P000013729
+P13760,P000013760
+P13811,P000013811
+P13819,P000013819
+P13872,P000013872
+P13878,P000013878
+P13902,P000013902
+P13941,P000013941
+P14013,P000014013
+P14014,P000014014
+P14083,P000014083
+P14147,P000014147
+P14148,P000014148
+P14177,P000014177
+P14181,P000014181
+P14211,P000014211
+P14314,P000014314
+P14381,P000014381
+P14435,P000014435
+P14438,P000014438
+P40224,P000040224
+P40258,P000040258
+P40268,P000040268
+P40290,P000040290
+P40350,P000040350
+P41117,P000041117
+P41926,P000041926
+P42171,P000042171
+P43239,P000043239
+P43535,P000043535
+P43536,P000043536
+P43541,P000043541
+P43553,P000043553
+P43576,P000043576
+P43581,P000043581
+P44070,P000044070
+P44505,P000044505
+P45098,P000045098
+P45165,P000045165
+P45379,P000045379
+P45418,P000045418
+P45501,P000045501
+P45750,P000045750
+P45898,P000045898
+P46015,P000046015
+P46016,P000046016
+P46023,P000046023
+P46037,P000046037
+P46150,P000046150
+P46358,P000046358
+P46573,P000046573
+P46628,P000046628
+P50974,P000050974
+P51232,P000051232
+P51234,P000051234
+P51292,P000051292
+P51302,P000051302
+P51312,P000051312
+P51401,P000051401
+P51785,P000051785
+P52609,P000052609
+P53709,P000053709
+P53710,P000053710
+P53713,P000053713
+P53715,P000053715
+P53716,P000053716
+P53719,P000053719
+P53722,P000053722
+P53724,P000053724
+P54194,P000054194
+P54198,P000054198
+P54242,P000054242
+P54243,P000054243
+P54244,P000054244
+P54246,P000054246
+P54339,P000054339
+P54348,P000054348
+P54645,P000054645
+P54646,P000054646
+P54736,P000054736
+P54803,P000054803
+P54960,P000054960
+P54995,P000054995
+P55013,P000055013
+P55015,P000055015
+P55205,P000055205
+P55206,P000055206
+P55207,P000055207
+P55249,P000055249
+P56232,P000056232
+P56299,P000056299
+P57109,P000057109
+P57152,P000057152
+P57166,P000057166
+P57168,P000057168
+P57170,P000057170
+P57801,P000057801
+P57823,P000057823
+P57824,P000057824
+P57854,P000057854
+P58322,P000058322
+P58950,P000058950
+P59017,P000059017
+P59033,P000059033
+P59257,P000059257
+P59319,P000059319
+P59639,P000059639
+P59649,P000059649
+P59701,P000059701
+P59771,P000059771
+P59830,P000059830
+P59896,P000059896
+P60079,P000060079
+P60536,P000060536
+P60637,P000060637
+P60667,P000060667
+P60673,P000060673
+P60684,P000060684
+P60781,P000060781
+P61014,P000061014
+P61021,P000061021
+P61043,P000061043
+P61047,P000061047
+P61184,P000061184
+P61258,P000061258
+P61259,P000061259
+P61427,P000061427
+P61430,P000061430
+P61444,P000061444
+P61469,P000061469
+P61482,P000061482
+P61664,P000061664
+P61665,P000061665
+P61670,P000061670
+P61846,P000061846
+P61847,P000061847
+P61854,P000061854
+P61921,P000061921
+P62070,P000062070
+P62083,P000062083
+P62117,P000062117
+P62203,P000062203
+P62234,P000062234
+P62239,P000062239
+P62317,P000062317
+P62341,P000062341
+P62355,P000062355
+P62767,P000062767
+P62768,P000062768
+P62970,P000062970
+P62973,P000062973
+P63020,P000063020
+P63144,P000063144
+P63149,P000063149
+P63157,P000063157
+P63202,P000063202
+P63274,P000063274
+P63429,P000063429
+P63618,P000063618
+P63707,P000063707
+P63711,P000063711
+P63815,P000063815
+P63819,P000063819
+P63820,P000063820
+P63828,P000063828
+P63858,P000063858
+P63978,P000063978
+P64106,P000064106
+P64476,P000064476
+P64480,P000064480
+P64482,P000064482
+P64492,P000064492
+P64574,P000064574
+P64813,P000064813
+P64814,P000064814
+P64896,P000064896
+P64924,P000064924
+P64927,P000064927
+P64949,P000064949
+P64952,P000064952
+P65031,P000065031
+P65044,P000065044
+P65045,P000065045
+P65118,P000065118
+P65124,P000065124
+P65181,P000065181
+P65204,P000065204
+P65205,P000065205
+P65230,P000065230
+P65248,P000065248
+P65249,P000065249
+P65298,P000065298
+P65310,P000065310
+P65442,P000065442
+P65758,P000065758
+P65785,P000065785
+P65821,P000065821
+P65951,P000065951
+P66005,P000066005
+P66032,P000066032
+P66095,P000066095
+P66097,P000066097
+P66099,P000066099
+P66123,P000066123
+P66137,P000066137
+P66140,P000066140
+P66141,P000066141
+P66149,P000066149
+P66167,P000066167
+P66172,P000066172
+P66207,P000066207
+P66213,P000066213
+P66247,P000066247
+P66249,P000066249
+P66305,P000066305
+P66313,P000066313
+P66328,P000066328
+P66343,P000066343
+P66384,P000066384
+P66410,P000066410
+P66453,P000066453
+P66464,P000066464
+P66479,P000066479
+P66487,P000066487
+P66489,P000066489
+P66519,P000066519
+P66574,P000066574
+P66642,P000066642
+P66657,P000066657
+P66663,P000066663
+P66671,P000066671
+P66688,P000066688
+P66691,P000066691
+P66692,P000066692
+P66697,P000066697
+P66711,P000066711
+P66715,P000066715
+P66716,P000066716
+P66732,P000066732
+P66825,P000066825
+P66829,P000066829
+P66894,P000066894
+P66935,P000066935
+P66936,P000066936
+P66937,P000066937
+P66938,P000066938
+P66939,P000066939
+P66941,P000066941
+P66942,P000066942
+P66943,P000066943
+P66944,P000066944
+P66945,P000066945
+P66959,P000066959
+P67059,P000067059
+P67161,P000067161
+P67243,P000067243
+P67260,P000067260
+P67270,P000067270
+P67279,P000067279
+P67282,P000067282
+P67340,P000067340
+P67347,P000067347
+P67361,P000067361
+P67368,P000067368
+P67369,P000067369
+P67370,P000067370
+P67371,P000067371
+P67372,P000067372
+P67373,P000067373
+P67374,P000067374
+P67375,P000067375
+P67376,P000067376
+P67377,P000067377
+P67414,P000067414
+P67445,P000067445
+P67540,P000067540
+P67542,P000067542
+P67546,P000067546
+P67563,P000067563
+P67577,P000067577
+P67599,P000067599
+P67607,P000067607
+P67655,P000067655
+P67665,P000067665
+P67676,P000067676
+P67680,P000067680
+P67695,P000067695
+P67699,P000067699
+P67730,P000067730
+P67757,P000067757
+P67780,P000067780
+P67806,P000067806
+P67813,P000067813
+P67841,P000067841
+P67842,P000067842
+P67863,P000067863
+P67864,P000067864
+P67867,P000067867
+P67876,P000067876
+P67885,P000067885
+P67888,P000067888
+P67890,P000067890
+P67891,P000067891
+P67912,P000067912
+P67923,P000067923
+P67924,P000067924
+P70007,P000070007
+P70011,P000070011
+P70012,P000070012
+P70045,P000070045
+P70112,P000070112
+P70227,P000070227
+P70257,P000070257
+P70266,P000070266
+P70276,P000070276
+P70309,P000070309
+P70320,P000070320
+P70327,P000070327
+P70331,P000070331
+P70337,P000070337
+P70338,P000070338
+P70340,P000070340
+P70344,P000070344
+P70348,P000070348
+P70351,P000070351
+P70677,P000070677
+P70678,P000070678
+P70718,P000070718
+P71277,P000071277
+P71285,P000071285
+P71297,P000071297
+P71300,P000071300
+P71301,P000071301
+P71380,P000071380
+P71386,P000071386
+P71387,P000071387
+P71401,P000071401
+P71411,P000071411
+P71437,P000071437
+P71464,P000071464
+P71503,P000071503
+P71513,P000071513
+P71527,P000071527
+P71536,P000071536
+P71538,P000071538
+P71582,P000071582
+P71596,P000071596
+P71653,P000071653
+P71658,P000071658
+P71722,P000071722
+P71724,P000071724
+P71726,P000071726
+P71747,P000071747
+P71752,P000071752
+P71755,P000071755
+P71760,P000071760
+P71764,P000071764
+P71773,P000071773
+P71784,P000071784
+P71923,P000071923
+P71952,P000071952
+P72018,P000072018
+P72066,P000072066
+P72352,P000072352
+P72394,P000072394
+P72473,P000072473
+P72475,P000072475
+P72486,P000072486
+P72491,P000072491
+P72494,P000072494
+P72502,P000072502
+P72506,P000072506
+P72509,P000072509
+P72514,P000072514
+P72516,P000072516
+P72518,P000072518
+P72527,P000072527
+P72530,P000072530
+P72531,P000072531
+P72540,P000072540
+P72571,P000072571
+P72623,P000072623
+P72627,P000072627
+P72655,P000072655
+P72667,P000072667
+P72672,P000072672
+P72681,P000072681
+P72689,P000072689
+P72697,P000072697
+P72700,P000072700
+P72703,P000072703
+P72717,P000072717
+P72723,P000072723
+P72765,P000072765
+P72809,P000072809
+P72841,P000072841
+P72845,P000072845
+P72847,P000072847
+P72865,P000072865
+P72914,P000072914
+P72949,P000072949
+P72958,P000072958
+P72966,P000072966
+P72972,P000072972
+P72976,P000072976
+P72987,P000072987
+P73042,P000073042
+P73052,P000073052
+P73065,P000073065
+P73075,P000073075
+P73116,P000073116
+P73210,P000073210
+P73216,P000073216
+P73224,P000073224
+P73226,P000073226
+P73228,P000073228
+P73237,P000073237
+P73244,P000073244
+P73248,P000073248
+P73359,P000073359
+P73369,P000073369
+P73399,P000073399
+P73437,P000073437
+P73464,P000073464
+P73527,P000073527
+P73541,P000073541
+P73608,P000073608
+P73625,P000073625
+P73649,P000073649
+P73650,P000073650
+P73653,P000073653
+P73660,P000073660
+P73685,P000073685
+P73690,P000073690
+P73695,P000073695
+P73715,P000073715
+P73731,P000073731
+P73740,P000073740
+P73774,P000073774
+P73779,P000073779
+P73814,P000073814
+P73817,P000073817
+P73826,P000073826
+P73827,P000073827
+P73830,P000073830
+P73871,P000073871
+P73880,P000073880
+P73886,P000073886
+P73964,P000073964
+P73979,P000073979
+P74037,P000074037
+P74054,P000074054
+P74071,P000074071
+P74075,P000074075
+P74085,P000074085
+P74102,P000074102
+P74109,P000074109
+P74116,P000074116
+P74142,P000074142
+P74159,P000074159
+P74164,P000074164
+P74190,P000074190
+P74217,P000074217
+P74298,P000074298
+P74315,P000074315
+P74333,P000074333
+P74343,P000074343
+P74388,P000074388
+P74397,P000074397
+P74407,P000074407
+P74412,P000074412
+P74418,P000074418
+P74473,P000074473
+P74480,P000074480
+P74511,P000074511
+P74587,P000074587
+P74599,P000074599
+P74640,P000074640
+P74659,P000074659
+P74662,P000074662
+P74678,P000074678
+P74685,P000074685
+P74694,P000074694
+P74726,P000074726
+P74765,P000074765
+P74800,P000074800
+P74838,P000074838
+P74843,P000074843
+P74903,P000074903
+P74913,P000074913
+P74918,P000074918
+P74920,P000074920
+P74934,P000074934
+P74937,P000074937
+P74949,P000074949
+P74950,P000074950
+P74951,P000074951
+P74955,P000074955
+P74960,P000074960
+P74961,P000074961
+P74963,P000074963
+P74972,P000074972
+P74981,P000074981
+P74993,P000074993
+P75007,P000075007
+P75030,P000075030
+P75033,P000075033
+P75052,P000075052
+P75053,P000075053
+P75098,P000075098
+P75181,P000075181
+P75190,P000075190
+P75194,P000075194
+P75211,P000075211
+P75216,P000075216
+P75218,P000075218
+P75220,P000075220
+P75227,P000075227
+P75228,P000075228
+P75232,P000075232
+P75234,P000075234
+P75235,P000075235
+P75236,P000075236
+P75237,P000075237
+P75242,P000075242
+P75246,P000075246
+P75249,P000075249
+P75251,P000075251
+P75264,P000075264
+P75265,P000075265
+P75267,P000075267
+P75274,P000075274
+P75279,P000075279
+P75283,P000075283
+P75285,P000075285
+P75305,P000075305
+P75318,P000075318
+P75322,P000075322
+P75325,P000075325
+P75330,P000075330
+P75334,P000075334
+P75336,P000075336
+P75339,P000075339
+P75377,P000075377
+P75462,P000075462
+P75501,P000075501
+P75531,P000075531
+P75532,P000075532
+P75543,P000075543
+P75561,P000075561
+P75566,P000075566
+P75588,P000075588
+P75592,P000075592
+P75599,P000075599
+P75627,P000075627
+P75629,P000075629
+P75646,P000075646
+P75657,P000075657
+P75659,P000075659
+P75751,P000075751
+P75853,P000075853
+P75870,P000075870
+P75875,P000075875
+P75878,P000075878
+P75879,P000075879
+P75880,P000075880
+P75895,P000075895
+P75903,P000075903
+P75904,P000075904
+P75905,P000075905
+P75907,P000075907
+P75908,P000075908
+P75910,P000075910
+P75912,P000075912
+P75916,P000075916
+P75919,P000075919
+P75931,P000075931
+P75935,P000075935
+P75936,P000075936
+P75940,P000075940
+P75944,P000075944
+P75952,P000075952
+P75955,P000075955
+P75965,P000075965
+P75972,P000075972
+P75998,P000075998
+P76003,P000076003
+P76129,P000076129
+P76193,P000076193
+P76198,P000076198
+P76210,P000076210
+P76214,P000076214
+P76215,P000076215
+P76216,P000076216
+P76217,P000076217
+P76227,P000076227
+P76231,P000076231
+P76234,P000076234
+P76241,P000076241
+P76242,P000076242
+P76245,P000076245
+P76250,P000076250
+P76254,P000076254
+P76255,P000076255
+P76257,P000076257
+P76262,P000076262
+P76266,P000076266
+P76269,P000076269
+P76273,P000076273
+P76274,P000076274
+P76275,P000076275
+P76292,P000076292
+P76296,P000076296
+P76299,P000076299
+P76306,P000076306
+P76308,P000076308
+P76319,P000076319
+P76323,P000076323
+P76337,P000076337
+P76343,P000076343
+P76344,P000076344
+P76357,P000076357
+P76509,P000076509
+P76516,P000076516
+P76518,P000076518
+P76524,P000076524
+P76528,P000076528
+P76529,P000076529
+P76530,P000076530
+P76532,P000076532
+P76535,P000076535
+P76540,P000076540
+P76542,P000076542
+P76545,P000076545
+P76548,P000076548
+P76552,P000076552
+P76555,P000076555
+P76560,P000076560
+P76562,P000076562
+P76566,P000076566
+P76567,P000076567
+P76572,P000076572
+P76575,P000076575
+P76576,P000076576
+P76579,P000076579
+P76583,P000076583
+P76586,P000076586
+P76592,P000076592
+P76593,P000076593
+P76598,P000076598
+P76604,P000076604
+P76607,P000076607
+P76611,P000076611
+P76612,P000076612
+P76620,P000076620
+P76623,P000076623
+P76625,P000076625
+P76626,P000076626
+P76631,P000076631
+P76633,P000076633
+P76634,P000076634
+P76651,P000076651
+P76653,P000076653
+P76762,P000076762
+P76763,P000076763
+P76766,P000076766
+P76774,P000076774
+P76781,P000076781
+P76785,P000076785
+P76787,P000076787
+P76788,P000076788
+P76803,P000076803
+P76824,P000076824
+P76851,P000076851
+P76868,P000076868
+P76875,P000076875
+P76878,P000076878
+P76882,P000076882
+P76884,P000076884
+P76886,P000076886
+P76890,P000076890
+P76893,P000076893
+P76894,P000076894
+P76895,P000076895
+P76896,P000076896
+P76903,P000076903
+P76909,P000076909
+P76913,P000076913
+P76917,P000076917
+P76922,P000076922
+P76924,P000076924
+P76926,P000076926
+P76929,P000076929
+P76930,P000076930
+P76932,P000076932
+P76934,P000076934
+P76938,P000076938
+P76939,P000076939
+P76948,P000076948
+P76950,P000076950
+P76951,P000076951
+P76976,P000076976
+P77018,P000077018
+P77028,P000077028
+P77049,P000077049
+P77050,P000077050
+P77052,P000077052
+P77055,P000077055
+P77087,P000077087
+P77090,P000077090
+P77114,P000077114
+P77115,P000077115
+P77116,P000077116
+P77129,P000077129
+P77130,P000077130
+P77132,P000077132
+P77133,P000077133
+P77134,P000077134
+P77142,P000077142
+P77143,P000077143
+P77144,P000077144
+P77146,P000077146
+P77148,P000077148
+P77154,P000077154
+P77156,P000077156
+P77163,P000077163
+P77166,P000077166
+P77181,P000077181
+P77184,P000077184
+P77205,P000077205
+P77221,P000077221
+P77284,P000077284
+P77289,P000077289
+P77291,P000077291
+P77300,P000077300
+P77313,P000077313
+P77319,P000077319
+P77330,P000077330
+P77332,P000077332
+P77333,P000077333
+P77343,P000077343
+P77349,P000077349
+P77351,P000077351
+P77356,P000077356
+P77359,P000077359
+P77366,P000077366
+P77367,P000077367
+P77369,P000077369
+P77381,P000077381
+P77384,P000077384
+P77389,P000077389
+P77393,P000077393
+P77395,P000077395
+P77397,P000077397
+P77399,P000077399
+P77414,P000077414
+P77496,P000077496
+P77522,P000077522
+P77523,P000077523
+P77524,P000077524
+P77567,P000077567
+P77568,P000077568
+P77570,P000077570
+P77573,P000077573
+P77574,P000077574
+P77575,P000077575
+P77579,P000077579
+P77580,P000077580
+P77585,P000077585
+P77589,P000077589
+P77590,P000077590
+P77594,P000077594
+P77595,P000077595
+P77599,P000077599
+P77608,P000077608
+P77611,P000077611
+P77612,P000077612
+P77613,P000077613
+P77615,P000077615
+P77616,P000077616
+P77624,P000077624
+P77635,P000077635
+P77641,P000077641
+P77643,P000077643
+P77644,P000077644
+P77649,P000077649
+P77650,P000077650
+P77654,P000077654
+P77657,P000077657
+P77660,P000077660
+P77664,P000077664
+P77666,P000077666
+P77667,P000077667
+P77670,P000077670
+P77671,P000077671
+P77672,P000077672
+P77679,P000077679
+P77682,P000077682
+P77685,P000077685
+P77688,P000077688
+P77689,P000077689
+P77690,P000077690
+P77697,P000077697
+P77700,P000077700
+P77702,P000077702
+P77714,P000077714
+P77715,P000077715
+P77716,P000077716
+P77728,P000077728
+P77736,P000077736
+P77739,P000077739
+P77741,P000077741
+P77745,P000077745
+P77746,P000077746
+P77748,P000077748
+P77751,P000077751
+P77758,P000077758
+P77760,P000077760
+P77775,P000077775
+P77803,P000077803
+P77806,P000077806
+P77852,P000077852
+P77854,P000077854
+P77856,P000077856
+P77864,P000077864
+P77866,P000077866
+P77867,P000077867
+P77868,P000077868
+P77880,P000077880
+P77882,P000077882
+P77885,P000077885
+P77886,P000077886
+P77901,P000077901
+P77903,P000077903
+P77909,P000077909
+P77913,P000077913
+P77917,P000077917
+P77918,P000077918
+P77919,P000077919
+P77920,P000077920
+P77921,P000077921
+P77922,P000077922
+P77957,P000077957
+P78011,P000078011
+P78039,P000078039
+P78050,P000078050
+P78051,P000078051
+P78098,P000078098
+P78112,P000078112
+P78114,P000078114
+P78116,P000078116
+P78119,P000078119
+P78120,P000078120
+P78122,P000078122
+P78127,P000078127
+P78129,P000078129
+P78131,P000078131
+P78138,P000078138
+P78149,P000078149
+P78151,P000078151
+P78164,P000078164
+P78167,P000078167
+P78194,P000078194
+P78252,P000078252
+P78253,P000078253
+R14474,R000014474
+R14512,R000014512
+R14621,R000014621
+R14679,R000014679
+R14693,R000014693
+R14708,R000014708
+R14720,R000014720
+R14733,R000014733
+R14737,R000014737
+R14787,R000014787
+R14792,R000014792
+R14810,R000014810
+R14890,R000014890
+R14891,R000014891
+R14907,R000014907
+R14943,R000014943
+R14949,R000014949
+R14966,R000014966
+R14988,R000014988
+R15024,R000015024
+R15031,R000015031
+R15032,R000015032
+R15050,R000015050
+R15056,R000015056
+R15057,R000015057
+R15060,R000015060
+R15061,R000015061
+R15062,R000015062
+R15063,R000015063
+R15096,R000015096
+R15104,R000015104
+R15115,R000015115
+R15138,R000015138
+R15155,R000015155
+R15157,R000015157
+R15195,R000015195
+R15234,R000015234
+R15254,R000015254
+R15266,R000015266
+R15271,R000015271
+R15274,R000015274
+R15276,R000015276
+R15284,R000015284
+R15355,R000015355
+R15369,R000015369
+R15380,R000015380
+R15515,R000015515
+R15517,R000015517
+R15540,R000015540
+R15672,R000015672
+R15679,R000015679
+R15693,R000015693
+R15695,R000015695
+R15696,R000015696
+R15737,R000015737
+R15755,R000015755
+R15756,R000015756
+R15767,R000015767
+R15781,R000015781
+R15782,R000015782
+R15806,R000015806
+R15841,R000015841
+R15842,R000015842
+R15880,R000015880
+R15906,R000015906
+R15955,R000015955
+R15956,R000015956
+R15961,R000015961
+R15983,R000015983
+R15985,R000015985
+R16067,R000016067
+R16076,R000016076
+R16108,R000016108
+R16109,R000016109
+R16135,R000016135
+R16137,R000016137
+R16173,R000016173
+R16176,R000016176
+R16207,R000016207
+R16327,R000016327
+R16432,R000016432
+R16436,R000016436
+R16440,R000016440
+R16441,R000016441
+R16444,R000016444
+R16449,R000016449
+R16507,R000016507
+R16524,R000016524
+R16530,R000016530
+R16574,R000016574
+R16660,R000016660
+R16673,R000016673
+R16752,R000016752
+R16780,R000016780
+R16830,R000016830
+R16849,R000016849
+R16850,R000016850
+R16867,R000016867
+R16870,R000016870
+R16899,R000016899
+R16907,R000016907
+R16941,R000016941
+R17022,R000017022
+R17030,R000017030
+R17081,R000017081
+R17086,R000017086
+R17093,R000017093
+R17097,R000017097
+R17151,R000017151
+R17197,R000017197
+R17211,R000017211
+R17236,R000017236
+R17237,R000017237
+R17267,R000017267
+R17280,R000017280
+R17283,R000017283
+R17284,R000017284
+R17305,R000017305
+R17315,R000017315
+R17326,R000017326
+R17332,R000017332
+R17333,R000017333
+R17356,R000017356
+R17414,R000017414
+R17434,R000017434
+R17456,R000017456
+R17461,R000017461
+R17618,R000017618
+R17637,R000017637
+R17644,R000017644
+R17722,R000017722
+R17725,R000017725
+R17797,R000017797
+R17873,R000017873
+R17876,R000017876
+R17907,R000017907
+R17912,R000017912
+R17939,R000017939
+R17949,R000017949
+R17969,R000017969
+R17988,R000017988
+R18005,R000018005
+R18036,R000018036
+R18052,R000018052
+R18098,R000018098
+R18099,R000018099
+R18100,R000018100
+R18122,R000018122
+R18126,R000018126
+R18205,R000018205
+R18283,R000018283
+R18303,R000018303
+R18345,R000018345
+R18360,R000018360
+R18386,R000018386
+R18413,R000018413
+R18418,R000018418
+R18446,R000018446
+R18490,R000018490
+R18508,R000018508
+R18529,R000018529
+R18576,R000018576
+R18582,R000018582
+R18597,R000018597
+R18598,R000018598
+R18599,R000018599
+R18615,R000018615
+R18680,R000018680
+R18682,R000018682
+R18693,R000018693
+R18734,R000018734
+R18762,R000018762
+R18763,R000018763
+R18766,R000018766
+R18771,R000018771
+R18800,R000018800
+R18801,R000018801
+R18805,R000018805
+R18821,R000018821
+R18833,R000018833
+R18851,R000018851
+R18875,R000018875
+R18985,R000018985
+R18988,R000018988
+R18996,R000018996
+R19063,R000019063
+R19090,R000019090
+R19122,R000019122
+R19134,R000019134
+R19161,R000019161
+R19165,R000019165
+R19169,R000019169
+R19179,R000019179
+R19185,R000019185
+R19194,R000019194
+R19311,R000019311
+R19346,R000019346
+R19347,R000019347
+R19361,R000019361
+R19376,R000019376
+R19377,R000019377
+R19389,R000019389
+R19463,R000019463
+R19485,R000019485
+R19541,R000019541
+R19544,R000019544
+R19545,R000019545
+R19572,R000019572
+R19609,R000019609
+R19610,R000019610
+R19611,R000019611
+R19671,R000019671
+R19678,R000019678
+R19681,R000019681
+R19682,R000019682
+R19695,R000019695
+R19700,R000019700
+R19721,R000019721
+R19735,R000019735
+R19756,R000019756
+R19839,R000019839
+R19863,R000019863
+R19868,R000019868
+R19869,R000019869
+R19880,R000019880
+R19883,R000019883
+R19884,R000019884
+R19931,R000019931
+R20000,R000020000
+R20052,R000020052
+R20071,R000020071
+R20072,R000020072
+R20130,R000020130
+R20265,R000020265
+R20287,R000020287
+R20290,R000020290
+R20291,R000020291
+R20293,R000020293
+R20322,R000020322
+R20327,R000020327
+R20328,R000020328
+R20371,R000020371
+R20520,R000020520
+R20534,R000020534
+R20568,R000020568
+R20586,R000020586
+R20606,R000020606
+R20638,R000020638
+R20670,R000020670
+R20671,R000020671
+R20697,R000020697
+R20709,R000020709
+R20786,R000020786
+R20795,R000020795
+R20799,R000020799
+R20860,R000020860
+R20872,R000020872
+R20886,R000020886
+R20887,R000020887
+R20912,R000020912
+R20913,R000020913
+R20937,R000020937
+R20963,R000020963
+R21018,R000021018
+R21161,R000021161
+R21166,R000021166
+R21172,R000021172
+R21177,R000021177
+R21178,R000021178
+R21185,R000021185
+R21225,R000021225
+R21256,R000021256
+R21317,R000021317
+R21343,R000021343
+R21345,R000021345
+R21377,R000021377
+R21404,R000021404
+R21411,R000021411
+R21435,R000021435
+R21478,R000021478
+R21490,R000021490
+R21491,R000021491
+R21521,R000021521
+R21670,R000021670
+R21676,R000021676
+R21710,R000021710
+R21738,R000021738
+R21740,R000021740
+R21767,R000021767
+R21794,R000021794
+R21805,R000021805
+R21806,R000021806
+R21820,R000021820
+R21927,R000021927
+R21929,R000021929
+R21953,R000021953
+R22002,R000022002
+R22006,R000022006
+R22038,R000022038
+R22060,R000022060
+R22080,R000022080
+R22103,R000022103
+R22104,R000022104
+R22106,R000022106
+R22111,R000022111
+R22120,R000022120
+R22130,R000022130
+R22158,R000022158
+R22177,R000022177
+R22188,R000022188
+R22197,R000022197
+R22202,R000022202
+R22204,R000022204
+R22205,R000022205
+R22207,R000022207
+R22215,R000022215
+R22230,R000022230
+R22247,R000022247
+R22248,R000022248
+R22253,R000022253
+R22257,R000022257
+R22258,R000022258
+R22264,R000022264
+R22266,R000022266
+R22277,R000022277
+R22327,R000022327
+R22426,R000022426
+R22462,R000022462
+R22463,R000022463
+R22488,R000022488
+R22526,R000022526
+R22551,R000022551
+R22562,R000022562
+R22563,R000022563
+R22590,R000022590
+R22631,R000022631
+R22716,R000022716
+R22767,R000022767
+R22781,R000022781
+R22792,R000022792
+R22793,R000022793
+R22801,R000022801
+R22816,R000022816
+R22823,R000022823
+R22884,R000022884
+R22885,R000022885
+R22886,R000022886
+R22889,R000022889
+R22890,R000022890
+R22891,R000022891
+R22894,R000022894
+R22909,R000022909
+R22928,R000022928
+R22940,R000022940
+R22971,R000022971
+R23045,R000023045
+R23049,R000023049
+R23050,R000023050
+R23117,R000023117
+R23122,R000023122
+R23133,R000023133
+R23154,R000023154
+R23169,R000023169
+R23170,R000023170
+R23182,R000023182
+R23199,R000023199
+R23200,R000023200
+R23202,R000023202
+R23225,R000023225
+R23232,R000023232
+R23242,R000023242
+R23244,R000023244
+R23324,R000023324
+R23357,R000023357
+R23365,R000023365
+R23417,R000023417
+R23418,R000023418
+R23421,R000023421
+R23425,R000023425
+R23441,R000023441
+R23442,R000023442
+R23443,R000023443
+R23461,R000023461
+R23464,R000023464
+R23472,R000023472
+R23473,R000023473
+R23485,R000023485
+R23489,R000023489
+R23495,R000023495
+R23498,R000023498
+R23500,R000023500
+R23566,R000023566
+R23573,R000023573
+R23574,R000023574
+R23622,R000023622
+R23633,R000023633
+R23658,R000023658
+R23663,R000023663
+R23698,R000023698
+R23720,R000023720
+R23730,R000023730
+R23753,R000023753
+R23756,R000023756
+R23764,R000023764
+R23771,R000023771
+R23776,R000023776
+R23806,R000023806
+R23817,R000023817
+R23830,R000023830
+R23840,R000023840
+R23845,R000023845
+R23862,R000023862
+R23864,R000023864
+R23873,R000023873
+R23977,R000023977
+R24033,R000024033
+R24038,R000024038
+R24055,R000024055
+R24072,R000024072
+R24099,R000024099
+R24123,R000024123
+R24124,R000024124
+R24126,R000024126
+R24132,R000024132
+R24203,R000024203
+R24204,R000024204
+R24207,R000024207
+R24254,R000024254
+R24266,R000024266
+R24278,R000024278
+R24279,R000024279
+R24297,R000024297
+R24333,R000024333
+R24352,R000024352
+R24356,R000024356
+R24436,R000024436
+R24437,R000024437
+R24463,R000024463
+R24464,R000024464
+R24471,R000024471
+R24501,R000024501
+R24548,R000024548
+R24589,R000024589
+R24599,R000024599
+R24600,R000024600
+R24606,R000024606
+R24688,R000024688
+R24711,R000024711
+R24725,R000024725
+R24744,R000024744
+R24745,R000024745
+R24777,R000024777
+R24792,R000024792
+R24809,R000024809
+R24810,R000024810
+R24823,R000024823
+R24845,R000024845
+R24853,R000024853
+R24858,R000024858
+R24895,R000024895
+R24970,R000024970
+R24986,R000024986
+R25020,R000025020
+R25033,R000025033
+R25041,R000025041
+R25098,R000025098
+R25100,R000025100
+R25113,R000025113
+R25118,R000025118
+R25123,R000025123
+R25128,R000025128
+R25150,R000025150
+R25161,R000025161
+R25173,R000025173
+R25176,R000025176
+R25191,R000025191
+R25209,R000025209
+R25212,R000025212
+R25224,R000025224
+R25228,R000025228
+R25239,R000025239
+R25248,R000025248
+R25303,R000025303
+R25351,R000025351
+R25387,R000025387
+R25392,R000025392
+R25412,R000025412
+R25426,R000025426
+R25427,R000025427
+R25438,R000025438
+R25445,R000025445
+R25660,R000025660
+R25661,R000025661
+R25664,R000025664
+R25680,R000025680
+R25698,R000025698
+R25799,R000025799
+R25800,R000025800
+R25805,R000025805
+R25825,R000025825
+R25828,R000025828
+R25830,R000025830
+R25837,R000025837
+R25858,R000025858
+R25884,R000025884
+R25885,R000025885
+R25901,R000025901
+R25912,R000025912
+R26163,R000026163
+R26173,R000026173
+R26221,R000026221
+R26254,R000026254
+R26316,R000026316
+R26388,R000026388
+R26389,R000026389
+R26397,R000026397
+R26424,R000026424
+R26433,R000026433
+R26437,R000026437
+R26471,R000026471
+R26537,R000026537
+R26569,R000026569
+R26575,R000026575
+R26577,R000026577
+R26647,R000026647
+R26687,R000026687
+R26702,R000026702
+R26705,R000026705
+R26711,R000026711
+R26718,R000026718
+R26722,R000026722
+R26734,R000026734
+R26791,R000026791
+R26798,R000026798
+R26821,R000026821
+R26825,R000026825
+R26843,R000026843
+R26943,R000026943
+R27019,R000027019
+R27131,R000027131
+R27139,R000027139
+R27164,R000027164
+R27173,R000027173
+R27175,R000027175
+R27180,R000027180
+R27247,R000027247
+R27264,R000027264
+R27299,R000027299
+R27317,R000027317
+R27359,R000027359
+R27360,R000027360
+R27386,R000027386
+R27387,R000027387
+R27390,R000027390
+R27392,R000027392
+R27436,R000027436
+R27485,R000027485
+R27508,R000027508
+R27511,R000027511
+R27535,R000027535
+R27554,R000027554
+R27559,R000027559
+R27560,R000027560
+R27639,R000027639
+R27702,R000027702
+R27723,R000027723
+R27737,R000027737
+R27754,R000027754
+R27848,R000027848
+R27856,R000027856
+R27859,R000027859
+R27869,R000027869
+R27913,R000027913
+R27932,R000027932
+R27941,R000027941
+R27943,R000027943
+R27960,R000027960
+R27975,R000027975
+R27977,R000027977
+R27996,R000027996
+R28033,R000028033
+R28075,R000028075
+R28124,R000028124
+R28151,R000028151
+R28152,R000028152
+R28162,R000028162
+R28171,R000028171
+R28180,R000028180
+R28184,R000028184
+R28221,R000028221
+R28224,R000028224
+R28226,R000028226
+R28270,R000028270
+R28286,R000028286
+R28309,R000028309
+R28310,R000028310
+R28362,R000028362
+R28426,R000028426
+R28433,R000028433
+R28442,R000028442
+R28487,R000028487
+R28568,R000028568
+R28572,R000028572
+R28587,R000028587
+R28603,R000028603
+R28633,R000028633
+R28646,R000028646
+R28655,R000028655
+R28661,R000028661
+R28667,R000028667
+R28687,R000028687
+R28696,R000028696
+R28697,R000028697
+R28698,R000028698
+R28699,R000028699
+R28733,R000028733
+R28735,R000028735
+R28766,R000028766
+R28791,R000028791
+R28792,R000028792
+R28793,R000028793
+R28805,R000028805
+R28809,R000028809
+R28825,R000028825
+R28827,R000028827
+R28833,R000028833
+R28834,R000028834
+R28835,R000028835
+R28836,R000028836
+R28845,R000028845
+R28850,R000028850
+R28851,R000028851
+R28868,R000028868
+R28871,R000028871
+R28875,R000028875
+R28877,R000028877
+R28891,R000028891
+R28893,R000028893
+R28908,R000028908
+R28915,R000028915
+R28916,R000028916
+R28919,R000028919
+R28920,R000028920
+R28932,R000028932
+R28945,R000028945
+R28986,R000028986
+R28987,R000028987
+R28988,R000028988
+R28997,R000028997
+R29149,R000029149
+R29153,R000029153
+R29169,R000029169
+R29170,R000029170
+R29171,R000029171
+R29173,R000029173
+R29189,R000029189
+R29228,R000029228
+R29254,R000029254
+R29262,R000029262
+R29340,R000029340
+R29345,R000029345
+R29369,R000029369
+R29397,R000029397
+R29398,R000029398
+R29411,R000029411
+R29430,R000029430
+R29448,R000029448
+R29452,R000029452
+R29472,R000029472
+R29478,R000029478
+R29484,R000029484
+R29513,R000029513
+R29515,R000029515
+R29519,R000029519
+R29520,R000029520
+R29521,R000029521
+R29523,R000029523
+R29527,R000029527
+R29532,R000029532
+R29534,R000029534
+R29560,R000029560
+R29567,R000029567
+R29570,R000029570
+R29572,R000029572
+R29579,R000029579
+R29585,R000029585
+R29592,R000029592
+R29593,R000029593
+R29602,R000029602
+R29627,R000029627
+R29630,R000029630
+R29631,R000029631
+R29648,R000029648
+R29650,R000029650
+R29651,R000029651
+R29695,R000029695
+R29710,R000029710
+R29716,R000029716
+R29723,R000029723
+R29739,R000029739
+R29804,R000029804
+R29815,R000029815
+R29825,R000029825
+R29846,R000029846
+R29859,R000029859
+R29863,R000029863
+R29870,R000029870
+R29876,R000029876
+R29898,R000029898
+R29946,R000029946
+R29948,R000029948
+R29951,R000029951
+R29961,R000029961
+R29963,R000029963
+R29969,R000029969
+R29988,R000029988
+R30054,R000030054
+R30055,R000030055
+R30069,R000030069
+R30120,R000030120
+R30131,R000030131
+R30133,R000030133
+R30137,R000030137
+R30138,R000030138
+R30149,R000030149
+R30154,R000030154
+R30186,R000030186
+R30190,R000030190
+R30194,R000030194
+R30204,R000030204
+R30219,R000030219
+R30220,R000030220
+R30257,R000030257
+R30296,R000030296
+R30306,R000030306
+R30369,R000030369
+R30381,R000030381
+R30390,R000030390
+R30413,R000030413
+R30424,R000030424
+R30454,R000030454
+R30491,R000030491
+R30524,R000030524
+R30527,R000030527
+R30583,R000030583
+R30584,R000030584
+R30585,R000030585
+R30589,R000030589
+R30590,R000030590
+R30591,R000030591
+R30593,R000030593
+R30602,R000030602
+R30604,R000030604
+R30606,R000030606
+R30618,R000030618
+R30621,R000030621
+R30624,R000030624
+R30627,R000030627
+R30633,R000030633
+R30642,R000030642
+R30649,R000030649
+R30689,R000030689
+R30692,R000030692
+R30696,R000030696
+R30698,R000030698
+R30711,R000030711
+R30715,R000030715
+R30756,R000030756
+R30762,R000030762
+R30776,R000030776
+R30820,R000030820
+R30824,R000030824
+R30888,R000030888
+R30924,R000030924
+R30925,R000030925
+R30947,R000030947
+R30948,R000030948
+R31014,R000031014
+R31035,R000031035
+R31042,R000031042
+R31054,R000031054
+R31056,R000031056
+R31062,R000031062
+R31064,R000031064
+R31071,R000031071
+R31080,R000031080
+R31089,R000031089
+R31177,R000031177
+R31257,R000031257
+R31286,R000031286
+R31310,R000031310
+R31323,R000031323
+R31333,R000031333
+R31344,R000031344
+R31346,R000031346
+R31368,R000031368
+R31371,R000031371
+R31372,R000031372
+R31373,R000031373
+R31380,R000031380
+R31382,R000031382
+R31383,R000031383
+R31385,R000031385
+R31390,R000031390
+R31393,R000031393
+R31397,R000031397
+R31401,R000031401
+R31422,R000031422
+R31431,R000031431
+R31434,R000031434
+R31443,R000031443
+R31446,R000031446
+R31451,R000031451
+R31463,R000031463
+R31478,R000031478
+R31481,R000031481
+R31520,R000031520
+R31591,R000031591
+R31641,R000031641
+R31685,R000031685
+R31698,R000031698
+R31727,R000031727
+R31766,R000031766
+R31777,R000031777
+R31789,R000031789
+R31808,R000031808
+R31824,R000031824
+R31841,R000031841
+R31844,R000031844
+R31862,R000031862
+R31879,R000031879
+R31887,R000031887
+R31908,R000031908
+R31914,R000031914
+R31924,R000031924
+R31929,R000031929
+R31936,R000031936
+R31943,R000031943
+R31960,R000031960
+R32001,R000032001
+R32011,R000032011
+R32038,R000032038
+R32039,R000032039
+R32064,R000032064
+R32075,R000032075
+R32081,R000032081
+R32105,R000032105
+R32126,R000032126
+R32159,R000032159
+R32177,R000032177
+R32181,R000032181
+R32188,R000032188
+R32195,R000032195
+R32199,R000032199
+R32209,R000032209
+R32210,R000032210
+R32219,R000032219
+R32241,R000032241
+R32243,R000032243
+R32261,R000032261
+R32285,R000032285
+R32298,R000032298
+R32299,R000032299
+R32300,R000032300
+R32301,R000032301
+R32302,R000032302
+R32303,R000032303
+R32310,R000032310
+R32342,R000032342
+R32347,R000032347
+R32352,R000032352
+R32374,R000032374
+R32379,R000032379
+R32414,R000032414
+R32429,R000032429
+R32430,R000032430
+R32436,R000032436
+R32438,R000032438
+R32448,R000032448
+R32484,R000032484
+R32511,R000032511
+R32524,R000032524
+R32529,R000032529
+R32530,R000032530
+R32531,R000032531
+R32569,R000032569
+R32582,R000032582
+R32595,R000032595
+R32748,R000032748
+R32771,R000032771
+R32774,R000032774
+R32781,R000032781
+R32788,R000032788
+R32801,R000032801
+R32814,R000032814
+R32830,R000032830
+R32833,R000032833
+R32851,R000032851
+R32862,R000032862
+R32870,R000032870
+R32934,R000032934
+R32942,R000032942
+R32956,R000032956
+R32962,R000032962
+R32985,R000032985
+R32999,R000032999
+R33073,R000033073
+R33081,R000033081
+R33082,R000033082
+R33123,R000033123
+R33130,R000033130
+R33150,R000033150
+R33162,R000033162
+R33164,R000033164
+R33165,R000033165
+R33205,R000033205
+R33219,R000033219
+R33236,R000033236
+R33237,R000033237
+R33251,R000033251
+R33264,R000033264
+R33265,R000033265
+R33282,R000033282
+R33286,R000033286
+R33289,R000033289
+R33324,R000033324
+R33366,R000033366
+R33379,R000033379
+R33392,R000033392
+R33446,R000033446
+R33451,R000033451
+R33468,R000033468
+R33476,R000033476
+R33481,R000033481
+R33495,R000033495
+R33530,R000033530
+R33547,R000033547
+R33603,R000033603
+R33604,R000033604
+R33614,R000033614
+R33619,R000033619
+R33620,R000033620
+R33625,R000033625
+R33664,R000033664
+R33665,R000033665
+R33677,R000033677
+R33739,R000033739
+R33766,R000033766
+R33777,R000033777
+R33784,R000033784
+R33798,R000033798
+R33830,R000033830
+R33831,R000033831
+R33874,R000033874
+R33879,R000033879
+R33935,R000033935
+R33953,R000033953
+R34049,R000034049
+R34115,R000034115
+R34117,R000034117
+R34141,R000034141
+R34143,R000034143
+R34215,R000034215
+R34221,R000034221
+R34261,R000034261
+R34280,R000034280
+R34299,R000034299
+R34359,R000034359
+R34378,R000034378
+R34498,R000034498
+R34517,R000034517
+R34539,R000034539
+R34577,R000034577
+R34605,R000034605
+R34648,R000034648
+R34656,R000034656
+R34658,R000034658
+R34663,R000034663
+R34664,R000034664
+R34675,R000034675
+R34689,R000034689
+R34697,R000034697
+R34710,R000034710
+R34733,R000034733
+R34739,R000034739
+R34741,R000034741
+R34742,R000034742
+R34750,R000034750
+R34754,R000034754
+R34760,R000034760
+R34764,R000034764
+R34769,R000034769
+R34770,R000034770
+R34778,R000034778
+R34789,R000034789
+R34791,R000034791
+R34845,R000034845
+R34862,R000034862
+R34870,R000034870
+R34877,R000034877
+R34885,R000034885
+R34886,R000034886
+R34889,R000034889
+R34894,R000034894
+R34896,R000034896
+R34906,R000034906
+R34908,R000034908
+R34909,R000034909
+R34915,R000034915
+R34926,R000034926
+R34943,R000034943
+R34945,R000034945
+R34947,R000034947
+R34949,R000034949
+R34951,R000034951
+R34954,R000034954
+R34956,R000034956
+R34958,R000034958
+R34961,R000034961
+R34963,R000034963
+R34989,R000034989
+R34995,R000034995
+R34999,R000034999
+R35010,R000035010
+R35019,R000035019
+R35022,R000035022
+R35036,R000035036
+R35040,R000035040
+R35046,R000035046
+R35047,R000035047
+R35052,R000035052
+R35056,R000035056
+R35063,R000035063
+R35068,R000035068
+R35081,R000035081
+R35087,R000035087
+R35089,R000035089
+R35093,R000035093
+R35096,R000035096
+R35097,R000035097
+R35098,R000035098
+R35099,R000035099
+R35103,R000035103
+R35104,R000035104
+R35120,R000035120
+R35121,R000035121
+R35124,R000035124
+R35144,R000035144
+R35145,R000035145
+R35153,R000035153
+R35165,R000035165
+R35167,R000035167
+R35170,R000035170
+R35173,R000035173
+R35174,R000035174
+R35186,R000035186
+R35187,R000035187
+R35189,R000035189
+R35196,R000035196
+R35204,R000035204
+R35206,R000035206
+R35208,R000035208
+R35210,R000035210
+R35215,R000035215
+R35226,R000035226
+R35227,R000035227
+R35228,R000035228
+R35231,R000035231
+R35238,R000035238
+R35242,R000035242
+R35243,R000035243
+R35246,R000035246
+R35253,R000035253
+R35255,R000035255
+R35257,R000035257
+R35258,R000035258
+R35261,R000035261
+R35280,R000035280
+R35284,R000035284
+R35285,R000035285
+R35286,R000035286
+R35291,R000035291
+R35294,R000035294
+R35295,R000035295
+R35300,R000035300
+R35318,R000035318
+R35320,R000035320
+R35321,R000035321
+R35322,R000035322
+R35323,R000035323
+R35327,R000035327
+R35330,R000035330
+R35344,R000035344
+R35355,R000035355
+R35359,R000035359
+R35361,R000035361
+R35362,R000035362
+R35365,R000035365
+R35366,R000035366
+R35367,R000035367
+R35371,R000035371
+R35376,R000035376
+R35379,R000035379
+R35380,R000035380
+R35382,R000035382
+R35384,R000035384
+R35389,R000035389
+R35390,R000035390
+R35392,R000035392
+R35398,R000035398
+R35408,R000035408
+R35411,R000035411
+R35420,R000035420
+R35422,R000035422
+R35425,R000035425
+R35435,R000035435
+R35437,R000035437
+R35439,R000035439
+R35453,R000035453
+R35457,R000035457
+R35498,R000035498
+R35500,R000035500
+R35501,R000035501
+R35502,R000035502
+R35519,R000035519
+R35521,R000035521
+R35522,R000035522
+R35533,R000035533
+R35537,R000035537
+R35541,R000035541
+R35548,R000035548
+R35556,R000035556
+R35578,R000035578
+R35580,R000035580
+R35587,R000035587
+R35595,R000035595
+R35611,R000035611
+R35612,R000035612
+R35619,R000035619
+R35624,R000035624
+R35625,R000035625
+R35630,R000035630
+R35636,R000035636
+R35644,R000035644
+R35645,R000035645
+R35660,R000035660
+R35668,R000035668
+R35671,R000035671
+R35672,R000035672
+R35694,R000035694
+R35700,R000035700
+R35701,R000035701
+R35806,R000035806
+R35814,R000035814
+R35820,R000035820
+R35825,R000035825
+R35826,R000035826
+R35827,R000035827
+R35841,R000035841
+R35843,R000035843
+R35845,R000035845
+R35856,R000035856
+R35857,R000035857
+R35860,R000035860
+R35862,R000035862
+R35863,R000035863
+R35864,R000035864
+R35870,R000035870
+R35876,R000035876
+R35878,R000035878
+R35879,R000035879
+R35881,R000035881
+R35882,R000035882
+R35884,R000035884
+R35885,R000035885
+R35886,R000035886
+R35888,R000035888
+R35955,R000035955
+R35960,R000035960
+R35978,R000035978
+R35979,R000035979
+R35980,R000035980
+R35981,R000035981
+R35982,R000035982
+R35983,R000035983
+R35984,R000035984
+R35985,R000035985
+R35994,R000035994
+R35999,R000035999
+R36021,R000036021
+R36023,R000036023
+R36063,R000036063
+R36086,R000036086
+R36098,R000036098
+R36105,R000036105
+R36114,R000036114
+R36119,R000036119
+R36123,R000036123
+R36142,R000036142
+R36150,R000036150
+R36154,R000036154
+R36155,R000036155
+R36157,R000036157
+R36164,R000036164
+R36168,R000036168
+R36170,R000036170
+R36176,R000036176
+R36199,R000036199
+R36207,R000036207
+R36218,R000036218
+R36219,R000036219
+R36226,R000036226
+R36227,R000036227
+R36229,R000036229
+R36232,R000036232
+R36233,R000036233
+R36250,R000036250
+R36274,R000036274
+R36283,R000036283
+R36288,R000036288
+R36292,R000036292
+R36295,R000036295
+R36303,R000036303
+R36304,R000036304
+R36305,R000036305
+R36318,R000036318
+R36319,R000036319
+R36320,R000036320
+R36327,R000036327
+R36329,R000036329
+R36331,R000036331
+R36340,R000036340
+R36342,R000036342
+R36345,R000036345
+R36350,R000036350
+R36351,R000036351
+R36353,R000036353
+R36357,R000036357
+R36368,R000036368
+R36377,R000036377
+R36380,R000036380
+R36381,R000036381
+R36382,R000036382
+R36387,R000036387
+R36402,R000036402
+R36421,R000036421
+R36425,R000036425
+R36431,R000036431
+R36435,R000036435
+R36447,R000036447
+R36448,R000036448
+R36476,R000036476
+R36478,R000036478
+R36523,R000036523
+R36524,R000036524
+R36529,R000036529
+R36533,R000036533
+R36543,R000036543
+R36545,R000036545
+R36546,R000036546
+R36569,R000036569
+R36591,R000036591
+R36592,R000036592
+R36598,R000036598
+R36602,R000036602
+R36603,R000036603
+R36608,R000036608
+R36609,R000036609
+R36610,R000036610
+R36612,R000036612
+R36615,R000036615
+R36632,R000036632
+R36639,R000036639
+R36643,R000036643
+R36644,R000036644
+R36645,R000036645
+R36647,R000036647
+R36650,R000036650
+R36692,R000036692
+R36706,R000036706
+R36708,R000036708
+R36711,R000036711
+R36712,R000036712
+R36713,R000036713
+R36715,R000036715
+R36718,R000036718
+R36719,R000036719
+R36722,R000036722
+R36744,R000036744
+R36745,R000036745
+R36753,R000036753
+R36754,R000036754
+R36755,R000036755
+R36757,R000036757
+R36762,R000036762
+R36765,R000036765
+R36777,R000036777
+R36779,R000036779
+R36781,R000036781
+R36782,R000036782
+R36790,R000036790
+R36795,R000036795
+R36799,R000036799
+R36801,R000036801
+R36805,R000036805
+R36806,R000036806
+R36831,R000036831
+R36846,R000036846
+R36852,R000036852
+R36853,R000036853
+R36854,R000036854
+R36855,R000036855
+R36856,R000036856
+R36857,R000036857
+R36858,R000036858
+R36859,R000036859
+R36860,R000036860
+R36861,R000036861
+R36862,R000036862
+R36863,R000036863
+R36865,R000036865
+R36866,R000036866
+R36867,R000036867
+R36868,R000036868
+R36869,R000036869
+R36871,R000036871
+R36873,R000036873
+R36885,R000036885
+R36893,R000036893
+R36895,R000036895
+R36897,R000036897
+R36899,R000036899
+R36903,R000036903
+R36912,R000036912
+R36913,R000036913
+R36914,R000036914
+R36915,R000036915
+R36951,R000036951
+R36952,R000036952
+R36953,R000036953
+R36967,R000036967
+R36968,R000036968
+R36969,R000036969
+R36970,R000036970
+R36971,R000036971
+R36986,R000036986
+R36987,R000036987
+R36988,R000036988
+R36989,R000036989
+R36990,R000036990
+R36994,R000036994
+R36995,R000036995
+R36996,R000036996
+R37002,R000037002
+R37003,R000037003
+R37004,R000037004
+R37005,R000037005
+R37039,R000037039
+R37040,R000037040
+R37041,R000037041
+R37042,R000037042
+R37044,R000037044
+R37045,R000037045
+R37046,R000037046
+R37047,R000037047
+R37048,R000037048
+R37064,R000037064
+R37081,R000037081
+R37082,R000037082
+R37083,R000037083
+R37084,R000037084
+R37085,R000037085
+R37087,R000037087
+R37088,R000037088
+R37089,R000037089
+R37090,R000037090
+R37091,R000037091
+R37092,R000037092
+R37093,R000037093
+R37094,R000037094
+R37097,R000037097
+R37098,R000037098
+R37099,R000037099
+R37100,R000037100
+R37101,R000037101
+R37102,R000037102
+R37103,R000037103
+R37104,R000037104
+R37105,R000037105
+R37108,R000037108
+R37109,R000037109
+R37110,R000037110
+R37111,R000037111
+R37113,R000037113
+R37168,R000037168
+R37169,R000037169
+R37170,R000037170
+R37177,R000037177
+R37178,R000037178
+R37179,R000037179
+R37180,R000037180
+R37181,R000037181
+R37189,R000037189
+R37190,R000037190
+R37191,R000037191
+R37192,R000037192
+R37193,R000037193
+R37350,R000037350
+R37462,R000037462
+R37463,R000037463
+R37465,R000037465
+R37479,R000037479
+R37481,R000037481
+R37515,R000037515
+R37516,R000037516
+R37544,R000037544
+R37546,R000037546
+R37638,R000037638
+R37671,R000037671
+R37677,R000037677
+R37679,R000037679
+R37698,R000037698
+R37725,R000037725
+R37727,R000037727
+R37731,R000037731
+R37802,R000037802
+R37811,R000037811
+R37830,R000037830
+R37831,R000037831
+R37832,R000037832
+R37833,R000037833
+R37840,R000037840
+R37858,R000037858
+R37865,R000037865
+R37867,R000037867
+R37869,R000037869
+R37870,R000037870
+R37871,R000037871
+R37872,R000037872
+R37873,R000037873
+R37874,R000037874
+R37875,R000037875
+R37878,R000037878
+R37889,R000037889
+R37892,R000037892
+R37899,R000037899
+R38050,R000038050
+R38058,R000038058
+R38072,R000038072
+R38073,R000038073
+R38074,R000038074
+R38213,R000038213
+R38214,R000038214
+R38216,R000038216
+R38224,R000038224
+R38228,R000038228
+R38230,R000038230
+R38233,R000038233
+R38251,R000038251
+R38252,R000038252
+R38259,R000038259
+R38352,R000038352
+R38926,R000038926
+R38927,R000038927
+R39949,R000039949
+R39972,R000039972
+R39985,R000039985
+R39986,R000039986
+R39990,R000039990
+R40067,R000040067
+R40089,R000040089
+R40176,R000040176
+R40177,R000040177
+R40186,R000040186
+R40198,R000040198
+R40206,R000040206
+R40524,R000040524
+R40554,R000040554
+R40582,R000040582
+R40795,R000040795
+R40801,R000040801
+R40816,R000040816
+R40840,R000040840
+R40847,R000040847
+R40861,R000040861
+R40905,R000040905
+R40955,R000040955
+R40956,R000040956
+R41226,R000041226
+R41398,R000041398
+R41402,R000041402
+R41403,R000041403
+R41406,R000041406
+R41408,R000041408
+R41784,R000041784
+R41970,R000041970
+R41972,R000041972
+R41987,R000041987
+R41993,R000041993
+R41994,R000041994
+R42035,R000042035
+R42080,R000042080
+R42321,R000042321
+R42324,R000042324
+R42863,R000042863
+R42893,R000042893
+R42952,R000042952
+R42960,R000042960
+R42962,R000042962
+R42968,R000042968
+R43056,R000043056
+R43060,R000043060
+R43113,R000043113
+R43123,R000043123
+R43165,R000043165
+R43179,R000043179
+R43180,R000043180
+R43181,R000043181
+R43186,R000043186
+R43324,R000043324
+R43336,R000043336
+R43348,R000043348
+R43353,R000043353
+R43359,R000043359
+R43363,R000043363
+R43364,R000043364
+R43365,R000043365
+R43470,R000043470
+R43484,R000043484
+R43605,R000043605
+R43839,R000043839
+R43925,R000043925
+R44110,R000044110
+R44199,R000044199
+R44219,R000044219
+R44296,R000044296
+R44300,R000044300
+R44301,R000044301
+R44303,R000044303
+R44319,R000044319
+R44336,R000044336
+R44344,R000044344
+R44345,R000044345
+R44347,R000044347
+R44349,R000044349
+R44370,R000044370
+R44394,R000044394
+R44395,R000044395
+R44397,R000044397
+R44411,R000044411
+R44414,R000044414
+R44433,R000044433
+R44443,R000044443
+R44457,R000044457
+R44460,R000044460
+R44485,R000044485
+R44574,R000044574
+R44576,R000044576
+R44582,R000044582
+R44654,R000044654
+R44672,R000044672
+R44715,R000044715
+R44831,R000044831
+R44858,R000044858
+R44860,R000044860
+R44865,R000044865
+R44881,R000044881
+R44892,R000044892
+R44953,R000044953
+R45106,R000045106
+R45130,R000045130
+R45132,R000045132
+R45135,R000045135
+R45142,R000045142
+R45146,R000045146
+R45148,R000045148
+R45152,R000045152
+R45315,R000045315
+R45384,R000045384
+R45392,R000045392
+R45506,R000045506
+R45570,R000045570
+R45596,R000045596
+R45599,R000045599
+R45690,R000045690
+R45706,R000045706
+R45707,R000045707
+R45708,R000045708
+R45709,R000045709
+R45710,R000045710
+R45711,R000045711
+R45712,R000045712
+R45729,R000045729
+R45755,R000045755
+R45789,R000045789
+R45794,R000045794
+R45816,R000045816
+R46131,R000046131
+R46184,R000046184
+R46307,R000046307
+R46422,R000046422
+R46559,R000046559
+R46609,R000046609
+R50505,R000050505
+R50515,R000050515
+R50618,R000050618
+R50708,R000050708
+R50743,R000050743
+R50754,R000050754
+R50789,R000050789
+R50792,R000050792
+R50809,R000050809
+R50816,R000050816
+R51050,R000051050
+R51064,R000051064
+R51149,R000051149
+R51152,R000051152
+R51154,R000051154
+R51397,R000051397
+R51422,R000051422
+R51493,R000051493
+R52584,R000052584
+R52606,R000052606
+R52626,R000052626
+R52644,R000052644
+R52651,R000052651
+R52653,R000052653
+R52658,R000052658
+R52666,R000052666
+R52670,R000052670
+R52671,R000052671
+R52822,R000052822
+R52845,R000052845
+R52859,R000052859
+R52919,R000052919
+R52924,R000052924
+R52965,R000052965
+R52975,R000052975
+R52980,R000052980
+R53016,R000053016
+R53091,R000053091
+R53107,R000053107
+R53108,R000053108
+R53164,R000053164
+R53165,R000053165
+R53166,R000053166
+R53186,R000053186
+R53383,R000053383
+R53395,R000053395
+R53406,R000053406
+R53419,R000053419
+R53441,R000053441
+R53733,R000053733
+R53767,R000053767
+R54186,R000054186
+R54990,R000054990
+R55550,R000055550
+R55628,R000055628
+R55646,R000055646
+R55743,R000055743
+R55747,R000055747
+R55758,R000055758
+R55767,R000055767
+R55775,R000055775
+R55777,R000055777
+R55788,R000055788
+R55816,R000055816
+R55820,R000055820
+R55831,R000055831
+R55838,R000055838
+R55841,R000055841
+R55847,R000055847
+R55849,R000055849
+R55853,R000055853
+R55856,R000055856
+R55872,R000055872
+R55894,R000055894
+R55905,R000055905
+R55908,R000055908
+R55909,R000055909
+R55910,R000055910
+R55911,R000055911
+R55922,R000055922
+R55942,R000055942
+R55988,R000055988
+R56001,R000056001
+R56014,R000056014
+R56053,R000056053
+R56055,R000056055
+R56157,R000056157
+R56178,R000056178
+R56224,R000056224
+R56260,R000056260
+R56411,R000056411
+R56481,R000056481
+R57609,R000057609
+R57723,R000057723
+R57724,R000057724
+R57768,R000057768
+R57769,R000057769
+R57770,R000057770
+R57793,R000057793
+R57828,R000057828
+R57841,R000057841
+R57877,R000057877
+R57893,R000057893
+R57906,R000057906
+R57917,R000057917
+R58006,R000058006
+R58007,R000058007
+R58008,R000058008
+R58033,R000058033
+R58045,R000058045
+R58054,R000058054
+R58064,R000058064
+R58592,R000058592
+R58980,R000058980
+R58989,R000058989
+R58990,R000058990
+R58994,R000058994
+R59067,R000059067
+R59083,R000059083
+R59125,R000059125
+R59163,R000059163
+R59169,R000059169
+R59200,R000059200
+R59201,R000059201
+R59212,R000059212
+R59240,R000059240
+R59272,R000059272
+R59329,R000059329
+R59338,R000059338
+R59350,R000059350
+R59351,R000059351
+R59420,R000059420
+R59422,R000059422
+R59426,R000059426
+R59428,R000059428
+R59475,R000059475
+R59501,R000059501
+R59507,R000059507
+R59557,R000059557
+R60109,R000060109
+R60117,R000060117
+R60310,R000060310
+R60311,R000060311
+R60312,R000060312
+R60313,R000060313
+R60314,R000060314
+R60315,R000060315
+R60346,R000060346
+R60360,R000060360
+R60371,R000060371
+R60405,R000060405
+R60438,R000060438
+R60439,R000060439
+R60467,R000060467
+R60507,R000060507
+R60529,R000060529
+R60551,R000060551
+R60573,R000060573
+R60627,R000060627
+R60629,R000060629
+R60708,R000060708
+R60723,R000060723
+R60728,R000060728
+R60734,R000060734
+R60742,R000060742
+R60793,R000060793
+R60801,R000060801
+R60807,R000060807
+R60878,R000060878
+R60881,R000060881
+R60885,R000060885
+R60889,R000060889
+R60891,R000060891
+R60892,R000060892
+R60909,R000060909
+R60913,R000060913
+R60924,R000060924
+R60927,R000060927
+R61011,R000061011
+R61053,R000061053
+R61094,R000061094
+R61136,R000061136
+R61298,R000061298
+R61354,R000061354
+R61370,R000061370
+R61460,R000061460
+R61465,R000061465
+R61521,R000061521
+R61536,R000061536
+R61545,R000061545
+R61562,R000061562
+R61588,R000061588
+R61610,R000061610
+R61613,R000061613
+R61618,R000061618
+R61632,R000061632
+R61634,R000061634
+R61707,R000061707
+R61721,R000061721
+R61722,R000061722
+R61733,R000061733
+R61870,R000061870
+R61878,R000061878
+R61941,R000061941
+R61942,R000061942
+R61945,R000061945
+R61947,R000061947
+R61966,R000061966
+R61970,R000061970
+R62037,R000062037
+R62470,R000062470
+R62577,R000062577
+R62607,R000062607
+R62619,R000062619
+R62636,R000062636
+R62638,R000062638
+R62670,R000062670
+R62675,R000062675
+R62685,R000062685
+R62690,R000062690
+R62741,R000062741
+R62742,R000062742
+R62745,R000062745
+R62749,R000062749
+R62756,R000062756
+R62782,R000062782
+R62788,R000062788
+R62817,R000062817
+R62821,R000062821
+R62842,R000062842
+R62852,R000062852
+R62870,R000062870
+R62881,R000062881
+R62882,R000062882
+R62885,R000062885
+R62889,R000062889
+R62916,R000062916
+R62927,R000062927
+R62933,R000062933
+R62945,R000062945
+R62948,R000062948
+R62988,R000062988
+R62990,R000062990
+R62991,R000062991
+R63006,R000063006
+R63008,R000063008
+R63010,R000063010
+R63011,R000063011
+R63048,R000063048
+R63050,R000063050
+R63077,R000063077
+R63124,R000063124
+R63172,R000063172
+R63193,R000063193
+R63194,R000063194
+R63253,R000063253
+R63283,R000063283
+R63307,R000063307
+R63318,R000063318
+R63332,R000063332
+R63359,R000063359
+R63398,R000063398
+R63400,R000063400
+R63404,R000063404
+R63734,R000063734
+R63742,R000063742
+R63765,R000063765
+R63803,R000063803
+R63834,R000063834
+R63874,R000063874
+R63883,R000063883
+R63893,R000063893
+R63906,R000063906
+R63928,R000063928
+R63931,R000063931
+R63932,R000063932
+R63941,R000063941
+R63947,R000063947
+R63965,R000063965
+R63970,R000063970
+R63992,R000063992
+R63993,R000063993
+R64016,R000064016
+R64035,R000064035
+R64040,R000064040
+R64054,R000064054
+R64065,R000064065
+R64071,R000064071
+R64080,R000064080
+R64081,R000064081
+R64092,R000064092
+R64095,R000064095
+R64126,R000064126
+R64131,R000064131
+R64132,R000064132
+R64134,R000064134
+R64154,R000064154
+R64173,R000064173
+R64208,R000064208
+R64232,R000064232
+R64236,R000064236
+R64239,R000064239
+R64245,R000064245
+R64250,R000064250
+R64262,R000064262
+R64300,R000064300
+R64316,R000064316
+R64403,R000064403
+R64423,R000064423
+R64453,R000064453
+R64457,R000064457
+R64461,R000064461
+R64465,R000064465
+R64506,R000064506
+R64519,R000064519
+R64532,R000064532
+R64533,R000064533
+R64539,R000064539
+R64827,R000064827
+R64829,R000064829
+R64843,R000064843
+R64845,R000064845
+R64847,R000064847
+R64856,R000064856
+R64857,R000064857
+R64858,R000064858
+R64859,R000064859
+R64860,R000064860
+R64900,R000064900
+R64905,R000064905
+R64906,R000064906
+R64914,R000064914
+R64923,R000064923
+R64964,R000064964
+R64974,R000064974
+R64976,R000064976
+R65049,R000065049
+R65153,R000065153
+R65213,R000065213
+R65285,R000065285
+R65288,R000065288
+R65293,R000065293
+R65312,R000065312
+R65325,R000065325
+R65338,R000065338
+R65403,R000065403
+R65526,R000065526
+R65642,R000065642
+R65644,R000065644
+R65657,R000065657
+R65683,R000065683
+R65692,R000065692
+R65717,R000065717
+R65746,R000065746
+R65764,R000065764
+R65766,R000065766
+R65778,R000065778
+R65788,R000065788
+R65792,R000065792
+R65818,R000065818
+R65820,R000065820
+R65842,R000065842
+R65885,R000065885
+R65891,R000065891
+R65917,R000065917
+R65925,R000065925
+R65972,R000065972
+R65976,R000065976
+R65987,R000065987
+R65991,R000065991
+R65997,R000065997
+R66008,R000066008
+R66030,R000066030
+R66034,R000066034
+R66043,R000066043
+R66098,R000066098
+R66106,R000066106
+R66108,R000066108
+R66109,R000066109
+R66110,R000066110
+R66111,R000066111
+R66112,R000066112
+R66117,R000066117
+R66118,R000066118
+R66119,R000066119
+R66121,R000066121
+R66130,R000066130
+R66147,R000066147
+R66153,R000066153
+R66175,R000066175
+R66176,R000066176
+R66180,R000066180
+R66201,R000066201
+R66202,R000066202
+R66250,R000066250
+R66275,R000066275
+R66306,R000066306
+R66352,R000066352
+R66366,R000066366
+R66367,R000066367
+R66376,R000066376
+R66379,R000066379
+R66387,R000066387
+R66403,R000066403
+R66405,R000066405
+R66417,R000066417
+R66418,R000066418
+R66426,R000066426
+R66428,R000066428
+R66460,R000066460
+R66472,R000066472
+R66475,R000066475
+R66505,R000066505
+R66506,R000066506
+R66510,R000066510
+R66532,R000066532
+R66533,R000066533
+R66536,R000066536
+R66540,R000066540
+R66555,R000066555
+R66564,R000066564
+R66567,R000066567
+R66572,R000066572
+R66573,R000066573
+R66588,R000066588
+R66605,R000066605
+R66628,R000066628
+R66652,R000066652
+R66653,R000066653
+R66654,R000066654
+R66677,R000066677
+R66686,R000066686
+R66687,R000066687
+R66693,R000066693
+R66723,R000066723
+R66725,R000066725
+R66726,R000066726
+R66758,R000066758
+R66767,R000066767
+R66768,R000066768
+R66772,R000066772
+R66782,R000066782
+R66828,R000066828
+R66861,R000066861
+R66877,R000066877
+R66878,R000066878
+R66880,R000066880
+R66887,R000066887
+R66889,R000066889
+R66903,R000066903
+R66904,R000066904
+R66905,R000066905
+R66909,R000066909
+R66914,R000066914
+R66915,R000066915
+R66941,R000066941
+R66952,R000066952
+R66953,R000066953
+R66954,R000066954
+R66969,R000066969
+R66989,R000066989
+R66993,R000066993
+R67058,R000067058
+R67090,R000067090
+R67093,R000067093
+R67098,R000067098
+R67127,R000067127
+R67138,R000067138
+R67146,R000067146
+R67151,R000067151
+R67153,R000067153
+R67213,R000067213
+R67216,R000067216
+R67252,R000067252
+R67258,R000067258
+R67283,R000067283
+R67298,R000067298
+R67307,R000067307
+R67323,R000067323
+R67325,R000067325
+R67329,R000067329
+R67331,R000067331
+R67332,R000067332
+R67340,R000067340
+R67342,R000067342
+R67357,R000067357
+R67373,R000067373
+R67375,R000067375
+R67378,R000067378
+R67392,R000067392
+R67398,R000067398
+R67411,R000067411
+R67413,R000067413
+R67421,R000067421
+R67422,R000067422
+R67437,R000067437
+R67440,R000067440
+R67442,R000067442
+R67443,R000067443
+R67453,R000067453
+R67454,R000067454
+R67457,R000067457
+R67468,R000067468
+R67469,R000067469
+R67472,R000067472
+R67487,R000067487
+R67491,R000067491
+R67542,R000067542
+R67568,R000067568
+R67582,R000067582
+R67591,R000067591
+R67594,R000067594
+R67599,R000067599
+R67609,R000067609
+R67610,R000067610
+R67615,R000067615
+R67628,R000067628
+R67645,R000067645
+R67651,R000067651
+R67683,R000067683
+R67704,R000067704
+R67706,R000067706
+R67713,R000067713
+R67714,R000067714
+R67734,R000067734
+R67766,R000067766
+R67783,R000067783
+R67789,R000067789
+R67859,R000067859
+R67860,R000067860
+R67862,R000067862
+R67866,R000067866
+R67867,R000067867
+R67874,R000067874
+R67897,R000067897
+R67905,R000067905
+R67906,R000067906
+R67919,R000067919
+R67947,R000067947
+R67952,R000067952
+R67975,R000067975
+R68020,R000068020
+R68056,R000068056
+R68058,R000068058
+R68076,R000068076
+R68085,R000068085
+R68099,R000068099
+R68136,R000068136
+R68143,R000068143
+R68156,R000068156
+R68159,R000068159
+R68222,R000068222
+R68243,R000068243
+R68282,R000068282
+R68287,R000068287
+R68306,R000068306
+R68307,R000068307
+R68315,R000068315
+R68316,R000068316
+R68322,R000068322
+R68329,R000068329
+R68330,R000068330
+R68331,R000068331
+R68337,R000068337
+R68344,R000068344
+R68348,R000068348
+R68353,R000068353
+R68363,R000068363
+R68364,R000068364
+R68390,R000068390
+R68414,R000068414
+R68426,R000068426
+R68450,R000068450
+R68451,R000068451
+R68455,R000068455
+R68463,R000068463
+R68471,R000068471
+R68528,R000068528
+R68558,R000068558
+R68559,R000068559
+R68566,R000068566
+R68634,R000068634
+R68636,R000068636
+R68648,R000068648
+R68649,R000068649
+R68659,R000068659
+R68669,R000068669
+R68691,R000068691
+R68700,R000068700
+R68729,R000068729
+R68737,R000068737
+R68761,R000068761
+R68782,R000068782
+R68795,R000068795
+R68832,R000068832
+R68833,R000068833
+R68904,R000068904
+R68916,R000068916
+R68936,R000068936
+R68966,R000068966
+R68977,R000068977
+R69004,R000069004
+R69011,R000069011
+R69012,R000069012
+R69013,R000069013
+R69014,R000069014
+R69041,R000069041
+R69046,R000069046
+R69053,R000069053
+R69066,R000069066
+R69080,R000069080
+R69082,R000069082
+R69091,R000069091
+R69098,R000069098
+R69109,R000069109
+R69110,R000069110
+R69119,R000069119
+R69144,R000069144
+R70118,R000070118
+R70175,R000070175
+R70277,R000070277
+R70283,R000070283
+R70292,R000070292
+R70315,R000070315
+R70675,R000070675
+R70705,R000070705
+R70739,R000070739
+R70793,R000070793
+R70835,R000070835
+R70845,R000070845
+R70846,R000070846
+R70873,R000070873
+R70875,R000070875
+R70876,R000070876
+R70908,R000070908
+R70974,R000070974
+R70978,R000070978
+R71040,R000071040
+R71066,R000071066
+R71079,R000071079
+R71109,R000071109
+R71111,R000071111
+R71112,R000071112
+R71113,R000071113
+R71114,R000071114
+R71115,R000071115
+R71116,R000071116
+R71118,R000071118
+R71121,R000071121
+R71149,R000071149
+R71150,R000071150
+R71174,R000071174
+R71175,R000071175
+R71176,R000071176
+R71187,R000071187
+R71199,R000071199
+R71202,R000071202
+R71203,R000071203
+R71206,R000071206
+R71207,R000071207
+R71208,R000071208
+R71211,R000071211
+R71218,R000071218
+R71223,R000071223
+R71238,R000071238
+R71239,R000071239
+R71251,R000071251
+R71319,R000071319
+R71457,R000071457
+R71458,R000071458
+R71504,R000071504
+R71661,R000071661
+R71667,R000071667
+R71677,R000071677
+R71681,R000071681
+R71703,R000071703
+R71805,R000071805
+R71833,R000071833
+R71834,R000071834
+R71841,R000071841
+R71854,R000071854
+R71904,R000071904
+R71972,R000071972
+R72044,R000072044
+R72045,R000072045
+R72085,R000072085
+R72087,R000072087
+R72111,R000072111
+R72158,R000072158
+R72191,R000072191
+R72257,R000072257
+R72262,R000072262
+R72270,R000072270
+R72300,R000072300
+R72370,R000072370
+R72396,R000072396
+R72401,R000072401
+R72417,R000072417
+R72429,R000072429
+R72435,R000072435
+R72444,R000072444
+R72458,R000072458
+R72459,R000072459
+R72467,R000072467
+R72471,R000072471
+R72490,R000072490
+R72492,R000072492
+R72496,R000072496
+R72509,R000072509
+R72511,R000072511
+R72565,R000072565
+R72566,R000072566
+R72567,R000072567
+R72574,R000072574
+R72575,R000072575
+R72577,R000072577
+R72581,R000072581
+R72596,R000072596
+R72605,R000072605
+R72612,R000072612
+R72626,R000072626
+R72657,R000072657
+R72660,R000072660
+R72678,R000072678
+R72721,R000072721
+R72724,R000072724
+R72730,R000072730
+R72747,R000072747
+R72752,R000072752
+R72756,R000072756
+R72797,R000072797
+R72806,R000072806
+R72848,R000072848
+R72862,R000072862
+R72869,R000072869
+R72884,R000072884
+R72893,R000072893
+R72902,R000072902
+R72913,R000072913
+R72964,R000072964
+R72967,R000072967
+R72978,R000072978
+R72995,R000072995
+R72998,R000072998
+R73016,R000073016
+R73017,R000073017
+R73025,R000073025
+R73026,R000073026
+R73059,R000073059
+R73060,R000073060
+R73127,R000073127
+R73150,R000073150
+R73166,R000073166
+R73177,R000073177
+R73191,R000073191
+R73209,R000073209
+R73211,R000073211
+R73223,R000073223
+R73331,R000073331
+R73366,R000073366
+R73367,R000073367
+R73371,R000073371
+R73414,R000073414
+R73423,R000073423
+R73426,R000073426
+R73430,R000073430
+R73480,R000073480
+R73493,R000073493
+R73506,R000073506
+R73533,R000073533
+R73544,R000073544
+R73570,R000073570
+R73577,R000073577
+R73589,R000073589
+R73678,R000073678
+R73689,R000073689
+R73701,R000073701
+R73741,R000073741
+R73742,R000073742
+R73745,R000073745
+R73748,R000073748
+R73749,R000073749
+R73753,R000073753
+R73799,R000073799
+R73850,R000073850
+R73877,R000073877
+R73878,R000073878
+R73900,R000073900
+R73905,R000073905
+R73954,R000073954
+R73992,R000073992
+R73995,R000073995
+R74037,R000074037
+R74045,R000074045
+R74074,R000074074
+R74141,R000074141
+R74161,R000074161
+R74164,R000074164
+R74165,R000074165
+R74180,R000074180
+R74183,R000074183
+R74189,R000074189
+R74196,R000074196
+R74214,R000074214
+R74251,R000074251
+R74252,R000074252
+R74255,R000074255
+R74260,R000074260
+R74266,R000074266
+R74267,R000074267
+R74271,R000074271
+R74291,R000074291
+R74292,R000074292
+R74294,R000074294
+R74306,R000074306
+R74307,R000074307
+R74308,R000074308
+R74309,R000074309
+R74323,R000074323
+R74324,R000074324
+R74340,R000074340
+R74358,R000074358
+R74394,R000074394
+R74448,R000074448
+R74493,R000074493
+R74496,R000074496
+R74555,R000074555
+R74558,R000074558
+R74567,R000074567
+R74577,R000074577
+R74587,R000074587
+R74598,R000074598
+R74604,R000074604
+R74607,R000074607
+R74616,R000074616
+R74664,R000074664
+R74668,R000074668
+R74669,R000074669
+R74681,R000074681
+R74693,R000074693
+R74708,R000074708
+R74734,R000074734
+R74738,R000074738
+R74753,R000074753
+R74754,R000074754
+R74762,R000074762
+R74766,R000074766
+R74830,R000074830
+R74844,R000074844
+R74950,R000074950
+R74955,R000074955
+R74958,R000074958
+R74994,R000074994
+R74996,R000074996
+R75014,R000075014
+R75074,R000075074
+R75165,R000075165
+R75184,R000075184
+R75221,R000075221
+R75292,R000075292
+R75298,R000075298
+R75308,R000075308
+R75389,R000075389
+R75406,R000075406
+R75442,R000075442
+R75485,R000075485
+R75492,R000075492
+R75521,R000075521
+R75527,R000075527
+R75556,R000075556
+R75576,R000075576
+R75579,R000075579
+R75588,R000075588
+R75589,R000075589
+R75590,R000075590
+R75591,R000075591
+R75592,R000075592
+R75593,R000075593
+R75594,R000075594
+R75595,R000075595
+R75596,R000075596
+R75597,R000075597
+R75598,R000075598
+R75599,R000075599
+R75600,R000075600
+R75601,R000075601
+R75602,R000075602
+R75603,R000075603
+R75604,R000075604
+R75605,R000075605
+R75606,R000075606
+R75607,R000075607
+R75608,R000075608
+R75609,R000075609
+R75610,R000075610
+R75611,R000075611
+R75612,R000075612
+R75613,R000075613
+R75614,R000075614
+R75615,R000075615
+R75616,R000075616
+R75617,R000075617
+R75618,R000075618
+R75619,R000075619
+R75649,R000075649
+R75656,R000075656
+R75675,R000075675
+R75681,R000075681
+R75694,R000075694
+R75719,R000075719
+R75722,R000075722
+R75727,R000075727
+R75762,R000075762
+R75770,R000075770
+R75773,R000075773
+R75807,R000075807
+R75808,R000075808
+R75809,R000075809
+R75810,R000075810
+R75840,R000075840
+R75841,R000075841
+R75887,R000075887
+R75905,R000075905
+R75926,R000075926
+R75929,R000075929
+R75947,R000075947
+R75956,R000075956
+R75966,R000075966
+R75983,R000075983
+R75994,R000075994
+R75995,R000075995
+R75996,R000075996
+R76041,R000076041
+R76052,R000076052
+R76062,R000076062
+R76096,R000076096
+R76099,R000076099
+R76127,R000076127
+R76136,R000076136
+R76153,R000076153
+R76175,R000076175
+R76214,R000076214
+R76283,R000076283
+R76285,R000076285
+R76287,R000076287
+R76296,R000076296
+R76297,R000076297
+R76333,R000076333
+R76436,R000076436
+R76456,R000076456
+R76470,R000076470
+R76492,R000076492
+R76526,R000076526
+R76556,R000076556
+R76562,R000076562
+R76571,R000076571
+R76582,R000076582
+R76615,R000076615
+R76665,R000076665
+R76669,R000076669
+R76675,R000076675
+R76692,R000076692
+R76701,R000076701
+R76713,R000076713
+R76732,R000076732
+R76734,R000076734
+R76758,R000076758
+R76804,R000076804
+R76811,R000076811
+R76824,R000076824
+R76871,R000076871
+R76876,R000076876
+R76948,R000076948
+R76949,R000076949
+R76950,R000076950
+R76969,R000076969
+R77024,R000077024
+R77031,R000077031
+R77080,R000077080
+R77082,R000077082
+R77104,R000077104
+R77141,R000077141
+R77168,R000077168
+R77172,R000077172
+R77180,R000077180
+R77189,R000077189
+R77204,R000077204
+R77205,R000077205
+R77207,R000077207
+R77256,R000077256
+R77259,R000077259
+R77326,R000077326
+R77332,R000077332
+R77358,R000077358
+R77359,R000077359
+R77425,R000077425
+R77551,R000077551
+R77552,R000077552
+R77564,R000077564
+R77598,R000077598
+R77609,R000077609
+R77638,R000077638
+R77644,R000077644
+R77669,R000077669
+R77694,R000077694
+R77704,R000077704
+R77741,R000077741
+R77742,R000077742
+R77745,R000077745
+R77773,R000077773
+R77774,R000077774
+R77804,R000077804
+R77883,R000077883
+R77995,R000077995
+R78009,R000078009
+R78051,R000078051
+R78076,R000078076
+R78089,R000078089
+R78147,R000078147
+R78189,R000078189
+R78190,R000078190
+R78231,R000078231
+R78250,R000078250
+R78264,R000078264
+R78266,R000078266
+R78271,R000078271
+R78312,R000078312
+R78315,R000078315
+R78340,R000078340
+R78344,R000078344
+R78367,R000078367
+R78379,R000078379
+R78438,R000078438";
+
+		private const string NewAccountNumbers = @"D000004010,
+D000025268,
+D000025448,
+D000026726,
+D000029324,
+D000031100,
+D000048942,
+D000055013,
+D000060530,
+D000061749,
+D000063880,
+D000065934,
+D000065961,
+D000066043,
+D000069960,
+D000071191,
+D000071493,
+D000071582,
+D000072413,
+D000072476,
+D000072586,
+D000072656,
+D000072699,
+D000072869,
+D000072884,
+D000073097,
+D000073112,
+D000073316,
+D000073325,
+D000073391,
+D000073399,
+D000073427,
+D000073502,
+D000073808,
+D000073892,
+D000074081,
+D000074096,
+D000074135,
+D000074246,
+D000074285,
+D000074342,
+D000074473,
+D000074666,
+D000074693,
+D000074696,
+D000074765,
+D000074804,
+D000074807,
+D000074900,
+D000074903,
+D000074993,
+D000075056,
+D000075146,
+D000075194,
+D000075203,
+D000075266,
+D000075269,
+D000075350,
+D000075452,
+D000075755,
+D000076241,
+D000076242,
+D000076257,
+D000076273,
+D000076430,
+D000076509,
+D000076559,
+D000076562,
+D000076572,
+D000076637,
+D000076757,
+D000076799,
+D000076865,
+D000076896,
+D000076901,
+D000076907,
+D000076913,
+D000076932,
+D000077090,
+D000077148,
+D000077154,
+D000077496,
+D000077697,
+D000077803,
+D000077996,
+D000078119,
+D000078129,
+D000078151,
+D000078158,
+D000078164,
+D000078194,
+D000078215,
+D000078389,
+D000078410,
+D000078452,
+D000078632,
+D000078719,
+D000079037,
+D000079088,
+D000079145,
+D000079163,
+D000079637,
+D000080120,
+D000080133,
+D000080135,
+D000080246,
+D000080377,
+D000080468,
+D000080716,
+D000080717,
+D000080731,
+D000081000,
+D000081005,
+D000081007,
+D000081008,
+D000081009,
+D000081011,
+D000081019,
+D000081130,
+D000089256,
+D000091245,
+M000013174,
+M000013190,
+M000013202,
+M000040584,
+M000043627,
+M000043628,
+M000044087,
+M000045017,
+M000051482,
+M000052809,
+M000053193,
+M000053283,
+M000053302,
+M000053342,
+M000056087,
+M000056099,
+M000056117,
+M000056118,
+M000057745,
+M000057861,
+M000057965,
+M000059299,
+M000059388,
+M000061654,
+M000062676,
+M000062897,
+M000063057,
+M000063142,
+M000063179,
+M000063272,
+M000063987,
+M000063994,
+M000065191,
+M000065374,
+M000065376,
+M000065474,
+M000065509,
+M000065510,
+M000065645,
+M000065654,
+M000065720,
+M000065765,
+M000065798,
+M000065804,
+M000065808,
+M000065856,
+M000065859,
+M000065908,
+M000065922,
+M000065936,
+M000065994,
+M000066081,
+M000066095,
+M000066116,
+M000066137,
+M000066140,
+M000066145,
+M000066197,
+M000066217,
+M000066222,
+M000070399,
+M000070820,
+M000071325,
+M000072325,
+M000072443,
+M000072461,
+M000072463,
+M000072476,
+M000072523,
+M000072529,
+M000072531,
+M000072543,
+M000072563,
+M000072566,
+M000072568,
+M000072576,
+M000072579,
+M000072584,
+M000072586,
+M000072617,
+M000072625,
+M000072626,
+M000072647,
+M000072648,
+M000072654,
+M000072656,
+M000072664,
+M000072667,
+M000072674,
+M000072678,
+M000072686,
+M000072690,
+M000072698,
+M000072704,
+M000072705,
+M000072711,
+M000072712,
+M000072714,
+M000072716,
+M000072717,
+M000072718,
+M000072719,
+M000072721,
+M000072727,
+M000072728,
+M000072729,
+N000000020,N000032800000000
+N000000021,N000033000000000
+N000000050,N000062300000010
+N000000051,N000063800000010
+N000000090,N000072000000000
+N000000094,N000072400000000
+N000000095,N000072500000000
+N000000127,N000108400000010
+N000000129,N000113500000010
+N000000132,N000121500000000
+N000000147,N000154000000000
+N000000170,N000197600000000
+N000000172,N000199200000000
+N000000173,N000201500000000
+N000000249,N000283400000000
+N000000256,N000296500000000
+N000000258,N000297100000060
+N000000266,N000347000000010
+N000000302,N000365800000010
+N000000306,N000377800000010
+N000000344,N000413600000020
+N000000350,N000449100000010
+N000000353,N000450200000000
+N000000362,N000469100000010
+N000000394,N000541700000000
+N000000399,N000542200000000
+N000000405,N000545300000000
+N000000412,N000546700000030
+N000000415,N000547200000010
+N000000417,N000547800000010
+N000000420,N000548000000050
+N000000443,N000577500000010
+N000000461,N000591700000010
+N000000509,N000683500000010
+N000000518,N000689500000000
+N000000520,N000691000000000
+N000000526,N000692100000020
+N000000533,N000693900000010
+N000000554,N000709900000000
+N000000620,N000721200000000
+N000000638,N000723200000000
+N000000661,N000726700000000
+N000000665,N000727300000000
+N000000676,N000730000000000
+N000000712,N000742100000000
+N000000726,N000743800000000
+N000000740,N000745600000010
+N000000742,N000745800000000
+N000000796,N000761300000000
+N000000813,N000786400000010
+N000000817,N000791600000000
+N000000829,N000795700000000
+N000000838,N000806600000000
+N000000865,N000827800000000
+N000000872,N000833700000000
+N000000878,N000838500000000
+N000000882,N000840500000000
+N000000886,N000846800000000
+N000000888,N000850900000020
+N000000894,N000856700000000
+N000000910,N000869200000000
+N000000918,N000873900000000
+N000000919,N000874000000000
+N000000958,N000892100000000
+N000000971,N000908700000000
+N000000993,N000924400000000
+N000000998,N000930800000000
+N000001005,N000933500000000
+N000001012,N000937500000000
+N000001022,N000940700000000
+N000001036,N000948000000000
+N000001043,N000948900000000
+N000001066,N000964100000000
+N000001090,N000985400000000
+N000001093,N000986500000000
+N000001146,N001029800000000
+N000001164,N001042600000000
+N000001174,N001043700000000
+N000001215,N001051500000000
+N000001219,N001054900000000
+N000001253,N001065900000000
+N000001296,N001073800000000
+N000001402,N001132900000000
+N000001415,N001141200000640
+N000001421,N001142900000120
+N000001523,N001160700000010
+N000001524,N001160800000010
+N000001547,N001172300000010
+N000001548,N001177900000010
+N000001559,N001182000000010
+N000001639,N000360600000030
+N000001652,N000502300000000
+N000001661,N000531900000000
+N000001667,N000547100000030
+N000001690,N000603300000030
+N000001699,N000672900000000
+N000001712,N000727000000000
+N000001736,N000861000000000
+N000001866,N001106100000020
+N000001880,N001154800000010
+N000001898,N001156600000010
+N000001899,N001156700000010
+N000001900,N001156800000010
+N000001906,N001158400000010
+N000001914,N001200400000020
+N000001925,N001201900000000
+N000001953,N000101200000010
+N000001959,N000118400000030
+N000001965,N000183900000040
+N000001985,N000347300000020
+N000001987,N000351700000010
+N000002011,N000573500000030
+N000002053,N000874600000010
+N000002055,N000875200000000
+N000002064,N000924100000010
+N000002079,N000983600000010
+N000002084,N001013900000020
+N000002100,N001088200000050
+N000002137,N001204700000030
+N000002153,N001210700000010
+N000002195,N001224400000010
+N000002245,N000196100000110
+N000002249,N000205200000020
+N000002281,N000413600000040
+N000002284,N000417400000030
+N000002287,N000452200000020
+N000002288,N000479700000040
+N000002289,N000491400000040
+N000002299,N000677600000030
+N000002314,N000703900000000
+N000002321,N000720600000050
+N000002328,N000726400000050
+N000002339,N000857500000020
+N000002365,N001068900000010
+N000002371,N001230800000020
+N000002401,N001235400000020
+N000002432,N001238900000010
+N000002507,
+N000002509,
+N000002516,
+N000002545,
+N000002725,
+N000002731,
+N000002766,
+N000002767,
+N000002928,
+N000003066,N.000563700000000
+N000003068,
+N000003098,
+N000003101,N.000677700000020
+N000003133,
+N000003200,
+N000003230,
+N000003473,
+N000003559,
+N000003655,
+N000003694,
+N000003695,
+N000003754,
+N000003767,
+N000003827,
+N000075135,N000555100000000
+N000075186,N000155100000000
+N000075254,N000560000000000
+N000075255,N000669500000000
+N000075393,N000412400000030
+N000075396,N000688800000040
+N000075575,N001027300000000
+N000075576,N000520600000000
+N000075862,N000444900000000
+N000075873,N000282200000000
+N000076129,N000112200000010
+N000076130,N000124600000000
+N000076329,N000569000000000
+N000076376,N000571500000010
+N000076377,N000677200000000
+N000076673,N000571700000010
+N000076674,N000678300000010
+N000076915,N001210200000030
+N000076919,N001231400000020
+N000077177,N000858000000050
+N000077273,N001247900000010
+N000077310,N001234400000010
+N000077312,N001234800000010
+N000077372,N000792100000020
+N000077373,N001142600000180
+N000077374,N001178400000030
+N000077375,N001188800000030
+N000077376,N001197800000040
+N000077377,N001218100000030
+N000077383,N000953400000030
+N000077393,N001067500000010
+N000077465,N000190700000010
+N000077468,N001246100000020
+N000077604,N001264100000000
+N000077693,N000074400000020
+N000077735,N000347900000010
+N000077793,N000512000000000
+N000077794,N000512100000000
+N000077839,N000540100000020
+N000077840,N000540200000050
+N000077841,N000540300000040
+N000077842,N000540400000090
+N000077843,N000540400000100
+N000077844,N000540400000110
+N000077924,N000744900000020
+N000077927,N000757300000020
+N000077930,N000792100000070
+N000077968,N000857300000020
+N000077971,N000857600000020
+N000077979,N000884400000030
+N000077982,N000892200000020
+N000078004,N000933400000020
+N000078006,N000935100000020
+N000078030,N000959600000020
+N000078031,N000959800000020
+N000078051,N000983800000020
+N000078080,N001037500000020
+N000078091,N001070100000010
+N000078100,N001093800000010
+N000078102,N001142600000220
+N000078114,N001178400000080
+N000078118,N001188800000080
+N000078119,N001197800000090
+N000078123,N001218100000080
+N000078151,N001267300000020
+N000078155,N001267900000020
+N000078171,N001274500000010
+N000078178,N001285300000010
+N000078221,N001289600000010
+N000078231,N001290600000010
+N000078234,N001290900000010
+N000078299,N001298500000010
+N000078309,N001299500000010
+N000078316,N001300200000010
+N000078344,N001307600000010
+N000078347,N001308400000010
+N000078349,N001308600000020
+N000078351,N001308800000010
+N000078356,N001309400000010
+N000078358,N001309600000010
+N000078360,N001309800000010
+N000078422,N001312900000010
+N000078475,N000044400000000
+N000078531,N000196100000160
+N000078532,N000196100000170
+N000078588,N000415700000060
+N000078601,N000491000000040
+N000078629,N000624500000000
+N000078632,N000624800000000
+N000078644,N000691900000000
+N000078751,N000955600000010
+N000078791,N001025500000000
+N000078792,N001025600000000
+N000078797,N001029800000020
+N000078820,N001081200000010
+N000078822,N001134300000040
+N000078823,N001159900000030
+N000078824,N001179000000030
+N000078825,N001179800000060
+N000078834,N001198100000030
+N000078836,N001205200000030
+N000078837,N001205400000040
+N000078838,N001205700000050
+N000078841,N001218100000090
+N000078870,N001307900000010
+N000078871,N001308000000010
+N000078885,N001321700000020
+N000078895,N001323600000030
+N000078896,N001323800000020
+N000078900,N001324800000020
+N000078901,N001325000000020
+N000078902,N001325200000020
+N000078909,N001332400000020
+N000078912,N001332800000010
+N000078914,N001333400000010
+N000078982,N001342700000010
+N000078983,N001342800000010
+N000079005,N001346100000010
+N000079006,N001346200000010
+N000079018,N001347400000010
+N000079019,N001347500000010
+N000079054,N001354000000010
+N000079062,N001354800000010
+N000079090,N001357600000010
+N000079108,N001359400000010
+N000079116,N001360200000010
+N000079135,N001368700000010
+N000079459,N001423700000000
+N000079476,N001428500000060
+N000079477,N001428600000020
+N000079495,N001431100000010
+N000079505,N001432300000020
+N000079506,N001432400000020
+N000079511,N001432800000010
+N000079563,N001438000000010
+N000079572,N001438900000010
+N000079681,N000947800000010
+N000079683,N000947800000030
+N000079685,N000955500000070
+N000079717,N001231000000040
+N000079743,N001269500000010
+N000079755,N001320200000010
+N000079820,N001440400000010
+N000079825,N001441400000020
+N000079902,N001459500000010
+N000079905,N001459800000010
+N000079907,N001460000000010
+N000079909,N001460200000010
+N000079912,N001460500000010
+N000079915,N001460800000010
+N000079917,N001461000000010
+N000079918,N001461100000010
+N000079919,N001461200000010
+N000079923,N001461600000010
+N000079927,N001462000000010
+N000079931,N001462400000010
+N000079938,N001463400000010
+N000079939,N001463500000010
+N000079942,N001463900000010
+N000079960,N001465800000010
+N000079969,N001466700000010
+N000080006,N001470500000010
+N000080017,N001471600000010
+N000080024,N001472900000010
+N000080032,N001473700000010
+N000080042,N001474700000010
+N000080050,N001475500000010
+N000080078,N001478500000010
+N000080115,N001490900000010
+N000080116,N001491000000010
+N000080140,N001495300000010
+N000080148,N001496100000010
+N000080177,N001499500000000
+N000080178,N001499600000000
+N000080184,N001499700000030
+N000080218,N001505800000010
+N000080219,N001506000000010
+N000080221,N001506200000010
+N000080222,N001506400000010
+N000080282,N001515800000010
+N000080283,N001515900000010
+N000080284,N001516000000010
+N000080286,N001516200000010
+N000080288,N001516400000010
+N000080289,N001516500000010
+N000080293,N001516900000010
+N000080297,N001517400000010
+N000080321,N001519800000010
+N000080327,N001520400000010
+N000080359,N001524600000010
+N000080394,N001529500000010
+N000080408,N001531200000010
+N000080454,N001537400000010
+N000080466,N001538700000010
+N000080472,N001539300000010
+N000080511,N001544600000010
+N000080522,N001545900000010
+N000080549,N001549400000010
+N000080606,N001557000000010
+N000080608,N001557200000010
+N000080639,N001560500000010
+N000080646,N001561200000010
+N000080667,N001563300000010
+N000080689,N001565500000010
+N000080716,N001569200000010
+N000080736,N001572200000010
+N000080754,N001574000000030
+N000080756,N001574200000010
+N000080792,N001583300000010
+N000080810,N001585100000010
+N000080818,N001585900000010
+N000080846,N001588700000010
+N000080863,N001590400000010
+N000080864,N001590500000010
+N000080871,N001591200000010
+N000080876,N001591700000010
+N000080877,N001591800000010
+N000080879,N001592000000010
+N000080929,N001600100000010
+N000081002,N001609800000010
+N000081072,N001623900000010
+N000081255,N000720600000080
+N000081277,N000726400000080
+N000081349,N000858000000080
+N000081367,N000918300000000
+N000081376,N000933300000000
+N000081392,N000972000000000
+N000081487,N001074200000000
+N000081606,N001500700000050
+N000081649,N001578600000010
+N000081689,N001634600000030
+N000081693,N001635000000030
+N000081752,N001645100000010
+N000081773,N001651200000010
+N000081798,N001655900000010
+N000081824,N001660600000010
+N000081856,N001665000000010
+N000081877,N001667300000010
+N000081882,N001667800000010
+N000081993,N001680600000010
+N000081996,N001680900000010
+N000082132,N001700500000010
+N000082162,N001704500000010
+N000082172,N001705500000010
+N000082180,N001706300000010
+N000082212,N001709500000010
+N000082217,N001710100000010
+N000082227,N001711100000010
+N000082235,N001711900000010
+N000082265,N001714900000010
+N000082266,N001715000000010
+N000082267,N001715100000010
+N000082276,N001716500000010
+N000082297,N001719800000010
+N000082321,N001724400000010
+N000082322,N001724600000010
+N000082438,N001743200000010
+N000082514,N001750800000000
+N000082560,N001755300000010
+N000082705,N001769800000010
+N000082811,N001478500000030
+N000082860,N001775100000010
+N000082904,N001933900000010
+N000082909,N001932500000010
+N000082932,N001939400000030
+N000082933,N001939500000010
+N000082941,N001936600000010
+N000082996,N000417300000070
+N000083006,N000537000000050
+N000083009,N000548000000110
+N000083018,N000670700000030
+N000083053,N000939600000130
+N000083077,N001235500000030
+N000083088,N001323200000020
+N000083127,N001719800000020
+N000083153,N001942700000030
+N000083158,N001943900000020
+N000083164,N001944800000050
+N000083201,N001953600000010
+N000083206,N001954100000010
+N000083211,N001954600000010
+N000083265,N001960800000010
+N000083275,N001961800000010
+N000083293,N001963700000010
+N000083304,N001964800000010
+N000083314,N001965800000000
+N000083397,N001977700000010
+N000083408,N001978800000010
+N000083411,N001979100000010
+N000083478,N001986700000020
+N000083479,N001987400000010
+N000083509,N001993500000010
+N000083527,N002002500000010
+N000083664,N000067900000200
+N000083773,N000153800000030
+N000083980,N000347500000020
+N000084005,N000357500000020
+N000084012,N000357600000130
+N000084030,N000413600000050
+N000084033,N000417300000080
+N000084069,N000493700000040
+N000084363,N000659300000000
+N000084443,N000757700000190
+N000084475,N000795800000000
+N000084476,N000795900000000
+N000084506,N000819900000000
+N000084597,N000850900000040
+N000084697,N000879100000000
+N000084756,N000908300000000
+N000084828,N000934600000030
+N000084964,N000978900000000
+N000085193,N001066800000200
+N000085393,N001307700000020
+N000085402,N001345900000020
+N000085425,N001358400000010
+N000085688,N001462700000010
+N000085691,N001463000000010
+N000085693,N001463200000010
+N000085697,N001463600000010
+N000085701,N001464200000010
+N000085705,N001464600000010
+N000085788,N001517200000020
+N000085807,N001529400000010
+N000085810,N001529800000010
+N000085845,N001537700000010
+N000085973,N001580400000010
+N000086070,N001628900000030
+N000086132,N001685800000020
+N000086173,N001703800000010
+N000086796,N001956100000010
+N000086860,N002000000000010
+N000086888,N002005200000010
+N000086897,N002006400000020
+N000086915,N002008500000010
+N000086916,N002008600000010
+N000086918,N002008800000010
+N000086919,N002008900000010
+N000086921,N002009100000010
+N000086923,N002009300000010
+N000086926,N002009600000010
+N000086929,N002009900000010
+N000086930,N002010000000010
+N000086931,N002010100000010
+N000086933,N002010300000010
+N000086945,N002011500000010
+N000086948,N002011800000010
+N000086958,N002012800000000
+N000086965,N002013500000010
+N000086966,N002013600000010
+N000086971,N002014100000010
+N000087024,N000785800000020
+N000087032,N000857400000140
+N000087336,N002015600000030
+N000087399,N002022300000010
+N000087417,N002024100000010
+N000087433,N002026100000010
+N000087442,N002027000000010
+N000087451,N002027900000000
+N000087452,N002028000000000
+N000087497,N000624600000000
+N000087561,N000859600000010
+N000087716,N001623100000040
+N000087741,N001940000000030
+N000087752,N002028100000020
+N000087760,N002029200000040
+N000087769,N002030200000020
+N000087787,N002032000000010
+N000087809,N002038100000010
+N000087877,N001960600000100
+N000087880,N001962400000100
+N000087893,N001993500000020
+N000087941,N001725900000100
+N000087946,N001775700000100
+N000087988,N001583900000100
+N000087991,N001585700000100
+N000087994,N001587500000100
+N000087997,N001589300000100
+N000087999,N001623300000030
+N000088002,N001634100000040
+N000088043,N001435400000100
+N000088046,N001438600000110
+N000088052,N001452900000100
+N000088055,N001466400000100
+N000088058,N001467700000100
+N000088061,N001473500000100
+N000088064,N001475300000100
+N000088101,N001242200000010
+N000088128,N001313500000100
+N000088131,N001352600000100
+N000088134,N001354600000100
+N000088137,N001358200000100
+N000088140,N001360000000100
+N000088144,N001375600000100
+N000088234,N001042800000110
+N000088236,N001043000000110
+N000088237,N001043400000110
+N000088260,N000708500000110
+N000088265,N000744700000110
+N000088266,N000757100000110
+N000088393,N001977100000050
+N000088705,N001245300000040
+N000088716,N001262200000020
+N000088758,N001511400000030
+N000088800,N001535200000030
+N000088819,N001550100000030
+N000088827,N001559500000030
+N000088909,N001940200000030
+N000088915,N001964900000050
+N000088927,N001979100000050
+N000088950,N002013700000020
+N000088997,N000627800000020
+N000089029,N000955700000010
+N000089063,N001323600000040
+N000089064,N001324800000030
+N000089078,N001346900000010
+N000089087,N001347700000010
+N000089094,N001348400000010
+N000089095,N001348500000010
+N000089113,N001432300000030
+N000089120,N001432900000020
+N000089197,N001958200000030
+N000089202,N001958500000100
+N000089211,N001959300000010
+N000089220,N002021600000030
+N000089252,N002021100000080
+N000089269,N002047000000010
+N000089297,N002050000000010
+N000089307,N000044200000000
+N000089308,N000044300000000
+N000089322,N000062400000120
+N000089323,N000095400000110
+N000089326,N000102200000100
+N000089328,N000104100000090
+N000089370,N000156600000010
+N000089395,N000272600000100
+N000089400,N000343400000100
+N000089438,N000574000000000
+N000089446,N000625300000000
+N000089448,N000626100000000
+N000089450,N000687300000120
+N000089454,N000688200000080
+N000089473,N000797100000000
+N000089495,N000838700000010
+N000089528,N000915500000000
+N000089632,N001224400000020
+N000089736,N001752100000010
+N000089909,N001769500000010
+N000090235,N001964900000100
+N000090236,N001964900000110
+N000090269,N002046400000010
+N000090278,N002051200000010
+N000090346,N000154600000010
+N000090467,N000820700000010
+N000090493,N000869800000010
+N000090581,N001027000000010
+N000090854,N001993500000030
+N000090856,N001993700000010
+N000090860,N002002700000040
+N000090861,N002005600000040
+N000090862,N002005800000040
+N000090863,N002006000000040
+N000090864,N002007300000040
+N000090865,N002007500000040
+N000090866,N002015400000040
+N000090868,N002028800000030
+N000090903,N002060100000010
+N000091089,N002116600000000
+N000091099,N002122700000010
+N000091155,N000228300000010
+N000091156,N000229100000010
+N000091384,N001345900000030
+N000091412,N001628100000020
+N000091549,N001058900000010
+N000091551,N000744000000010
+N000091552,N000746300000010
+N000091614,N002089700000010
+N000091988,N000772600000020
+N000092057,N000480500000000
+N000092118,N002016700000010
+N000092358,N000542000000010
+N000092476,N000954100000000
+N000092592,N001713200000020
+N000092594,N001713200000040
+N000092701,N002005600000050
+N000092721,N002030500000010
+N000092722,N002030600000030
+N000092723,N002030700000010
+N000092728,N002037700000010
+N000092740,N002038900000010
+N000092748,N002047800000020
+N000092773,N001068700000010
+N000092793,N000066800000020
+N000092797,N000067900000250
+N000092821,N000099900000240
+N000092867,N000152700000000
+N000092925,N000238200000000
+N000092972,N000364400000010
+N000092995,N000502400000080
+N000093042,N000689100000040
+N000093044,N000721100000000
+N000093100,N000859500000010
+N000093243,N000965300000010
+N000093261,N000977100000010
+N000093319,N001029900000010
+N000093351,N001042200000110
+N000093394,N001224400000040
+N000093577,N001705300000010
+N000093594,N001707600000020
+N000093596,N001707600000040
+N000093611,N001709300000010
+N000093612,N001709400000010
+N000093670,N002028800000040
+N000093671,N002031000000030
+N000093702,N002051400000010
+N000093776,N000885500000010
+N000093806,N001667000000010
+N000093812,N001667600000010
+N000094004,N001313800000010
+N000094076,N001537000000010
+N000094112,N001574900000010
+N000094161,N001960000000010
+N000094224,N002031100000010
+N000094228,N002031500000010
+P000013486,
+P000013819,
+P000014314,
+P000040268,
+P000042171,
+P000046573,
+P000059257,
+P000059639,
+P000061014,
+P000061469,
+P000061665,
+P000062767,
+P000063157,
+P000064813,
+P000065124,
+P000065310,
+P000065758,
+P000066097,
+P000066140,
+P000066313,
+P000066410,
+P000066574,
+P000066697,
+P000066715,
+P000066732,
+P000066829,
+P000067279,
+P000067695,
+P000067806,
+P000067864,
+P000067867,
+P000067876,
+P000067888,
+P000067912,
+P000070340,
+P000071285,
+P000071300,
+P000071505,
+P000071527,
+P000071582,
+P000071596,
+P000071784,
+P000072066,
+P000072394,
+P000072514,
+P000072518,
+P000072527,
+P000072813,
+P000072847,
+P000072949,
+P000072966,
+P000072972,
+P000072987,
+P000073065,
+P000073116,
+P000073210,
+P000073228,
+P000073240,
+P000073244,
+P000073283,
+P000073359,
+P000073437,
+P000073541,
+P000073625,
+P000073650,
+P000073653,
+P000073685,
+P000073690,
+P000073740,
+P000073779,
+P000073814,
+P000073817,
+P000073871,
+P000073886,
+P000074037,
+P000074054,
+P000074109,
+P000074116,
+P000074142,
+P000074159,
+P000074190,
+P000074217,
+P000074388,
+P000074397,
+P000074511,
+P000074599,
+P000074659,
+P000074678,
+P000074679,
+P000074726,
+P000074765,
+P000074800,
+P000074903,
+P000074913,
+P000074934,
+P000074949,
+P000074950,
+P000074951,
+P000074955,
+P000074963,
+P000074981,
+P000075052,
+P000075053,
+P000075194,
+P000075211,
+P000075218,
+P000075232,
+P000075235,
+P000075246,
+P000075249,
+P000075251,
+P000075264,
+P000075265,
+P000075283,
+P000075285,
+P000075305,
+P000075318,
+P000075334,
+P000075336,
+P000075339,
+P000075462,
+P000075501,
+P000075532,
+P000075561,
+P000075588,
+P000075599,
+P000075629,
+P000075646,
+P000075657,
+P000075659,
+P000075751,
+P000075870,
+P000075875,
+P000075878,
+P000075903,
+P000075904,
+P000075905,
+P000075907,
+P000075908,
+P000075910,
+P000075912,
+P000075916,
+P000075919,
+P000075935,
+P000075936,
+P000075940,
+P000075944,
+P000075998,
+P000076003,
+P000076214,
+P000076215,
+P000076217,
+P000076227,
+P000076231,
+P000076234,
+P000076243,
+P000076250,
+P000076257,
+P000076262,
+P000076273,
+P000076274,
+P000076306,
+P000076308,
+P000076319,
+P000076323,
+P000076337,
+P000076343,
+P000076344,
+P000076357,
+P000076516,
+P000076518,
+P000076524,
+P000076529,
+P000076530,
+P000076532,
+P000076540,
+P000076542,
+P000076545,
+P000076548,
+P000076552,
+P000076555,
+P000076560,
+P000076566,
+P000076567,
+P000076575,
+P000076576,
+P000076579,
+P000076586,
+P000076592,
+P000076593,
+P000076604,
+P000076607,
+P000076612,
+P000076620,
+P000076623,
+P000076625,
+P000076626,
+P000076631,
+P000076633,
+P000076634,
+P000076651,
+P000076653,
+P000076766,
+P000076774,
+P000076781,
+P000076787,
+P000076788,
+P000076803,
+P000076824,
+P000076851,
+P000076867,
+P000076868,
+P000076878,
+P000076882,
+P000076884,
+P000076886,
+P000076893,
+P000076895,
+P000076909,
+P000076922,
+P000076924,
+P000076926,
+P000076929,
+P000076930,
+P000076934,
+P000076938,
+P000076939,
+P000076948,
+P000076951,
+P000076976,
+P000077028,
+P000077049,
+P000077050,
+P000077055,
+P000077087,
+P000077090,
+P000077114,
+P000077115,
+P000077116,
+P000077129,
+P000077132,
+P000077133,
+P000077134,
+P000077142,
+P000077143,
+P000077144,
+P000077146,
+P000077148,
+P000077163,
+P000077205,
+P000077221,
+P000077289,
+P000077300,
+P000077318,
+P000077319,
+P000077332,
+P000077333,
+P000077343,
+P000077349,
+P000077351,
+P000077356,
+P000077359,
+P000077366,
+P000077367,
+P000077369,
+P000077375,
+P000077384,
+P000077393,
+P000077395,
+P000077399,
+P000077414,
+P000077523,
+P000077524,
+P000077567,
+P000077568,
+P000077570,
+P000077573,
+P000077574,
+P000077579,
+P000077580,
+P000077585,
+P000077589,
+P000077590,
+P000077594,
+P000077595,
+P000077608,
+P000077611,
+P000077612,
+P000077613,
+P000077615,
+P000077616,
+P000077635,
+P000077641,
+P000077643,
+P000077649,
+P000077650,
+P000077654,
+P000077657,
+P000077664,
+P000077666,
+P000077667,
+P000077670,
+P000077671,
+P000077672,
+P000077679,
+P000077682,
+P000077685,
+P000077688,
+P000077689,
+P000077690,
+P000077700,
+P000077702,
+P000077714,
+P000077716,
+P000077728,
+P000077736,
+P000077739,
+P000077741,
+P000077748,
+P000077751,
+P000077758,
+P000077801,
+P000077803,
+P000077852,
+P000077856,
+P000077864,
+P000077866,
+P000077867,
+P000077868,
+P000077880,
+P000077882,
+P000077885,
+P000077886,
+P000077901,
+P000077903,
+P000077913,
+P000077917,
+P000077918,
+P000077919,
+P000077920,
+P000077921,
+P000077922,
+P000077957,
+P000078011,
+P000078051,
+P000078098,
+P000078099,
+P000078112,
+P000078114,
+P000078116,
+P000078119,
+P000078120,
+P000078122,
+P000078131,
+P000078138,
+P000078167,
+P000078346,
+R000014679,R.0004.00165.00.0
+R000014708,R.0005.00060.00.0
+R000014737,R.0009.00120.00.0
+R000014907,R.0027C.10015.00.0
+R000014949,R.6275.00020.00.0
+R000015031,R.0034.00170.00.0
+R000015061,R.0034.00330.00.0
+R000015096,R.0038.00120.00.0
+R000015195,R.0040.00160.00.0
+R000015368,R.0047.00021.00.0
+R000015737,R.0058.00220.00.0
+R000015756,R.0059.00036.00.0
+R000016327,R.0100.00160.00.0
+R000016752,R.0140.00131.00.0
+R000016899,R.0144.00010.00.0
+R000016941,R.0147.00020.00.0
+R000017022,R.0151.00030.00.0
+R000017030,R.0151.00070.00.0
+R000017197,R.0162.00050.00.0
+R000017211,R.0162.00111.00.0
+R000017637,R.0196.00880.00.0
+R000017725,R.0199.00010.00.0
+R000017797,R.0205.00020.00.0
+R000017873,R.0212.00030.00.0
+R000017876,R.0212.00050.00.0
+R000017907,R.0212.00170.00.0
+R000017949,R.0213.00150.00.0
+R000018283,R.0228.00465.00.0
+R000018508,R.0245.00011.00.0
+R000018598,R.0259.00020.00.0
+R000018599,R.0259.00030.00.0
+R000019161,R.0313.00201.00.0
+R000019165,R.0313.00240.00.0
+R000019194,R.9120.00070.00.0
+R000019311,R.0325.00021.00.0
+R000019678,R.0339C.10112.00.0
+R000019756,R.0341.00020.00.0
+R000019780,R.0342.00013.00.0
+R000019931,R.0347.00010.00.0
+R000020000,R.0348.00080.00.0
+R000020287,R.0365.00040.00.0
+R000020322,R.0368.00040.00.0
+R000020327,R.0369.00020.00.0
+R000020328,R.0369.00025.00.0
+R000020371,R.0375.00030.00.0
+R000020568,R.0390.00070.00.0
+R000020586,R.0390.00280.00.0
+R000020937,R.0434.00358.00.0
+R000021161,R.0435.00560.00.0
+R000021377,R.0454.00070.00.0
+R000021435,R.0462.00010.00.0
+R000021767,R.0494.00220.00.0
+R000021806,R.0496.00086.00.0
+R000022111,R.0513.00440.00.0
+R000022327,R.0514.00230.00.0
+R000022426,R.9880.00005.00.0
+R000022562,R.0520.00160.00.0
+R000022563,R.0520.00161.00.0
+R000022590,R.0520.00280.00.0
+R000022777,R.0528.00220.00.0
+R000022816,R.0528.00440.00.0
+R000022894,R.0532.00070.00.0
+R000023182,R.0557.00400.00.0
+R000023199,R.0560.00020.00.0
+R000023485,R.0605.00130.00.0
+R000023489,R.0605.00150.00.0
+R000023495,R.0605.00210.00.0
+R000023498,R.0605.00220.00.0
+R000023566,R.0611.00150.00.0
+R000023658,R.9132.00110.00.0
+R000023730,R.0613.00170.00.0
+R000023776,R.0613.00380.00.0
+R000023830,R.0613.00630.00.0
+R000024033,R.0617.00191.00.0
+R000024204,R.0638.00021.00.0
+R000024278,R.0640.00030.00.0
+R000024471,R.0643.00140.00.0
+R000024501,R.0644.00101.00.0
+R000024589,R.0648.00211.00.0
+R000024853,R.0678.00040.00.0
+R000025041,R.0683.00320.00.0
+R000025113,R.0683.00780.00.0
+R000025228,R.2600.15208.00.0
+R000025392,R.0691.00310.00.0
+R000025661,R.0725.00050.00.0
+R000025884,R.0753.00560.00.0
+R000026388,R.0804.00210.00.0
+R000026389,R.0804.00211.00.0
+R000026437,R.0804C.10030.00.0
+R000026471,R.0804C.10240.00.0
+R000026647,R.0812.00056.00.0
+R000026780,R.0827.00020.00.0
+R000026791,R.0828.00040.00.0
+R000026798,R.0828.00054.00.0
+R000027386,R.0988.00050.00.0
+R000027390,R.0988.00090.00.0
+R000027392,R.0988.00101.00.0
+R000027535,R.1006.00010.00.0
+R000027639,R.1025.00010.00.0
+R000027702,R.1035C.10051.00.0
+R000027859,R.1087.00019.00.0
+R000027975,R.1142.00030.00.0
+R000027977,R.1143.00020.00.0
+R000028033,R.1166C.10010.00.0
+R000028184,R.1246.00010.00.0
+R000028226,R.1267.00010.00.0
+R000028270,R.1294.00080.00.0
+R000028442,R.1377.00030.00.0
+R000028696,R.2100.00410.00.0
+R000028793,R.2300.00520.00.0
+R000028809,R.2300.00671.00.0
+R000028825,R.2300.00785.00.0
+R000028845,R.2400.00090.00.0
+R000028850,R.2400.00130.00.0
+R000028851,R.2400.00140.00.0
+R000028868,R.2400.00290.00.0
+R000028908,R.2400.00670.00.0
+R000028932,R.2500.00080.00.0
+R000028988,R.2500.00620.00.0
+R000028997,R.2500.00710.00.0
+R000029149,R.2500.02175.00.0
+R000029228,R.2600.00850.00.0
+R000029448,R.2600.03040.00.0
+R000029478,R.2600.03320.00.0
+R000029520,R.2600.03780.00.0
+R000029630,R.2600.04840.00.0
+R000029710,R.2600.05580.00.0
+R000029716,R.2600.05625.00.0
+R000029804,R.2600.06240.00.0
+R000029876,R.2600.06880.00.0
+R000029898,R.2600.07090.00.0
+R000030054,R.2600.08310.00.0
+R000030190,R.2600.09520.00.0
+R000030257,R.2600.10170.00.0
+R000030424,R.2600.11690.00.0
+R000030491,R.2600.12280.00.0
+R000030527,R.6275.00010.00.0
+R000030583,R.2700.00100.00.0
+R000030584,R.2700.00110.00.0
+R000030585,R.2700.00120.00.0
+R000030589,R.2700.00175.00.0
+R000030692,R.2700.01150.00.0
+R000030696,R.2700.01190.00.0
+R000030698,R.2700.01210.00.0
+R000030711,R.2700.01320.00.0
+R000031014,R.3050.00010.00.0
+R000031056,R.3050.00390.00.0
+R000031064,R.3100.00020.00.0
+R000031080,R.3100.00075.00.0
+R000031177,R.3250.00150.00.0
+R000031286,R.3300.00440.00.0
+R000031310,R.3300.00710.00.0
+R000031372,R.3500.00470.00.0
+R000031385,R.3500.00590.00.0
+R000031397,R.3500.00705.00.0
+R000031401,R.3500.00740.00.0
+R000031446,R.3500.01160.00.0
+R000031766,R.3650.02330.00.0
+R000031789,R.3700.00050.00.0
+R000031808,R.3700.00210.00.0
+R000031862,R.3800.00250.00.0
+R000031943,R.3900.00360.00.0
+R000032011,R.3900.01040.00.0
+R000032126,R.4100.00050.00.0
+R000032181,R.4200.00080.00.0
+R000032210,R.4400.00110.00.0
+R000032243,R.4400.00450.00.0
+R000032261,R.4400.00630.00.0
+R000032374,R.4700.00130.00.0
+R000032530,R.5000.00150.00.0
+R000032569,R.5200.00040.00.0
+R000032595,R.5200.00292.00.0
+R000032830,R.5400.01040.00.0
+R000032870,R.5400.01450.00.0
+R000033150,R.5660.01230.00.0
+R000033205,R.5700.00080.00.0
+R000033392,R.5900.00430.00.0
+R000033476,R.6100.00150.00.0
+R000033481,R.6100.00180.00.0
+R000033766,R.6200.02620.00.0
+R000033777,R.6200.02710.00.0
+R000033831,R.6300.00240.00.0
+R000034143,R.6630.00620.00.0
+R000034517,R.6900.00030.00.0
+R000034577,R.7000.00160.00.0
+R000034656,R.9001.00020.00.0
+R000034750,R.9005.00005.00.0
+R000034754,R.9005.00025.00.0
+R000034764,R.9006.00050.00.0
+R000034778,R.9007.00075.00.0
+R000034885,R.9009.00330.00.0
+R000034956,R.9009.00800.00.0
+R000034961,R.9009.00830.00.0
+R000034989,R.9009.00980.00.0
+R000034999,R.9009.01050.00.0
+R000035036,R.9009.01265.00.0
+R000035047,R.9009.01320.00.0
+R000035056,R.9009.01385.00.0
+R000035081,R.9009.01525.00.0
+R000035089,R.9009.01590.00.0
+R000035196,R.9009.02220.00.0
+R000035227,R.9009.02415.00.0
+R000035231,R.9009.02435.00.0
+R000035238,R.9009.02470.00.0
+R000035295,R.9009.02885.00.0
+R000035367,R.9009.03300.00.0
+R000035379,R.9009.03375.00.0
+R000035384,R.9009.03400.00.0
+R000035390,R.9009.03430.00.0
+R000035392,R.9009.03445.00.0
+R000035435,R.9009.03695.00.0
+R000035453,R.9009.03727.00.0
+R000035498,R.9009.03940.00.0
+R000035500,R.9009.03955.00.0
+R000035501,R.9009.03960.00.0
+R000035537,R.9009.04150.00.0
+R000035548,R.9009.04245.00.0
+R000035578,R.9009.04425.00.0
+R000035580,R.9009.04433.00.0
+R000035630,R.9011.00085.00.0
+R000035668,R.9012.00175.00.0
+R000035701,R.9013.00175.00.0
+R000035806,R.9013.00795.00.0
+R000035845,R.9014.00250.00.0
+R000035860,R.9015.00015.00.0
+R000035862,R.9015.00035.00.0
+R000035864,R.9015.00045.00.0
+R000035878,R.9015.00115.00.0
+R000035886,R.9015.00155.00.0
+R000035888,R.9015.00175.00.0
+R000036021,R.9018.00180.00.0
+R000036164,R.9021.00325.00.0
+R000036168,R.9022.00005.00.0
+R000036207,R.9022.00260.00.0
+R000036219,R.9024.00055.00.0
+R000036232,R.9024.00135.00.0
+R000036292,R.9026.00230.00.0
+R000036327,R.9026.00455.00.0
+R000036353,R.9026.00610.00.0
+R000036368,R.9026.00720.00.0
+R000036478,R.9028.00345.00.0
+R000036533,R.9029.00205.00.0
+R000036602,R.9030.00355.00.0
+R000036632,R.9030.00505.00.0
+R000036647,R.9030.00590.00.0
+R000036706,R.9031.00005.00.0
+R000036708,R.9031.00020.00.0
+R000036718,R.9031.00090.00.0
+R000036744,R.9031.00245.00.0
+R000036790,R.9031.00670.00.0
+R000036805,R.9031.00765.00.0
+R000036852,R.9031.00443.00.0
+R000036903,R.9033.00231.00.0
+R000036913,R.9033.00295.00.0
+R000036914,R.9033.00300.00.0
+R000036951,R.9034.20260.00.0
+R000037039,R.9034.00705.00.0
+R000037042,R.9034.00723.00.0
+R000037046,R.9034.00745.00.0
+R000037084,R.9034.00990.00.0
+R000037090,R.9034.01020.00.0
+R000037100,R.9034.01070.00.0
+R000037101,R.9034.01075.00.0
+R000037111,R.9034.01130.00.0
+R000037179,R.9034.01475.00.0
+R000037181,R.9034.01485.00.0
+R000037191,R.9034.01533.00.0
+R000037350,R.9034.02360.00.0
+R000037698,R.9124.00230.00.0
+R000037727,R.9124.00370.00.0
+R000037731,R.9124.00390.00.0
+R000037833,R.9124.00930.00.0
+R000037840,R.9124.00971.00.0
+R000037858,R.9124.01060.00.0
+R000037889,R.9124.01215.00.0
+R000038050,R.9124.02160.00.0
+R000038224,R.9300.00120.00.0
+R000038228,R.9300.00160.00.0
+R000038352,R.9500C.10470.00.0
+R000039972,R.5530.00010.00.0
+R000040176,R.9033.00220.00.0
+R000040206,R.2600.04835.00.0
+R000040582,R.9034.02420.02.0
+R000040795,R.0388.00410.00.0
+R000040816,R.0167.00035.00.0
+R000040840,R.0774.00035.00.0
+R000040847,R.9132.00120.00.0
+R000040905,R.9009.01033.00.0
+R000041403,R.0513.01015.00.0
+R000041784,R.0115.00105.00.0
+R000041993,R.0249.00015.00.0
+R000042952,R.9036.00030.00.0
+R000043056,R.3500.00065.00.0
+R000043123,R.0528.00295.00.0
+R000043359,R.9034.20230.00.0
+R000043364,R.9034.20255.00.0
+R000043484,R.9034.02420.01.0
+R000043925,R.0364.00035.00.0
+R000044199,R.0367.00030.01.0
+R000044300,R.9300.00435.00.0
+R000044301,R.5680.00001.00.0
+R000044397,R.6410.00170.00.0
+R000044433,R.9240.00090.00.0
+R000044582,R.0691.00164.01.0
+R000044860,R.6780.00040.00.0
+R000045106,R.5690.00030.00.0
+R000045132,R.5690.00140.00.0
+R000045142,R.5690.00225.00.0
+R000045148,R.5690.00190.00.0
+R000045152,R.5690.00200.00.0
+R000045506,R.0213.00093.00.0
+R000045570,R.0163.00065.00.0
+R000045690,R.9130.00005.00.0
+R000045789,R.9130.00280.00.0
+R000045816,R.9127.00005.00.0
+R000046131,R.9127.00130.00.0
+R000046184,R.9129.00010.00.0
+R000046307,R.9129.00020.00.0
+R000046422,R.0147.00025.00.0
+R000046559,R.0684.00075.01.0
+R000050505,R.0213.00107.00.0
+R000050708,R.2400.00395.00.0
+R000052822,R.0142.00210.01.0
+R000052919,R.9140.00047.00.0
+R000052924,R.9140.00060.00.0
+R000052975,R.0230.00007.00.0
+R000053164,R.0341.00021.00.0
+R000053165,R.0341.00022.00.0
+R000053166,R.0341.00023.00.0
+R000053383,R.6780.00230.00.0
+R000053395,R.6780.00240.00.0
+R000055550,R.0341.00012.00.0
+R000055747,R.4065.00120.00.0
+R000055788,R.0034.00307.00.0
+R000055816,R.9650.00048.00.0
+R000055838,R.9650.00083.00.0
+R000055841,R.9650.00087.00.0
+R000055847,R.9650.00101.00.0
+R000055849,R.9650.00103.00.0
+R000055856,R.9650.00112.00.0
+R000055872,R.9650.00146.00.0
+R000055894,R.5290.00075.00.0
+R000055905,R.0594.00037.00.0
+R000055909,R.0344.00062.00.0
+R000056055,R.0213.00063.00.0
+R000056224,R.9050.00100.02.0
+R000057893,R.0753.00562.00.0
+R000058006,R.9015.00130.01.0
+R000058033,R.0167.00085.01.0
+R000058990,R.9220.00030.01.0
+R000059195,R.0213.00270.01.0
+R000060109,R.5690.00232.00.0
+R000060117,R.0513.01009.00.0
+R000060439,R.9250.00100.01.0
+R000060551,R.0539.00024.00.0
+R000060627,R.9039.00080.00.0
+R000060801,R.0341.00021.01.0
+R000060889,R.9300.00180.01.0
+R000060892,R.0464.00170.01.0
+R000060927,R.0347.00490.00.0
+R000061011,R.0513.00071.00.0
+R000061136,R.0034.00356.00.0
+R000061536,R.2600.11775.00.0
+R000061634,R.9009.01033.01.0
+R000061707,R.9009.03732.00.0
+R000061721,R.0144.00021.00.0
+R000061894,R.9132.00120.01.0
+R000061941,R.0821.00056.00.0
+R000061947,R.0440.00081.00.0
+R000062619,R.9013.00711.00.0
+R000062734,R.3345.00090.01.0
+R000062749,R.5270.00100.00.0
+R000062756,R.0341.00063.00.0
+R000062842,R.9009.04345.01.0
+R000062852,R.5000.00084.00.0
+R000062881,R.0331.00200.01.0
+R000062927,R.0640.00340.08.0
+R000062948,R.2600.15426.02.0
+R000062988,R.2600.15426.07.0
+R000062990,R.2600.15426.08.0
+R000063006,R.2600.15426.12.0
+R000063007,R.2600.15426.13.0
+R000063008,R.2600.15426.14.0
+R000063010,R.2600.15426.18.0
+R000063172,R.0155.00110.01.0
+R000063193,R.2600.15426.05.0
+R000063194,R.2600.15426.21.0
+R000063253,R.9009.03382.00.0
+R000063318,R.0213.00061.04.0
+R000063400,R.0996.00180.01.0
+R000063803,R.0769.00020.01.0
+R000063834,R.2600.12405.00.0
+R000063993,R.2600.02611.01.0
+R000064035,R.0165.00250.04.0
+R000064065,R.9140.00060.01.0
+R000064071,R.0167.00085.02.0
+R000064131,R.0808.00325.01.0
+R000064134,R.0705.00029.03.0
+R000064208,R.0827.00021.00.0
+R000064232,R.0003.00341.00.0
+R000064316,R.0613.01032.01.0
+R000064423,R.0551.00021.00.0
+R000064457,R.0057.00390.01.0
+R000064461,R.0402.00022.00.0
+R000064519,R.9300.00280.02.0
+R000064539,R.0701.00022.01.0
+R000064843,R.0388.00310.00.0
+R000064847,R.0388.00390.00.0
+R000064900,R.0347.00330.00.0
+R000064905,R.0347.00390.00.0
+R000064923,R.0196.00040.04.0
+R000065049,R.0648.00225.00.0
+R000065053,R.9009.00980.01.0
+R000065104,R.0150.00134.00.0
+R000065153,R.3345.00380.01.0
+R000065312,R.0227.00330.01.0
+R000065325,R.0987.00097.00.0
+R000065644,R.0347.00440.00.0
+R000065764,R.1025.00051.00.0
+R000065842,R.5235.00220.00.0
+R000066106,R.3340.00080.00.0
+R000066110,R.3340.00120.00.0
+R000066111,R.3340.00130.00.0
+R000066117,R.3340.00180.00.0
+R000066201,R.9132.00134.00.0
+R000066250,R.0280.00024.00.0
+R000066379,R.9210.00090.01.0
+R000066403,R.0218.00031.02.0
+R000066418,R.9300.00010.03.0
+R000066533,R.4065.00165.00.0
+R000066536,R.0641.00021.01.0
+R000066572,R.2600.15426.15.0
+R000066588,R.1286.00011.00.0
+R000066653,R.0808.00326.00.0
+R000066723,R.6755.00050.00.0
+R000066726,R.6755.00080.00.0
+R000066767,R.6755.00490.00.0
+R000066880,R.6755.01620.00.0
+R000066941,R.6755.02230.00.0
+R000067127,R.9031.00577.01.0
+R000067138,R.0617.00191.01.0
+R000067213,R.0683.00600.01.0
+R000067252,R.0664.00095.01.0
+R000067281,R.4050.00140.02.0
+R000067298,R.0218.00031.03.0
+R000067307,R.0039.00381.01.0
+R000067331,R.6760.00269.00.0
+R000067332,R.6760.00270.00.0
+R000067340,R.6760.00278.00.0
+R000067440,R.6760.00378.00.0
+R000067453,R.6760.00391.00.0
+R000067457,R.6760.00395.00.0
+R000067468,R.6760.00406.00.0
+R000067469,R.6760.00407.00.0
+R000067591,R.6760.00529.00.0
+R000067766,R.0342.00225.00.0
+R000067860,R.9009.00932.00.0
+R000067862,R.0207.00010.01.0
+R000068058,R.0513.01316.01.0
+R000068085,R.0826.00115.01.0
+R000068136,R.0613.00373.00.0
+R000068282,R.0196.00040.14.0
+R000068330,R.6762.06810.00.0
+R000068331,R.6762.06820.00.0
+R000068451,R.6762.07990.00.0
+R000068463,R.6762.08110.00.0
+R000068559,R.6762.09060.00.0
+R000068566,R.6762.09130.00.0
+R000068636,R.6762.09830.00.0
+R000068669,R.6762.10160.00.0
+R000068691,R.0140.00130.01.0
+R000068833,R.0218.00160.02.D
+R000068864,R.0359.00085.00.0
+R000069013,R.6765.11370.00.0
+R000069041,R.0040.00317.02.0
+R000069066,R.0642.00155.01.0
+R000069098,R.0804.00245.00.0
+R000069110,R.0757.00043.01.0
+R000070277,R.0434.00411.00.0
+R000070283,R.0086.00030.00.0
+R000070392,R.0850.00030.020
+R000070700,R.0057.00308.00.0
+R000070835,R.0059.00030.00.0
+R000070908,R.1294.00070.00.0
+R000071118,R.4952.00120.00.0
+R000071218,R.6766.12320.00.0
+R000071223,R.6766.12370.00.0
+R000071238,R.6766.12520.00.0
+R000071239,R.6766.12530.00.0
+R000071251,R.6766.12650.00.0
+R000071904,R.0003.00360.01.0
+R000072044,R.0213.00262.00.0
+R000072045,R.0213.00263.00.0
+R000072111,R.0828.00031.00.0
+R000072122,R.0519.00200.00.0
+R000072191,R.3347.00005.00.0
+R000072270,R.9031.00576.00.0
+R000072370,R.0359.00065.00.0
+R000072417,R.0946.00037.00.0
+R000072435,R.0613.00935.04.0
+R000072458,R.0808.00415.00.0
+R000072459,R.0144.00020.01.0
+R000072565,R.4055.00090.02.0
+R000072567,R.4055.00090.04.0
+R000072575,R.0242.00051.00.0
+R000072581,R.9009.01031.00.0
+R000072605,R.9124.01106.00.0
+R000072678,R.7156.00200.00.0
+R000072721,R.0334.00018.00.0
+R000072805,R.0003.00392.00.0
+R000072862,R.0347.00485.00.0
+R000072893,R.1147.00132.00.0
+R000072902,R.8402.00050.00.0
+R000072978,R.0097.00340.01.0
+R000072995,R.0280.00115.00.0
+R000073059,R.0022.00074.00.0
+R000073209,R.0753.00420.01.0
+R000073331,R.7400.00470.00.0
+R000073366,R.4065.00165.01.0
+R000073371,R.0512.00290.01.0
+R000073426,R.0266.00058.03.0
+R000073430,R.9250.00130.02.0
+R000073480,R.4096.00370.00.0
+R000073506,R.0991.00155.00.0
+R000073533,R.9009.03730.00.0
+R000073589,R.0774.00038.00.0
+R000073678,R.0591.00032.00.0
+R000073742,R.9124.00372.00.0
+R000073748,R.0759.00095.00.0
+R000073749,R.0228.00154.00.0
+R000073850,R.0808.00266.00.0
+R000074037,R.0808.00223.00.0
+R000074074,R.9124.00372.01.0
+R000074141,R.0313.00201.01.0
+R000074164,R.0218.00170.05.0
+R000074180,R.9124.00370.01.0
+R000074183,R.0434.00280.02.0
+R000074189,R.0434.00280.09.0
+R000074214,R.5950.00055.00.0
+R000074251,R.0023.00132.01.0
+R000074252,R.0143.00100.01.0
+R000074294,R.0034.00340.01.0
+R000074306,R.0144.00014.00.0
+R000074307,R.0144.00015.00.0
+R000074308,R.0144.00016.00.0
+R000074323,R.0152.00040.01.0
+R000074324,R.0142.00370.01.0
+R000074340,R.0706.00010.04.0
+R000074555,R.0369.00025.01.0
+R000074598,R.0725.00055.00.0
+R000074664,R.3340.00180.01.0
+R000074669,R.9009.04433.02.0
+R000074693,R.0340.00135.00.0
+R000074734,R.9200.00160.01.0
+R000074738,R.0996.00072.01.0
+R000074753,R.0196.00040.15.0
+R000074754,R.0196.00040.16.0
+R000074762,R.0342.00241.10.0
+R000074784,R.2600.15426.15.0
+R000074830,R.9009.01622.00.0
+R000074844,R.0249.00015.02.0
+R000074996,R.2600.15426.26.0
+R000075014,R.0528.00421.00.0
+R000075221,R.9140.00060.02.0
+R000075298,R.0759.00036.00.0
+R000075406,R.5910.00018.01.0
+R000075442,R.9300.00280.03.0
+R000075492,R.9036.00030.01.0
+R000075521,R.7300.00635.00.0
+R000075656,R.0261.00092.00.0
+R000075722,R.9250.00021.00.0
+R000075807,R.9034.02330.00.0
+R000075810,R.9034.02364.00.0
+R000075840,R.7401.00230.00.0
+R000075841,R.7401.00240.00.0
+R000075926,R.0261.00015.01.0
+R000075929,R.5900.00395.00.0
+R000075947,R.0991.00064.00.0
+R000075966,R.9033.00295.02.0
+R000076041,R.2600.15426.32.0
+R000076136,R.9250.00100.02.0
+R000076153,R.0352.00212.00.0
+R000076287,R.0331.00201.00.0
+R000076333,R.3320.00020.00.0
+R000076436,R.0146.00035.00.0
+R000076456,R.0828.00054.01.0
+R000076492,R.7260.00020.00.0
+R000076526,R.0972.00110.04.0
+R000076571,R.0167.00085.04.0
+R000076665,R.9030.00302.00.0
+R000076701,R.9270.00020.00.0
+R000076732,R.0352.00212.01.0
+R000076808,R.0528.00220.01.0
+R000076811,R.0840.00035.00.0
+R000076948,R.0532.00073.00.0
+R000076969,R.0828.00034.00.0
+R000077080,R.0332.00053.01.0
+R000077104,R.0390.00092.00.0
+R000077141,R.0344.00074.00.0
+R000077189,R.9725.00040.00.0
+R000077204,R.0311.00230.00.0
+R000077205,R.0311.00240.00.0
+R000077256,R.0827.00060.00.0
+R000077332,R.9090.00050.00.0
+R000077358,R.9300.00191.00.0
+R000077425,R.9080.00020.00.0
+R000077564,R.0808.00226.00.0
+R000077589,R.0450.00130.00.0
+R000077644,R.8600.00050.00.0
+R000077669,R.8600.00300.00.0
+R000077704,R.8600.00650.00.0
+R000077804,R.8600.01640.00.0
+R000077883,R.0804.00250.B0.0
+R000077995,R.4960.00040.01.0
+R000078009,R.2600.04595.00.0
+R000078051,R.9675.00120.00.0
+R000078076,R.9675.00370.00.0
+R000078147,R.9675.01080.00.0
+R000078266,R.9280.00300.00.0
+R000078340,R.9007.00035.00.0
+R000078367,R.1256.00055.00.0
+R000078379,R.0691.00290.01.0
+R000078507,R.0319.00120.00.0";
+	}
+}

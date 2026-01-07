@@ -1,0 +1,12 @@
+{
+  "$type": "MvbaCore.ThirdParty.Messaging.MessageRequest, MvbaCore.ThirdParty",
+  "CreatedBy": "csheppard",
+  "Priority": 3100,
+  "SourceSystem": 1,
+  "TaskType": 80,
+  "TimeStamp": "2015-10-14T12:24:24.4781068",
+  "RunAfter": null,
+  "TypeOfData": "SuitSystem.Core.Service.SummaryReport.GenerateSummaryReportAsync+Request, SuitSystem.Core, Version=18.1.29.8, Culture=neutral, PublicKeyToken=null",
+  "Data": "C:\\WebSites\\SuitSystem.Messages\\20151014_122424_478.5_system_SuitGenerateSummaryReport_SUITWEBPRD.data",
+  "Id": "MessageRequest/20151014_122424_478.5_system_SuitGenerateSummaryReport_SUITWEBPRD"
+}

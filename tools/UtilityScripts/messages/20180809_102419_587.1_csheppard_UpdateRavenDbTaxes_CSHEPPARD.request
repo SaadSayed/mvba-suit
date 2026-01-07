@@ -1,0 +1,13 @@
+{
+  "$type": "SuitSystem.Core.Messaging.MessageRequest, SuitSystem.Core",
+  "CreatedBy": "csheppard",
+  "Priority": 3000,
+  "SourceSystem": 1,
+  "TaskType": 80,
+  "TimeStamp": "2018-08-09T10:24:19.5875279",
+  "RunAfter": null,
+  "TypeOfData": "SuitSystem.Core.Service.UpdateRavenDbTaxes.UpdateRavenDbTaxesAsync+Request, SuitSystem.Core, Version=17.12.1.1188, Culture=neutral, PublicKeyToken=null",
+  "Data": "C:\\WebSites\\SuitSystem.Messages\\20180809_102419_587.1_csheppard_UpdateRavenDbTaxes_CSHEPPARD.data",
+  "Id": "MessageRequest/20180809_102419_587.1_csheppard_UpdateRavenDbTaxes_CSHEPPARD",
+  "Attempts": 0
+}

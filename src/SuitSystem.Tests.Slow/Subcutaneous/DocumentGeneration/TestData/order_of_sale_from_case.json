@@ -1,0 +1,541 @@
+{
+-- $type removed --
+  "ActiveDefendants": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "AddPageBreak": false,
+        "Alias": null,
+        "AssociatedTractLiabilityIsInterestIn": true,
+        "AssociatedTractNumbers": "1",
+        "AssociatedTracts": null,
+        "Attorney": null,
+        "BusinessIncorporationState": "",
+        "DefendantType": "individual",
+        "Description": "--id removed--",
+        "DescriptionWithCapacity": "--id removed-- (Personal Liability)",
+        "District": null,
+        "Division": null,
+        "ExecutingOfficerName": "Sheriff/Constable",
+        "ExecutionCountyName": "",
+        "HasAnswer": true,
+        "HasAttorney": false,
+        "HasLienReference": false,
+        "HasMailingAddress": true,
+        "HasPersonalLiability": true,
+        "HasPhoneNumber": false,
+        "HasServiceAddress": false,
+        "HasServiceParty": false,
+        "HasServicePartyDescription": false,
+        "IsBeingServedByCertifiedMail": false,
+        "IsBeingServedByPersonalService": true,
+        "IsBeingServedByPosting": false,
+        "IsBeingServedByPrivateProcessServer": false,
+        "IsBeingServedByPublication": false,
+        "IsBeingServedByRule106": false,
+        "IsBeingServedBySecretaryOfState": false,
+        "IsFederalGovernment": false,
+        "IsForeignCorporateFiduciary": false,
+        "IsInactiveForeignCorporation": false,
+        "IsInactiveForeignLLC": false,
+        "IsInactiveTexasCorporation": false,
+        "IsInactiveTexasLLC": false,
+        "IsIndividual": true,
+        "IsPropertyLienholder": false,
+        "IsPropertyOwner": true,
+        "IsPurchaser": false,
+        "IsStateOfTexas": false,
+        "LienReference": null,
+        "MailingAddress": {
+-- $type removed --
+          "CareOf": null,
+          "City": "Round Rock",
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": "Texas",
+            "StateCode": "TX"
+          },
+          "Street": "700 Jeffrey Way",
+          "ZipCode": "78665",
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "MailingAddressAsString": "700 Jeffrey Way\r\nRound Rock, Texas 78665",
+        "Name": "--id removed--",
+        "NameWithAlias": "--id removed--",
+        "NeedSelectExecutingOfficer": true,
+        "NeedsAffidavit": true,
+        "PhoneNumber": "",
+        "SecretaryOfState": "",
+        "ServiceAddress": {
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "ServiceAddressNoCounty": {
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "ServiceAddressState": "",
+        "ServiceDescription": "--id removed-- (Personal Liability)",
+        "ServiceParty": null,
+        "ServicePartyDescription": "",
+        "ServicePartyType": "None",
+        "ShortServiceDescription": "--id removed-- (Personal Liability)",
+        "Tracts": {
+-- $type removed --
+          "$values": [
+            {
+-- $type removed --
+              "AccountNumber": "--guid removed--",
+              "AllIntervenorsHaveTaxesDue": true,
+              "AssessedName": null,
+-- cause number removed --
+              "CoPlaintiffAmountSummaries": {
+-- $type removed --
+                "$values": []
+              },
+              "DeedReference": null,
+              "DefendantStyling": null,
+              "Description": null,
+              "DisplayCoPlaintiffAmounts": false,
+              "HasDeedReference": false,
+              "HasSitusAddress": false,
+              "IntervenorTaxSummaries": {
+-- $type removed --
+                "$values": []
+              },
+              "MarketValue": 0.0,
+              "PlaintiffStyling": null,
+              "PropertyAccountNumbers": {
+-- $type removed --
+                "$values": [
+                  "--guid removed--"
+                ]
+              },
+              "PropertyAccounts": {
+-- $type removed --
+                "$values": [
+                  {
+-- $type removed --
+                    "AccountNumber": "--guid removed--",
+                    "GeoNumber": null,
+                    "AssessedName": null,
+                    "TaxRecordSummaries": {
+-- $type removed --
+                      "$values": [
+                        {
+-- $type removed --
+                          "Address": {
+-- $type removed --
+                            "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+                            "Name": "Plaintiff"
+                          },
+                          "AllIntervenorsHaveTaxesDue": false,
+                          "Name": "SuitName---id removed--",
+                          "TaxCollectorName": null,
+                          "TaxCollectorTitle": null,
+                          "TotalAmountDue": 191.0,
+                          "TotalNextAmountDue": 192.46,
+                          "AmountNotProvided": false,
+                          "NoTaxesDue": false,
+                          "TotalThirdMonthAmountDue": 193.92,
+                          "TotalFourthMonthAmountDue": 195.37,
+                          "YearsDue": "2009"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "SitusAddress": "",
+              "TaxRecordSummaries": {
+-- $type removed --
+                "$values": [
+                  {
+-- $type removed --
+                    "Address": {
+-- $type removed --
+                      "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+                      "Name": "Plaintiff"
+                    },
+                    "AllIntervenorsHaveTaxesDue": false,
+                    "Name": "SuitName---id removed--",
+                    "TaxCollectorName": null,
+                    "TaxCollectorTitle": null,
+                    "TotalAmountDue": 191.0,
+                    "TotalNextAmountDue": 192.46,
+                    "AmountNotProvided": false,
+                    "NoTaxesDue": false,
+                    "TotalThirdMonthAmountDue": 193.92,
+                    "TotalFourthMonthAmountDue": 195.37,
+                    "YearsDue": "2009"
+                  }
+                ]
+              },
+              "TotalDue": 191.00,
+              "TotalDueNext": 192.46,
+              "TractNumber": 1,
+              "YearsDue": "2009"
+            }
+          ]
+        },
+        "DescriptionWithCapacityAndServiceType": "--id removed-- (Personal Liability) - Personal Service"
+      }
+    ]
+  },
+  "ActiveDefendantNames": {
+-- $type removed --
+    "$values": [
+      "--id removed--"
+    ]
+  },
+  "ActiveDefendantDescriptionsWithCapacity": {
+-- $type removed --
+    "$values": [
+      "--id removed-- (Personal Liability)"
+    ]
+  },
+  "AdLitemAttorney": {
+-- $type removed --
+    "Address": null,
+    "BarNumber": null,
+    "EmailAddress": null,
+    "FirmName": null,
+    "HasSignatureFont": false,
+    "IncludeSignatureFont": false,
+    "Initials": null,
+    "Name": null,
+    "PartiesRepresented": {
+-- $type removed --
+      "Defendants": {
+-- $type removed --
+        "$values": []
+      },
+      "DefendantsServedByPosting": {
+-- $type removed --
+        "$values": []
+      },
+      "DefendantsServedByPublication": {
+-- $type removed --
+        "$values": []
+      }
+    },
+    "SignatureClientsRepresented": null,
+    "SignatureClientsRepresentedExcludingPotentialIntervenors": null,
+    "PhoneNumber": null,
+    "FaxNumber": null,
+    "SignatureFont": null,
+    "SignatureName": null,
+    "Email": null,
+    "SignatureEmail": null,
+    "ServiceContactEmail": null,
+    "HasServiceContactEmail": false,
+    "HasAddress": false,
+    "Gender": null,
+    "PartiesRepresentedAsSentence": null,
+    "PartiesRepresentedWithIntervenorsAsSentence": null,
+    "PartiesRepresentedWithIntervenorsExcludingPotentialIntervenorsAsSentence": null,
+    "AttorneysForText": null,
+    "PhoneNumberExtension": null
+  },
+  "AdLitemAttorneyFee": null,
+  "AdLitemAppointmentDate": null,
+  "CitationType": "",
+  "HasAdLitemAttorney": false,
+  "HasAdLitemAppointmentDate": false,
+  "CoPlaintiffs": {
+-- $type removed --
+    "$values": []
+  },
+  "CountySeat": null,
+  "FilingCounty": "--id removed--",
+  "ExecutingOfficerName": "Constable",
+  "IssueDate": "______ day of ___________________, 2011",
+  "JudgmentDate": null,
+  "IsSuit": true,
+  "Intervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "ActualIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "PotentialIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "MvbaIntervenors": {
+-- $type removed --
+    "$values": []
+  },
+  "Plaintiffs": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "CollectingFor": "Plaintiff, collecting property taxes for SuitName---id removed--",
+        "CollectingForNameList": {
+-- $type removed --
+          "$values": [
+            "SuitName---id removed--"
+          ]
+        },
+        "IsIntervenor": false,
+        "IsPlaintiff": true,
+        "Name": "Plaintiff",
+        "IsClient": false
+      }
+    ]
+  },
+  "IrsIsAParty": false,
+  "PlaintiffNames": null,
+  "Parties": {
+-- $type removed --
+    "$values": [
+      {
+      }
+    ]
+  },
+  "PartiesExcludingPotentialIntervenors": {
+-- $type removed --
+    "$values": [
+      {
+      }
+    ]
+  },
+  "PartyType": "Plaintiff",
+  "TaxRecordSummaryTemplateData": {
+-- $type removed --
+    "AllIntervenorsHaveTaxesDue": true,
+    "CaseFees": {
+-- $type removed --
+      "$values": []
+    },
+    "CoPlaintiffSummaryTotals": {
+-- $type removed --
+      "$values": []
+    },
+    "DisplayCoPlaintiffAmounts": false,
+    "DisplayIntervenorTaxes": true,
+    "HideMarketValue": false,
+    "IntervenorSummaryTotals": {
+-- $type removed --
+      "$values": []
+    },
+    "IsJudgmentTaxes": true,
+    "PlaintiffAmountsDue": {
+-- $type removed --
+      "$values": [
+        {
+-- $type removed --
+          "Address": {
+-- $type removed --
+            "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+            "Name": "Plaintiff"
+          },
+          "Balance": "$191.00",
+          "Contact": null,
+          "ContactTitle": null,
+          "Name": "Plaintiff",
+          "TaxAmount": "$191.00",
+          "TaxAmountNext": "$192.46",
+          "TaxAmountThirdMonth": "$193.92",
+          "TaxAmountFourthMonth": "$195.37",
+          "TaxYearsDue": null
+        }
+      ]
+    },
+    "SummaryTotals": {
+-- $type removed --
+      "$values": [
+        {
+-- $type removed --
+          "Address": {
+-- $type removed --
+            "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+            "Name": "Plaintiff"
+          },
+          "AllIntervenorsHaveTaxesDue": false,
+          "Name": "SuitName---id removed--",
+          "TaxCollectorName": null,
+          "TaxCollectorTitle": null,
+          "TotalAmountDue": 191.0,
+          "TotalNextAmountDue": 192.46,
+          "AmountNotProvided": false,
+          "NoTaxesDue": false,
+          "TotalThirdMonthAmountDue": 193.92,
+          "TotalFourthMonthAmountDue": 195.37,
+          "YearsDue": "2009"
+        }
+      ]
+    },
+    "TaxCalcMonthYearAsSentence": "August, 2011",
+    "TaxCalcMonthYearNextAsSentence": "September, 2011",
+    "TaxCalcMonthYearThirdMonthAsSentence": "October, 2011",
+    "TaxCalcMonthYearFourthMonthAsSentence": "November, 2011",
+    "TaxCalculationMonthYear": "08/2011",
+    "TaxCalculationMonthYearNext": "09/2011",
+    "TaxCalculationMonthYearThirdMonth": "10/2011",
+    "TaxCalculationMonthYearFourthMonth": "11/2011",
+    "TotalDue": 191.0,
+    "TotalDueNext": 192.46,
+    "TotalDueThirdMonth": 193.92,
+    "TotalDueFourthMonth": 195.37,
+    "Tracts": {
+-- $type removed --
+      "$values": [
+        {
+-- $type removed --
+          "AccountNumber": "--guid removed--",
+          "AllIntervenorsHaveTaxesDue": true,
+          "AssessedName": null,
+-- cause number removed --
+          "CoPlaintiffAmountSummaries": {
+-- $type removed --
+            "$values": []
+          },
+          "DeedReference": null,
+          "DefendantStyling": null,
+          "Description": null,
+          "DisplayCoPlaintiffAmounts": false,
+          "HasDeedReference": false,
+          "HasSitusAddress": false,
+          "IntervenorTaxSummaries": {
+-- $type removed --
+            "$values": []
+          },
+          "MarketValue": 0.0,
+          "PlaintiffStyling": null,
+          "PropertyAccountNumbers": {
+-- $type removed --
+            "$values": [
+              "--guid removed--"
+            ]
+          },
+          "PropertyAccounts": {
+-- $type removed --
+            "$values": [
+              {
+-- $type removed --
+                "AccountNumber": "--guid removed--",
+                "GeoNumber": null,
+                "AssessedName": null,
+                "TaxRecordSummaries": {
+-- $type removed --
+                  "$values": [
+                    {
+-- $type removed --
+                      "Address": {
+-- $type removed --
+                        "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+                        "Name": "Plaintiff"
+                      },
+                      "AllIntervenorsHaveTaxesDue": false,
+                      "Name": "SuitName---id removed--",
+                      "TaxCollectorName": null,
+                      "TaxCollectorTitle": null,
+                      "TotalAmountDue": 191.0,
+                      "TotalNextAmountDue": 192.46,
+                      "AmountNotProvided": false,
+                      "NoTaxesDue": false,
+                      "TotalThirdMonthAmountDue": 193.92,
+                      "TotalFourthMonthAmountDue": 195.37,
+                      "YearsDue": "2009"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "SitusAddress": "",
+          "TaxRecordSummaries": {
+-- $type removed --
+            "$values": [
+              {
+-- $type removed --
+                "Address": {
+-- $type removed --
+                  "MailingAddress": "700 Jeffrey Way, Round Rock, Texas 78665-2413",
+                  "Name": "Plaintiff"
+                },
+                "AllIntervenorsHaveTaxesDue": false,
+                "Name": "SuitName---id removed--",
+                "TaxCollectorName": null,
+                "TaxCollectorTitle": null,
+                "TotalAmountDue": 191.0,
+                "TotalNextAmountDue": 192.46,
+                "AmountNotProvided": false,
+                "NoTaxesDue": false,
+                "TotalThirdMonthAmountDue": 193.92,
+                "TotalFourthMonthAmountDue": 195.37,
+                "YearsDue": "2009"
+              }
+            ]
+          },
+          "TotalDue": 191.00,
+          "TotalDueNext": 192.46,
+          "TractNumber": 1,
+          "YearsDue": "2009"
+        }
+      ]
+    },
+    "JudgmentAmount": 0.0
+  },
+  "TitleStylingTemplateData": {
+-- $type removed --
+    "CauseNumber": null,
+    "CountyName": "--id removed--",
+    "CourtNumber": null,
+    "DefendantStyling": null,
+    "IsInCountyCourtAtLaw": false,
+    "IsInDistrictCourt": true,
+    "IsTaxWarrant": false,
+    "PlaintiffNames": {
+-- $type removed --
+      "$values": [
+        "Plaintiff"
+      ]
+    },
+    "PlaintiffStyling": null
+  },
+  "TemplateClassName": "SuitSystem_OrderOfSale",
+  "TemplateDllPath": "SuitSystem_OrderOfSale.dll",
+-- output path removed --
+}

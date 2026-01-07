@@ -1,0 +1,14 @@
+<span class="angular-buttons">
+    <button id="btnShowBatchInfo" class="btn btn-default" ng-show="Batch.HasBatches && list.length > 0" ng-click="showBatchInfo()">Show Batch Info</button>
+    <button id="noBatches" class="btn btn-default" ng-show="(selectAction['owners'] || selectAction['accounts']) && !Batch.HasBatches">No Batches!</button>
+    <div id="addToBatch" class="btn-group dropup" ng-show="(selectAction['owners'] || selectAction['accounts']) && Batch.HasBatches">
+        <button id="btnAddToBatch" type="submit" ng-click="addAccountsToBatch(Batch.DefaultBatch)" class="btn btn-default">Add to {{ Batch.DefaultBatch.Name }}</button>
+        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ng-show="Batch.HasOtherBatches">
+            <span class="caret"></span>
+            <span class="sr-only">Toggle Dropdown</span>
+        </button>
+        <ul class="dropdown-menu" ng-show="Batch.HasOtherBatches">
+            <li ng-repeat="batch in Batch.Batches"><a ng-click="addAccountsToBatch(batch)">{{ batch.Name }}</a></li>
+        </ul>
+    </div>
+</span>

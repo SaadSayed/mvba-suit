@@ -1,0 +1,23 @@
+<div>
+    <div ng-show="item.HasReasonToRetain && item.ReasonToRetainForCases.length > 0">
+        <h3 class="mvba-header" ng-show="item.ReasonToRetainForCases.length > 1">Select reasons to retain</h3>
+        <h3 class="mvba-header" ng-show="item.ReasonToRetainForCases.length === 1">Select reason to retain</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+                <tr>
+                    <th>Case</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="reason in item.ReasonToRetainForCases" class="ui-state-default">
+                    <td>{{ reason.CaseDetails }}</td>
+                    <td>
+                        <select ng-options="item.Value for item in item.RetainReasons.Values track by item.Key" ng-model="reason.RetainReason" class="form-control">
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

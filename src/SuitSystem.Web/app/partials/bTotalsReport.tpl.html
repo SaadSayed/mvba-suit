@@ -1,0 +1,60 @@
+<form name="bTotalsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title"></breadcrumbs>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="jurisdictionId" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <select id="jurisdictionId" ng-options="item.Value for item in item.Jurisdictions track by item.Id" ng-model="item.Jurisdiction" class="form-control" ng-change="updateDataloadsAndSubjurisdictions();">
+                    <option value=''>Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div class="form-container" show-errors="item.Validation" ng-show="item.Jurisdiction.Id != ''">
+            <div class="form-label">
+                <label for="dataloadKey" class="control-label">As of: </label>
+            </div>
+            <div class="form-field">
+                <select id="dataloadKey" ng-options="x.Value for x in item.Dataloads.Values track by x.Key" ng-model="item.Dataload" class="form-control">
+                    <option value=''>Today</option>
+                </select>
+            </div>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Report Type: </label>
+            </div>
+            <div class="form-field">
+                <span><input type='radio' name='reportType' value="jurisdiction" ng-click="toggleReportType('jurisdiction')" checked /> Jurisdiction</span>
+                <span><input type='radio' name='reportType' value="subjurisdiction" ng-click="toggleReportType('subjurisdiction')" /> Subjurisdiction</span>
+            </div>
+        </div>
+        <div ng-show="SelectedReportType == 'subjurisdiction' && item.Jurisdiction.Id != ''">
+            <mvba-multi-select id="'subjurisdictionIds'" label="'Subjurisdictions'" all-options="item.Subjurisdictions.Values" selected-options="item.Subjurisdictions.SelectedValues" value="'Key'" display-value="'Value'"></mvba-multi-select>
+        </div>
+
+        <div class="form-container" ng-show="item.Jurisdiction.Id != '' && (item.Dataload == undefined)">
+            <div class="form-label">
+                <label class="control-label">Property Type(s):</label>
+            </div>
+            <div class="form-container">
+                <span ng-repeat="propertyType in item.PropertyAccountTypes">
+                    <span><input type="checkbox" id="{{ propertyType.Value }}" name="hold" ng-model="propertyType.Selected" ng-value="true"><label class="radio-btn-label-right no-width">{{ propertyType.Value }}</label></span><span class="left-padding-20"></span>
+                </span>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <div id="add" class="btn-group dropup" ng-show="item.Jurisdiction.Id != ''">
+                <button id="btnAddDrop" type="button" data-toggle="dropdown" class="btn btn-default"><i class="fa fa-plus"></i> Download ...</button>
+                <ul class="dropdown-menu">
+                    <li><a id="'btnDownloadWord'" ng-click="generateWord()" ng-show="item.Jurisdiction.Id != ''">Word</a></li>
+                    <li><a id="'btnDownloadExcel'" ng-click="generateExcel()" ng-show="item.Jurisdiction.Id != ''">Excel</a></li>
+                </ul>
+            </div>
+        </div>
+    </fieldset>
+</form>

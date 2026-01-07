@@ -1,0 +1,130 @@
+<form name="importAccountsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+
+        <div class="form-container" ng-show="item.Jurisdiction">
+            <div class="form-label">
+                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <select id="jurisdiction" class="form-control textbox_400px" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Id" ng-model="item.Jurisdiction.SelectedValue">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+        <div ng-show="item.Jurisdiction.SelectedValue && item.Jurisdiction.SelectedValue.Value">
+            <div class="form-container">
+                <div class="form-label">
+                    <label class="control-label">How do you want to import accounts:</label>
+                </div>
+                <div class="form-field">
+                <span class="right-padding-10">
+                    <span><input type="radio" ng-model="inputType" value="file" ng-change="displayUploadFile()"><label class="radio-btn-label-right no-width">File</label></span>
+                    <span class="left-padding-5"><input type="radio" ng-model="inputType" value="screen" ng-change="displayInputScreen()"><label class="radio-btn-label-right no-width">List</label></span>
+                </span>
+                </div>
+            </div>
+            <div class="form-container" ng-show="showUploadFile">
+                <div class="form-label">
+                    <label for="file" class="control-label">Select a file to import: </label>
+                </div>
+                <div class="form-field">
+                    <input id="file" type="file" file-upload="uploadFile" class="form-control" required="true" />
+                </div>
+            </div>
+            <div class="row" >
+                <div class="form-container" ng-show="showInputScreen">
+                    <div class="form-label"></div>
+                    <div class="form-field">
+                        <div class="col-md-2">
+                            <div class="bold">Account Numbers<br /> (one per line): </div>
+                            <textarea id="accountNumbers" ng-model="item.AccountNumbers" class="form-control textbox_200px" rows="20"></textarea>
+                        </div>
+                        <div class="col-md-10">
+                            <div class="bold">GEO Numbers<br /> (one per line): </div>
+                            <textarea id="geoNumbers" ng-model="item.GeoNumbers" class="form-control textbox_200px" rows="20"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label class="control-label">Do you want to add the accounts to a batch:</label>
+                </div>
+                <div class="form-field">
+                <span class="right-padding-10">
+                    <input type="checkbox" ng-model="showBatchName">
+                </span>
+                </div>
+            </div>
+            <div id="divBatchName" class="form-container" ng-show="showBatchName">
+                <div class="form-label">
+                    <label for="name" class="control-label">Batch Name: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="name" ng-model="item.BatchName" class="form-control textbox_400px" />
+                </div>
+            </div>
+
+            <div ng-show="item.AccountInfo.length > 0">
+                <div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="holdType" class="control-label">Hold type: </label>
+                        </div>
+                        <div class="form-field">
+                            <select id="holdType" class="form-control textbox_400px" ng-options="item.Value for item in item.HoldType.Values track by item.Key" ng-model="item.HoldType.SelectedValue">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-container top-padding-10">
+                        <div class="form-label">
+                            <label class="control-label">Action: </label>
+                        </div>
+                        <div class="form-field">
+                        <span ng-repeat="action in item.Action" class="right-padding-10">
+                            <input type="radio" name="action" ng-model="action.Selected" ng-value="true" ng-change="updateAction(action)" id="action_{{ action.Key }}"><label class="radio-btn-label-right no-width">{{ action.Value }}</label>
+                        </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row search-results-select-all" ng-show="item.AccountInfo.length > 0">
+                    <div class="col-md-1 md-1-half-width">
+                        <input id="selectAll" ng-model="selectAll" type="checkbox" select-all="item.AccountInfo.Selected" select-action="accounts" />
+                    </div>
+                    <div class="col-md-11">Select All {{item.AccountInfo.length}} Accounts</div>
+                </div>
+            </div>
+            <property-accounts-by-jurisdiction list="list" ng-show="item.AccountInfo"></property-accounts-by-jurisdiction>
+            <div ng-show="item.HoldType.SelectedValue && item.HoldType.SelectedValue.Value && item.AccountInfo.length == 0" style="text-align: center">No accounts affected.</div>
+            <div class="form-container" ng-show="item.MissingNumbers">
+                <div class="form-label">
+                    <label class="control-label">Unmatched numbers: </label>
+                </div>
+                <div>
+                    <div ng-repeat="number in item.MissingNumbers">
+                        {{number}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="listings"></div>
+        <div id="buttons" class="buttons">
+            <div id="download" class="btn-group dropup" ng-show="item.AccountInfo.length > 0">
+                <button id="btnDownload" type="button" data-toggle="dropdown" class="btn btn-default"><i class="fa fa-download"></i> Download ...</button>
+                <ul class="dropdown-menu">
+                    <li><a id="downloadSelectedAccountExport" ng-click="downloadAccountExport()">all to Excel</a></li>
+                    <li ng-show="CanManageDataloads || IsAdmin"><a id="downloadMapout" ng-click="downloadMapout()" ng-show="!(selectAction['property_accounts'])">Tax Records in Mapout format</a></li>
+                </ul>
+            </div>
+            <btn modal-target="'import-areyousure'" display-text="'Update Holds'" button-type="'save'" ng-show="CanImportHolds && item.Jurisdiction.SelectedValue && item.Jurisdiction.SelectedValue.Value && item.HoldType.SelectedValue && item.HoldType.SelectedValue.Value && selectAction['accounts']"></btn>
+            <btn fn="verifyAccounts()" display-text="'Import'" button-type="'new'" ng-show="item.Jurisdiction.SelectedValue && item.Jurisdiction.SelectedValue.Value && ((showInputScreen && item.AccountNumbers.length > 0 || item.GeoNumbers.length > 0) || showUploadFile)"></btn>
+            <btn button-type="'clear'" display-text="'Reset'" link="'importAccounts/'" ng-click="reloadPage()"></btn>
+            <add-to-batch></add-to-batch>
+        </div>
+    </fieldset>
+    <modal title="'Update Holds'" body="'Are you sure?'" confirm-fn="updateHolds()" modal-id="'import-areyousure'" controls="controls"></modal>
+</form>

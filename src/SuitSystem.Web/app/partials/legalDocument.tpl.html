@@ -1,0 +1,81 @@
+<form name="legalDocumentForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'legalDocuments'" title-1="'Legal Document List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="documentType" class="control-label">Document Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="documentType" ng-options="item.Value for item in item.DocumentType.Values track by item.Key" ng-model="item.DocumentType.SelectedValue" class="form-control" ng-change="updateName()">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="name" class="control-label">Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="name" ng-model="item.Name" class="form-control textbox_400px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Filing Type: </label>
+            </div>
+            <div class="form-field">
+                <span ng-repeat="filingType in item.FilingTypes" class="right-padding-10">
+                    <input id="filingType{{filingType.Value}}" type="radio" name="filingType" ng-model="filingType.Selected" ng-value="true" ng-change="updateFilingType(filingType)" />
+                    <label class="radio-btn-label-right no-width">{{ filingType.Value }}</label>
+                    <span class="error-block control-label"></span>
+                </span>
+            </div>
+        </div>
+
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label class="control-label">Case Types: </label>
+            </div>
+            <div class="form-field">
+                <span class="right-padding-10">
+                    <input type="checkbox" ng-model="item.IsSuitCaseType" id="isSuitCaseType"><label for="isSuitCaseType" class="radio-btn-label-right no-width">Suit</label>
+                </span>
+                <span class="right-padding-10">
+                    <input type="checkbox" ng-model="item.IsTaxWarrantCaseType" id="isTaxWarrantCaseType">
+                    <label for="isTaxWarrantCaseType" class="radio-btn-label-right no-width"> Tax Warrant</label>
+                </span>
+                <span class="right-padding-10">
+                    <input type="checkbox" ng-model="item.IsBankruptcyCaseType" id="isBankruptcyCaseType">
+                    <label for="isBankruptcyCaseType" class="radio-btn-label-right no-width" > Bankruptcy</label>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="baseFileName" class="control-label">File Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="baseFileName" ng-model="item.BaseFileName" class="form-control" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeLookupData" fn="saveLegalDocument()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-show="CanChangeLookupData" fn="deleteLegalDocument()" entity-name="'legal document'" ></delete-button>
+            <btn ng-show="item.Id > 0 && CanChangeLookupData" link="'legalDocument/new'" button-type="'new'"></btn>
+            <a id="btnConfigureInitialFiling" href="/#/configureLegalDocument/{{ item.Id }}/initial" class="btn btn-default" ng-show="item.Id > 0 && CanChangeLookupData  && !item.Inactive2 && item.IsInitialFiling">Initial Filing</a>
+            <a id="btnConfigureSubsequentFiling" href="/#/configureLegalDocument/{{ item.Id }}/subsequent" class="btn btn-default" ng-show="item.Id > 0 && CanChangeLookupData  && !item.Inactive2 && item.IsSubsequentFiling">Subsequent Filing</a>
+        </div>
+    </fieldset>
+</form>

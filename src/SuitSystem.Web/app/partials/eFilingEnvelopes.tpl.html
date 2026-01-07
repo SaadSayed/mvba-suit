@@ -1,0 +1,77 @@
+<form name="eFilingEnvelopesForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ item.CaseId" title-1="'Case'"></breadcrumbs>
+        <div class="bold center bottom-padding-10">{{ item.CaseDetails }}</div>
+        <div class="listings">
+            <ul id='lstEnvelopes' class='sortable'>
+                <li class='ui-state-default' ng-repeat="envelope in item.EFilingEnvelopes">
+                    <div class='container-text'>
+                        <div class="row top-padding-10 bottom-padding-10">
+                            <div class="col-md-9">
+                                <div>
+                                    Document: <span class="left-padding-5">{{ envelope.LeadDocument.Name }}</span>
+                                    <span class="left-padding-10"><a class="cursor" ng-click="downloadFile(envelope)">{{ envelope.LeadDocument.FileName }}</a></span>
+                                </div>
+                                <div ng-if="envelope.CompleteDate">
+                                    Date Completed: <span class="left-padding-10">{{ envelope.CompleteDate }}</span>
+                                </div>
+                                <div ng-if="!envelope.CompleteDate">
+                                    Last Updated: <span class="left-padding-10">{{ envelope.LastUpdateDate }} ({{ envelope.LastUpdatedBy }})</span>
+                                </div>
+                                <div>
+                                    Created: <span class="left-padding-10">{{ envelope.CreateDate }} ({{ envelope.CreatedBy }})</span>
+                                </div>
+                                <div ng-if="!envelope.IsDraft">
+                                    <div>
+                                        Envelope#: <span class="left-padding-10">{{ envelope.EnvelopeNumber }}</span>
+                                    </div>
+                                    <div>
+                                        Submitted By: <span class="left-padding-10">{{ envelope.SubmitDate }} ({{ envelope.SubmittedBy }})</span>
+                                    </div>
+                                    <div ng-show='IsAdmin && envelope.EFilingApi'>
+	                                    <span>API: {{envelope.EFilingApi}}</span>
+                                    </div>
+                                </div>
+                                <div ng-if="envelope.Status">
+                                    Status: <span class="left-padding-10 text-danger">{{ envelope.Status }}</span>
+                                </div>
+                                <div ng-if="envelope.ErrorMessage">
+                                    Error Message: <span class="left-padding-10 text-danger">{{ envelope.ErrorMessage }}</span>
+                                </div>
+                                <div ng-if="envelope.Reason">
+                                    Reason: <span class="left-padding-10 text-danger">{{ envelope.Reason }}</span>
+                                </div>
+                                <div ng-if="envelope.ReviewComments">
+                                    Review Comments: <span class="left-padding-10">{{ envelope.ReviewComments }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <p>&nbsp;</p><p>&nbsp;</p>
+                                <div class="pull-right">
+                                    <span class="right-padding-10">
+                                        <btn ng-if="item.CanEFile" id="'edit_EFilingConfig_'+envelope.Id" link="'eFilingEnvelope/'+ item.CaseId +'/'+envelope.Id+'/edit'" button-type="'edit'" display-text="''"></btn>
+                                        <span ng-if="!item.CanEFile" data-tooltip="Cannot E-File at this time" data-tooltip-position="left" button-type="'edit'" class="button btn btn-default"><i class="fa fa-edit"></i></span>
+                                    </span>
+                                    <span class="right-padding-5">
+                                        <btn display-text="'Cancel'" fn="cancel(envelope.Id)" ng-if="envelope.CanCancel"></btn>
+                                        <div class="top-padding-5 bottom-padding-5"><btn display-text="'Change status to Cancelled'" fn="changeStatusToCancelled(envelope.Id)" ng-if="envelope.CanChangeStatusToCancelled"></btn></div>
+                                        <div class="top-padding-5 bottom-padding-5"><btn display-text="'Change status to Rejected'" fn="changeStatusToRejected(envelope.Id)" ng-if="envelope.CanChangeStatusToRejected"></btn></div>
+                                        <div class="top-padding-5 bottom-padding-5"><btn display-text="'Change status to Accepted'" fn="changeStatusToAccepted(envelope.Id)" ng-if="envelope.CanChangeStatusToAccepted"></btn></div>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn link="'case/'+ item.CaseId+'/uploadFiles'" display-text="'View Files'"></btn>
+            <btn ng-if="item.CanEFile && item.HasClientPlaintiffOrIntervenor" link="'eFilingEnvelope/'+item.CaseControlNumber+'/new'" display-text="'Create New Filing Envelope'"></btn>
+            <span ng-if="!item.CanEFile && item.HasClientPlaintiffOrIntervenor"><span data-tooltip="Cannot E-File at this time" data-tooltip-position="top" class="button btn btn-default">Create New Filing Envelope</span></span>
+            <span ng-if="!item.HasClientPlaintiffOrIntervenor"><span data-tooltip="The case must have an MVBA Party as Plaintiff or Intervenor" data-tooltip-position="top" class="button btn btn-default">Create New Filing Envelope</span></span>
+            <btn id="'btnRefresh'" display-text="'Refresh'" fn="refresh(item.CaseId)"></btn>
+            <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ item.CaseControlNumber"></btn>
+        </div>
+    </fieldset>
+</form>

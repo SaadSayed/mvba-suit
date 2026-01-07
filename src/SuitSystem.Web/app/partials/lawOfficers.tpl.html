@@ -1,0 +1,42 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="listings">
+        <div class="list-search-box">
+            <div>
+                <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Law Officer ..."/>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="selectAll-align">
+                <input id="serviceOfficersOnly" type="checkbox" ng-model="serviceOfficersOnly" ng-value="true" ng-init="serviceOfficersOnly=true" />
+                <label class="no-width">Show only Service Officers</label>
+            </div><br/>
+        </div>
+        <div class="form-container" ng-show="(items | filter: searchFilter).length > 0">
+            <span class="selectAll-align"><input type="checkbox" select-all="filteredItems.Selected" select-action="lawOfficers"/></span>
+            <label class="no-width">Select All Law Officers</label>
+        </div>
+        <ul id='lstLawOfficers' class='sortable'>
+            <li class='ui-state-default' ng-repeat="item in filteredItems = (items | filter: searchFilter)">
+                <div class='container-text'>
+                    <span><input type='checkbox' name='lawOfficerIds' ng-model='item.Selected' data-id="{{ item.Id }}" /></span>
+                    <a href="/#/lawOfficer/{{ item.Id }}/edit/" can-click="CanChangeLookupData">
+                        <div>{{ item.CountyLawOfficerInfo }}</div>
+                        <div>{{ item.Name }}</div>
+                        <div>{{ item.Address }}</div>
+                        <div>{{ item.Phone }}</div>
+                        <div>{{ item.Fax }}</div>
+                        <div nf-show="item.ContactName">{{ item.ContactName }}</div>
+                        <div nf-show="item.DeputyName">{{ item.DeputyName }}</div>
+                        <div nf-show="item.Comment">{{ item.Comment }}</div>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="buttons" class="buttons">
+        <btn ng-show="CanChangeLookupData" link="'lawOfficer/new'" button-type="'new'"></btn>
+        <delete-button ng-show="selectAction['lawOfficers'] && CanChangeLookupData" fn="deleteLawOfficers()" entity-name="'selected law officer(s)'" display-text="'Delete Checked'"></delete-button>
+        <btn ng-show="selectAction['lawOfficers']" fn="printLawOfficers()" display-text="'Download Labels'" button-type="'download'"></btn>
+    </div>
+</fieldset>

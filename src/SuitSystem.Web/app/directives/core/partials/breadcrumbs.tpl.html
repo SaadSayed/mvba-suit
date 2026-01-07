@@ -1,0 +1,9 @@
+<ol class="breadcrumb" style="padding: 10px 0 5px 0;margin: 0; background-color: #ffffff;font-size: 12px;">
+    <li><a href="/#/" id="lnkHome">iMPACT</a></li>
+    <li ng-if="canShow1"><a class="track-alert" id="lnkLevel1" href="/#/{{ href1 }}">{{ title1 }}</a></li>
+    <li ng-if="canShow2"><a class="track-alert" id="lnkLevel2" href="/#/{{ href2 }}">{{ title2 }}</a></li>
+    <li><span id="pageTitle">{{ currentPageTitle }}</span></li>
+</ol>
+<legend><span>{{ currentPageTitle }}</span>
+    <span style="vertical-align: middle" ng-if="orderNumber && orderNumber > 0" class="badge pull-right">{{ orderNumber }}</span>
+    <span style="vertical-align: middle" ng-if="!orderNumber && sanitizedHistoryLink" class="pull-right"><btn link="sanitizedHistoryLink" id="'lnkHistory'" button-type="'list'" button-size="'xs'" display-text="sanitizedHistoryTitle"></btn></span></legend>

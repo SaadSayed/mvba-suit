@@ -1,0 +1,133 @@
+<form name="saleTractForm" class="mvba_form">
+    <track-changes item="item" except="['ReasonToRemoveTractFromSale', 'IsWithdrawn']"></track-changes>
+    <fieldset ng-disabled="item.IsWithdrawn">
+        <div class="listings">
+            <breadcrumbs current-page-title="title" link-1="'sale/'+item.SaleId+'/edit'" title-1="'Edit Sale'"></breadcrumbs>
+            <div>
+                <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+            </div>
+            <div class="bold center bottom-padding-10">{{ item.CaseDetails }}</div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="accountNumber" class="control-label">Account Number: </label>
+                </div>
+                <div class="form-field">
+                    <span id="accountNumber" ng-bind="item.AccountNumber" ></span>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="legalDescription" class="control-label">Legal Description: </label>
+                </div>
+                <div class="form-field">
+                    <span id="legalDescription" ng-bind="item.LegalDescription" ></span>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="assessedName" class="control-label">Assessed Name: </label>
+                </div>
+                <div class="form-field">
+                    <span id="assessedName" ng-bind="item.AssessedName" ></span>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="marketValue" class="control-label">Market Value: </label>
+                </div>
+                <div class="form-field">
+                    <span id="marketValue" ng-bind="item.MarketValue" ></span>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="totalTaxAmountDue" class="control-label">Current Amt Due: </label>
+                </div>
+                <div class="form-field">
+                    <span id="totalTaxAmountDue" ng-bind="item.TotalTaxAmountDue" ></span>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="judgmentAmount" class="control-label">Judgment Amt: </label>
+                </div>
+                <div class="form-field">
+                    <span id="judgmentAmount" ng-bind="item.JudgmentAmount" ></span>
+                </div>
+            </div>
+            <div class="form-container" ng-show="item.HasIntervenorTaxes">
+                <div class="form-label">
+                    <label for="intervenorTaxes" class="control-label">Intervenor Taxes: </label>
+                </div>
+                <div class="form-field">
+                    <span id="intervenorTaxes" ng-bind="item.IntervenorTaxes" ></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="minimumBid" class="control-label">Minimum Bid: </label>
+                </div>
+                <div class="form-field">
+                    <span class="input-group textbox_150px">
+                        <span class="input-group-addon">$</span>
+                        <input type="text" id="minimumBid" ng-model="item.MinimumBid" class="form-control" />
+                    </span>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="status" class="control-label">Outcome: </label>
+                </div>
+                <div class="form-field">
+                    <select id="status" ng-options="item.Value for item in item.Status.Values track by item.Key" ng-model="item.Status.SelectedValue" class="form-control">
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div ng-show="item.Status.SelectedValue.Key === 'sold'">
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="purchaserPrice" class="control-label">Purchase Price: </label>
+                    </div>
+                    <div class="form-field">
+                        <div class="input-group textbox_150px">
+                            <span class="input-group-addon">$</span>
+                            <input type="text" id="purchaserPrice" ng-model="item.PurchasePrice" class="form-control" />
+                        </div>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="form-container" show-errors="item.Validation">
+                    <div class="form-label">
+                        <label for="purchaserName" class="control-label">Purchaser Name: </label>
+                    </div>
+                    <div class="form-field">
+                        <textarea id="purchaserName" ng-model="item.PurchaserName" class="form-control textbox_400px" rows="2"></textarea>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation" ng-show="item.Status.SelectedValue.Key === 'bidintrust'">
+                <div class="form-label">
+                    <label for="trustee" class="control-label">Trustee: </label>
+                </div>
+                <div class="form-field">
+                    <textarea id="trustee" ng-model="item.Trustee" class="form-control textbox_400px" rows="2"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <address ng-show="item.Status.SelectedValue.Key === 'sold' || item.Status.SelectedValue.Key === 'bidintrust'" ng-model="item.PurchaserAddress" label="'Address'" prefix="''"></address>
+            <remove-tract ng-model="item" url="'/Sale/RemoveTract'"></remove-tract>
+        </div>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Id > 0 && item.Previous.Show" display-text="item.Previous.Value" link="'saleTract/'+ item.SaleId + '/' + item.Previous.Id +'/edit'"></btn>
+        <btn fn="updateSaleTract()" ng-if="!item.IsWithdrawn" button-type="'save'" class="'track'"></btn>
+        <btn button-type="'enable'" ng-if="item.IsWithdrawn" display-text="'Reactivate Tract'" fn="reactivateTractInSale()"></btn>
+        <btn button-type="'disable'" ng-if="!item.IsWithdrawn && item.Status.SelectedValue.Key === 'salepending'" display-text="'Remove Tract'" data-target="#removeTract" data-toggle="modal"></btn>
+        <btn id="'btnBackToSale'" button-type="'back'" class="'track-alert'" display-text="'Sale'" link="'sale/'+ item.SaleId +'/edit'"></btn>
+        <btn id="'btnBackToTract'" button-type="'back'" class="'track-alert'" display-text="'Tract'" link="'tract/'+ item.CaseId + '/'+ item.TractId +'/edit'"></btn>
+        <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Id > 0 && item.Next.Show" display-text="item.Next.Value" link="'saleTract/'+ item.SaleId + '/' + item.Next.Id +'/edit'"></btn>
+    </div>
+</form>

@@ -1,0 +1,19 @@
+Steps to to do when checking out mvba-suit for the first time:
+
+git clone git@github.com:mvbalaw/mvba-suit
+
+git config --local user.email <your-email>@mvbalaw.com
+
+copy the .\settings\developer.default.yaml to developer.yaml
+
+Change the following settings:
+
+database_name: 'SuitSystemBuild2' (e.g. replace with 'SuitSystemBinford')
+:database_build_type: 'rebuild' (e.g. replace with 'update')
+
+Also, if you do not clone to the default location (d:\projects\mvba-suit), you will need to change the following settings in the developer.yaml file.
+
+enterprise_messages: 'D:\projects\mvba-suit\src\Enterprise.Messages'
+suitsystem_messages: 'D:\projects\mvba-suit\src\SuitSystem.Messages'
+:copy_dist_directory: 'D:/projects/mvba-suit/dist_suit'
+

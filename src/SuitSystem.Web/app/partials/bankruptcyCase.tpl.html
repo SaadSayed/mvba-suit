@@ -1,0 +1,144 @@
+<form name="bankruptcyCaseForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs ng-if="item.Id" current-page-title="title" link-1="'bankruptcy/'+ item.Id" title-1="'Bankruptcy Case'"></breadcrumbs>
+        <breadcrumbs ng-if="!item.Id" current-page-title="title"></breadcrumbs>
+
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="caseNumber" class="control-label">Case Number: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="caseNumber" ng-model="item.CaseNumber" class="form-control" ui-mask="99-99999" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="courtState" class="control-label">Court State: </label>
+            </div>
+            <div class="form-field">
+                <select id="courtState" ng-options="item.Value for item in item.CourtState.Values track by item.Key" ng-model="item.CourtState.SelectedValue" class="form-control" ng-change="updateCourtDistrictsForState()">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="courtDistrict" class="control-label">Court District: </label>
+            </div>
+            <div class="form-field">
+                <select id="courtDistrict" ng-options="item.Value for item in item.CourtDistrict.Values track by item.Key" ng-model="item.CourtDistrict.SelectedValue" class="form-control" ng-change="updateCourtDivisionsForStateAndDistrict()">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="courtDivision" class="control-label">Court Division: </label>
+            </div>
+            <div class="form-field">
+                <select id="courtDivision" ng-options="item.Value for item in item.CourtDivision.Values track by item.Key" ng-model="item.CourtDivision.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <date-input label="'Date Filed'" input-id="'dateFiled'" ng-model="item.DateFiled"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="chapter" class="control-label">Chapter: </label>
+            </div>
+            <div class="form-field">
+                <select id="chapter" ng-options="item.Value for item in item.ChapterType.Values track by item.Key" ng-model="item.ChapterType.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="judge" class="control-label">Judge: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="judge" ng-model="item.Judge" class="form-control" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div ng-if="item.Id">
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="signingAttorney" class="control-label">Signing Attorney: </label>
+                </div>
+                <div class="form-field">
+                    <select id="signingAttorney" ng-options="item.Value for item in item.SigningAttorney.Values track by item.Key" ng-model="item.SigningAttorney.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="asset" class="control-label">Asset Indicator: </label>
+                </div>
+                <div class="form-field">
+                    <select id="asset" ng-options="item.Value for item in item.Asset.Values track by item.Key" ng-model="item.Asset.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <date-input label="'Conversion Date'" input-id="'chapterConversionDate'" ng-model="item.ChapterConversionDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="status" class="control-label">Status: </label>
+                </div>
+                <div class="form-field">
+                    <select id="status" ng-options="item.Value for item in item.Status.Values track by item.Key" ng-model="item.Status.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <date-input label="'Status Date'" input-id="'statusDate'" ng-model="item.StatusDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="caseAlert" class="control-label">Case Alert: </label>
+                </div>
+                <div class="form-field">
+                    <textarea id="caseAlert" ng-model="item.CaseAlert" class="form-control textbox_400px" rows="2"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div ng-if="!item.Id">
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="pacerSummary" class="control-label">PACER Summary: </label>
+                </div>
+                <div class="form-field">
+                    <textarea id="pacerSummary" ng-model="item.PacerSummary" class="form-control textbox_800px" rows="10" ng-blur="updateBankruptcyCase()" ng-model-options='{ debounce: 1000 }' ng-change="updateBankruptcyCase()"></textarea>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn fn="saveBankruptcyCase()" button-type="'save'" class="'track'"></btn>
+            <btn button-type="'back'" ng-if="item.Id" id="'btnReturnToCase'" class="'track-alert'" display-text="'Bankruptcy Case Details'" link="'bankruptcy/'+ item.Id"></btn>
+        </div>
+    </fieldset>
+</form>

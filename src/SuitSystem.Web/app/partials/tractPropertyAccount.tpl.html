@@ -1,0 +1,117 @@
+<form name="tractPropertyAccountForm" class="mvba_form">
+    <breadcrumbs current-page-title="title" link-1="'suitCase/'+ caseId" title-1="'Case'" link-2="'tract/'+ caseId + '/' + tractId + '/edit'" title-2="'Tract'" ng-if="tractId !== undefined"></breadcrumbs>
+    <track-changes item="item" except="['TaxYear', 'ShowJudgmentTaxRecords']"></track-changes>
+    <span class="pull-right"><a class="btn btn-primary" id="lnkViewAccountDetails" ng-show="item.EnterprisePropertyAccountId !== null" target="_blank" ng-href="/#/account/{{ item.EnterprisePropertyAccountId }}/details">View Tax Roll Account</a></span>
+    <fieldset ng-disabled="item.IsDeactivated">
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="bold center bottom-padding-10">{{ item.CaseDetails }}</div>
+        <div class="form-container center top-padding-10 bottom-padding-30" ng-show="item.Id === 0 && item.HasBatchJurisdictions">
+            <div class="form-field">
+                <label for="batchJurisdiction" class="control-label no-width right-padding-5">Create a Tract Property Account from Batch:</label>
+                <select id="batchJurisdiction" ng-options="item.Value for item in item.BatchJurisdiction.Values track by item.Key" ng-model="item.BatchJurisdiction.SelectedValue" ng-change="convertBatchPropertyAccountFromList()" class="form-control">
+                    <option value="">Select</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-container center top-padding-10 bottom-padding-30" ng-hide="item.Id > 0 || item.HasBatchJurisdictions">
+            <div class="form-field">
+                <span class="bold">Note:</span> There are no batch Property Accounts or none are in a Jurisdiction that can be filed in the Filing County associated with this case.
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="accountNumber" class="control-label">Account Number: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="accountNumber" ng-model="item.AccountNumber" class="form-control textbox_600px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="geoNumber" class="control-label">Geo Number: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="geoNumber" ng-model="item.GeoNumber" class="form-control textbox_600px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="propertyType" class="control-label">Property Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="propertyType" ng-options="item.Value for item in item.PropertyType.Values track by item.Key" ng-model="item.PropertyType.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <select id="jurisdiction" ng-options="item.Value for item in item.Jurisdiction.Values track by item.Key" ng-model="item.Jurisdiction.SelectedValue" ng-disabled="item.HasTaxRecords" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <p>&nbsp;</p>
+        <div class="listings">
+            <tax-records ng-model="item" ng-show="item.Id > 0"></tax-records>
+            <div ng-show="item.Id == 0">
+                <fieldset class="header">
+                    <legend>Tax Records</legend>
+                </fieldset>
+                <div class="panel-padding center">
+                    <div class="bold" ng-show="item.TaxRecords.length === 0">
+                        No Tax Records!
+                    </div>
+                </div>
+                <table width="100%" class="table table-condensed" ng-show="item.TaxRecords.length > 0">
+                    <thead>
+                        <tr align="center">
+                            <th class="left-padding-32">Subjurisdiction</th>
+                            <th class="left-padding-32">Tax Year</th>
+                            <th class="align-right right-padding-10">Base Tax</th>
+                            <th ng-show="item.ShowMOIS" class="align-right right-padding-10">M&amp;O</th>
+                            <th ng-show="item.ShowMOIS" class="align-right right-padding-10">I&amp;S</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="taxRecord in item.TaxRecords" class="tblItemStyle">
+                            <td class="left-padding-32">
+                                <span ng-show="taxRecord.IsSubTotal" class="bold">Year Total</span>
+                                <span ng-show="taxRecord.IsTotal" class="bold">Total</span>
+                                <span ng-show="!(taxRecord.IsSubTotal || taxRecord.IsTotal)">{{ taxRecord.SubjurisdictionName }}</span>
+                            </td>
+                            <td class="left-padding-32">
+                                <span ng-show="!taxRecord.IsTotal" ng-class="{ bold: taxRecord.IsSubTotal }">{{ taxRecord.TaxYear}}</span>
+                            </td>
+                            <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.BaseTax | number:2 }}</td>
+                            <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.MaintenanceOperationsTax | number:2 }}</td>
+                            <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.InterestSinkingTax | number:2 }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </fieldset>
+    <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the tract property account?'" confirm-fn="deactivateTractPropertyAccount()" modal-id="'deactivateTractPropertyAccount'"></modal>
+    <div id="buttons" class="buttons">
+        <search-property-accounts-modal ng-hide="item.Id" controls="controls" select-one="true" update-fn="convertBatchPropertyAccountFromSearch()" tract-id="tractId"></search-property-accounts-modal>
+        <btn id="'btnShowJudgmentTaxRecords'" ng-if="!item.IsDeactivated && item.HasJudgmentTaxRecords && !item.ShowJudgmentTaxRecords" fn="showJudgmentTaxRecords()" display-text="'Show Judgment Tax Records'"></btn>
+        <btn id="'btnHideJudgmentTaxRecords'" ng-if="!item.IsDeactivated && item.HasJudgmentTaxRecords && item.ShowJudgmentTaxRecords" fn="hideJudgmentTaxRecords()" display-text="'Hide Judgment Tax Records'"></btn>
+        <btn id="'btnSave'" ng-if="!item.IsDeactivated" fn="savePropertyAccount()" button-type="'save'" class="'track'"></btn>
+        <btn ng-if="item.Id > 0 && !item.IsDeactivated" class="'track-alert'" ng-click="addNewPropertyAccount()" button-type="'new'"></btn>
+        <delete-button ng-if="item.Id > 0 && ((item.CanBeDeleted && !item.IsDeactivated) || IsAdmin)" fn="deleteTractPropertyAccount()" entity-name="'tract property account'"></delete-button>
+        <btn button-type="'deactivate'" ng-if="item.Id > 0 && !item.IsDeactivated && !item.IsTractDeactivated && !item.IsCaseDeactivated" modal-target="'deactivateTractPropertyAccount'"></btn>
+        <btn button-type="'reactivate'" ng-if="item.IsDeactivated && !item.IsTractDeactivated && !item.IsCaseDeactivated" fn="reactivateTractPropertyAccount()"></btn>
+        <btn button-type="'back'" class="'track-alert'" display-text="'Tract'" link="'tract/'+ caseId + '/' + tractId + '/edit'"></btn>
+        <btn button-type="'back'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ caseId"></btn>
+    </div>
+</form>

@@ -1,0 +1,152 @@
+<form name="teaReportEntryForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link1="'teaReport'" title1="'TEA Reporting'"></breadcrumbs>
+        <div class="listings">
+            <table class="table table-striped table-condensed" ng-show="item.FiscalYears.length > 0">
+                <thead>
+                <tr>
+                    <th class="align-center">Fiscal<br/>Year</th>
+                    <th class="align-center">Tax<br/>Year</th>
+                    <th class="align-right">Beginning<br/>Balance</th>
+                    <th class="align-right">Current Year's<br/>Total Levy</th>
+                    <th class="align-right">Maintenance<br/>Collections</th>
+                    <th class="align-right">Debt Service<br/>Collections</th>
+                    <th class="align-right">Entire Year's<br/>Adjustments</th>
+                    <th class="align-right">Ending<br/>Balance</th>
+                    <th ng-show="showRowColumnTotals" class="align-right"><span>Row Sums</span></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="i in getLength() track by $index" class="ui-state-default">
+                        <td class="align-center">
+                            <span>{{ item.FiscalYears[$index] }}</span><span class="py" ng-if="$index == 0">PY</span>
+                        </td>
+                        <td class="align-center">
+                            <span>{{ item.TaxYears[$index] }}</span><span class="py" ng-if="$index == 0">PY</span>
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span ng-if ="$index < 9">
+                                <span class="tea-dollar tea-background wrap"><i class="fa fa-usd"></i></span><input id="row_{{1+$index}}_beginning_balance" type="text" number-mask tabindex="{{ $index+1}} " ng-model="item.BeginningBalances[$index].Value" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateRowTotals($index), item.EndingBalances[$index].Value) && doesDifferenceExceedAcceptableError(updateColumnTotals(item.BeginningBalances), item.TotalBeginningBalance)}" class="tea-text wrap" />
+                            </span>
+                            <span ng-if ="$index === 9">
+                                <span class="tea-blank-background center">--</span>
+                            </span>
+                        </td>
+                        <td ng-class="{'align-center': $index < 9}" class="align-right wrapContainer">
+                            <span ng-if ="$index < 9" class="right-padding-50">--</span>
+                            <span ng-if="$index == 9">
+                                <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><input id="row_{{1+$index}}_current_levy" type="text" tabindex="{{ $index+10 }}" ng-model="item.CurrentLevy" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateRowTotals($index), item.EndingBalances[$index].Value) && doesDifferenceExceedAcceptableError(item.CurrentLevy, item.TotalLevy)}" number-mask class="tea-text wrap" />
+                            </span>
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><input id="row_{{1+$index}}_maintenance_collection" type="text" tabindex="{{ $index+21 }}" ng-model="item.MaintenanceCollections[$index].Value" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateRowTotals($index), item.EndingBalances[$index].Value) && doesDifferenceExceedAcceptableError(updateColumnTotals(item.MaintenanceCollections), item.TotalMaintenanceCollection)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><input id="row_{{1+$index}}_debt_service_collection" type="text" tabindex="{{ $index+32 }}" ng-model="item.DebtServiceCollections[$index].Value" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateRowTotals($index), item.EndingBalances[$index].Value) && doesDifferenceExceedAcceptableError(updateColumnTotals(item.DebtServiceCollections), item.TotalDebtServiceCollection)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><input id="row_{{1+$index}}_adjustment" type="text" tabindex="{{ $index+43 }}" ng-model="item.Adjustments[$index].Value" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateRowTotals($index), item.EndingBalances[$index].Value) && doesDifferenceExceedAcceptableError(updateColumnTotals(item.Adjustments), item.TotalAdjustment)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar tea-background wrap"><i class="fa fa-usd"></i></span><input id="row_{{1+$index}}_ending_balance" type="text" tabindex="{{ $index+55 }}" ng-model="item.EndingBalances[$index].Value" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateRowTotals($index), item.EndingBalances[$index].Value) }" number-mask class="tea-text wrap" />
+                        </td>
+                        <td ng-show="showRowColumnTotals" class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><span id="row_{{1+$index}}_sum" ng-bind="updateRowTotals($index) | customCurrency: ''" class="tea-text wrap"></span>
+                        </td>
+                    </tr>
+                    <tr class="ui-state-default">
+                        <td class="align-center"></td>
+                        <td class="align-center"></td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar tea-background wrap"><i class="fa fa-usd"></i></span><input id="total_beginning_balance" type="text" tabindex="10" ng-model="item.TotalBeginningBalance" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateColumnTotals(item.BeginningBalances), item.TotalBeginningBalance)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><input id="total_levy" type="text" tabindex="20" ng-model="item.TotalLevy" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(item.CurrentLevy, item.TotalLevy)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><input id="total_maintenance_collection" type="text" tabindex="31" ng-model="item.TotalMaintenanceCollection" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateColumnTotals(item.MaintenanceCollections), item.TotalMaintenanceCollection)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><input id="total_debt_service_collection" type="text" tabindex="42" ng-model="item.TotalDebtServiceCollection" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateColumnTotals(item.DebtServiceCollections), item.TotalDebtServiceCollection)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><input id="total_adjustment" type="text" tabindex="54" ng-model="item.TotalAdjustment" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateColumnTotals(item.Adjustments), item.TotalAdjustment)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar tea-background wrap"><i class="fa fa-usd"></i></span><input id="total_ending_balance" type="text" tabindex="66" ng-model="item.TotalEndingBalance" ng-class="{'error-text-box': doesDifferenceExceedAcceptableError(updateTotals(), item.TotalEndingBalance) || doesDifferenceExceedAcceptableError(updateColumnTotals(item.EndingBalances), item.TotalEndingBalance)}" number-mask class="tea-text wrap" />
+                        </td>
+                        <td ng-show="showRowColumnTotals" class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><span ng-bind="updateTotals() | customCurrency: ''" class="tea-text"></span>
+                        </td>
+                    </tr>
+                    <tr class="ui-state-default" ng-show="showRowColumnTotals">
+                        <td class="align-center" colspan="2"><label class="bold">Column Sums: </label></td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><span id="column_beginning_balance_sum" ng-bind="updateColumnTotals(item.BeginningBalances) | customCurrency: ''" class="tea-text wrap"></span>
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><span id="column_current_levy_sum" ng-bind="updateCurrentLevyColumnTotals(item.CurrentLevy) | customCurrency: ''" class="tea-text wrap"></span>
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><span id="column_maintenance_collection_sum" ng-bind="updateColumnTotals(item.MaintenanceCollections) | customCurrency: ''" class="tea-text wrap"></span>
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><span id="column_debt_service_collection_sum" ng-bind="updateColumnTotals(item.DebtServiceCollections) | customCurrency: ''" class="tea-text wrap"></span>
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar wrap"><i class="fa fa-usd"></i></span><span id="column_adjustment_sum" ng-bind="updateColumnTotals(item.Adjustments) | customCurrency: ''" class="tea-text wrap"></span>
+                        </td>
+                        <td class="align-right wrapContainer">
+                            <span class="tea-dollar tea-background wrap"><i class="fa fa-usd"></i></span><span id="column_ending_balance_sum" ng-bind="updateColumnTotals(item.EndingBalances) | customCurrency: ''" class="tea-text wrap"></span>
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr class="ui-state-default">
+                        <td class="align-center" colspan="4"><date-input input-id="'fiscalYearEnd'" label="'Fiscal Year End'" ng-model="item.FiscalDate"></date-input></td>
+                        <td class="align-right">
+                            <span class="right-padding-50"><button id="btn_changeMaintenanceCollectionSign" type="button" ng-click="changeMaintenanceCollectionSign()">+/-</button></span>
+                        </td>
+                        <td class="align-right">
+                            <span class="right-padding-50"><button id="btn_changeDebtServiceCollectionSign" type="button" ng-click="changeDebtServiceCollectionSign()">+/-</button></span>
+                        </td>
+                        <td class="align-right">
+                            <span class="right-padding-50"><button id="btn_changeAdjustmentSign" type="button" ng-click="changeAdjustmentSign()">+/-</button></span>
+                        </td>
+                        <td class="align-right">
+                            <span class="right-padding-50"><button id="btn_updateRowColumnTotalsVisibility" type="button" ng-click="UpdateRowColumnTotalsVisibility()">✓</button></span>
+                        </td>
+                        <td ng-show="showRowColumnTotals"></td>
+                    </tr>
+                    <tr class="ui-state-default">
+                        <td colspan="4" class="align-center">
+                            <btn button-type="'previous'" id="'btn_previous_school_district'" display-text="item.PreviousSchoolDistrict.Value" ng-show="item.HasPreviousSchoolDistrict" link="'teaReport/'+ item.PreviousSchoolDistrict.Id+'_'+ item.Year+'/edit'"></btn>
+                            <span id="school_district" class="left-padding-10 right-padding-10" ng-bind="item.SchoolDistrict.Value"></span>
+                            <btn button-type="'next'" id="'btn_next_school_district'" display-text="item.NextSchoolDistrict.Value" ng-show="item.HasNextSchoolDistrict" link="'teaReport/'+ item.NextSchoolDistrict.Id+'_'+ item.Year+'/edit'"></btn>
+                        </td>
+                        <td colspan="4">
+                            <btn button-type="'previous'" id="'btn_previous_year'" display-text="item.PreviousYear" link="'teaReport/'+ item.SchoolDistrict.Id+'_'+ item.PreviousYear+'/edit'"></btn>
+                            <span id="year" class="left-padding-10 right-padding-10" ng-bind="item.Year"></span>
+                            <btn button-type="'next'" id="'btn_next_year'" display-text="item.NextYear" ng-show="item.HasNextYear" link="'teaReport/'+ item.SchoolDistrict.Id+'_'+ item.NextYear+'/edit'"></btn>
+                        </td>
+                        <td ng-show="showRowColumnTotals"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="comments" class="control-label bold">Comments: </label>
+                </div>
+                <div class="form-field">
+                    <textarea id="comments" class="form-control" style="width: 90%" ng-model="item.Comments" rows="5" tabindex="67"></textarea>
+                </div>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <a href="/#/teaReport/" class="btn btn-default">New Search</a>
+            <btn fn="save()" button-type="'save'"></btn>
+            <btn fn="disable()" button-type="'disable'" ng-hide="item.Inactive"></btn>
+            <btn fn="enable()" button-type="'enable'" ng-show="item.Inactive"></btn>
+            <btn id="'btnDownloadSummaryReport'" fn="downloadTeaSummaryReport()" display-text="'Summary Report'" button-type="'download'"></btn>
+        </div>
+    </fieldset>
+</form>

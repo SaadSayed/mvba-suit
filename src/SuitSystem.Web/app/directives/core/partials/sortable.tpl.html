@@ -1,0 +1,11 @@
+<span>
+    <div class="right sort-panel" style="vertical-align: middle;">
+        <span class="move-top sort-direction" title="Move to Top" ng-click="moveFirst()"><i class="fa fa-lg fa-angle-double-up"></i></span>&nbsp;
+        <span class="move-up sort-direction" title="Move Up" ng-click="moveUp()"><i class="fa fa-lg fa-angle-up"></i></span>
+        <span style="vertical-align: middle">
+            <input type="text" name="sortOrder" class="sort-list" style="{{ textBoxWidth }}" ng-model="sortOrder" id="sort_{{sortOrder}}" ng-blur="updateSortOrder()" ng-keydown="updateSortOrder2($event)"/>
+        </span>
+        <span class="move-down sort-direction" title="Move Down" ng-click="moveDown()"><i class="fa fa-lg fa-angle-down"></i></span>&nbsp;
+        <span class="move-bottom sort-direction" title="Move to Bottom" ng-click="moveLast()"><i class="fa fa-lg fa-angle-double-down"></i></span>
+    </div>
+</span>

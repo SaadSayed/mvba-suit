@@ -1,0 +1,80 @@
+<span class="angular-buttons">
+    <btn id="'btnSearchPropertyAccounts'" class="'btnSearchPropertyAccounts'" modal-target="'searchPropertyAccounts'" display-text="'Search'" button-type="'search'"></btn>
+    <div class="modal fade" id="searchPropertyAccounts" data-backdrop="static">
+        <div class="modal-dialog modal-lg modal-scroll-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" ng-click="clearSearch()"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Search Property Accounts</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="searchJurisdiction" class="control-label">Jurisdiction: </label>
+                        </div>
+                        <div class="form-field">
+                            <select id="searchJurisdiction" class="form-control textbox_400px" ng-options="item.Value for item in request.Jurisdiction.Values track by item.Key" ng-model="request.Jurisdiction.SelectedValue" ng-enter="searchAccounts()">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="searchName" class="control-label">Name: </label>
+                        </div>
+                        <div class="form-label">
+                            <input id="searchName" type="text" class="form-control textbox_400px" ng-model="request.SearchName" ng-enter="searchAccounts()" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="searchAccountNumber" class="control-label">Account Number: </label>
+                        </div>
+                        <div class="form-label">
+                            <input id="searchAccountNumber" type="text" class="form-control textbox_400px" ng-model="request.SearchAccountNumber" ng-enter="searchAccounts()" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="searchGeoNumber" class="control-label">Geo Number: </label>
+                        </div>
+                        <div class="form-field">
+                            <input id="searchGeoNumber" type="text" class="form-control textbox_400px" ng-model="request.SearchGeoNumber" ng-enter="searchAccounts()" />
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-label">
+                            <label for="includeZeroDue" class="control-label">Include $0 due accounts: </label>
+                        </div>
+                        <div class="form-field">
+                            <input id="includeZeroDue" type="checkbox" class="form-control" ng-model="request.IncludeZeroDue" ng-enter="searchAccounts()" />
+                        </div>
+                    </div>
+                    <div style="padding-top: 10px;" class="clear center">
+                        <button type="button" class="btn btn-default cancelAddAccounts" data-dismiss="modal">Cancel</button>
+                        <btn id="'btnSearchAccounts'" button-type="'search'" class="'btn-primary'" fn="searchAccounts()"></btn>
+                        <button id="btnAddAccounts" class="btn btn-primary addAccounts" ng-click="addAccounts()" ng-show="selectAction['accounts'] || anySelected()">Add</button>
+                    </div>
+                    <div class="search-results-header">
+                        <span class="left-padding-32"></span><span class="bold" ng-show="request.ReturnResultsMessage" ng-bind-html="request.ReturnResultsMessage | asRawHtml"></span>
+                    </div>
+                    <p>&nbsp;</p>
+                    <page page-url="pageUrl" list="list" post="true" show="true"></page>
+                    <div class="row search-results-select-all" ng-show="list.length > 0" ng-if="selectOne === false">
+                        <div class="col-md-1 md-1-half-width">
+                            <input ng-model="selectAll" type="checkbox" select-all="list.Selected" select-action="accounts" id="selectAllAccounts" />
+                        </div>
+                        <div class="col-md-11">Select All Accounts</div>
+                    </div>
+                    <property-accounts-by-jurisdiction list="list" select-one="selectOne"></property-accounts-by-jurisdiction>
+                    <page page-url="pageUrl" list="list" post="true" show="true"></page>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default cancelAddAccounts" data-dismiss="modal" ng-click="clearSearch()">Cancel</button>
+                    <btn button-type="'search'" class="'btn-primary'" fn="searchAccounts()"></btn>
+                    <button class="btn btn-primary addAccounts" ng-click="addAccounts()" ng-show="selectAction['accounts'] || anySelected()">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</span>

@@ -1,0 +1,15 @@
+<div>
+    <div class="bold center bottom-padding-10">{{ item.Details }}</div>
+    <div class="bold center top-padding-20 bottom-padding-20" ng-if="item.ShowTaxWarrantDismissalMessage">
+        The Dismissal and Dissolution document should only be used when the tax warrant has actually been issued. If the warrant was not issued, use a standard dismissal.
+        The order also references returning seized property to the owners.
+    </div>
+    <div class="form-container bottom-padding-20">
+        <div class="form-label">
+            <label class="control-label">Selected Document Types: </label>
+        </div>
+        <div class="form-field">
+            <span class="bold">{{ item.DocumentGeneration.DocumentTypesDisplay }}</span>
+        </div>
+    </div>
+</div>

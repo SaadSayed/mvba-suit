@@ -1,0 +1,49 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">File Name: </label>
+            </div>
+            <div class="form-field">
+                {{item.FileName}}
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Property Type: </label>
+            </div>
+            <div class="form-field">
+                {{item.PropertyTypeCode}}
+            </div>
+        </div>
+
+        <div class="listings" ng-show="item.Changes != undefined && item.Changes != null">
+            <h2>Accounts where total base tax {{description}}</h2>
+            <div class="pull-right" ng-hide="filtering == true">
+                <input type="checkbox" ng-model="onlyBaseTaxesThatIncreased" ng-value="true" ng-init="onlyBaseTaxesThatIncreased==true || $routeParams.filter === 'true'"/><label class="no-width left-padding-10">Only where Base Tax increased</label>
+            </div>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th class="align-center">Existing<br />Base Tax</th>
+                        <th class="align-center">File<br />Base Tax</th>
+                        <th>Account Number</th>
+                        <th class="align-center">Subj Code</th>
+                        <th>Tax Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="row in  filteredItems = (item.Changes | filter: searchFilter)">
+                        <td class="align-right">{{row.ExistingBaseTax}}</td>
+                        <td class="align-right" ng-class="{'font-blue': row.BaseTaxDecimal < row.ExistingBaseTaxDecimal, 'font-red': row.BaseTaxDecimal > row.ExistingBaseTaxDecimal}">{{row.BaseTax}}</td>
+                        <td><a id="viewAccount_{{ row.EnterprisePropertyAccountId }}" href="/#/account/{{ row.EnterprisePropertyAccountId }}/details" target="_blank">{{ row.AccountNumber }}</a></td>
+                        <td class="align-center">{{row.SubjurisdictionCode}}</td>
+                        <td>{{row.TaxYear}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+</form>

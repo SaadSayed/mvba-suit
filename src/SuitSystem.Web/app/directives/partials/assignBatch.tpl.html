@@ -1,0 +1,36 @@
+<div class="modal fade" id="assignBatchesToModal" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">Assign Batch(s) To</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-container" show-errors="AssignBatchesToUser.Validation">
+                    <div class="form-label">
+                        <label for="assignTo" class="control-label">Assign Batch To:</label>
+                    </div>
+                    <div class="form-field">
+                        <select id="assignTo" ng-model="AssignBatchesToUser.User.SelectedValue" ng-options="item.Value for item in AssignBatchesToUser.User.Values track by item.Key" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="comment" class="control-label">Comment:</label>
+                    </div>
+                    <div class="form-field">
+                        <textarea id="comment" class="form-control" style="width: 300px;" ng-model="AssignBatchesToUser.Comment" rows="4"></textarea>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseAssignBatchesTo" class="btn btn-default" data-dismiss="modal">Close</button>
+                <btn id="'btnAssign'" fn="assignBatchesToUser()" class="'btn-primary'" button-type="'assign'"></btn>
+            </div>
+        </div>
+    </div>
+</div>

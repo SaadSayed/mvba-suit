@@ -1,0 +1,391 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "12770 Coit Road, Suite 1100",
+        "ZipCode": "75251",
+        "ZipPlus": null
+      },
+      "Email": "njohnson@spectorjohnson.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "2142373380"
+      },
+      "FirmName": "Spector & Johnson, PLLC",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Nathan Matthew Johnson",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "9722394260"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "No asset",
+  "CaseNumber": "11-37450",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "7",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": "Northern",
+    "Division": "Dallas",
+    "State": "tx",
+    "Inactive": false,
+    "Id": 100004
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2011-11-29T00:00:00-06:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Sachse",
+        "State": "tx",
+        "Street": "2523 Spring Meadow Drive",
+        "ZipCode": "75048",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Dallas",
+            "State": "tx",
+            "Street": "12770 Coit Road, Suite 1100",
+            "ZipCode": "75251",
+            "ZipPlus": null
+          },
+          "Email": "njohnson@spectorjohnson.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2142373380"
+          },
+          "FirmName": "Spector & Johnson, PLLC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Nathan Matthew Johnson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9722394260"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Catharine J Taylor",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-3965",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Sachse",
+        "State": "tx",
+        "Street": "2523 Spring Meadow Drive",
+        "ZipCode": "75048",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Dallas",
+            "State": "tx",
+            "Street": "12770 Coit Road, Suite 1100",
+            "ZipCode": "75251",
+            "ZipPlus": null
+          },
+          "Email": "njohnson@spectorjohnson.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2142373380"
+          },
+          "FirmName": "Spector & Johnson, PLLC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Nathan Matthew Johnson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9722394260"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "David M Taylor",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-2912",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Sachse",
+        "State": "tx",
+        "Street": "2523 Spring Meadow Drive",
+        "ZipCode": "75048",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Dallas",
+            "State": "tx",
+            "Street": "12770 Coit Road, Suite 1100",
+            "ZipCode": "75251",
+            "ZipPlus": null
+          },
+          "Email": "njohnson@spectorjohnson.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2142373380"
+          },
+          "FirmName": "Spector & Johnson, PLLC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Nathan Matthew Johnson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9722394260"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Catharine J Taylor",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-3965",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Sachse",
+        "State": "tx",
+        "Street": "2523 Spring Meadow Drive",
+        "ZipCode": "75048",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Dallas",
+            "State": "tx",
+            "Street": "12770 Coit Road, Suite 1100",
+            "ZipCode": "75251",
+            "ZipPlus": null
+          },
+          "Email": "njohnson@spectorjohnson.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "2142373380"
+          },
+          "FirmName": "Spector & Johnson, PLLC",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Nathan Matthew Johnson",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "9722394260"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "David M Taylor",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": "xxx-xx-2912",
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "509 N. Montclair",
+        "ZipCode": "75208",
+        "ZipPlus": null
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Robert Yaquinto, Jr",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "2149425502"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Dallas",
+        "State": "tx",
+        "Street": "1100 Commerce Street Room 976",
+        "ZipCode": "75242",
+        "ZipPlus": "1496"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "UST U.S. Trustee",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "2147678967"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Dallas",
+      "State": "tx",
+      "Street": "509 N. Montclair",
+      "ZipCode": "75208",
+      "ZipPlus": null
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Robert Yaquinto, Jr",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "2149425502"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 3,
+    "Id": 0
+  },
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Dallas",
+      "State": "tx",
+      "Street": "1100 Commerce Street Room 976",
+      "ZipCode": "75242",
+      "ZipPlus": "1496"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "UST U.S. Trustee",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "2147678967"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 4,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Barbara J. Houser",
+  "Id": 0
+}

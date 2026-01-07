@@ -1,0 +1,14 @@
+<div class="form-container" show-errors="item.Validation" ng-if="item.HasSeizureDate">
+    <div class="form-label">
+        <label class="control-label">Seizure Date: </label>
+    </div>
+    <div class="form-field">
+        <select id="seizureDay" ng-options="item.Value for item in item.SeizureDay.Values track by item.Id" ng-model="item.SeizureDay.SelectedValue" class="form-control">
+            <option value>Select</option>
+        </select>
+        <select id="seizureMonth" ng-options="item.Value for item in item.SeizureMonth.Values track by item.Key" ng-model="item.SeizureMonth.SelectedValue" class="form-control">
+            <option value>Select</option>
+        </select>
+        <span style="padding-left: 2px"><input id="seizureYear" type="text" class="zip_box form-control" number maxlength="4" ng-model="item.SeizureYear" /></span>
+    </div>
+</div>

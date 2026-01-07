@@ -1,0 +1,97 @@
+<div>
+    <div class="form-container" show-errors="item.Validation">
+        <div class="form-label">
+            <label for="eFileTexasServiceContactEmail" class="control-label">eFiling Service Contact: </label>
+        </div>
+        <div class="form-field">
+            <input type="text" id="eFileTexasServiceContactEmail" class="textbox_600px form-control" readonly ng-model="item.EFileTexasServiceContactEmail" />
+            <span class="left-padding-5"><btn id="'btnServiceContactNameSearch'" ng-hide="item.IsDeactivated" button-type="'search'" button-size="'xs'" display-text="'Service Contacts'" modal-target="'addEFileTexasServiceContactGuidModal2'" on-open-fn="parseName()" controls="controls"></btn></span>
+            <span class="left-padding-5" ng-show="item.EFileTexasServiceContactEmail.length > 0"><button id="lnk_clearServiceContactName" class="btn btn-xs btn-warning" ng-click="clearEFilingServiceContact()">Clear</button></span>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+    <div class="modal fade" id="addEFileTexasServiceContactGuidModal2" data-backdrop="static">
+        <div class="modal-dialog modal-lg modal-scroll">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h4 class="modal-title">Add Service Contact from Public List</h4>
+                </div>
+                <div class="modal-body">
+                    <form name="addEFileTexasServiceContactGuid" class="mvba_form">
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label for="serviceContactSearchFirstName" class="control-label">First Name: </label>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="serviceContactSearchFirstName" ng-model="item.SearchGivenName" class="form-control textbox_400px" />
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label for="serviceContactSearchLastName" class="control-label">Last Name: </label>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="serviceContactSearchLastName" ng-model="item.SearchSurname" class="form-control textbox_400px" />
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label for="serviceContactSearchEmail" class="control-label">Email: </label>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="serviceContactSearchEmail" ng-model="item.SearchEmail" class="form-control textbox_400px" />
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label for="serviceContactSearchFirmName" class="control-label">Firm Name: </label>
+                            </div>
+                            <div class="form-field">
+                                <input type="text" id="serviceContactSearchFirmName" ng-model="item.SearchFirmName" class="form-control textbox_400px" />
+                            </div>
+                        </div>
+                        <div style="padding-top: 10px;" class="clear center">
+                            <btn fn="searchForServiceContacts()" button-type="'search'"></btn>
+                            <button type="button" id="btnServiceContactGuidCancel" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        </div>
+                    </form><br/>
+                    <div class="modal-footer" ng-show="serviceContacts && serviceContacts.length > 8">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <btn fn="addServiceContactFromSearchResults()" id="'btnAddServiceContact'" button-type="'add'" class="'btn-primary'" ng-show="selectedServiceContact"></btn>
+                    </div>
+                    <div class="left-padding-10 right-padding-10">
+                        <div class="text-{{ searchMessage.Type }}">{{ searchMessage.Text }}</div>
+                        <table class="table table-striped">
+                            <tr class="row" ng-repeat="contact in serviceContacts">
+                                <td>
+                                    <input type="radio" id="{{ 'serviceContactSearchResultId_' + $index }}" name="serviceContact" ng-Model="contact.Selected" ng-change="selectServiceContact(contact)" />
+                                </td>
+                                <td>
+                                    <div ng-show="contact.FirmName"><span>Firm: </span><span class="bold" ng-bind="contact.FirmName"></span></div>
+                                    <div ng-show="contact.Name"><span>Name: </span><span class="bold" ng-bind="contact.Name"></span></div>
+                                    <div ng-show="contact.Email"><span>Email: </span><span class="bold" ng-bind="contact.Email"></span></div>
+                                    <div ng-show="contact.BarNumber"><span>Bar Number: </span><span ng-bind="conatct.BarNumber"></span></div>
+                                    <div ng-show="contact.EFileTexasServiceContactEmail === 'Yes'"><span>Email: </span><span ng-bind="contact.EFileTexasServiceContactEmail"></span></div>
+                                    <div ng-show="contact.Address">
+                                        <div ng-show="contact.Address.CareOf" ng-bind="contact.Address.CareOf"></div>
+                                        <div ng-show="contact.Address.Street" ng-bind="contact.Address.Street"></div>
+                                        <div ng-show="contact.Address.City" ng-bind="contact.Address.City"></div>
+                                        <div ng-show="contact.Address.State" ng-bind="contact.Address.State"></div>
+                                        <div ng-show="contact.Address.ZipCode" ng-bind="contact.Address.ZipCode">
+                                            <span ng-show="contact.Address.ZipCode" ng-bind="contact.Address.ZipCode"></span><span ng-show="contact.Address.ZipPlus">-{{ contact.Address.ZipPlus }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="modal-footer" ng-show="serviceContacts && serviceContacts.length > 0">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <btn fn="addServiceContactFromSearchResults()" id="'btnAddServiceContact2'" button-type="'add'" class="'btn-primary'" ng-show="selectedServiceContact"></btn>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

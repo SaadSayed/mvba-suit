@@ -1,0 +1,20 @@
+<div class="modal fade" id="{{ modalId }}">
+    <div class="modal-dialog {{ size }}">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close btn-close" ng-click='cancelModal()' data-dismiss="modal" id="{{modalId}}_btnClose"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">{{ title }}</h4>
+            </div>
+            <div class="modal-body">
+                <p>{{ body }}</p>
+            </div>
+            <div class="modal-footer" ng-if="modalType === 'confirmation'">
+                <input type="button" class="btn btn-default btn-no" id="{{modalId}}_btnCancel" ng-click='cancelModal()' data-dismiss="modal" value="No"/>
+                <input type="button" class="btn btn-primary btn-confirm btn-yes" id="{{modalId}}_btnConfirm" ng-click='continue()' data-dismiss="modal" value="Yes"/>
+            </div>
+            <div class="modal-footer" ng-if="modalType === 'message'">
+                <button class="btn btn-default btn-ok" data-dismiss="modal" id="{{modalId}}_btnOk">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>

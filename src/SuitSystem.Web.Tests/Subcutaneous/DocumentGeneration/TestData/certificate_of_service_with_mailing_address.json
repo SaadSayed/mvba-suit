@@ -1,0 +1,365 @@
+{
+-- $type removed --
+  "CertifiedMailForInSets": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "$values": [
+          {
+-- $type removed --
+            "AddPageBreak": true,
+            "AddPageBreakForDefendantsGroupedByCase": false,
+            "Address": {
+-- $type removed --
+              "CareOf": null,
+              "City": null,
+              "County": null,
+              "FaxNumber": "",
+              "PhoneNumber": "",
+              "State": {
+-- $type removed --
+                "Name": null,
+                "StateCode": null
+              },
+              "Street": null,
+              "ZipCode": null,
+              "ZipPlus": null,
+              "CountryName": "U.S.",
+              "PostalCode": null,
+              "IsForeign": false
+            },
+-- cause number removed --
+            "DefendantStyling": null,
+            "HasServiceParty": false,
+            "Name": "--guid removed--",
+            "PlaintiffStyling": null,
+            "ServicePartyDescription": ""
+          },
+          {
+-- $type removed --
+            "AddPageBreak": false,
+            "AddPageBreakForDefendantsGroupedByCase": false,
+            "Address": {
+-- $type removed --
+              "CareOf": null,
+              "City": null,
+              "County": null,
+              "FaxNumber": "",
+              "PhoneNumber": "",
+              "State": {
+-- $type removed --
+                "Name": null,
+                "StateCode": null
+              },
+              "Street": null,
+              "ZipCode": null,
+              "ZipPlus": null,
+              "CountryName": "U.S.",
+              "PostalCode": null,
+              "IsForeign": false
+            },
+-- cause number removed --
+            "DefendantStyling": null,
+            "HasServiceParty": false,
+            "Name": "--guid removed--",
+            "PlaintiffStyling": null,
+            "ServicePartyDescription": ""
+          }
+        ]
+      }
+    ]
+  },
+  "CertifiedMailFor": {
+-- $type removed --
+    "$values": [
+      {
+      },
+      {
+      }
+    ]
+  },
+-- create date removed --
+  "HasSelectedAttorneys": false,
+  "SelectedAttorneys": {
+-- $type removed --
+    "$values": []
+  },
+-- letter date removed --
+  "DeadlineDate": null,
+  "HasSelectedDefendants": true,
+  "SelectedDefendants": {
+-- $type removed --
+    "$values": [
+      {
+-- $type removed --
+        "AddPageBreak": true,
+        "Address": {
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "CaseDetails": {
+-- $type removed --
+          "CauseNumber": null,
+          "Court": "______ Judicial District",
+          "DefendantStyling": null,
+          "FilingCounty": "--guid removed--",
+          "PlaintiffStyling": null,
+          "TrialCourt": null,
+          "OtherLocation": true
+        },
+        "CoPlaintiffs": {
+-- $type removed --
+          "$values": []
+        },
+-- control number removed --
+        "CourtCosts": 0.0,
+        "Description": "--guid removed-- AKA Bob Lee",
+        "DistrictClerkMailingAddress": "",
+        "DistrictClerkPhoneNumber": "",
+        "HasLienHolders": false,
+        "Jurisdictions": {
+-- $type removed --
+          "$values": []
+        },
+        "LetterHeadOfficeAddress": "",
+        "LienHolders": "",
+        "MvbaContact": {
+-- $type removed --
+          "BranchOfficeContactPhone": "",
+          "ContactOfficeName": "--guid removed--",
+          "ContactPerson": null,
+          "ContactPhone": "",
+          "HasContactPerson": false
+        },
+        "Name": "--guid removed--",
+        "NeedSeparatePage": false,
+        "Plaintiffs": {
+-- $type removed --
+          "$values": []
+        },
+        "PrintGovernmentLienHolderLetter": false,
+        "PrintLienHolderLetter": false,
+        "PrintNoPersonalLiabilityLetter": false,
+        "PrintPersonalLiabilityLetter": true,
+        "TitleResearchFeeSummary": {
+-- $type removed --
+          "HasValue": false,
+          "MailingAddress": "P.O. Box 1269, Round Rock, TX 78680-1269",
+          "Name": "McCreary, Veselka, Bragg & Allen, P.C.",
+          "Paid": false,
+          "TotalAmountDue": 0.0
+        },
+        "TitleStyling": {
+-- $type removed --
+          "CauseNumber": null,
+          "CountyName": "--guid removed--",
+          "CourtNumber": null,
+          "DefendantStyling": null,
+          "IsInCountyCourtAtLaw": false,
+          "IsInDistrictCourt": true,
+          "IsTaxWarrant": false,
+          "PlaintiffNames": {
+-- $type removed --
+            "$values": []
+          },
+          "PlaintiffStyling": null
+        },
+        "Tracts": {
+-- $type removed --
+          "$values": []
+        },
+        "WaiverOfServiceNameWithLanguage": null,
+        "WaiverOfServiceName": null,
+        "WaiverOfServicePartyTypeDescription": null,
+        "HasWaiverOfServicePartyTypeDescription": false
+      },
+      {
+-- $type removed --
+        "AddPageBreak": false,
+        "Address": {
+-- $type removed --
+          "CareOf": null,
+          "City": null,
+          "County": null,
+          "FaxNumber": "",
+          "PhoneNumber": "",
+          "State": {
+-- $type removed --
+            "Name": null,
+            "StateCode": null
+          },
+          "Street": null,
+          "ZipCode": null,
+          "ZipPlus": null,
+          "CountryName": "U.S.",
+          "PostalCode": null,
+          "IsForeign": false
+        },
+        "CaseDetails": {
+-- $type removed --
+          "CauseNumber": null,
+          "Court": "______ Judicial District",
+          "DefendantStyling": null,
+          "FilingCounty": "--guid removed--",
+          "PlaintiffStyling": null,
+          "TrialCourt": null,
+          "OtherLocation": true
+        },
+        "CoPlaintiffs": {
+-- $type removed --
+          "$values": []
+        },
+-- control number removed --
+        "CourtCosts": 0.0,
+        "Description": "--guid removed-- AKA Mary Lee",
+        "DistrictClerkMailingAddress": "",
+        "DistrictClerkPhoneNumber": "",
+        "HasLienHolders": false,
+        "Jurisdictions": {
+-- $type removed --
+          "$values": []
+        },
+        "LetterHeadOfficeAddress": "",
+        "LienHolders": "",
+        "MvbaContact": {
+-- $type removed --
+          "BranchOfficeContactPhone": "",
+          "ContactOfficeName": "--guid removed--",
+          "ContactPerson": null,
+          "ContactPhone": "",
+          "HasContactPerson": false
+        },
+        "Name": "--guid removed--",
+        "NeedSeparatePage": false,
+        "Plaintiffs": {
+-- $type removed --
+          "$values": []
+        },
+        "PrintGovernmentLienHolderLetter": false,
+        "PrintLienHolderLetter": false,
+        "PrintNoPersonalLiabilityLetter": false,
+        "PrintPersonalLiabilityLetter": true,
+        "TitleResearchFeeSummary": {
+-- $type removed --
+          "HasValue": false,
+          "MailingAddress": "P.O. Box 1269, Round Rock, TX 78680-1269",
+          "Name": "McCreary, Veselka, Bragg & Allen, P.C.",
+          "Paid": false,
+          "TotalAmountDue": 0.0
+        },
+        "TitleStyling": {
+-- $type removed --
+          "CauseNumber": null,
+          "CountyName": "--guid removed--",
+          "CourtNumber": null,
+          "DefendantStyling": null,
+          "IsInCountyCourtAtLaw": false,
+          "IsInDistrictCourt": true,
+          "IsTaxWarrant": false,
+          "PlaintiffNames": {
+-- $type removed --
+            "$values": []
+          },
+          "PlaintiffStyling": null
+        },
+        "Tracts": {
+-- $type removed --
+          "$values": []
+        },
+        "WaiverOfServiceNameWithLanguage": null,
+        "WaiverOfServiceName": null,
+        "WaiverOfServicePartyTypeDescription": null,
+        "HasWaiverOfServicePartyTypeDescription": false
+      }
+    ]
+  },
+  "Reference": null,
+  "SetDate": null,
+  "SetTime": null,
+  "SigningAttorney": {
+-- $type removed --
+    "Address": {
+-- $type removed --
+      "CareOf": null,
+      "City": "Round Rock",
+      "County": null,
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+-- $type removed --
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "700 Jeffrey Way",
+      "ZipCode": "78665",
+      "ZipPlus": null,
+      "CountryName": null,
+      "PostalCode": null,
+      "IsForeign": false
+    },
+    "BarNumber": "--guid removed--",
+    "EmailAddress": null,
+    "FirmName": "McCreary, Veselka, Bragg & Allen, P.C.",
+    "HasSignatureFont": false,
+    "IncludeSignatureFont": false,
+    "Initials": null,
+    "Name": "--guid removed--",
+    "PartiesRepresented": {
+-- $type removed --
+      "Defendants": {
+-- $type removed --
+        "$values": []
+      },
+      "DefendantsServedByPosting": {
+-- $type removed --
+        "$values": []
+      },
+      "DefendantsServedByPublication": {
+-- $type removed --
+        "$values": []
+      }
+    },
+    "SignatureClientsRepresented": "",
+    "SignatureClientsRepresentedExcludingPotentialIntervenors": null,
+    "PhoneNumber": "",
+    "FaxNumber": "",
+    "SignatureFont": "",
+    "SignatureName": "--guid removed--",
+    "Email": null,
+    "SignatureEmail": null,
+    "ServiceContactEmail": null,
+    "HasServiceContactEmail": false,
+    "HasAddress": true,
+    "Gender": "her",
+    "PartiesRepresentedAsSentence": "",
+    "PartiesRepresentedWithIntervenorsAsSentence": "",
+    "PartiesRepresentedWithIntervenorsExcludingPotentialIntervenorsAsSentence": null,
+    "AttorneysForText": ""
+  },
+  "TaxCalculationMonthYear": "11/2012",
+  "UserInitials": null,
+  "TemplateClassName": "SuitSystem_CertificateService",
+  "TemplateDllPath": "SuitSystem_CertificateService.dll",
+-- output path removed --
+  "LegalAssistant": {
+-- $type removed --
+    "Name": "--guid removed--",
+    "Phone": ""
+  }
+}

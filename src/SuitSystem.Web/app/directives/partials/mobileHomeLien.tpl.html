@@ -1,0 +1,91 @@
+<div class="listings">
+    <fieldset>
+        <legend>
+            <span role="button" data-toggle="collapse" data-target="#collapseMobileHomeLien" aria-expanded="true" aria-controls="collapseMobileHomeLien" class="cursor">Mobile Home Liens</span>
+            <span class="pull-right bottom-padding-10" ng-show="canEdit">
+                <btn id="'edit_mobileHomeLien'" ng-hide="edit" fn="editForm()" button-size="'small'" button-type="'edit'" display-text="'Edit Mobile Home Lien'"></btn>
+                <btn id="'close_mobileHomeLien'" ng-show="edit" fn="closeForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+            </span>
+        </legend>
+        <div id="collapseMobileHomeLien"  class="panel-collapse" role="tabpanel" aria-labelledby="collapseMobileHomeLien">
+            <div ng-hide="edit || hideMobileHomeLien()">
+                <div id="divMobileHomeNumber" class="form-container">
+                    <div class="form-label">
+                        <label for="mobileHomeNumber" class="control-label">Mobile Home Number: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="mobileHomeNumber" ng-bind-html="model.Number"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="mobileHomeLienType" class="control-label">Mobile Home Lien Type: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="mobileHomeLienType" ng-bind-html="model.LienType.SelectedValue.Value"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="lienYears" class="control-label">Lien Years: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="lienYears" ng-bind-html="model.TaxYears"></span>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="totalBaseTax" class="control-label">Total Base Tax: </label>
+                    </div>
+                    <div class="form-field">
+                        <span id="totalBaseTax" ng-bind-html="model.TotalBaseTax"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div ng-show="edit">
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="addMobileHomeLienNumber" class="control-label">Mobile Home Number: </label>
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="addMobileHomeLienNumber" ng-model="model.Number" class="form-control textbox_200px" />
+                    </div>
+                </div>
+                <div class="form-container">
+                    <div class="form-label">
+                        <label for="addMobileHomeLienType" class="control-label">Mobile Home Lien Type: </label>
+                    </div>
+                    <div class="form-field">
+                        <select id="addMobileHomeLienType" ng-options="item.Value for item in model.LienType.Values track by item.Key" ng-model="model.LienType.SelectedValue" class="form-control">
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                </div>
+                <fieldset ng-show="model.TaxRecords.length > 0">
+                    <legend>Select Mobile Home Tax Records</legend>
+                    <div style="overflow-y:scroll; max-height: 400px;">
+                        <table class="table table-striped table-condensed table-hover">
+                            <thead>
+                            <tr>
+                                <th><input type="checkbox" select-all="model.TaxRecords.Selected" /></th>
+                                <th class="tablesort-sortable align-left">Subjurisdiction Name</th>
+                                <th class="tablesort-sortable align-left">Tax Year</th>
+                                <th class="tablesort-sortable align-left">BaseTax</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="record in model.TaxRecords" non-angular="true" class="ui-state-default">
+                                <td><input type='checkbox' name='taxRecordIds' ng-model='record.Selected' data-id="{{ record.Id }}" /></td>
+                                <td>{{ record.SubjurisdictionName }}</td>
+                                <td class="align-left">{{ record.TaxYear }}</td>
+                                <td class="align-left">{{ record.BaseTax }}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </fieldset>
+</div>

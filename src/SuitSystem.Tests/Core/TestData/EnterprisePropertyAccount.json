@@ -1,0 +1,121 @@
+{
+  "$type": "SuitSystem.Core.Service.EnterpriseData.EnterprisePropertyAccount, SuitSystem.Core",
+  "AccountNumber": "000020000980",
+  "AssessedName": "7 D OPERATIONS",
+  "BTotalsBucket": "default",
+  "BTotalsBucketAdLitigation": false,
+  "BTotalsBucketBankruptcy": false,
+  "BTotalsBucketCause": false,
+  "BTotalsBucketExempt": false,
+  "BTotalsBucketHalfPay": false,
+  "BTotalsBucketHardship": false,
+  "BTotalsBucketHomesteadPayout": false,
+  "BTotalsBucketInsolvent": false,
+  "BTotalsBucketJudgment": false,
+  "BTotalsBucketOther": false,
+  "BTotalsBucketOver65": false,
+  "BTotalsBucketPayoutAgreement": false,
+  "BTotalsBucketQuarterPay": false,
+  "BTotalsBucketReturn": false,
+  "BTotalsBucketTrustProperty": false,
+  "BankruptcyCaseNumber": "",
+  "DataLoadDate": "\/Date(1428296400000-0500)\/",
+  "DataLoadFileName": "L025AD5D",
+  "EnterpriseId": 4373426,
+  "Fee3311LetterSent": false,
+  "GeoNumber": "K88673407100RI",
+  "History": {
+    "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.PropertyAccountHistory, Mvba.Common]], mscorlib",
+    "$values": []
+  },
+  "Holds": {
+    "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.PropertyAccountHold, Mvba.Common]], mscorlib",
+    "$values": []
+  },
+  "JudgmentFromYear": 0,
+  "JudgmentToYear": 0,
+  "JurisdictionId": 1059,
+  "LegalDescription": "K8867INCE7 D OPERATIONS 954750RI0.12500000588 ACRES HENRY GRAHAM SECTION 65 1",
+  "LegalInfoSource": "Tax Office",
+  "MvbaOwner": null,
+  "NextTotalDue": 0.0,
+  "TaxRollOwner": {
+    "Id": 0,
+    "Name": "% UNION PACIFIC OIL & GAS CO",
+    "Address": {
+      "AddressType": "Tax Office",
+      "CareOf": null,
+      "City": "Fort Worth",
+      "EffectiveDate": null,
+      "ReturnDate": null,
+      "State": "TX",
+      "Street": "PO Box 7",
+      "ZipCode": "76101",
+      "ZipPlus": "0007",
+      "IsValid": false
+    }
+  },
+  "PrimaryDataLoadDate": "\/Date(1428296400000-0500)\/",
+  "PropertyType": "Oil",
+  "SitusAddress": {
+    "$type": "Mvba.Common.Messaging.SuitSystem.Messages.Address, Mvba.Common",
+    "AddressType": "Tax Office",
+    "City": "",
+    "State": "",
+    "Street": "",
+    "ZipCode": "",
+    "ZipPlus": ""
+  },
+  "SuitCauseNumber": "",
+  "TaxRecords": {
+    "$type": "System.Collections.Generic.List`1[[Mvba.Common.Messaging.SuitSystem.Messages.TaxRecord, Mvba.Common]], mscorlib",
+    "$values": [
+      {
+        "$type": "Mvba.Common.Messaging.SuitSystem.Messages.TaxRecord, Mvba.Common",
+        "BaseTax": 10.79,
+        "CancelIndicator": "No",
+        "DataLoadDate": "\/Date(1428296400000-0500)\/",
+        "DelinquencyDate": "\/Date(1422770400000-0600)\/",
+        "InterestSinkingTax": 1.02,
+        "MaintenanceOperationsTax": 9.77,
+        "PaidIndicator": "No",
+        "RollbackIndicator": "N",
+        "SubjurisdictionId": 6610,
+        "TaxRecordId": 0,
+        "PropertyAccountId": 4373426,
+        "TaxYear": 2014
+      },
+      {
+        "$type": "Mvba.Common.Messaging.SuitSystem.Messages.TaxRecord, Mvba.Common",
+        "BaseTax": 26.36,
+        "CancelIndicator": "No",
+        "DataLoadDate": "\/Date(1428296400000-0500)\/",
+        "DelinquencyDate": "\/Date(1422770400000-0600)\/",
+        "InterestSinkingTax": 3.66,
+        "MaintenanceOperationsTax": 22.7,
+        "PaidIndicator": "No",
+        "RollbackIndicator": "N",
+        "SubjurisdictionId": 6612,
+        "TaxRecordId": 0,
+        "PropertyAccountId": 4373426,
+        "TaxYear": 2014
+      },
+      {
+        "$type": "Mvba.Common.Messaging.SuitSystem.Messages.TaxRecord, Mvba.Common",
+        "BaseTax": 1.75,
+        "CancelIndicator": "No",
+        "DataLoadDate": "\/Date(1428296400000-0500)\/",
+        "DelinquencyDate": "\/Date(1422770400000-0600)\/",
+        "InterestSinkingTax": 0.0,
+        "MaintenanceOperationsTax": 1.75,
+        "PaidIndicator": "No",
+        "RollbackIndicator": "N",
+        "SubjurisdictionId": 6611,
+        "TaxRecordId": 0,
+        "PropertyAccountId": 4373426,
+        "TaxYear": 2014
+      }
+    ]
+  },
+  "Id": "EnterprisePropertyAccount/4373426"
+}

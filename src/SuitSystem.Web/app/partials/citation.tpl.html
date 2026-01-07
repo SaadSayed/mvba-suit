@@ -1,0 +1,142 @@
+<form name="citationForm" class="mvba_form">
+    <track-changes item="item" except="['CanBeDeleted']" controls="trackerControls"></track-changes>
+    <fieldset ng-disabled="item.IsDeactivated">
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ caseId" title-1="'Case'" link-2="'defendant/'+ caseId + '/'+ defendantId +'/edit'" title-2="'Defendant'" ng-if="defendantId !== undefined"></breadcrumbs>
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ caseId" title-1="'Case'" link-2="'caseHistory/'+ caseId +'/edit'" title-2="'Case History'" ng-if="defendantId === undefined"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="defendantName" class="control-label">Defendant Name: </label>
+            </div>
+            <div class="form-field">
+                <span id="defendantName" ng-bind-html="item.DefendantName"></span>
+            </div>
+        </div>
+        <div ng-show="item.HasServiceParties">
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="serviceParty" class="control-label">Service Party: </label>
+                </div>
+                <div class="form-field">
+                    <span id="serviceParty" ng-bind-html="item.ServiceParty"></span>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-label">
+                    <label for="servicePartyType" class="control-label">Service Party Type: </label>
+                </div>
+                <div class="form-field">
+                    <span id="servicePartyType" ng-bind-html="item.ServicePartyType"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="serviceAddress" class="control-label">Service Address: </label>
+            </div>
+            <div class="form-field">
+                <span id="serviceAddress" ng-bind-html="item.ServiceAddress"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="serviceType" class="control-label">Service Type: </label>
+            </div>
+            <div class="form-field">
+                <span id="serviceType" ng-bind-html="item.ServiceType"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-show="item.HasSecretaryOfState">
+            <div class="form-label">
+                <label for="secretaryOfStateType" class="control-label">Secretary of State Type:: </label>
+            </div>
+            <div class="form-field">
+                <span id="secretaryOfStateType" ng-bind-html="item.SecretaryOfStateType"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="citationDate" class="control-label">Citation Date: </label>
+            </div>
+            <div class="form-field">
+                <span id="citationDate" ng-bind-html="parseCitationDate(item.CitationDate)  | date:'MM/dd/yyyy'"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="issueDate" class="control-label">Issue Date: </label>
+            </div>
+            <div class="form-field">
+                <date-input id="'issueDate'" ng-model="item.IssueDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="outcome" class="control-label">Outcome: </label>
+            </div>
+            <div class="form-field">
+                <select id="outcome" ng-options="item.Value for item in item.Outcome.Values track by item.Key" ng-model="item.Outcome.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="outcomeDate" class="control-label">Outcome Date: </label>
+            </div>
+            <div class="form-field">
+                <date-input id="'outcomeDate'" ng-model="item.OutcomeDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div ng-show="item.HasPublicationDates">
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="firstPublicationDate" class="control-label">First Publication Date: </label>
+                </div>
+                <div class="form-field">
+                    <date-input id="'firstPublicationDate'" ng-model="item.FirstPublicationDate"></date-input>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="secondPublicationDate" class="control-label">Second Publication Date: </label>
+                </div>
+                <div class="form-field">
+                    <date-input id="'secondPublicationDate'" ng-model="item.SecondPublicationDate"></date-input>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="returnDate" class="control-label">Return Date: </label>
+            </div>
+            <div class="form-field">
+                <date-input id="'returnDate'" ng-model="item.ReturnDate"></date-input>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="comments" class="control-label">Comments: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="comments" class="form-control textbox_400px" ng-model="item.Comments" rows="5"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn fn="saveCitation()" ng-hide="item.IsDeactivated" button-type="'save'" class="'track'"></btn>
+        <delete-button ng-if="item.CanBeDeleted && !item.IsDeactivated" fn="deleteCitation()" entity-name="'citation'"></delete-button>
+        <btn button-type="'back'" display-text="'Case History'" link="'caseHistory/'+ caseId +'/edit'" ng-if="defendantId === undefined"></btn>
+        <btn button-type="'back'" display-text="'Defendant'" link="'defendant/'+ caseId + '/' + defendantId +'/edit'" ng-if="defendantId !== undefined"></btn>
+        <btn button-type="'back'" display-text="'Case'" link="'suitCase/'+ item.CaseId"></btn>
+    </div>
+</form>

@@ -1,0 +1,10 @@
+<fieldset>
+    <breadcrumbs current-page-title="'Summary Report'"></breadcrumbs>
+    <div class="form-container">
+        <mvba-multi-select id="'jurisdictions'" label="'Jurisdiction'" all-options="item.Jurisdiction.Values" selected-options="item.Jurisdiction.SelectedValues" value="'Key'" display-value="'Value'" on-change="updateSubjurisdictions()"></mvba-multi-select>
+    </div>
+    <date-range label="'Event Date Range'" ng-model-from="item.EventDateFrom" ng-model-to="item.EventDateTo" input-id-from="'eventDateFrom'" input-id-to="'eventDateTo'"></date-range>
+    <div id="buttons" class="buttons" ng-show="item.Jurisdiction.SelectedValues.length > 0">
+        <btn button-type="'download'" id="'btnDownloadSummaryReport'" fn="downloadSummaryReport()" display-text="'Summary'"></btn>
+    </div>
+</fieldset>

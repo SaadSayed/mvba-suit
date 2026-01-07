@@ -1,0 +1,4 @@
+<span class="angular-buttons">
+    <modal title="'Delete!'" body="body" confirm-fn="fn()" modal-id="'deleteModal_'+id" modal-size="'sm'"></modal>
+    <button id="{{ id }}" class="button btn btn-default {{ buttonStyle }} {{ class }}" data-toggle="modal" data-target="#deleteModal_{{ id }}"><i class="{{icon}}"></i><span ng-if="selectedItems"> <i class="fa fa-check" ></i></span> {{ displayText }}</button>
+</span>

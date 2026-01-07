@@ -1,0 +1,36 @@
+<fieldset>
+    <breadcrumbs current-page-title="title"></breadcrumbs>
+    <div class="listings">
+        <div>
+            <table id="tblHistory" class="table table-striped table-condensed table-hover" ng-show="item.Events.length > 0">
+                <thead>
+                <tr>
+                    <th class="tablesort-sortable" sort="Event">Case</th>
+                    <th class="tablesort-sortable" sort="Event">Event</th>
+                    <th class="tablesort-sortable" sort="EventDate">Event Date</th>
+                    <th class="tablesort-sortable" sort="CreateDate">Create Date</th>
+                    <th class="tablesort-sortable" sort="CreatedBy">Created By</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="item in item.Events" non-angular="true" class="ui-state-default" ng-class="{ 'font-weight-normal': item.ParentKey}"> 
+                    <td><a href="/#/suitCase/{{item.CaseId}}">{{ item.CaseNumber }}</a></td>
+                    <td>
+                        <span ng-if="!item.EventUrl" ng-bind-html="item.EventDescription | nl2br"></span>
+                        <span ng-if="item.EventUrl && !item.IsComment">
+                            <a ng-if="item.IsAngularLink" href="/#{{item.EventUrl}}">{{item.EventDescription}}</a>
+                            <a ng-if="!item.IsAngularLink" href="{{item.EventUrl}}">{{item.EventDescription}}</a>
+                        </span>
+                        <span ng-if="item.EventUrl && item.IsComment">
+                            {{item.EventDescription}}
+                        </span>
+                    </td>
+                    <td>{{ parseRequestDate(item.EventDate) | date:'MM/dd/yyyy'}}</td>
+                    <td>{{ parseRequestDate(item.CreateDate) | date:'MM/dd/yyyy'}}</td>
+                    <td>{{ item.User }}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</fieldset>

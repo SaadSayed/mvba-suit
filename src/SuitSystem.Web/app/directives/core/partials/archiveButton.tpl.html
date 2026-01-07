@@ -1,0 +1,4 @@
+<span class="angular-buttons">
+    <modal title="'Archive!'" body="body" confirm-fn="fn()" modal-id="'archiveModal_'+id" modal-size="'sm'"></modal>
+    <button id="{{ id }}" class="button btn btn-default {{ buttonStyle }}" data-toggle="modal" data-target="#archiveModal_{{ id }}"><i class="fa fa-trash-o"></i><span ng-if="selectedItems"> <i class="fa fa-check" ></i></span> {{ displayText }}</button>
+</span>

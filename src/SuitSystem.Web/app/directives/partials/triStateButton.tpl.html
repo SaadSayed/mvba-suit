@@ -1,0 +1,12 @@
+<div>
+    <button type="button" id="{{ btnId }}"  name="{{ btnName }}" class="btn btn-xs btn" ng-click="update(item)">
+        <span ng-show="item.shape !=='dash' && item.shape !== 'checked'"><i class="fa fa-check"></i></span>
+        <span ng-show="item.shape === 'dash'" class="bold" style="padding: 0px 1pt;">X</span>
+        <span ng-show="item.shape === 'checked'" class="bold" style="padding: 0px 1pt;">R</span>
+    </button>
+    <span class="left-padding-5">
+        <span ng-show="item.shape !=='dash' && item.shape !== 'checked'">Include</span>
+        <span ng-show="item.shape === 'dash'">Exclude</span>
+        <span ng-show="item.shape === 'checked'">Require</span> {{ " "+label }}<label class="left-padding-5 no-width"></label>
+    </span>
+</div>

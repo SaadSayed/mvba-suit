@@ -1,0 +1,101 @@
+<div class="caseDetailsRow">
+    <div class="row bottom-padding-10" ng-show="record.ShowWorkingSets">
+        <div class="col-md-12">
+            <label class="control-label">Working Sets: </label>
+            <span ng-repeat="name in record.WorkingSets" class="right-padding-10">
+                <label class="label label-info">{{ name }}</label>
+            </span>
+            <label class="label label-danger" ng-show="record.ErrorAddingToWS">{{ record.ErrorAddingToWS }}</label>
+        </div>
+    </div>
+    <div class="row bottom-padding-10">
+        <div class="col-md-1 md-1-half-width">
+            <input type='checkbox' name='cases' ng-model='record.Selected' data-id="{{ record.Id }}" />
+        </div>
+        <div class="col-md-11">
+            <div class="row">
+                <div class="col-md-7"><span class="label-result">Styling: </span><a href="/#/suitCase/{{ record.ControlNumber }}" target="_blank">{{ record.PlaintiffStyling }} vs. {{ record.DefendantStyling }}</a></div>
+                <div class="col-md-5"><div ng-show="record.CaseStatus"><span class="label-result">Case Status: </span>{{ record.CaseStatus }} {{record.SuitType ? "(" + record.SuitType+")" : ""}}</div></div>
+            </div>
+            <div class="row top-padding-10">
+                <div class="col-md-2" style="width: 20%">
+                    <div class="table-tax-amounts">
+                        <div class="table-row-tax-amounts">
+                            <div class="table-col-tax-amounts">
+                                <div ng-show="record.CauseNumber" class="bold"><span class="label-result">Cause#: </span><span class="display-inline">{{ record.CauseNumber }}</span></div>
+                                <div><span class="label-result">Control#: </span><a href="/#/suitCase/{{ record.ControlNumber }}" target="_blank">{{ record.ControlNumber }}</a></div>
+                                <div ng-show="record.BankruptcyNumber"><span class="label-result">Bankruptcy#: </span><a href="/#/bankruptcy/{{ record.BankruptcyCaseId }}" target="_blank">{{ record.BankruptcyNumber }}</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2" style="width: 20%">
+                    <div class="table-tax-amounts">
+                        <div class="table-row-tax-amounts">
+                            <div class="table-col-tax-amounts">
+                                <div ng-show="record.DateFiled"><span class="label-result">Date Filed: </span><span ng-bind-html="::record.DateFiled | asRawHtml"></span></div>
+                                <div ng-show="record.CreateDate"><span class="label-result">Created: </span><span ng-bind-html="::record.CreateDate | asRawHtml"></span></div>
+                                <div ng-show="record.JudgmentDate"><span class="label-result">Jdg. Date: </span><span ng-bind-html="::record.JudgmentDate | asRawHtml"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8 pull-left" style="width: 60%">
+                    <div class="table-tax-amounts">
+                        <div class="table-row-tax-amounts" ng-repeat="description in record.AmountsDue">
+                            <div class="label-result tax-label">{{description.Label}}</div>
+                            <div class="tax-amount"><span ng-if="description.BaseTax">{{ description.BaseTax }} BT</span></div>
+                            <span class="tax-filler">&nbsp;</span>
+                            <div class="tax-amount"><span ng-if="description.TotalDue">{{ description.TotalDue }} TD</span></div>
+                            <span class="tax-filler">&nbsp;</span>
+                            <div class="tax-years"><span ng-if="description.YearsDue">({{ description.YearsDue }})</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" ng-show="record.AccountNumbers">
+                <div class="col-md-12 top-padding-10">
+                    <span class="label-result">Accounts:&nbsp;</span>{{ record.AccountNumbers }}
+                </div>
+            </div>
+            <div class="row" ng-show="record.CaseAlert">
+                <div class="col-md-12 top-padding-10">
+                    <span class="label-result">Case Alert:&nbsp;</span><span class="print-element-highlight">{{ record.CaseAlert }}</span>
+                </div>
+            </div>
+            <div ng-show="record.Defendants.length > 0">
+                <div class="row">
+                    <div class="col-md-12">&nbsp;</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-1 md-1-half-width">&nbsp;</div>
+                    <div class="col-md-11" style="padding: 10px;">
+                        <div ng-repeat="defendant in record.Defendants">
+                            <table class="table table-condensed">
+                                <tr>
+                                    <td>
+                                        <div><span class="label-result">Defendant:</span>&nbsp;<a href="/#/defendant/{{ record.Id }}/{{ defendant.Id }}/edit" target="_blank">{{ defendant.Name }}</a></div>
+                                        <div style="padding-bottom: 5px;">{{ defendant.ServiceAddress }}</div>
+                                        <div class="row">
+                                            <div class="col-md-1 md-1-half-width">&nbsp;</div>
+                                            <div class="col-md-11">
+                                                <div class="label-result">Citation(s):</div>
+                                                <div ng-repeat="citation in defendant.Citations" ng-show="defendant.Citations.length != 0">
+                                                    <div style="padding-bottom: 5px;"><a href="/#/citation/{{ record.Id }}/{{ defendant.Id }}/{{ citation.Id }}/edit" target="_blank">{{ citation.Details }}</a></div>
+                                                    <div ng-show="citation.Comments">Comment: {{citation.Comments}}</div>
+                                                </div>
+                                                <div ng-show="defendant.Citations.length == 0">
+                                                    <div>No Citation Issued ({{defendant.ServiceType}})</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

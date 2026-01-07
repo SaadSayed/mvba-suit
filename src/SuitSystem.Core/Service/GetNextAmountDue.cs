@@ -1,0 +1,67 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+
+using JetBrains.Annotations;
+
+using MediatR;
+
+using SuitSystem.Core.Domain.NamedConstants;
+using SuitSystem.Core.Persistence.RavenDb;
+
+namespace SuitSystem.Core.Service
+{
+    [UsedImplicitly]
+    public sealed class GetNextAmountDue : RequestHandler<GetNextAmountDue.Request, CalculatedAmountsDue>
+    {
+        private readonly IMediator _mediator;
+
+        [System.Diagnostics.DebuggerStepThrough]
+        public GetNextAmountDue(
+            IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        private CalculatedAmountsDue Get(IHaveCurrentTotalDue propertyAccount, [CanBeNull] IReadOnlyCollection<string> subjurisdictionKeys, SubstantialListQueryModel queryModel)
+        {
+            var taxRecords = _mediator.Send(new FilterTaxRecordsForAmountDue.Request(propertyAccount.TaxRecords, subjurisdictionKeys, queryModel.TaxYearFrom, queryModel.TaxYearTo)).Result;
+            if (queryModel.AccountsWithNoAttorneyFees == Option_IncludeExclude.Exclude)
+            {
+                taxRecords = taxRecords.Where(y => y.NextFeeDue > 0M);
+            }
+
+            if (queryModel.NonDelinquent == Option_IncludeExclude.Exclude)
+            {
+                taxRecords = taxRecords.Where(y => y.IsNextDelinquent);
+            }
+
+            var filtered = taxRecords.ToList();
+            return new CalculatedAmountsDue
+            {
+                BaseTax = filtered.Sum(x => x.BaseTax),
+                TotalDue = filtered.Sum(x => x.NextTotalDue),
+                YearsDue = filtered.Select(x => x.TaxYear).ToList()
+            };
+        }
+
+        protected override CalculatedAmountsDue Handle(Request request)
+        {
+            return Get(request.PropertyAccount, request.SubjurisdictionKeys, request.QueryModel);
+        }
+
+        [System.Diagnostics.DebuggerStepThrough]
+        public sealed class Request : IRequest<CalculatedAmountsDue>
+        {
+            public Request(IHaveCurrentTotalDue propertyAccount, [CanBeNull] IReadOnlyCollection<string> subjurisdictionKeys, SubstantialListQueryModel queryModel)
+            {
+                SubjurisdictionKeys = subjurisdictionKeys;
+                PropertyAccount = propertyAccount;
+                QueryModel = queryModel;
+            }
+
+            public IHaveCurrentTotalDue PropertyAccount { get; }
+            public IReadOnlyCollection<string> SubjurisdictionKeys { get; }
+            public SubstantialListQueryModel QueryModel { get; }
+        }
+    }
+}

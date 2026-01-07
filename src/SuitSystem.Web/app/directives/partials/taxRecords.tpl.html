@@ -1,0 +1,199 @@
+<div>
+    <div class="panel panel-info"><!-- this is referenced by html tag tax-data -->
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <a role="button" data-toggle="collapse" data-target="#collapseTaxRecords" aria-expanded="true" aria-controls="collapseTaxRecords" class="cursor">Tax Records</a>
+                <span class="pull-right">
+                    <btn id="'edit_taxRecords'" ng-hide="edit || item.TaxRecords.length === 0" fn="editForm()" button-size="'small'" button-type="'edit'" display-text="''"></btn>
+                    <btn id="'close_taxRecords'" ng-show="edit" fn="closeForm()" button-size="'small'" button-type="'close'" display-text="''"></btn>
+                </span>
+            </h3>
+        </div>
+        <div id="collapseTaxRecords" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="collapseTaxRecords">
+            <div class="panel-body">
+                <div class="panel-padding">
+                    <div ng-hide="edit">
+                        <div class="pull-right right-padding-20 bottom-padding-10" ng-show="item.TaxRecords.length > 0">
+                            <select ng-model="item.TaxCalculationMonth.SelectedValue" ng-options="item.Value for item in item.TaxCalculationMonth.Values track by item.Key"></select>
+                            <input type="text" ng-model="item.TaxCalculationYear" maxlength="4" style="width: 50px;">&nbsp;
+                            <btn id="'btnUpdateTaxes'" fn="calculateTaxes()" button-type="'calculate'" button-size="'xs'" display-text="'Calculate Total Due'"></btn>
+                        </div>
+                        <table width="100%" class="table table-condensed" ng-show="item.TaxRecords.length > 0">
+                            <thead>
+                                <tr align="center">
+                                    <th class="left-padding-32">Subjurisdiction</th>
+                                    <th class="left-padding-32">Tax Year</th>
+                                    <th class="align-right right-padding-10">Base Tax</th>
+                                    <th ng-show="item.ShowMOIS" class="align-right right-padding-10">M&amp;O</th>
+                                    <th ng-show="item.ShowMOIS" class="align-right right-padding-10">I&amp;S</th>
+                                    <th class="align-right right-padding-10">Penalty</th>
+                                    <th class="align-right right-padding-10">Interest</th>
+                                    <th class="align-right right-padding-10">Fees</th>
+                                    <th class="align-right">Total</th>
+                                    <th class="align-center" ng-if="entityType === 'bankruptcy'">Estimated</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="taxRecord in item.TaxRecords" class="tblItemStyle">
+                                    <td class="left-padding-32">
+                                        <span ng-show="taxRecord.IsSubTotal" class="bold">Year Total</span>
+                                        <span ng-show="taxRecord.IsTotal" class="bold">{{ taxRecord.TotalDescription}}</span>
+                                        <span ng-show="!(taxRecord.IsSubTotal || taxRecord.IsTotal)">{{ taxRecord.SubjurisdictionName }}</span>
+                                    </td>
+                                    <td class="left-padding-32">
+                                        <span ng-show="!taxRecord.IsTotal" ng-class="{ bold: taxRecord.IsSubTotal }">{{ taxRecord.TaxYear}}</span>
+                                    </td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.BaseTax | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.MaintenanceOperationsTax | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.InterestSinkingTax | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.PenaltyDue | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.InterestDue | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.FeeDue | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.TotalDue | number:2 }}</td>
+                                    <td class="align-center right-padding-10" ng-if="entityType === 'bankruptcy'"><i class="fa fa-check" ng-if="taxRecord.IsEstimate"></i></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="panel-padding center">
+                            <div id="no_tax_records_message"  class="bold" ng-show="item.TaxRecords.length === 0">
+                                No Tax Records!
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-show="edit" class="side-panel-padding">
+                        <table class="table table-striped table-condensed" ng-show="item.TaxRecords.length > 0">
+                            <thead>
+                                <tr align="center">
+                                    <th class="left-padding-32">Subjurisdiction</th>
+                                    <th class="left-padding-32">Tax Year</th>
+                                    <th class="align-right right-padding-10">Base Tax</th>
+                                    <th ng-show="item.ShowMOIS" class="align-right right-padding-10">M&amp;O</th>
+                                    <th ng-show="item.ShowMOIS" class="align-right right-padding-10">I&amp;S</th>
+                                    <th class="align-right right-padding-10">Penalty</th>
+                                    <th class="align-right right-padding-10">Interest</th>
+                                    <th class="align-right right-padding-10">Fees</th>
+                                    <th class="align-right">Total</th>
+                                    <th class="align-right" ng-if="entityType === 'bankruptcy'">Estimated</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="taxRecord in item.TaxRecords track by $index">
+                                    <td class="left-padding-32">
+                                        <span ng-show="taxRecord.IsSubTotal" class="bold">Year Total</span>
+                                        <span ng-show="taxRecord.IsTotal" class="bold">{{ taxRecord.TotalDescription}}</span>
+                                        <span ng-show="!(taxRecord.IsSubTotal || taxRecord.IsTotal)">{{ taxRecord.SubjurisdictionName }}</span>
+                                    </td>
+                                    <td class="left-padding-32">
+                                        <span ng-show="!taxRecord.IsTotal" ng-class="{ bold: taxRecord.IsSubTotal }">{{ taxRecord.TaxYear}}</span>
+                                    </td>
+                                    <td class="align-right">
+                                        <span class="bold" ng-show="(taxRecord.IsSubTotal || taxRecord.IsTotal)">{{ taxRecord.BaseTax | number:2 }}</span>
+                                        <span ng-show="!(taxRecord.IsSubTotal || taxRecord.IsTotal)"><input type="text" ng-model="taxRecord.BaseTax" class="form-control tabletextbox align-right" ng-blur="calculateTotalDue(taxRecord)"/></span>
+                                    </td>
+                                    <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.MaintenanceOperationsTax | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.InterestSinkingTax | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.PenaltyDue | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.InterestDue | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.FeeDue | number:2 }}</td>
+                                    <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.TotalDue | number:2 }}</td>
+                                    <td class="align-center right-padding-10" ng-if="entityType === 'bankruptcy'"><input ng-if="!taxRecord.IsSubTotal && !taxRecord.IsTotal" name="isEstimate" type="checkbox" ng-model="taxRecord.IsEstimate"></td>
+                                    <td class="align-center">
+                                        <delete-button ng-if="!(taxRecord.IsSubTotal || taxRecord.IsTotal)" id="'delete_tax_'+$index" fn="confirmToDeleteTaxRecord(taxRecord)" custom-confirm-message="getDeleteTaxRecordConfirmationMessage(taxRecord)" display-text="getDeleteTaxRecordButtonText(taxRecord)" button-size="'small'"></delete-button>
+                                        <delete-button ng-if="taxRecord.IsSubTotal" id="'delete_tax_'+taxRecord.TaxYear" fn="confirmToDeleteTaxRecord(taxRecord)" custom-confirm-message="getDeleteTaxRecordConfirmationMessage(taxRecord)" display-text="getDeleteTaxRecordButtonText(taxRecord)" button-size="'small'"></delete-button>
+                                        <delete-button ng-if="taxRecord.IsTotal" id="'delete_all_taxes'" fn="confirmToDeleteTaxRecord(taxRecord)" custom-confirm-message="getDeleteTaxRecordConfirmationMessage(taxRecord)" display-text="getDeleteTaxRecordButtonText(taxRecord)" button-size="'small'"></delete-button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>&nbsp;</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p>&nbsp;</p>
+    <div class="panel panel-info"  ng-hide="item.IsDeactivated">
+        <div class="panel-heading">
+            <h3 class="panel-title">Add Taxes for Year
+                <span class="pull-right" style="vertical-align: middle;">
+                    <track-changes item="item.TaxData.NewItems" target="'save_newTax'"></track-changes>
+                    <input id="addTaxYear" type="text" autocomplete="off" ng-model="item.Request.TaxYear" ng-enter="addTaxRecords()" class="form-control tabletextbox align-right">&nbsp;&nbsp;
+                    <a id="add_newTax" ng-click="addTaxRecords()" ng-disabled="inValidTaxYear()" ng-hide="addTaxes" class="btn btn-xs btn-default">Add Year</a>
+                    <a id="cancel_newTax" ng-click="cancelAddTaxRecords()" ng-show="addTaxes" class="btn btn-sm btn-default">Cancel</a>
+                </span></h3>
+        </div>
+        <div class="panel-body">
+            <table ng-show="item.Id > 0 && addTaxes" class="table table-striped table-condensed">
+                <thead>
+                <tr align="center">
+                    <th class="left-padding-32">Subjurisdiction</th>
+                    <th class="left-padding-45">Base Tax</th>
+                    <th>Delinquency Date</th>
+                    <th class="center" ng-if="entityType === 'bankruptcy'">Estimated</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="taxRecord in item.AddTaxRecords track by $index">
+                    <td class="left-padding-32">{{ taxRecord.SubjurisdictionName }}</td>
+                    <td class="left-padding-45">
+                        <input id="addBaseTax_{{ $index }}" type="text" ng-model="taxRecord.BaseTax" class="form-control tabletextbox align-right" />
+                    </td>
+                    <td class="left-padding-45"><date-input ng-model="taxRecord.DelinquencyDate"></date-input></td>
+                    <td class="center" ng-if="entityType === 'bankruptcy'"><input name="isEstimate" type="checkbox" ng-model="taxRecord.IsEstimate"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div ng-show="item.ShowJudgmentTaxRecords">
+        <p>&nbsp;</p>
+        <div class="panel panel-info"><!-- this is referenced by html tag judgment tax-data -->
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <a role="button" data-toggle="collapse" data-target="#collapseJudgmentTaxRecords" aria-expanded="true" aria-controls="collapseJudgmentTaxRecords" class="cursor">Judgment Tax Records</a>
+                </h3>
+            </div>
+            <div id="collapseJudgmentTaxRecords" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="collapseTaxRecords">
+                <div class="panel-body">
+                    <div class="panel-padding">
+                        <table width="100%" class="table table-condensed" ng-show="item.JudgmentTaxRecords.length > 0">
+                            <thead>
+                            <tr align="center">
+                                <th class="left-padding-32">Subjurisdiction</th>
+                                <th class="left-padding-32">Tax Year</th>
+                                <th class="align-right right-padding-10">Base Tax</th>
+                                <th ng-show="item.ShowMOIS" class="align-right right-padding-10">M&amp;O</th>
+                                <th ng-show="item.ShowMOIS" class="align-right right-padding-10">I&amp;S</th>
+                                <th class="align-right right-padding-10">Penalty</th>
+                                <th class="align-right right-padding-10">Interest</th>
+                                <th class="align-right right-padding-10">Fees</th>
+                                <th class="align-right">Total</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="taxRecord in item.JudgmentTaxRecords" class="tblItemStyle">
+                                <td class="left-padding-32">
+                                    <span ng-show="taxRecord.IsSubTotal" class="bold">Year Total</span>
+                                    <span ng-show="taxRecord.IsTotal" class="bold">{{ taxRecord.TotalDescription}}</span>
+                                    <span ng-show="!(taxRecord.IsSubTotal || taxRecord.IsTotal)">{{ taxRecord.SubjurisdictionName }}</span>
+                                </td>
+                                <td class="left-padding-32">
+                                    <span ng-show="!taxRecord.IsTotal" ng-class="{ bold: taxRecord.IsSubTotal }">{{ taxRecord.TaxYear}}</span>
+                                </td>
+                                <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.BaseTax | number:2 }}</td>
+                                <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.MaintenanceOperationsTax | number:2 }}</td>
+                                <td class="align-right right-padding-10" ng-show="item.ShowMOIS" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.InterestSinkingTax | number:2 }}</td>
+                                <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.PenaltyDue | number:2 }}</td>
+                                <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.InterestDue | number:2 }}</td>
+                                <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.FeeDue | number:2 }}</td>
+                                <td class="align-right right-padding-10" ng-class="{ bold: taxRecord.IsSubTotal || taxRecord.IsTotal}">{{ taxRecord.TotalDue | number:2 }}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

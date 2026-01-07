@@ -1,0 +1,53 @@
+<div>
+    <div class="form-container" ng-hide="edit">
+        <div class="form-label">
+            <label class='control-label bold'>Remedy Type: </label>
+        </div>
+        <div class="form-field">
+            <span class="display-text">{{item.RemedyType.Code.Value}}</span>
+            <span class="display-text" ng-class="{'text-danger': hasConfigError(item.RemedyType.Code)}">{{item.RemedyType.Code.Alert.Text}}</span>
+        </div>
+    </div>
+    <div class="form-container" ng-class="{'has-error': hasDamageTypeError(item.RemedyType.Code)}" ng-show="edit">
+        <div class="form-label">
+            <label for='remedyCode' class='control-label'>Remedy Type: </label>
+        </div>
+        <div class="form-field">
+            <select class="form-control" id="remedyCode" ng-options="item.Value for item in item.RemedyType.Values track by item.Key" ng-model="item.RemedyType.Code" ng-change="damageTypeCodeChange()">
+                <option value="">Select</option>
+            </select>
+            <span class="left-padding-5">
+                <btn fn="resetRemedyTypeCode()" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+            </span>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+    <div>
+        <div class="e-file-panel">
+            <h3>Damage Amount Types:</h3>
+        </div>
+        <div class="form-container" ng-repeat="damageAmountType in item.DamageAmountType.Codes" ng-hide="edit">
+            <div class="form-label">
+                <label class='control-label bold'>{{ damageAmountType.Description }}: </label>
+            </div>
+            <div class="form-field">
+                <span class="display-text">{{damageAmountType.Code.Value}}</span>
+                <span class="display-text" ng-class="{'text-danger': hasDamageTypeError(damageAmountType.Code)}">{{damageAmountType.Code.Alert.Text}}</span>
+            </div>
+        </div>
+        <div ng-repeat="damageAmountType in item.DamageAmountType.Codes" ng-show="edit">
+            <div class="form-container" ng-class="{'has-error': hasDamageTypeError(item.DamageAmountType.Code)}">
+                <div class="form-label">
+                    <label for="{{damageAmountType.Type}}" class='control-label'>{{damageAmountType.Description}}: </label>
+                </div>
+                <div class="form-field">
+                    <select class="form-control" id="{{damageAmountType.Type}}" ng-options="item.Value for item in item.DamageAmountType.Values track by item.Key" ng-model="item.DamageAmountType.Codes[$index].Code" ng-change="damageTypeCodeChange()">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="left-padding-5"><btn fn="resetDamageAmountTypeCode(item.DamageAmountType.Codes[$index])" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn></span>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

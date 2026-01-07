@@ -1,0 +1,20 @@
+<div id='lstSubjurisdictions'>
+    <div class="row bottom-padding-10" ng-repeat="subitem in items">
+        <div class="col-md-1 width-5">
+            <div ng-show="subitem.Active">
+                <span class="badge">{{ subitem.DisplayOrderNumber }}</span>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div ng-show="canChangeLookupData">
+                <a href="/#/subjurisdiction/{{key}}/{{ subitem.Id }}/edit/" can-click="canChangeLookupData">
+                    <div id="div_{{ subitem.DisplayOrderNumber }}">{{ subitem.ContractSortName }}</div>
+                </a>
+            </div>
+            <div ng-hide="canChangeLookupData">{{ subitem.ContractSortName }}</div>
+        </div>
+        <div class="col-md-6">
+            <div>{{ subitem.SubjurisdictionCode }}</div>
+        </div>
+    </div>
+</div>

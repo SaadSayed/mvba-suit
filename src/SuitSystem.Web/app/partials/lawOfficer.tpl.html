@@ -1,0 +1,123 @@
+<form name="lawOfficerForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'lawOfficers'" title-1="'Law Officer List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="county" class="control-label">County: </label>
+            </div>
+            <div class="form-field">
+                <select id="county" ng-disabled="isEdit" ng-options="item.Value for item in item.County.Values track by item.Id" ng-model="item.County.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="itemType" class="control-label">Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="itemType" ng-disabled="isEdit" ng-options="item.Value for item in item.LawOfficerType.Values track by item.Key" ng-model="item.LawOfficerType.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="precinctNumber" class="control-label">Precinct Number: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="precinctNumber" ng-disabled="isEdit" class="form-control zip_box"  ng-model="item.PrecinctNumber" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="divName" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="name" class="control-label">Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="name" class="form-control textbox_400px" ng-model="item.Name" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="divDateLastUpdated" class="form-container" ng-show="item.Id !== 0">
+            <div class="form-label">
+                <label class="control-label">Last Changed: </label>
+            </div>
+            <div class="form-field">
+                <span id="spanDateLastUpdated" ng-bind="item.DateLastUpdated"></span> by {{item.LastUpdatedBy}}
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="isServiceOfficer" class="control-label">Serves Citations: </label>
+            </div>
+            <div class="form-field">
+                <input id="isServiceOfficer" type="checkbox" ng-model="item.IsServiceOfficer">
+            </div>
+        </div>
+
+        <address ng-model="item.Address" label="'Address'" prefix="''"></address>
+        <div id="divPhone" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="phone_Number" class="control-label">Phone: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="phone_Number" name="phone.Number" class="mask phone_number form-control" maxlength="14" ng-model="item.Phone.Number" ui-mask="(999)999-9999" />
+                <label for="phone_Extension" class="no-width control-label">Extn: </label>
+                <input type="text" id="phone_Extension" class="phone_extension form-control" ng-model="item.Phone.Extension" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div id="divFax" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="fax_Number" class="control-label">Fax: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="fax_Number" name="fax.Number" class="phone_number mask form-control" maxlength="14" ng-model="item.Fax.Number" ui-mask="(999)999-9999" />
+                <label for="fax_Extension" class="no-width control-label">Extn: </label>
+                <input type="text" id="fax_Extension" class="phone_extension form-control"  ng-model="item.Fax.Extension" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="divContactName" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="contactName" class="control-label">Contact: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="contactName" class="form-control textbox_400px" ng-model="item.ContactName" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="divDeputyName" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="deputyName" class="control-label">Deputy: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="deputyName" class="form-control textbox_400px" ng-model="item.DeputyName" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="divComments" class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="comments" class="control-label">Comments: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="comments" class="form-control textbox_400px" rows="12" ng-model="item.Comment"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn ng-show="CanChangeLookupData" fn="saveLawOfficer()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-show="CanChangeLookupData" fn="deleteLawOfficer()" entity-name="'law officer'"></delete-button>
+            <btn ng-show="item.Id > 0 && CanChangeLookupData" link="'lawOfficer/new'" button-type="'new'"></btn>
+            <btn fn="printLawOfficer()" display-text="'Download Label'" button-type="'download'"></btn>
+        </div>
+    </fieldset>
+</form>

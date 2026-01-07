@@ -1,0 +1,21 @@
+<div>
+    <div class="form-container" show-errors="item.Validation" ng-if="item.HasTaxCalculationMonthAndYear">
+        <div class="form-label">
+            <label class="control-label">Tax Calc Month Year: </label>
+        </div>
+        <div class="form-field">
+            <select id="taxCalculationMonth" ng-options="item.Value for item in item.TaxCalculationMonth.Values track by item.Key" ng-model="item.TaxCalculationMonth.SelectedValue" class="form-control">
+                <option value>Select</option>
+            </select>
+            <span style="padding-left: 2px"><input id="taxCalculationYear" type="text" class="zip_box form-control" number maxlength="4" ng-model="item.TaxCalculationYear" /></span>
+        </div>
+    </div>
+    <div class="form-container" ng-if="item.HasTaxYearToBeExcluded">
+        <div class="form-label">
+            <label for="taxYearToBeExcluded"class="control-label">Exclude Tax Year: </label>
+        </div>
+        <div class="form-field">
+            <input type="text" id="taxYearToBeExcluded" ng-model="item.TaxYearToBeExcluded" class="form-control zip_box" maxlength="4" />
+        </div>
+    </div>
+</div>

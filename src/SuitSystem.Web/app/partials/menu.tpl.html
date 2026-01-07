@@ -1,0 +1,210 @@
+<div ng-controller="MenuCtrl">
+<nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+    <div class="container-fluid">
+        <div class="navbar-header hidden-xs">
+            <a class="navbar-brand" href="/#/">
+                <img src="/app/img/logo.png" alt="Integrated MVBA Property Account Collection Technology" class="hidden-xs hidden-sm"/>
+                <img src="/app/img/mini_logo.png" alt="Integrated MVBA Property Account Collection Technology" class="hidden-md hidden-lg"/>
+            </a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav navbar-right" ng-show="showMenu">
+                <li>
+                    <menu-search></menu-search>
+                </li>
+                <li id="accountsMenu" class="dropdown">
+                    <a class="no-style dropdown-toggle" id="lnkAccounts" data-toggle="dropdown">Accounts <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a id='lnkDataloads' href='/#/dataloads/' ng-show='CanManageDataloads'>Dataloads</a></li>
+                        <li><a id='lnkImportAccounts' href='/#/importAccounts/' ng-show='CanRequestMassMail'>Import Accounts</a></li>
+                        <li class="divider" ng-show='IsAdmin'></li>
+                        <li><a id='lnkSearchAccounts' href='/#/accounts/'>Search Accounts</a></li>
+                        <li><a id='lnkSubstantialList' href='/#/substantialList/'>Substantial List</a></li>
+                        <li><a id='lnkHoldReport' href='/#/holdReport/' ng-show='IsAdmin'>Hold Report</a></li>
+                        <li class="divider" ng-show='IsAdmin'></li>
+                        <li><a id='lnkWorkOrders' href='/UI/mailouts/work-orders' ng-show='CanRequestMassMail'>Mailout Work Orders</a></li>
+                        <li class="divider"></li>
+                        <li><a id='lnkBatches' href='/#/batches'>My Batches<span class="left-padding-10"><span class="label label-default">{{ Batch.Count }}</span></span></a></li>
+                        <li><a id='lnkAddNewBatch' data-toggle="modal" data-target="#addBatchModal">Create Batch</a></li>
+                        <li><a id='lnkChangeDefaultBatch' data-toggle="modal" data-target="#changeDefaultBatchModal">Change default batch</a></li>
+                        <li class="divider"></li>
+                        <li ng-hide="Batch.HasBatches"><a>No batches</a></li>
+                        <li>
+                            <a ng-repeat="batch in Batch.AllBatches" ng-href="/#/batch/{{ batch.Id }}/edit" ng-if="Batch.HasBatches">
+                                <span>{{ batch.Name }}<span class="left-padding-20" ng-show="batch.IsDefault"><span class="label label-primary">Active</span></span></span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="no-style dropdown-toggle" id="lnkCases" data-toggle="dropdown">Case <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a id="lnkMenuAddCase" class="addNewCase" data-toggle="modal" data-target="#selectMenuSuitType">Create Case</a></li>
+                        <li><a id="lnkSearchCases" href="/#/caseSearch/">Search Cases</a></li>
+                        <li><a id="lnkSales" href="/#/sales/">Sales</a></li>
+                        <li><a id="lnkSettings" href="/#/settings/">Settings</a></li>
+                        <li><a id='lnkSearchAdvanced' href='/#/advancedSearch/'>Advanced Case Search</a></li>
+                        <li><a id="lnkEFileTexasEnvelopes" href="/#/eFileTexasFilings/" ng-show='CanEFile || IsAdmin'>View eFiling Queue</a></li>
+                        <li class="divider"></li>
+                        <li><a id='lnkWorkingSets' href='/#/workingSets'>My Working Sets<span class="left-padding-10"><span class="label label-default">{{ WorkingSet.Count }}</span></span></a></li>
+                        <li><a id='lnkAddWorkingSet' data-toggle="modal" data-target="#addWorkingSetModal">Create Working Set</a></li>
+                        <li><a id='lnkChangeDefaultWorkingSet' data-toggle="modal" data-target="#changeDefaultWorkingSetModal">Change Active Working Set</a></li>
+                        <li class="divider"></li>
+                        <li ng-hide="WorkingSet.HasWorkingSets"><a>No Working Sets</a></li>
+                        <li ng-repeat="workingSet in WorkingSet.AllWorkingSets">
+                            <a href="{{ getWorkingSetUrl(workingSet) }}">
+                                <span>{{ workingSet.DisplayName }}<span class="left-padding-20" ng-show="workingSet.Current"><span class="label label-primary">Active</span></span></span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="no-style dropdown-toggle" id="lnkBankruptcies" data-toggle="dropdown">Bankruptcy <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a id="lnkAddBankruptcy" href="/#/bankruptcyCase/new" ng-show="CanChangeBankruptcies" class="addNewBankruptcy">Create Bankruptcy</a></li>
+                        <li><a id="lnkSearchBankruptcies" href="/#/bankruptcySearch/">Search Bankruptcies</a></li>
+                        <li><a id='lnkAdvancedSearchBankruptcies' href='/#/advancedBankruptcySearch/'>Advanced Bankruptcy Search</a></li>
+                        <li><a id="lnkNewBankruptcyUi" href="/UI/bankruptcy" ng-show="IsAdmin || CanChangeBankruptcies && LoginName!=='vickie'">Go to New UI</a></li>
+                        <li><a id="lnkAddBankruptcyNewUi" href="/UI/bankruptcy/new" ng-show="IsAdmin || CanChangeBankruptcies && LoginName!=='vickie'">Create Bankruptcy (new UI)</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="no-style dropdown-toggle" id="lnkReports" data-toggle="dropdown">Reports <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a id='lnkBTotalsReport' href='/#/bTotalsReport/new/'>B-Totals</a></li>
+                        <li><a id='lnkStatistics' href='/#/statistics/'>Statistics</a></li>
+                        <li><a id='lnkTeaReport' href='/#/teaReport/'>Texas Education Agency (TEA)</a></li>
+<!--                        <li><a id='lnkTrendsReport' href='/#/trendsReport/new/'>Trends</a></li>-->
+                        <li><a id='lnkYearTotalsReport' href='/#/yearTotalsReport/new/'>Year Totals</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown dropdown-large">
+                    <a class="dropdown-toggle exclude" id="lnkReference" data-toggle="dropdown">Reference <b class="caret"></b></a>
+                    <ul class="dropdown-menu dropdown-menu-large row" dropdown>
+                        <li ng-class="CanChangeBankruptcies || CanChangeLookupData ? 'col-sm-6' : 'col-sm-12'">
+                            <ul>
+                                <li class="dropdown-header" ng-show='CanRequestMassMail'>Mailouts</li>
+                                <li><a id='lnkMassMailDefaults' href='/UI/mailouts/jurisdiction-defaults' ng-show='CanChangeLookupData'>Jurisdiction Defaults</a></li>
+                                <li><a id='lnkLetterTemplates' href='/UI/mailouts/letter-templates' ng-show='CanChangeLookupData'>Letter Templates</a></li>
+                                <li class="divider" ng-show='IsAdmin'></li>
+                                <li class="dropdown-header">Suit</li>
+                                <li><a id='lnkSuitProcessingInstructionsList' href='/#/suitProcessingInstructions/'>Suit Processing Instructions</a></li>
+                                <li><a id='lnkAdminClerkList' href='/UI/clerks/'>Clerks</a></li>
+                                <li><a id='lnkAdminCommonDefendantList' href='/#/commonDefendants'>Common Defendants</a></li>
+                                <li><a id='lnkAdminCommonServicePartyList' href='/#/commonServiceParties/' ng-show='CanChangeLookupData'>Common Service Parties</a></li>
+                                <li><a id='lnkAdminCoPlaintiffList' href='/UI/coPlaintiffs/' ng-show='CanChangeLookupData'>Co-Plaintiffs</a></li>
+                                <li><a id='lnkAdminCoPlaintiffTypeList' href='/#/coPlaintiffTypes/' ng-show='CanChangeLookupData'>Co-Plaintiff Types</a></li>
+                                <li><a id='lnkAdminCountyList' href='/#/counties/'>Counties</a></li>
+                                <li><a id='lnkFormsBank' href='/#/formsBank/'>Forms Bank</a></li>
+                                <li><a id="lnkAdminJurisdictionList" href="/#/jurisdictions/">Jurisdictions</a></li>
+                                <li><a id="lnkAdminLawOfficerList" href="/#/lawOfficers/">Law Officers</a></li>
+                                <li><a id='lnkAdminNewspaperList' href='/UI/newspapers/'>Newspapers</a></li>
+                                <li><a id='lnkAdminStateCourtList' href='/#/stateCourts/'>State Courts</a></li>
+                                <li><a id="lnkAdminUSAttorneyList" href="/#/usAttorneys/" ng-show='CanChangeLookupData'>U.S. Attorneys</a></li>
+                            </ul>
+                        </li>
+                        <li class="col-sm-6">
+                            <ul>
+                                <li class="dropdown-header" ng-show='CanChangeBankruptcies'>Bankruptcy</li>
+                                <li><a id='lnkAdminClaimsAgentList' href='/UI/bankruptcy/claims-agents'>Claims Agents</a></li>
+                                <li><a id='lnkAdminCommonBankruptcyAttorneyList' href='/UI/bankruptcy/common-attorneys'>Common Attorneys</a></li>
+                                <li><a id='lnkAdminCommonBankruptcyTrusteeList' href='/UI/bankruptcy/common-trustees' ng-show='CanChangeBankruptcies'>Common Trustees</a></li>
+                                <li><a id='lnkAdminBankruptcyCourtList' href='/UI/bankruptcy/bankruptcy-courts' ng-show='CanChangeBankruptcies && CanChangeBankruptcyLookupData'>Courts</a></li>
+                                <li><a id='lnkAdminBankruptcyPacerNameCorrectionList' href='/UI/bankruptcy/pacer-names' ng-show='CanChangeBankruptcies && CanChangeBankruptcyLookupData'>PACER Name Corrections</a></li>
+                                <li class="divider" ng-show='CanChangeLookupData'></li>
+                                <li class="dropdown-header" ng-show='CanChangeLookupData'>Admin</li>
+                                <li><a id='lnkAdminAttorneyList' href='/#/attorneys/' ng-show='CanChangeLookupData'>Attorneys</a></li>
+                                <li><a id='lnkDashBoard' href='/#/dashBoard/' ng-show='IsAdmin'>Dashboard</a></li>
+                                <li><a id="lnkEFileTexasSettings" href="/#/eFileTexasSettings/" ng-show='CanChangeLookupData && CanChangeFilingStatus'>eFiling Settings</a></li>
+                                <li><a id='lnkEntityList' href='/#/entities/' ng-show='CanChangeLookupData'>Entities</a></li>
+                                <li><a id='lnkHoldsList' href='/UI/holds/' ng-show='CanChangeLookupData || CanManageDataloads'>Holds</a></li>
+                                <li><a id='lnkLegalDocumentList' href='/#/legalDocuments/' ng-show='CanChangeLookupData'>Legal Documents</a></li>
+                                <li><a id='lnkOfficeList' href='/#/offices/' ng-show='CanChangeLookupData'>Offices</a></li>
+                                <li><a id='lnkPenaltyAndInterestRateList' href='/#/penaltyAndInterestRates/' ng-show='CanChangeLookupData'>Penalty and Interest Rates</a></li>
+                                <li><a id='lnkAdminUserList' href='/#/users/' ng-show='CanChangeLookupData'>Users</a></li>
+                            </ul>
+                        </li>
+                        <li class="col-sm-6">
+	                        <ul>
+		                        <li class="divider"></li>
+		                        <li><a href="/ReleaseNotes/index.html" target="_ReleaseNotes">Release Notes</a></li>
+	                        </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li id="impactSettings" class="dropdown">
+                    <a id="menuimpactSettings" class="no-style dropdown-toggle" data-toggle="dropdown"><i class="fa fa-lg fa-gear"></i> <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a><i class="fa fa-lg fa-user"></i><span style="padding-left: 10px;">{{ LoginName }}</span></a></li>
+                        <li class="divider"></li>
+                        <li><a id="lnkSetPageSize" data-toggle="modal" data-target="#setPageSizeModal">Set Page Size</a></li>
+                        <li class="dropdown-header">Paging Type:</li>
+                        <li><a id="lnkInfiniteScrolling" ng-click="setDefaultPagerType('scroll')">Infinite Scrolling <i class='fa fa-check' ng-show='DefaultPagerType === "scroll"'></i></a></li>
+                        <li><a id="lnkPager" ng-click="setDefaultPagerType('page')">Pager <i class='fa fa-check' ng-show='DefaultPagerType === "page"'></i></a></li>
+                        <li class="dropdown-header" ng-show='Permission.Actual.CanImpersonatePermissions'>--Permissions-- <a id="resetPermissions" ng-click="resetPermissions()">Reset Permissions</a><a id="removePermissions" ng-click="removeAllPermissions()">Remove All Permissions</a></li>
+                        <!-- alphabetical please -->
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanChangeBankruptcies"><a id="changeCanChangeBankruptcies" ng-click="changePermission('CanChangeBankruptcies')">To Change Bankruptcies <i class='fa fa-check' ng-show='CanChangeBankruptcies'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanChangeFilingStatus"><a id="changeCanChangeFilingStatus" ng-click="changePermission('CanChangeFilingStatus')">To Change Filing Status <i class='fa fa-check' ng-show='CanChangeFilingStatus'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanChangeLookupData"><a id="changeCanChangeLookupData" ng-click="changePermission('CanChangeLookupData')">To Change Lookup Data <i class='fa fa-check' ng-show='CanChangeLookupData'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanChangeBankruptcyLookupData"><a id="changeCanChangeBankruptcyLookupData" ng-click="changePermission('CanChangeBankruptcyLookupData')">To Change Bankruptcy Lookup Data <i class='fa fa-check' ng-show='CanChangeBankruptcyLookupData'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanChangeOthersComments"><a id="changeCanChangeOthersComments" ng-click="changePermission('CanChangeOthersComments')">To Change Others' Comments <i class='fa fa-check' ng-show='CanChangeOthersComments'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanDeactivateCase"><a id="changeCanDeactivateCase" ng-click="changePermission('CanDeactivateCase')">To Deactivate Cases <i class='fa fa-check' ng-show='CanDeactivateCase'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanDeleteUploadedFiles"><a id="changeCanDeleteUploadedFiles" ng-click="changePermission('CanDeleteUploadedFiles')">To Delete Uploaded Files <i class='fa fa-check' ng-show='CanDeleteUploadedFiles'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanEditAccountTaxes"><a id="changeCanEditAccountTaxes" ng-click="changePermission('CanEditAccountTaxes')">To Edit Account Taxes <i class='fa fa-check' ng-show='CanEditAccountTaxes'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanImportHolds"><a id="changeCanImportHolds" ng-click="changePermission('CanImportHolds')">To Import Holds <i class='fa fa-check' ng-show='CanImportHolds'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanManageDataloads"><a id="changeCanManageDataloads" ng-click="changePermission('CanManageDataloads')">To Manage Dataloads <i class='fa fa-check' ng-show='CanManageDataloads'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanRequestMassMail"><a id="changeCanRequestMassMail" ng-click="changePermission('CanRequestMassMail')">To Request MassMail <i class='fa fa-check' ng-show='CanRequestMassMail'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanSaveTeaData"><a id="changeCanSaveTeaData" ng-click="changePermission('CanSaveTeaData')">To Save TEA Data <i class='fa fa-check' ng-show='CanSaveTeaData'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanSeeOthersEFilingsInTheMasterList"><a id="changeCanSeeOthersEFilingsInTheMasterList" ng-click="changePermission('CanSeeOthersEFilingsInTheMasterList')">To See Others' eFilings In The Master List <i class='fa fa-check' ng-show='CanSeeOthersEFilingsInTheMasterList'></i></a></li>
+                        <li ng-show="Permission.Actual.CanImpersonatePermissions && Permission.Actual.CanSendLastAction"><a id="changeCanSendLastAction" ng-click="changePermission('CanSendLastAction')">To Send Last Actions <i class='fa fa-check' ng-show='CanSendLastAction'></i></a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<add-batch></add-batch>
+<div class="modal fade" id="setPageSizeModal" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">Set Page Size</h4>
+            </div>
+            <div class="modal-body">
+                <form name="setPageSizeForm" class="mvba_form">
+                    <div>
+                        <label for="pageSize" class="control-label">Page Size: </label>
+                        <select id="pageSize" ng-options="item.Value for item in item.PageSize.Values track by item.Id" ng-model="item.PageSize.SelectedValue"></select>
+                    </div>
+                    <p>&nbsp;</p>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button id="btnSetPageSize" class="btn btn-primary" ng-click="setPageSize()" data-dismiss="modal">Set</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="selectMenuSuitType" data-backdrop="static">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h3 class="modal-title">Create Case for</h3>
+            </div>
+            <div class="modal-body">
+                <div ng-repeat="suitType in item.SuitType.Values">
+                    <span><input type="radio" id="suitType_{{ suitType_.Key }}" name="suitType" ng-model="item.SuitType.SelectedKey" ng-value="suitType.Key"/><label class="radio-btn-label-right no-width">{{ suitType.Value }}</label></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <btn button-type="'new'" display-text="'Create Case'" id="'btnMenuAddCase'" ng-click="createCase()"></btn>
+            </div>
+        </div>
+    </div>
+</div>
+<add-new-working-set></add-new-working-set>
+</div>

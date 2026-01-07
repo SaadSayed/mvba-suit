@@ -1,0 +1,59 @@
+<div>
+    <validate></validate>
+    <fieldset>
+        <legend>
+            <span>Sale History</span>
+            <span class="pull-right bottom-padding-10">
+                    <btn id="'btnAddPriorSale'" modal-target="'addPriorSaleModal'" ng-show="canAdd" button-type="'new'" controls="controls" display-text="'Add Prior Sale'"></btn>
+                </span>
+        </legend>
+        <div class="panel-padding center">
+            <div class="bold" ng-show="model.SaleTracts.length === 0">
+                No Sale History!
+            </div>
+        </div>
+        <table class="table table-striped table-condensed" ng-show="model.SaleTracts.length > 0">
+            <thead>
+                <tr>
+                    <th class="tablesort-sortable align-left" sort="SaleSearchName">Sale</th>
+                    <th class="tablesort-sortable align-left" sort="Status">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="saleTract in model.SaleTracts" class="ui-state-default">
+                    <td><a href="/#/saleTract/{{saleTract.SaleId}}/{{ saleTract.Id }}/edit" target="_blank">{{ saleTract.SaleSearchName }}</a></td>
+                    <td><a href="/#/saleTract/{{saleTract.SaleId}}/{{ saleTract.Id }}/edit" target="_blank">{{ saleTract.Status }}</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </fieldset>
+    <div class="modal fade" id="addPriorSaleModal" data-backdrop="static">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Add Prior Sale</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="form-container" show-errors="model.Validation">
+                        <date-input ng-model="model.AddSaleDate" input-id="'saleDate'" label="'Sale Date'"></date-input>
+                        <span class="error-block control-label"></span>
+                    </div>
+                    <div class="form-container" show-errors="model.Validation">
+                        <span class="form-label">
+                            <label for="trustee" class="control-label">Trustee Name: </label>
+                        </span>
+                        <span class="form-field">
+                            <input type="text" id="trustee" ng-model="model.AddTrustee" class="form-control textbox_400px" />
+                        </span>
+                        <span class="error-block control-label"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="btnSavePriorSale" class="btn btn-primary" ng-click="addPriorSale()">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

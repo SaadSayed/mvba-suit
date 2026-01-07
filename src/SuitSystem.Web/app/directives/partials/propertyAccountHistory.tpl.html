@@ -1,0 +1,90 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <h3 class="panel-title">Property Account History
+         <span class="pull-right">
+             <btn id="'lnkAddComment'" button-type="'add'" button-size="'small'" on-open-fn="addNewComment()" display-text="'Add Comment'" modal-target="'addComment'"></btn>
+        </span></h3>
+    </div>
+
+    <div class="panel-body">
+        <div class="panel-padding side-panel-padding">
+            <table id="tblComments" class="table table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th class="align-right">Event Date</th>
+                        <th class="align-right">Create Date</th>
+                        <th>User</th>
+                        <th>Type</th>
+                        <th>Event</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="item.History.Items.length === 0">
+                        <td colspan="5" class="align-center"><h2>No comments!</h2></td>
+                    </tr>
+                    <tr ng-repeat="history in item.History.Items">
+                        <td class="align-right">{{history.EventDate|date: "MM/dd/yyyy"}}</td>
+                        <td class="align-right">{{history.CreateDate|date: "MM/dd/yyyy"}}</td>
+                        <td><span ng-show="history.CreatedBy">{{history.CreatedBy }}</span><span ng-hide="history.CreatedBy">Unknown</span></td>
+                        <td>{{ history.TypeCode }}</td>
+                        <td style="width: 40%">{{ history.Description }}</td>
+                        <td class="align-center" style="width: 10%;">
+                            <btn id="'editComment_'+$index" button-type="'edit'" button-size="'xs'" on-open-fn="editComment(history)" display-text="''" modal-target="'addComment'" ng-show="history.CanDelete && !history.Deleted" controls="controls"></btn>
+                            <delete-button id="'deleteComment_'+$index" fn="deleteComment(history)" button-size="'xs'" display-text="''" entity-name="'Comment'" ng-show="history.CanDelete && !history.Deleted"></delete-button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr ng-show="item.History.HasDeletedComments">
+                        <td colspan="5" class="align-center"><p>&nbsp;</p><button id="btnShowDeletedComments" class="btn btn-sm btn-default" ng-click="toggleDeletedComments()">{{ buttonTitle }}</button><p>&nbsp;</p></td>
+                    </tr>
+                    <tr ng-repeat="history in item.History.DeletedItems" ng-show="showDeletedComments" class="show-hide">
+                        <td class="align-right">{{history.EventDate|date: "MM/dd/yyyy"}}</td>
+                        <td class="align-right">{{history.CreateDate|date: "MM/dd/yyyy"}}</td>
+                        <td><span ng-show="history.CreatedBy">{{history.CreatedBy }}</span><span ng-hide="history.CreatedBy">Unknown</span></td>
+                        <td>{{ history.TypeCode }}</td>
+                        <td style="width: 40%">{{ history.Description }}</td>
+                        <td class="align-center" style="width: 10%;">
+                            <span ng-show="history.DeletedBy" style="font-weight: bolder">Deleted by {{ history.DeletedBy }} on <date-input ng-model="history.DeletedDate" display="true"></date-input></span>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addComment" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h4 class="modal-title">{{ commentOperation }} Comment</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="panel-padding">
+                        <date-input ng-model="item.History.AddComment.EventDate" label="'Date'" input-id="'transactionDate'"></date-input>
+                        <div class="form-container">
+                            <div class="form-label"></div>
+                            <div class="form-field">
+                                <label class="radio-btn-label-right no-width"><input id="applyCommentToAllAccountsForThisOwner" type="checkbox" ng-model="item.History.AddComment.ApplyCommentToAllAccountsForThisOwner" />Apply to all accounts for this owner (in this Jurisdiction)</label>
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-label">
+                                <label for="comment" class="control-label">Comment:</label>
+                            </div>
+                            <div class="form-field">
+                                <textarea rows="3" id="comment" class="form-control" style="width: 300px;" ng-model="item.History.AddComment.Description" maxlength="400" ng-maxlength="400" placeholder="Comment"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCloseAddCommentModal" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <btn id="'btnSaveComment'" fn="saveComment()" class="'btn-primary'" button-type="'save'"></btn>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

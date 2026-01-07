@@ -1,0 +1,51 @@
+<!-- this is referenced by html tag property-account-by-jurisdiction -->
+<div class="property-acount-by-jurisdiction-row">
+    <div class="row">
+        <div class="col-md-1 md-1-half-width">
+            <input type='checkbox' name='accounts' ng-model='record.Selected' ng-if="selectOne === false" data-id="{{ record.EnterprisePropertyAccountId }}" />
+            <input type='radio' name='accounts' ng-model='record.Selected' ng-value="true" ng-click="selectAccount(record)" ng-if="selectOne" data-id="{{ record.EnterprisePropertyAccountId }}" />
+        </div>
+        <div class="col-md-3">
+            <span ng-bind-html="::record.OwnerName | asRawHtml" class="bold"></span><br />
+            <span ng-bind-html="::record.Address | newlines | asRawHtml"></span><br/>
+            <span ng-show="::record.ReturnDate"><span class="label-result">Return Date: </span><span ng-bind-html="record.ReturnDate | asRawHtml"></span><br/></span>
+        </div>
+        <div class="col-md-3">
+            <div><span class="label-result">Acct No: </span><a id="viewAccount_{{ record.EnterprisePropertyAccountId }}" href="/#/account/{{ record.EnterprisePropertyAccountId }}/details" target="_blank">{{ ::record.AccountNumber }}</a></div>
+            <div ng-show="record.GeoNumber"><span class="label-result">Geo No: </span>{{ ::record.GeoNumber }}</div>
+            <div><span class="label-result">Jurisdiction: </span>{{ ::record.Jurisdiction }}</div>
+        </div>
+        <div class="col-md-3">
+            <div><span class="label-result">Holds: </span>{{ ::record.Holds }}</div>
+            <div ng-show="record.CauseNumber"><span class="label-result">Cause Number: </span><span ng-show="::record.CauseNumber"><a href="/#/caseSearch/{{::record.CauseNumber}}" target="_blank">{{::record.CauseNumber}}</a></span></div>
+            <div ng-show="record.BankruptcyCaseNumber"><span class="label-result">Bankruptcy Case Number: </span>{{ ::record.BankruptcyCaseNumber }}</div>
+            <div ng-show="record.DateFiled"><span class="label-result">Date Filed: </span><span ng-bind-html="::record.DateFiled | asRawHtml"></span></div>
+            <div ng-show="record.JudgmentDate"><span class="label-result">Judgment Date: </span><span ng-bind-html="::record.JudgmentDate | asRawHtml"></span></div>
+            <div ng-show="record.LastWorksheet"><span class="label-result">Last Worksheet: </span>{{ ::record.LastWorksheet}}</div>
+        </div>
+        <div class="col-md-2" style="padding-left: 1px; padding-right: 1px;">
+            <div><span class="label-result">Total Due: </span><span class="totalDue">{{ ::record.TotalDue | currency }}</span></div>
+            <div><span class="label-result">Years Due: </span><span class="yearsDue">{{ ::record.YearsDue }}</span></div>
+            <div><span class="label-result">Base Tax: </span><span class="baseTax">{{ ::record.BaseTax | currency }}</span></div>
+        </div>
+    </div>
+    <div class="row" style="padding-top: 5px;">
+        <div class="col-md-1 md-1-half-width"></div>
+        <div class="col-md-11">
+            <div ng-show="record.LegalDescription"><span class="label-result">Legal Description: </span><span ng-bind-html="::record.LegalDescription | asRawHtml"></span></div>
+            <div ng-show="record.LastUserComment"><span class="label-result">Comments: </span><span ng-bind-html="::
+            record.LastUserComment | asRawHtml"></span></div>
+            <div ng-show="record.LastAction"><span class="label-result">Suit Last Action: </span><span ng-bind-html="::
+            record.LastAction | asRawHtml"></span></div>
+        </div>
+    </div>
+    <div class="row bottom-padding-10" ng-show="record.Batches">
+        <div class="col-md-1 md-1-half-width"></div>
+        <div class="col-md-11">
+            <label class="no-width">Batches: </label>
+            <span ng-repeat="batch in record.Batches" class="right-padding-10">
+                <label class="label label-info">{{ batch }}</label>
+            </span>
+        </div>
+    </div>
+</div>

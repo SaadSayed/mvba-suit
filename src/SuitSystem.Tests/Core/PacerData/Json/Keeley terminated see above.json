@@ -1,0 +1,874 @@
+{
+  "ActiveClaimants": [],
+  "ActiveTracts": [],
+  "Attorneys": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Grand Forks",
+        "State": "nd",
+        "Street": "221 S. 4th St.",
+        "ZipCode": "58201",
+        "ZipPlus": null
+      },
+      "Email": "dewayne@wedefendyou.net",
+      "Fax": {
+        "Extension": null,
+        "Number": "7017752230"
+      },
+      "FirmName": "Johnston Law Office",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "DeWayne Johnston",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "7017750082"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fargo",
+        "State": "nd",
+        "Street": "313 NP Ave. P.O. Box 2105",
+        "ZipCode": "58107",
+        "ZipPlus": "2105"
+      },
+      "Email": "stf@kennellylaw.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "7012358023"
+      },
+      "FirmName": "Kennelly & O'Keeffe, Ltd.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Jack P. Dwyer",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "7012358000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fargo",
+        "State": "nd",
+        "Street": "313 NP Avenue P.O. Box 2105",
+        "ZipCode": "58107",
+        "ZipPlus": "2105"
+      },
+      "Email": "stf@kennellylaw.com",
+      "Fax": {
+        "Extension": null,
+        "Number": "7012358023"
+      },
+      "FirmName": "Kennelly & O'Keeffe, Ltd.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Sean T. Foss",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "7012358000"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Longview",
+        "State": "tx",
+        "Street": "446 Forest Square P.O. Box 3929",
+        "ZipCode": "75606",
+        "ZipPlus": null
+      },
+      "Email": null,
+      "Fax": null,
+      "FirmName": "Searcy & Searcy, P..C.",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "Jason R Searcy",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": null,
+      "RepresentedParties": [],
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fargo",
+        "State": "nd",
+        "Street": "121 Roberts Street P.O. Box 423",
+        "ZipCode": "58107",
+        "ZipPlus": "0423"
+      },
+      "Email": "kipkaler@earthlink.net",
+      "Fax": {
+        "Extension": null,
+        "Number": "7012320624"
+      },
+      "FirmName": "Kaler Doeling Law Office",
+      "Inactive": false,
+      "IsProSe": false,
+      "Name": "KIP M. KALER",
+      "ParticipantTypeIsUncertain": false,
+      "Phone": {
+        "Extension": null,
+        "Number": "7012328757"
+      },
+      "RepresentedParties": [],
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    }
+  ],
+  "BankruptcyCaseHistory": [],
+  "BankruptcyTracts": [],
+  "AssetType": "asset",
+  "CaseNumber": "10-31482",
+  "Cases": [],
+  "ChapterConversionDate": null,
+  "ChapterType": "7",
+  "Claimants": [],
+  "Court": {
+    "City": null,
+    "District": null,
+    "Division": "Fargo",
+    "State": "nd",
+    "Inactive": false,
+    "Id": 100005
+  },
+  "CreateDate": "0001-01-01T00:00:00",
+  "CreatedBy": null,
+  "DateFiled": "2010-12-06T00:00:00-06:00",
+  "Debtors": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Grafton",
+        "State": "nd",
+        "Street": "c/o Tom Grabanski 223 W. 17th Street",
+        "ZipCode": "58237",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Grand Forks",
+            "State": "nd",
+            "Street": "221 S. 4th St.",
+            "ZipCode": "58201",
+            "ZipPlus": null
+          },
+          "Email": "dewayne@wedefendyou.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "7017752230"
+          },
+          "FirmName": "Johnston Law Office",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "DeWayne Johnston",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7017750082"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "26-1741801",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Keeley and Grabanski Land Partnership",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    }
+  ],
+  "InActiveClaimants": [],
+  "InactiveTracts": [],
+  "OtherBusinessNames": [],
+  "OtherParties": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Grafton",
+        "State": "nd",
+        "Street": "7197 Highway 81N",
+        "ZipCode": "58237",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Ave. P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jack P. Dwyer",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Avenue P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Sean T. Foss",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "John Keeley",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Petitioning Creditor",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Grafton",
+        "State": "nd",
+        "Street": "7197 Highway 81N",
+        "ZipCode": "58237",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Ave. P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jack P. Dwyer",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Avenue P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Sean T. Foss",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Dawn Keeley",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Petitioning Creditor",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    }
+  ],
+  "Participants": [
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Grafton",
+        "State": "nd",
+        "Street": "c/o Tom Grabanski 223 W. 17th Street",
+        "ZipCode": "58237",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Grand Forks",
+            "State": "nd",
+            "Street": "221 S. 4th St.",
+            "ZipCode": "58201",
+            "ZipPlus": null
+          },
+          "Email": "dewayne@wedefendyou.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "7017752230"
+          },
+          "FirmName": "Johnston Law Office",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "DeWayne Johnston",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7017750082"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 1,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": "26-1741801",
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Keeley and Grabanski Land Partnership",
+      "OtherNames": [],
+      "ParticipantType": "debtor",
+      "CustomParticipantType": null,
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": "mail",
+      "DisplayOrderNumber": 1,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Grafton",
+        "State": "nd",
+        "Street": "7197 Highway 81N",
+        "ZipCode": "58237",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Ave. P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jack P. Dwyer",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Avenue P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Sean T. Foss",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "John Keeley",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Petitioning Creditor",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 2,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Grafton",
+        "State": "nd",
+        "Street": "7197 Highway 81N",
+        "ZipCode": "58237",
+        "ZipPlus": null
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Ave. P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jack P. Dwyer",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Avenue P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Sean T. Foss",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 3,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Dawn Keeley",
+      "OtherNames": [],
+      "ParticipantType": "custom",
+      "CustomParticipantType": "Petitioning Creditor",
+      "Phone": null,
+      "SSN": null,
+      "ServiceType": null,
+      "DisplayOrderNumber": 3,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Fargo",
+        "State": "nd",
+        "Street": "Bankruptcy Trustee P.O. Box 423",
+        "ZipCode": "58107",
+        "ZipPlus": "0423"
+      },
+      "Attorneys": [
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "313 NP Ave. P.O. Box 2105",
+            "ZipCode": "58107",
+            "ZipPlus": "2105"
+          },
+          "Email": "stf@kennellylaw.com",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012358023"
+          },
+          "FirmName": "Kennelly & O'Keeffe, Ltd.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jack P. Dwyer",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012358000"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 2,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Longview",
+            "State": "tx",
+            "Street": "446 Forest Square P.O. Box 3929",
+            "ZipCode": "75606",
+            "ZipPlus": null
+          },
+          "Email": null,
+          "Fax": null,
+          "FirmName": "Searcy & Searcy, P..C.",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "Jason R Searcy",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": null,
+          "RepresentedParties": [],
+          "ServiceType": "mail",
+          "DisplayOrderNumber": 4,
+          "Id": 0
+        },
+        {
+          "Address": {
+            "CareOf": null,
+            "City": "Fargo",
+            "State": "nd",
+            "Street": "121 Roberts Street P.O. Box 423",
+            "ZipCode": "58107",
+            "ZipPlus": "0423"
+          },
+          "Email": "kipkaler@earthlink.net",
+          "Fax": {
+            "Extension": null,
+            "Number": "7012320624"
+          },
+          "FirmName": "Kaler Doeling Law Office",
+          "Inactive": false,
+          "IsProSe": false,
+          "Name": "KIP M. KALER",
+          "ParticipantTypeIsUncertain": false,
+          "Phone": {
+            "Extension": null,
+            "Number": "7012328757"
+          },
+          "RepresentedParties": [],
+          "ServiceType": "electronic",
+          "DisplayOrderNumber": 5,
+          "Id": 0
+        }
+      ],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Kip M. Kaler",
+      "OtherNames": [],
+      "ParticipantType": "trustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "7012328757"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 4,
+      "Id": 0
+    },
+    {
+      "Address": {
+        "CareOf": null,
+        "City": "Sioux Falls",
+        "State": "sd",
+        "Street": "Office of United States Trustee 314 South Main Avenue, Suite 303",
+        "ZipCode": "57104",
+        "ZipPlus": "6462"
+      },
+      "Attorneys": [],
+      "CorporateTaxId": null,
+      "Email": null,
+      "Fax": null,
+      "Inactive": false,
+      "Name": "Bruce J. Gering",
+      "OtherNames": [],
+      "ParticipantType": "ustrustee",
+      "CustomParticipantType": null,
+      "Phone": {
+        "Extension": null,
+        "Number": "6053304450"
+      },
+      "SSN": null,
+      "ServiceType": "electronic",
+      "DisplayOrderNumber": 5,
+      "Id": 0
+    }
+  ],
+  "PotentialClaimants": [],
+  "SigningAttorney": null,
+  "Status": null,
+  "StatusDate": null,
+  "Trustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Fargo",
+      "State": "nd",
+      "Street": "Bankruptcy Trustee P.O. Box 423",
+      "ZipCode": "58107",
+      "ZipPlus": "0423"
+    },
+    "Attorneys": [
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Fargo",
+          "State": "nd",
+          "Street": "313 NP Ave. P.O. Box 2105",
+          "ZipCode": "58107",
+          "ZipPlus": "2105"
+        },
+        "Email": "stf@kennellylaw.com",
+        "Fax": {
+          "Extension": null,
+          "Number": "7012358023"
+        },
+        "FirmName": "Kennelly & O'Keeffe, Ltd.",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Jack P. Dwyer",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "7012358000"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 2,
+        "Id": 0
+      },
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Longview",
+          "State": "tx",
+          "Street": "446 Forest Square P.O. Box 3929",
+          "ZipCode": "75606",
+          "ZipPlus": null
+        },
+        "Email": null,
+        "Fax": null,
+        "FirmName": "Searcy & Searcy, P..C.",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "Jason R Searcy",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": null,
+        "RepresentedParties": [],
+        "ServiceType": "mail",
+        "DisplayOrderNumber": 4,
+        "Id": 0
+      },
+      {
+        "Address": {
+          "CareOf": null,
+          "City": "Fargo",
+          "State": "nd",
+          "Street": "121 Roberts Street P.O. Box 423",
+          "ZipCode": "58107",
+          "ZipPlus": "0423"
+        },
+        "Email": "kipkaler@earthlink.net",
+        "Fax": {
+          "Extension": null,
+          "Number": "7012320624"
+        },
+        "FirmName": "Kaler Doeling Law Office",
+        "Inactive": false,
+        "IsProSe": false,
+        "Name": "KIP M. KALER",
+        "ParticipantTypeIsUncertain": false,
+        "Phone": {
+          "Extension": null,
+          "Number": "7012328757"
+        },
+        "RepresentedParties": [],
+        "ServiceType": "electronic",
+        "DisplayOrderNumber": 5,
+        "Id": 0
+      }
+    ],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Kip M. Kaler",
+    "OtherNames": [],
+    "ParticipantType": "trustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "7012328757"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 4,
+    "Id": 0
+  },
+  "USTrustee": {
+    "Address": {
+      "CareOf": null,
+      "City": "Sioux Falls",
+      "State": "sd",
+      "Street": "Office of United States Trustee 314 South Main Avenue, Suite 303",
+      "ZipCode": "57104",
+      "ZipPlus": "6462"
+    },
+    "Attorneys": [],
+    "CorporateTaxId": null,
+    "Email": null,
+    "Fax": null,
+    "Inactive": false,
+    "Name": "Bruce J. Gering",
+    "OtherNames": [],
+    "ParticipantType": "ustrustee",
+    "CustomParticipantType": null,
+    "Phone": {
+      "Extension": null,
+      "Number": "6053304450"
+    },
+    "SSN": null,
+    "ServiceType": "electronic",
+    "DisplayOrderNumber": 5,
+    "Id": 0
+  },
+  "SuitsLastChecked": null,
+  "TaxesLastChecked": null,
+  "Hash": 0,
+  "CaseAlert": null,
+  "Judge": "Thad J. Collins",
+  "Id": 0
+}

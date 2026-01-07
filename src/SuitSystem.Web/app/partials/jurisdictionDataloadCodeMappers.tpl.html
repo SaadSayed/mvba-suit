@@ -1,0 +1,173 @@
+<form name="jurisdictionDataloadCodeMapperForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="item.Jurisdiction + ' - Jurisdiction Data Load Code Mappers'" link-1="'jurisdictions'" title-1="'Jurisdictions'" link-2="'jurisdiction/'+ item.JurisdictionKey +'/edit'" title-2="item.Jurisdiction"></breadcrumbs>
+        <div class="listings">
+            <div class="list-search-box">
+                <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Code Mapper..." />
+            </div>
+            <div class="form-container center" show-errors="item.Validation">
+                <div class="form-field">
+                    <select id="mappingCode" ng-options="item.Value for item in item.MappingCode.Values track by item.Key" ng-model="item.MappingCode.SelectedValue" class="form-control textbox_800px" ng-change="updateMappingCodeList()"></select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <p>&nbsp;</p>
+            <table width="100%" class="table table-bordered table-striped table-condensed table-hover " ng-show="(items | filter: searchFilter).length > 0 && action === 'list'">
+                <thead>
+                    <tr>
+                        <th class="align-center" style="width: 70px"><input id="select_all_mappers" type="checkbox" select-all="filteredItems.Selected" select-action="jurisdictionCodeMappers" /></th>
+                        <th class="tablesort-sortable align-left" sort="StringMatchType" style="width: 200px" ng-show="item.HasStringMatchType">String Match Type</th>
+                        <th class="tablesort-sortable align-left" sort="TheirCode">Their Code</th>
+                        <th class="tablesort-sortable align-left" sort="OurCode" style="width: 200px">Our <span ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">Subjurisdiction</span><span ng-show="item.MappingCode.SelectedValue.Value != 'Subjurisdiction'">Code</span></th>
+                        <th class="tablesort-sortable align-left" sort="OurOtherCode" style="width: 200px" ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">Our BPP Subjurisdiction</th>
+                        <th class="align-left">Ignored</th>
+                        <th class="tablesort-sortable align-left">Comment</th>
+                        <th class="tablesort-sortable align-left" style="width: 300px">Last Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="listItem in filteredItems = (items | filter: searchFilter) | orderBy:sort.column:sort.descending" non-angular="true" class="ui-state-default">
+                        <td class="align-center"><input type='checkbox' name='jurisdictionCodeMappers' ng-model='listItem.Selected' data-id="{{ listItem.Id }}" /></td>
+                        <td ng-show="item.HasStringMatchType">{{ listItem.StringMatchType }}</td>
+                        <td>
+                            {{ listItem.TheirCode }}
+                            <span class="pull-right right-padding-5"><btn id="'edit_TheirCode'" button-size="'xs'" button-type="'edit'" on-open-fn= "editTheirCode(listItem)" modal-target="'modalEditTheirCode'" display-text="''"></btn></span>
+                        </td>
+                        <td>{{ listItem.OurCode.Value }}</td>
+                        <td ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">{{ listItem.OurOtherCode.Value }}</td>
+                        <td class="center">{{ listItem.Ignored }}</td>
+                        <td>{{ listItem.Comment }}</td>
+                        <td>{{ listItem.LastUsed }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table width="100%" class="table table-bordered table-striped table-condensed table-hover " ng-show="(item.Items | filter: searchFilter).length > 0 && action === 'edit'">
+                <thead>
+                    <tr>
+                        <th class="tablesort-sortable align-left" style="width: 200px" ng-show="item.HasStringMatchType">String Match Type</th>
+                        <th class="tablesort-sortable align-left" style="width: 200px">Their Code</th>
+                        <th class="tablesort-sortable align-left" style="width: 200px">Our <span ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">Subjurisdiction</span><span ng-show="item.MappingCode.SelectedValue.Value != 'Subjurisdiction'">Code</span></th>
+                        <th class="tablesort-sortable align-left" style="width: 200px" ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">Our BPP Subjurisdiction</th>
+                        <th class="tablesort-sortable align-left">Ignore</th>
+                        <th class="tablesort-sortable align-left">Comment</th>
+                        <th class="tablesort-sortable align-left" style="width: 300px">Last Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="listItem in item.EditItems | orderBy:sort.column:sort.descending" non-angular="true" class="ui-state-default">
+                        <td show-errors="listItem.Validation" ng-show="item.HasStringMatchType">
+                            <select ng-options="item.Value for item in item.StringMatchType.Values track by item.Key" ng-change="addToUpdatedList(listItem)" ng-model="listItem.StringMatchType" class="form-control textbox_300px"></select>
+                            <span class="error-block control-label"></span>
+                        </td>
+                        <td>
+                            <span ng-bind-html="::listItem.TheirCode | newlines | asRawHtml"></span>
+                        </td>
+                        <td>
+                            <select name="ourOptions" ng-show="item.HasOurCodeOptions === true" ng-options="item.Value for item in item.OurCodeOptions.Values track by item.Key" ng-change="updateOurCodeAndAddToUpdatedList(listItem)" ng-model="listItem.OurCodeOption" class="form-control textbox_300px">
+                                <option value="">Select</option>
+                            </select>
+                            <input type="text" ng-if="item.HasOurCodeOptions === false" ng-model="listItem.OurCode" class="form-control textbox_200px" ng-change="addToUpdatedList(listItem)" />
+                        </td>
+                        <td ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">
+                            <select name="ourOtherOptions" ng-options="item.Value for item in item.OurOtherCodeOptions.Values track by item.Key" ng-change="updateOurOtherCodeAndAddToUpdatedList(listItem)" ng-model="listItem.OurOtherCodeOption" class="form-control textbox_300px">
+                                <option value="">Select</option>
+                            </select>
+                        </td>
+                        <td show-errors="listItem.Validation">
+                            <input type="checkbox" ng-model="listItem.Ignore" class="form-control" ng-change="addToUpdatedList(listItem)" />
+                            <span class="error-block control-label"></span>
+                        </td>
+                        <td show-errors="listItem.Validation">
+                            <textarea name="comment" ng-model="listItem.Comment" class="form-control textbox_800px" rows="2" ng-change="addToUpdatedList(listItem)"></textarea>
+                            <span class="error-block control-label"></span>
+                        </td>
+                        <td>{{ listItem.LastUsed }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <table width="100%" class="table table-bordered table-striped table-condensed table-hover " ng-show="action === 'new'">
+                <thead>
+                    <tr>
+                        <th class="tablesort-sortable align-left" style="width: 200px" ng-show="item.HasStringMatchType">String Match Type</th>
+                        <th class="tablesort-sortable align-left" style="width: 200px">Their Code</th>
+                        <th class="tablesort-sortable align-left" style="width: 200px">Our <span ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">Subjurisdiction</span><span ng-show="item.MappingCode.SelectedValue.Value != 'Subjurisdiction'">Code</span></th>
+                        <th class="tablesort-sortable align-left" style="width: 200px" ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">Our BPP Subjurisdiction</th>
+                        <th class="align-left">Ignored</th>
+                        <th class="tablesort-sortable align-left">Comment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr non-angular="true" class="ui-state-default">
+                        <td show-errors="item.NewItem.Validation" ng-show="item.HasStringMatchType">
+                            <select id="newStringMatchType" ng-options="item.Value for item in item.StringMatchType.Values track by item.Key" ng-model="item.NewItem.StringMatchType" class="form-control textbox_300px">
+                                <option value="">Select</option>
+                            </select>
+                            <span class="error-block control-label"></span>
+                        </td>
+                        <td show-errors="item.NewItem.Validation">
+                            <input type="text" id="newTheirCode" ng-model="item.NewItem.TheirCode" ng-trim="false" class="form-control textbox_200px" />
+                            <span class="error-block control-label"></span>
+                        </td>
+                        <td show-errors="item.NewItem.Validation">
+                            <select id="newOurCode" ng-show="item.HasOurCodeOptions === true" ng-options="item.Value for item in item.OurCodeOptions.Values track by item.Key" ng-model="item.NewItem.OurCodeOption" ng-change="updateOurCode(item.NewItem)" class="form-control textbox_300px">
+                                <option value="">Select</option>
+                            </select>
+                            <input type="text" ng-if="item.HasOurCodeOptions === false" ng-model="item.NewItem.OurCode" class="form-control textbox_200px" />
+                            <span class="error-block control-label"></span>
+                        </td>
+                        <td show-errors="item.NewItem.Validation" ng-show="item.MappingCode.SelectedValue.Value == 'Subjurisdiction'">
+                            <select id="newOurOtherCode" ng-options="item.Value for item in item.OurOtherCodeOptions.Values track by item.Key" ng-model="item.NewItem.OurOtherCodeOption" ng-change="updateOurOtherCode(item.NewItem)" class="form-control textbox_300px">
+                                <option value="">Select</option>
+                            </select>
+                            <span class="error-block control-label"></span>
+                        </td>
+                        <td show-errors="listItem.Validation">
+                            <input type="checkbox" ng-model="item.NewItem.Ignore" class="form-control" />
+                            <span class="error-block control-label"></span>
+                        </td>
+                        <td show-errors="item.NewItem.Validation">
+                            <textarea id="newComment" ng-model="item.NewItem.Comment" class="form-control textbox_800px" rows="2"></textarea>
+                            <span class="error-block control-label"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn id="'btnEdit'" ng-show="CanChangeLookupData && (item.Items | filter: searchFilter).length > 0  && action === 'list'" fn="editMappingCodes()" button-type="'edit'"></btn>
+            <btn ng-show="CanChangeLookupData && (action === 'edit' || action === 'new')" fn="cancelMappingCodes()" button-type="'close'" display-text="'Cancel'"></btn>
+            <btn id="'btnUpdate'" ng-show="CanChangeLookupData && action === 'edit'" fn="updateMappingCodes()" button-type="'save'"></btn>
+            <btn id="'btnSave'" ng-show="CanChangeLookupData && action === 'new'" fn="saveMappingCodes()" button-type="'save'"></btn>
+            <btn ng-show="CanChangeLookupData  && action === 'list'" fn="newMappingCodes()" button-type="'new'"></btn>
+            <delete-button ng-show="selectAction['jurisdictionCodeMappers'] && CanChangeLookupData" fn="deleteMappingCodes()" id="'delete_checked'" entity-name="'selected jurisdiction data load code mapper(s)'" display-text="'Delete Checked'"></delete-button>
+        </div>
+    </fieldset>
+
+    <div class="modal fade" id="modalEditTheirCode" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h3 class="modal-title">Update Their Code</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="form-container" show-errors="item.Validation">
+                        <div class="form-label">
+                            <label for="editTheirCode" class="control-label">Their Code: </label>
+                        </div>
+                        <div class="form-field">
+                            <input type="text" id="editTheirCode" ng-model="theirCode" class="form-control textbox_200px" />
+                            <span class="error-block control-label"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default cancelAddAccounts" data-dismiss="modal">Cancel</button>
+                    <btn id="'update_TheirCode'" class="'btn-primary'" fn="updateTheirCode(listItem)" button-type="'save'" display-text="'Save'"></btn>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

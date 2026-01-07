@@ -1,0 +1,104 @@
+<div>
+    <div ng-if="item.HasSelectedDefendantsForNotice && item.DefendantsForNotice.length > 0">
+        <h3 class="mvba-header">Defendants for which to generate Notices</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+            <tr>
+                <th><input type="checkbox" select-all="item.DefendantsForNotice.Selected" select-action="defendantsForNotices" /></th>
+                <th>Name</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="defendant in item.DefendantsForNotice" class="ui-state-default">
+                <td><input type="checkbox" data-id="{{ defendant.Id }}" name="defendantsForNotices" ng-model="defendant.Selected"></td>
+                <td>{{ defendant.Value }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div ng-if="item.HasSelectedDefendantsForCitation && item.CitationsFor.length > 0">
+        <h3 class="mvba-header">Selected for Citations:</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+            <tr>
+                <th><input type="checkbox" select-all="item.CitationsFor.Selected" select-action="citationsFor" /></th>
+                <th>Name</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="citationFor in item.CitationsFor" class="ui-state-default">
+                <td><input type="checkbox" data-id="{{ citationFor.Id }}" name="citationsFor" ng-model="citationFor.Selected"></td>
+                <td>{{ citationFor.Value }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div ng-if="item.HasSelectedDefendantsForCitationByPosting && item.CitationsByPostingFor.length > 0">
+        <h3 class="mvba-header">Defendants to generate Citations by Posting For</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+            <tr>
+                <th><input type="checkbox" select-all="item.CitationsByPostingFor.Selected" select-action="citationsByPostingFor" /></th>
+                <th>Name</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="citationByPostingFor in item.CitationsByPostingFor" class="ui-state-default">
+                <td><input type="checkbox" data-id="{{ citationByPostingFor.Id }}" name="citationsByPostingFor" ng-model="citationByPostingFor.Selected"></td>
+                <td>{{ citationByPostingFor.Value }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div ng-if="item.HasSelectedDefendantsForCitationByPublication && item.CitationsByPublicationFor.length > 0">
+        <h3 class="mvba-header">Defendants to generate Citations by Publication For</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+            <tr>
+                <th><input type="checkbox" select-all="item.CitationsByPublicationFor.Selected" select-action="citationsByPostingFor" /></th>
+                <th>Name</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="citationByPublicationFor in item.CitationsByPublicationFor" class="ui-state-default">
+                <td><input type="checkbox" data-id="{{ citationByPublicationFor.Id }}" name="citationsByPublicationFor" ng-model="citationByPublicationFor.Selected"></td>
+                <td>{{ citationByPublicationFor.Value }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div ng-if="item.HasSelectedDefendantsForRule106MotionAndOrder && item.Rule106Defendants.length > 0">
+        <h3 class="mvba-header">Defendants to generate Rule 106 Defendants For</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+            <tr>
+                <th><input type="checkbox" select-all="item.Rule106Defendants.Selected" select-action="rule106Defendants" /></th>
+                <th>Name</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="rule106Defendant in item.Rule106Defendants" class="ui-state-default">
+                <td><input type="checkbox" data-id="{{ rule106Defendant.Id }}" name="rule106Defendants" ng-model="rule106Defendant.Selected"></td>
+                <td>{{ rule106Defendant.Value }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div ng-if="item.HasSelectedDefendantsForMilitaryServiceAffidavit && item.MilitaryServiceAffidavitDefendants.length > 0">
+        <h3 class="mvba-header">Defendants for which to generate Military Service Affidavit</h3>
+        <table class="table table-striped table-condensed table-hover">
+            <thead>
+            <tr>
+                <th><input type="checkbox" select-all="item.MilitaryServiceAffidavitDefendants.Selected" select-action="militaryAttorneys" /></th>
+                <th>Name</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="militaryAttorney in item.MilitaryServiceAffidavitDefendants" class="ui-state-default">
+                <td><input type="checkbox" data-id="{{ militaryAttorney.Id }}" name="militaryAttorneys" ng-model="militaryAttorney.Selected"></td>
+                <td>{{ militaryAttorney.Value }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

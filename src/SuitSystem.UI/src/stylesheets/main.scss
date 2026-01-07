@@ -1,0 +1,205 @@
+// Vendor imports
+@import 'react-dual-listbox/lib/react-dual-listbox.css';
+@import 'react-toastify/dist/ReactToastify.css';
+
+body, html {
+    margin: 0px;
+    padding: 0px;
+    /* Reserve space for the scrollbar so right-aligned elements don’t overlap it */
+   scrollbar-gutter: stable right;
+}
+
+.isVisible-false {
+    display: none;
+}
+
+// Test Indicator
+.triangle-element {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 0, 0, 0.85);
+    clip-path: polygon(100% 0, 0% 100%, 0 0);
+    position: absolute;
+    top: 0px;
+    left: 0;
+    z-index: 10000;
+}
+
+.triangle-text {
+    position: absolute;
+    top: 23px;
+    left: 8px;
+    color: white;
+    font-size: 20px;
+    z-index: 10001;
+}
+
+a {
+    text-decoration: none;
+}
+
+// Drop Zone
+.file-icon {
+    width: 45px;
+    margin: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    // margin: auto;
+}
+
+.file-icon-sm {
+    width: 24px;
+    margin: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    margin: auto;
+}
+
+// Dual List Box
+// List Builder
+.rdl-btn {
+    border-radius: 0.25rem;
+    padding-top: 6px;
+    padding-bottom: 2px;
+    padding-left: 6px;
+    padding-right: 6px;
+    //margin: 0;
+}
+
+.rdl-controls {
+    //width: "500px" !important;
+}
+
+.rdl-control {
+    //  min-width: 200px;
+    height: 160px;
+    font-size: 1em;
+
+    display: block;
+    // width: 100%;
+    font-weight: 400;
+    padding: 0.25em 0.5rem;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    appearance: none;
+    border-radius: 0.25rem;
+    transition:
+        border-color 0.15s ease-in-out,
+        box-shadow 0.15s ease-in-out;
+}
+.react-dual-listbox {
+    max-width: 928px;
+}
+
+.rdl-control-container {
+    max-width: 450px;
+}
+
+.rdl-control:focus:not(:disabled) {
+    color: #212529;
+    background-color: #fff;
+    border-color: #346897;
+    outline: 0;
+    // box-shadow: 0 0 0 0.1rem rgba(13, 110, 253, 0.25);
+}
+
+.rdl-actions {
+    margin: 10px;
+    height: 100%;
+    position: relative;
+}
+
+.listbox-medium .rdl-actions {
+    margin: 10px;
+    height: 100%;
+    position: relative;
+    top: 20px;
+}
+
+.react-dual-listbox {
+}
+
+.react-dual-listbox select {
+    //font-family: inherit;
+    // font-size: 14px;
+}
+
+.listbox-short {
+}
+
+.listbox-medium {
+    height: 278px;
+}
+
+.react-dual-listbox option {
+    padding: 0.15em;
+}
+
+.react-dual-listbox select:-internal-list-box option:checked {
+    // background-color: $LIGHT_BLUE;
+}
+
+.react-dual-listbox option:target {
+    // background-color:green;
+}
+
+.react-dual-listbox option:checked {
+    // background-color:$LIGHT_BLUE;
+}
+
+// React Toastify
+:root {
+    --toastify-color-light: #fff;
+    --toastify-color-dark: #121212;
+    --toastify-color-info: #346897;
+    --toastify-color-success: #54b054;
+    --toastify-color-warning: #f7640b;
+    --toastify-color-error: #be302f; // c50f1f
+
+    --toastify-color-progress-info: var(--toastify-color-info);
+    --toastify-color-progress-success: var(--toastify-color-success);
+    --toastify-color-progress-warning: var(--toastify-color-warning);
+    --toastify-color-progress-error: var(--toastify-color-error);
+    --toastify-color-error: #e74c3c;
+    --toastify-color-transparent: rgba(255, 255, 255, 0.7);
+
+    --toastify-icon-color-info: var(--toastify-color-info);
+    --toastify-icon-color-success: var(--toastify-color-success);
+    --toastify-icon-color-warning: var(--toastify-color-warning);
+    --toastify-icon-color-error: var(--toastify-color-error);
+
+    --toastify-text-color-light: #757575;
+    --toastify-text-color-dark: #fff;
+
+    //Used only for colored theme
+    --toastify-text-color-info: #fff;
+    --toastify-text-color-success: #fff;
+    --toastify-text-color-warning: #fff;
+    --toastify-text-color-error: #fff;
+
+    --toastify-spinner-color: #616161;
+    --toastify-spinner-color-empty-area: #e0e0e0;
+
+    // Used when no type is provided
+    --toastify-color-progress-dark: #bb86fc;
+    --toastify-color-progress-info: var(--toastify-color-info);
+    --toastify-color-progress-success: var(--toastify-color-success);
+    --toastify-color-progress-warning: var(--toastify-color-warning);
+    --toastify-color-progress-error: var(--toastify-color-error);
+    --toastify-color-progress-bgo: 0.2;
+}
+
+.Toastify__progress-bar--info {
+    color: var(--toastify-color-info);
+}
+.Toastify__progress-bar--success {
+    color: 'black'; //var(--toastify-color-success)
+}
+.Toastify__progress-bar--warning {
+    color: var(--toastify-color-warning);
+}
+.Toastify__progress-bar--error {
+    color: var(--toastify-color-error);
+}

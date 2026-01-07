@@ -1,0 +1,49 @@
+<form name="answerForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset ng-disabled="item.IsDeactivated">
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ caseId" title-1="'Case'" link-2="'defendant/'+ caseId + '/' + defendantId +'/edit'" title-2="'Defendant'" ng-if="defendantId !== undefined"></breadcrumbs>
+        <breadcrumbs current-page-title="title" link-1="'suitCase/'+ caseId" title-1="'Case'" ng-if="defendantId === undefined"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="answerType" class="control-label">Answer Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="answerType" ng-options="item.Value for item in item.AnswerType.Values track by item.Key" ng-model="item.AnswerType.SelectedValue" class="form-control" ng-change="getDefendants()">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <date-input label="'Answer Date'" input-id="'answerDate'" ng-model="item.AnswerDate"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <date-input label="'Ad Litem Appointment Date'" id="'adLitemAppointmentDate'" ng-model="item.AdLitemAppointmentDate"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <non-mvba-attorney ng-model="item.Attorney" title="'Attorney'" e-filing-enabled-for-case-county="item.EFilingEnabledForCaseCounty"></non-mvba-attorney>
+        <fieldset class="listings">
+            <legend>Defendants</legend>
+            <div class="control-label"></div>
+            <div class="form-container">
+                <div class="form-field">
+                    <div ng-repeat="defendant in item.AnswerDefendants">
+                        <input type="checkbox" id="answerDefendantIds_{{ $index }}" name="defendants" ng-model="defendant.Selected" ng-value="defendant.Id" />
+                        <label class="radio-btn-label-right no-width"><a href="{{'/#/defendant/'+ caseId + '/' + defendant.Id +'/edit/'}}">{{ defendant.Value }}</a></label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </fieldset>
+    <div id="buttons" class="buttons">
+        <btn fn="saveAnswer()" ng-hide="item.IsDeactivated" button-type="'save'" class="'track'"></btn>
+        <btn ng-if="item.Id > 0 && !item.IsDeactivated" link="'answer/'+ caseId + '/new'" class="'track-alert'" button-type="'new'"></btn>
+        <delete-button ng-if="item.Id > 0 && !item.IsDeactivated" fn="deleteAnswer()" entity-name="'answer'"></delete-button>
+        <btn button-type="'back'" class="'track-alert'" display-text="'Defendant'" link="'defendant/'+ caseId + '/' + defendantId +'/edit'" ng-if="defendantId !== undefined"></btn>
+        <btn button-type="'back'" class="'track-alert'" display-text="'Case'" link="'suitCase/'+ caseId"></btn>
+    </div>
+</form>

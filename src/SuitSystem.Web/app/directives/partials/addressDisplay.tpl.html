@@ -1,0 +1,16 @@
+<div class="form-container">
+    <div class="form-label">
+        <label class='control-label bold' ng-if="showLabel">{{ label }}<span ng-show="label">:</span> </label>
+    </div>
+    <div class="form-field">
+        <div ng-show="address.CareOf">
+            <span class="display-text">{{address.CareOf}}</span>
+        </div>
+        <div ng-show="address.Street">
+            <span class="display-text">{{address.Street}}</span>
+        </div>
+        <div ng-show="address.City">
+            <span class="display-text">{{address.City}}, {{address.State.SelectedValue.Value}} {{address.ZipCode}}<span ng-show="address.ZipPlus">-{{address.ZipPlus}}</span></span>
+        </div>
+    </div>
+</div>

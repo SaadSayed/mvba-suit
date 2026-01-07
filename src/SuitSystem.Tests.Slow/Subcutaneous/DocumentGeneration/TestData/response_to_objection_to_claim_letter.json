@@ -1,0 +1,193 @@
+{
+-- $type removed --
+  "AccountNumber": null,
+  "Chapter": null,
+  "IsAmendedProofOfClaim": false,
+  "Attorneys": {
+-- $type removed --
+    "$values": []
+  },
+  "HasDebtorAttorney": true,
+  "CaseStatus": "Bankruptcy Pending",
+  "CaseStatusDate": "2012-02-01T00:00:00-06:00",
+  "CaseNumber": "11-12345",
+  "CourtDescription": "Eastern District of Texas, Beaumont Division",
+  "District": "Eastern",
+  "Division": "Beaumont",
+  "State": "Texas",
+  "ChapterType": "Chapter 9",
+  "ServiceTypes": "",
+  "DebtorServiceLanguage": "",
+  "PartiesForCertificateOfService": "",
+  "LetterHeadInfo": {
+-- $type removed --
+    "Address": {
+-- $type removed --
+      "CareOf": null,
+      "City": "Round Rock",
+      "County": null,
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+-- $type removed --
+        "Name": "Texas",
+        "StateCode": "TX"
+      },
+      "Street": "700 Jeffrey Way",
+      "ZipCode": "78665",
+      "ZipPlus": "2413",
+      "CountryName": null,
+      "PostalCode": null,
+      "IsForeign": false
+    },
+    "AttorneyEmail": "--guid removed--@mvbalaw.com",
+    "AttorneyName": "--guid removed--",
+    "AttorneyPhone": "",
+-- letter date removed --
+    "LetterHeadOfficeAddress": "P.O. Box 1269\r\nRound Rock, Texas 78680-1269",
+    "LetterHeadOfficeFax": "(512) 323-3205",
+    "Name": "Plaintiff",
+    "TaxCollectorName": null,
+    "TaxCollectorTitle": null
+  },
+  "SignatureTemplate": {
+-- $type removed --
+    "AttorneysFor": "Claimant",
+    "Claimants": "Plaintiff",
+    "SignDate": "March 23, 2012",
+    "SigningAttorney": {
+-- $type removed --
+      "Address": {
+-- $type removed --
+        "CareOf": null,
+        "City": "Round Rock",
+        "County": null,
+        "FaxNumber": "",
+        "PhoneNumber": "",
+        "State": {
+-- $type removed --
+          "Name": "Texas",
+          "StateCode": "TX"
+        },
+        "Street": "700 Jeffrey Way",
+        "ZipCode": "78665",
+        "ZipPlus": null,
+        "CountryName": null,
+        "PostalCode": null,
+        "IsForeign": false
+      },
+      "BarNumber": "--guid removed--",
+      "EmailAddress": "--guid removed--@mvbalaw.com",
+      "FirmName": "McCreary, Veselka, Bragg & Allen, P.C.",
+      "HasSignatureFont": true,
+      "IncludeSignatureFont": false,
+      "Initials": "mvb",
+      "Name": "--id removed--",
+      "PartiesRepresented": {
+-- $type removed --
+        "Defendants": {
+-- $type removed --
+          "$values": []
+        },
+        "DefendantsServedByPosting": {
+-- $type removed --
+          "$values": []
+        },
+        "DefendantsServedByPublication": {
+-- $type removed --
+          "$values": []
+        }
+      },
+      "SignatureClientsRepresented": null,
+      "SignatureClientsRepresentedExcludingPotentialIntervenors": null,
+      "PhoneNumber": "",
+      "FaxNumber": "",
+      "SignatureFont": "z",
+      "SignatureName": "--guid removed--",
+      "Email": "--guid removed--@mvbalaw.com",
+      "SignatureEmail": null,
+      "ServiceContactEmail": null,
+      "HasServiceContactEmail": false,
+      "HasAddress": true,
+      "Gender": "her",
+      "PartiesRepresentedAsSentence": null,
+      "PartiesRepresentedWithIntervenorsAsSentence": null,
+      "PartiesRepresentedWithIntervenorsExcludingPotentialIntervenorsAsSentence": null,
+      "AttorneysForText": "Attorneys for",
+      "PhoneNumberExtension": null
+    },
+    "CourtState": "Texas"
+  },
+  "CheckNumber": null,
+  "CheckAmount": "",
+  "Claimant": null,
+  "Claimants": {
+-- $type removed --
+    "ClaimAmount": "$0.00",
+    "HasMultipleTaxYears": false,
+    "Names": {
+-- $type removed --
+      "$values": [
+        "Plaintiff"
+      ]
+    },
+    "PropertyAccountNumbers": {
+-- $type removed --
+      "$values": [
+        "abc123"
+      ]
+    },
+    "PropertyTypes": "real property",
+    "TaxYears": "____"
+  },
+  "HasEstimatedTaxes": false,
+  "EstimatedTaxYear": "",
+  "EstimatedTaxTotal": "$0.00",
+  "IncludeAdequateProtectionLanguage": false,
+  "ClaimClass": null,
+  "DateFiled": "February 1, 2012",
+  "YearFiled": "2012",
+  "DebtorNames": "",
+  "DebtorAddresses": "",
+  "DebtorOtherNames": "",
+  "Debtors": {
+-- $type removed --
+    "$values": []
+  },
+  "AttorneyInitials": "MVB",
+  "UserInitials": "",
+-- letter date removed --
+  "PlanTitle": null,
+  "IsRealProperty": false,
+  "IsOtherProperty": false,
+  "TaxCollectorSalutation": "",
+  "TaxYears": null,
+  "HaveMultipleTaxYears": false,
+  "Trustee": {
+-- $type removed --
+    "Address": {
+-- $type removed --
+      "CareOf": null,
+      "City": null,
+      "County": null,
+      "FaxNumber": "",
+      "PhoneNumber": "",
+      "State": {
+-- $type removed --
+        "Name": null,
+        "StateCode": null
+      },
+      "Street": null,
+      "ZipCode": null,
+      "ZipPlus": null,
+      "CountryName": null,
+      "PostalCode": null,
+      "IsForeign": false
+    },
+    "FormattedAddress": "",
+    "Name": null
+  },
+  "TemplateClassName": "SuitSystem_RespToObjectToClaim",
+  "TemplateDllPath": "SuitSystem_RespToObjectToClaim.dll",
+-- output path removed --
+}

@@ -1,0 +1,19 @@
+<div>
+    <div class="form-container" show-errors="item.Validation" ng-if="item.HasNewspaper">
+        <div class="form-label">
+            <label for="newspaper" class="control-label">Newspaper: </label>
+        </div>
+        <div class="form-field">
+            <select id="newspaper" ng-options="item.Value for item in item.Newspaper.Values track by item.Id" ng-model="item.Newspaper.SelectedValue" class="form-control">
+                <option value="">Select</option>
+            </select>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+    <div class="form-container" ng-if="item.HasFirstPublicationDate">
+        <date-input ng-model="item.FirstPublicationDate" label="'First Publication Date'"></date-input>
+    </div>
+    <div class="form-container" ng-if="item.HasSecondPublicationDate">
+        <date-input ng-model="item.SecondPublicationDate" label="'Second Publication Date'"></date-input>
+    </div>
+</div>

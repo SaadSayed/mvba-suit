@@ -1,0 +1,20 @@
+<div class="cursor">
+    <div><a href="/#/bankruptcyAttorney/{{bankruptcyCaseId}}/{{item.Id}}/edit"><span class="bold">{{ item.Name }}</span></a><span class="left-padding-10" ng-if="item.IsProSe">PRO SE</span></div>
+    <div ng-if="!item.IsProSe">
+        <div>{{ item.FirmName }}</div>
+        <bankruptcy-address ng-if="item.Address.HasAddress" ng-model="item.Address"></bankruptcy-address>
+    </div>
+    <div ng-if="item.Phone">{{ item.Phone }}</div>
+    <div ng-if="item.Fax">{{ item.Fax }}</div>
+    <div ng-if="item.Email">Email: {{ item.Email }}</div>
+    <div>Service Type: {{ item.ServiceType }}</div>
+    <div>Status: {{ item.Status }}</div>
+    <div class="row top-padding-10" ng-show="item.ParticipantTypeIsUncertain">
+        <div class="col-md-4">
+            <btn fn="convertUncertainAttorneyToParticipant()" button-size="'xs'" display-text="'Convert to Participant'"></btn>
+        </div>
+        <div class="col-md-4">
+            <btn fn="markUncertainAttorneyAsValid()" button-size="'xs'" display-text="'Leave as Attorney'"></btn>
+        </div>
+    </div>
+</div>

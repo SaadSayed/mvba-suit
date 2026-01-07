@@ -1,0 +1,21 @@
+<div class="modal fade" id="removeTract">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title">Reason to remove</h4>
+            </div>
+            <div class="modal-body">
+                <div ng-repeat="reason in item.ReasonToRemoveTractFromSale.Values">
+                    <div>
+                        <input type="radio" id="removeTract-{{reason.Key}}" ng-model="item.ReasonToRemoveTractFromSale.SelectedKey" ng-value="reason.Key" name="removeTract"/><label class="no-width left-padding-10">{{ reason.Value }}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseHold" class="btn btn-default" data-dismiss="modal">Close</button>
+                <btn id="'btnSaveHold'" fn="removeFromSale()" class="'btn-primary'" display-text="'Remove'" button-type="'delete'"></btn>
+            </div>
+        </div>
+    </div>
+</div>

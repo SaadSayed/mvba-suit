@@ -1,0 +1,119 @@
+<form name="clerkForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'bankruptcy/'+ item.BankruptcyCaseId" title-1="'Bankruptcy Case'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="jurisdiction" class="control-label">Jurisdiction: </label>
+            </div>
+            <div class="form-field">
+                <span id="jurisdiction" ng-bind="item.JurisdictionName"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="isFullClaimant" class="control-label">Claimant: </label>
+            </div>
+            <div class="form-field">
+                <input id="isFullClaimant" type="checkbox" ng-model="item.IsFullClaimant">
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="clientNoticeStatus" class="control-label">Client Notice Status: </label>
+            </div>
+            <div class="form-field">
+                <select id="clientNoticeStatus" ng-options="item.Value for item in item.ClientNoticeStatus.Values track by item.Key" ng-model="item.ClientNoticeStatus.SelectedValue" class="form-control">
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="comment" class="control-label">Comment: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="comment" class="form-control textbox_400px" ng-model="item.Comment" rows="5"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+
+        <div ng-show="item.BankruptcyEvents.length > 0" class="panel-padding">
+            <div class="panel panel-default">
+                <div class="panel-heading"  role="tab" id="bankruptcyCaseHistory">
+                    <h3 class="panel-title">
+                        <a role="button" data-toggle="collapse" data-parent="#accordion" href="/#/claimant/#collapse_bankruptcyCaseHistory" aria-expanded="true" aria-controls="collapse_bankruptcyCaseHistory">Bankruptcy Case History</a>
+                    </h3>
+                </div>
+                <div id="collapse_bankruptcyCaseHistory" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="heading_bankruptcyCaseHistory">
+                    <div class="panel-body">
+                        <table class="table table-striped table-condensed table-hover">
+                            <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Event Date</th>
+                                <th>Create Date</th>
+                                <th>Created By</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="row in item.BankruptcyEvents">
+                                <td>
+                                    {{ row.EventDescription }}
+                                    <span class="pull-right cursor" ng-if="row.CanEditEvent">
+                                        <span class="right-padding-5"><btn link="'bankruptcyCaseHistory/'+item.BankruptcyCaseId+'/edit'" button-type="'edit'" button-size="'xs'" class="'editComment'" display-text="''" l="editComment(item)"></btn></span>
+                                    </span>
+                                </td>
+                                <td>{{ row.EventDate }}</td>
+                                <td>{{ row.CreateDate }}</td>
+                                <td>{{ row.User }}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <p>&nbsp;</p>
+        </div>
+
+        <div ng-show="item.BankruptcyClaims.length > 0" class="panel-padding">
+            <div class="panel panel-default">
+                <div class="panel-heading"  role="tab" id="bankruptcyClaimHistory">
+                    <h3 class="panel-title">
+                        <a role="button" data-toggle="collapse" data-parent="#accordion" href="/#/claimant/#collapse_bankruptcyClaimHistory" aria-expanded="true" aria-controls="collapse_bankruptcyClaimHistory">Bankruptcy Case History</a>
+                    </h3>
+                </div>
+                <div id="collapse_bankruptcyClaimHistory" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="heading_bankruptcyClaimHistory">
+                    <div class="panel-body">
+                        <ul class="sortable ui-sortable">
+                            <li ng-repeat="row in item.BankruptcyClaims" class="left-padding-10 right-padding-10">
+                                <div><span class="bold">{{ row.BankruptcyCaseEventDetails }}</span></div>
+                                <div><span class="bold">Property Account Number: </span>{{ row.BankruptcyPropertyAccountNumber }}</div>
+                                <div><span class="bold">Claim Create Date: </span>{{ row.ClaimCreateDate }}</div>
+                                <div><span class="bold">Base Tax: </span>{{ row.BaseTax }}</div>
+                                <div><span class="bold">Total Due: </span>{{ row.TotalDue }}</div>
+                                <div><span class="bold">Years Due: </span>{{ row.YearsDue }}</div>
+                                <div><span class="bold">Estimated Years: </span>{{ row.EstimatedYears }}</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p>&nbsp;</p>
+        </div>
+        <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the claimant?'" confirm-fn="deactivateClaimant()" modal-id="'deactivateClaimant'"></modal>
+        <div id="buttons" class="buttons">
+            <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Id > 0 && item.Previous.Show" display-text="item.Previous.Value" link="'claimant/'+ item.BankruptcyCaseId + '/' + item.Previous.Id +'/edit'"></btn>
+            <btn ng-show="CanChangeBankruptcies" fn="saveClaimant()" button-type="'save'" class="'track'"></btn>
+            <btn button-type="'deactivate'" ng-if="CanChangeBankruptcies && item.Id > 0 && !item.CanBeDeleted && !item.IsDeactivated" modal-target="'deactivateClaimant'"></btn>
+            <btn button-type="'reactivate'" ng-if="CanChangeBankruptcies && item.IsDeactivated" fn="reactivateClaimant()"></btn>
+            <delete-button ng-show="CanChangeBankruptcies && item.Id > 0 && item.CanBeDeleted" fn="deleteClaimant()" entity-name="'claimant'"></delete-button>
+            <btn button-type="'back'" class="'track-alert'" display-text="'Bankruptcy Case'" link="'bankruptcy/'+ item.BankruptcyCaseId"></btn>
+            <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Id > 0 && item.Next.Show" display-text="item.Next.Value" link="'claimant/'+ item.BankruptcyCaseId + '/' + item.Next.Id +'/edit'"></btn>
+        </div>
+    </fieldset>
+</form>

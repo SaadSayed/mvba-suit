@@ -1,0 +1,57 @@
+<div class="panel panel-info" id="tracts">
+    <div class="panel-heading">
+        <span data-toggle="collapse" data-target="#div{{entityId}}" ng-click="isCollapsed = !isCollapsed"><collapse-horizontal is-collapsed="isCollapsed"></collapse-horizontal></span>
+        <span class="pull-right">
+            <span ng-if="showButtons">
+                <span ng-if="canUpdateTaxes && !items[0].Disabled" class="right-padding-5">
+                    <!-- ReSharper disable Html.IdDuplication -->
+                    <btn ng-if="shouldUpdateTaxes" button-size="'small'" class="'btn-warning-border'" link="'case/' + caseId +'/updateTaxes'" id="'lnkUpdateTaxes'" display-text="'Update Taxes'"></btn>
+                    <btn ng-if="!shouldUpdateTaxes" button-size="'small'" link="'case/' + caseId +'/updateTaxes'" id="'lnkUpdateTaxes'" display-text="'Update Taxes'"></btn>
+                    <!-- ReSharper restore Html.IdDuplication -->
+                </span>
+                <span ng-if="items.length > 1 && !items[0].Disabled" class="right-padding-5">
+                    <a class="btn btn-default btn-sm" id="lnkSortTracts" data-toggle="modal" data-target="#selectSortEntities">Sort Tracts</a>
+                </span>
+                <span ng-if="canMergeTaxes && !items[0].Disabled" class="right-padding-5"><btn button-size="'small'" link="'tracts/' + caseId + '/merge'" id="'lnkMergeTracts'" display-text="'Merge Tracts'"></btn></span>
+                <span ng-if="items.length > 0 && !items[0].Disabled" class="right-padding-5"><btn button-size="'small'" link="'tracts/'+ caseId + '/deactivate'" id="'lnkDeactivateTracts'" display-text="'Deactivate Tracts'"></btn></span>
+                <span ng-if="items.length > 0 && items[0].Disabled" class="right-padding-5"><btn button-size="'small'" link="'tracts/'+ caseId + '/reactivate'" id="'lnkReactivateTracts'" display-text="'Reactivate Tracts'"></btn></span>
+                <span ng-if="canAddNew && !items[0].Disabled"><btn button-size="'small'" link="'tract/' + caseId + '/new'" id="'lnkAddTract'" display-text="'Add New'"></btn></span>
+                <span ng-if="!canAddNew && !items[0].Disabled"><span data-tooltip="Cannot add tracts when there is a Judgment date" data-tooltip-position="left" class="btn btn-default btn-sm">Add New</span></span>
+            </span>
+        </span>
+        <h3 class="panel-title">{{ title }} <span ng-if="items.length > 0">({{items.length}})</span></h3>
+    </div>
+    <div id="div{{entityId}}" class="panel-body collapse" ng-class="{'in' : !isCollapsed}">
+        <div class="panel-top-padding panel-side-padding">
+            <div class="row bottom-padding-10" ng-repeat="item in items">
+                <div ng-if="showButtons" class="col-md-1 width-2">
+                    <span class="badge">{{ item.DisplayOrderNumber }}</span>
+                </div>
+                <div class="col-md-11 tracts" data-link="#/tract/{{caseId}}/{{item.Id}}/edit">
+                    <div ng-class="{inactive: item.Disabled}">
+                        <div><a href="/#/tract/{{caseId}}/{{item.Id}}/edit"><span class="bold"><span>Account Number: </span><span>{{ item.AccountNumber }}</span></span></a></div>
+                        <div ng-if="item.AssessedName"><span class="bold">Assessed Name: </span><span>{{ item.AssessedName }}</span></div>
+                        <div ng-if="item.SitusAddress"><span class="bold">Situs Address: </span><span>{{ item.SitusAddress }}</span></div>
+                        <div ng-if="item.LegalDescription"><span>{{ item.LegalDescription }}</span></div>
+                        <div class="table-tax-amounts">
+                            <div class="table-row-tax-amounts" ng-repeat="description in item.AmountsDue">
+                                <span class="label-result tax-label">{{description.Label}}</span>
+                                <span class="tax-amount"><span ng-if="description.BaseTax">{{ description.BaseTax }} BT</span></span>
+                                <span class="tax-filler">&nbsp;</span>
+                                <span class="tax-amount"><span ng-if="description.TotalDue">{{ description.TotalDue }} TD</span></span>
+                                <span class="tax-filler">&nbsp;</span>
+                                <span class="tax-years"><span ng-if="description.YearsDue">({{ description.YearsDue }})</span></span>
+                            </div>
+                        </div>
+                        <div ng-if="item.OtherAmounts"><span>{{ item.OtherAmounts }}</span></div>
+                        <div class="font-red" ng-if="item.ReSale"><span>{{ item.ReSale }}</span></div>
+                        <div ng-if="item.SaleSummary" class="font-red"><span>{{ item.SaleSummary }}</span></div>
+                        <div ng-if="item.HasNoDefendantsMessage" class="text-warning"><span>{{ item.HasNoDefendantsMessage }}</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <modal title="'Deactivate!'" body="'Are you sure you want to deactivate the selected tracts?'" confirm-fn="deactivateSelectedTracts()" modal-id="'modalDeactivateTracts'"></modal>
+    <sort-entities entity-id="caseId" sort-order="sortOrder" order-direction="orderDirection" url="'/Tract/Order/'" custom-sort-url="'tracts/' + caseId + '/sort'"></sort-entities>
+</div>

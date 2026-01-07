@@ -1,0 +1,58 @@
+<form name="stateCourtForm" class="mvba_form">
+    <track-changes item="item" except="['Counties','newCounties']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'stateCourts'" title-1="'State Court List'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="courtNumber" class="control-label">Court Number: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="courtNumber" ng-model="item.CourtNumber" class="form-control zip_box" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="courtType" class="control-label">Type: </label>
+            </div>
+            <div class="form-field">
+                <select id="courtType" ng-options="court.Value for court in item.CourtTypes.Values track by court.Key" ng-model="item.CourtTypes.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <mvba-multi-select id="'counties'" label="'Counties'" all-options="item.County.Values" selected-options="item.County.SelectedValues" value="'Id'" display-value="'Value'"></mvba-multi-select>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="listings" ng-show="item.County.SelectedValues.length > 0">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Counties</h3>
+                </div>
+                <div class="panel-body">
+                    <ul id='lstCounties' class='sortable'>
+                        <li class='ui-state-default' ng-repeat="county in item.County.SelectedValues">
+                            <div class='container-text'>
+                                <a id="county_{{ county.Value | removeSpaces }}" href="/#/configureCourt/{{ county.Id }}/{{ item.Id }}" can-click="CanChangeLookupData" ng-show="county.Selected">
+                                    <div>{{ county.Value }}</div>
+                                </a>
+                                <div ng-show="!county.Selected">{{ county.Value }}</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn id="'btnSave'" ng-show="CanChangeLookupData" fn="saveStateCourt()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-show="CanChangeLookupData" fn="deleteStateCourt()" entity-name="'state court'"></delete-button>
+            <btn ng-show="item.Id > 0 && CanChangeLookupData" link="'stateCourt/new'" button-type="'new'"></btn>
+            <btn ng-show="CanChangeLookupData" fn="refreshCodes()" button-type="'edit'" display-text="'Refresh Codes'"></btn>
+        </div>
+    </fieldset>
+</form>

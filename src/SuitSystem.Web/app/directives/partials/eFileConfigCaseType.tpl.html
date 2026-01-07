@@ -1,0 +1,59 @@
+<div>
+    <div class="e-file-panel">
+        <h3>Case Types:</h3>
+    </div>
+    <div ng-hide="edit">
+        <div class="form-container">
+            <div class="form-label">
+                <label class='control-label bold'>Suit/Intervention: </label>
+            </div>
+            <div class="form-field">
+                <span class="display-text">{{item.CaseTypes.SuitCode.Code.Value}}</span>
+                <span class="display-text" ng-class="{'text-danger': hasCaseTypeError(item.CaseTypes.SuitCode.Code)}">{{item.CaseTypes.SuitCode.Code.Alert.Text}}</span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class='control-label bold'>Tax Warrant: </label>
+            </div>
+            <div class="form-field">
+                <span class="display-text">{{item.CaseTypes.TaxWarrantCode.Code.Value}}</span>
+                <span class="display-text" ng-class="{'text-danger': hasCaseTypeError(item.CaseTypes.TaxWarrantCode.Code)}">{{item.CaseTypes.TaxWarrantCode.Code.Alert.Text}}</span>
+            </div>
+        </div>
+    </div>
+    <div ng-show="edit">
+        <div class="form-container" ng-class="{'has-error': hasCaseTypeError(item.SuitCaseType.Code)}">
+            <div class="form-label">
+                <label for='suitCaseTypeCode' class='control-label'>Suit/Intervention: </label>
+            </div>
+            <div class="form-field">
+                <select class="form-control" id="suitCaseTypeCode"
+                    ng-options="item.Value for item in item.CaseTypes.Values track by item.Key"
+                    ng-model="item.CaseTypes.SuitCode.Code" ng-change="clearOnSuitCaseTypeCodeChange()">
+                        <option value="">Select</option>
+                </select>
+                <span class="left-padding-5">
+                    <btn fn="resetSuitCaseTypeCode()" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" ng-class="{'has-error': hasCaseTypeError(item.TaxWarrantCaseType.Code)}">
+            <div class="form-label">
+                <label for='taxWarrantCaseTypeCode' class='control-label'>Tax Warrant: </label>
+            </div>
+            <div class="form-field">
+                <select class="form-control" id="taxWarrantCaseTypeCode"
+                        ng-options="item.Value for item in item.CaseTypes.Values track by item.Key"
+                        ng-model="item.CaseTypes.TaxWarrantCode.Code" ng-change="clearOnTaxWarrantCaseTypeCodeChange()">
+                    <option value="">Select</option>
+                </select>
+                <span class="left-padding-5">
+                    <btn fn="resetTaxWarrantCaseTypeCode()" ng-show="canChangeLookupData" button-type="'clear'" button-size="'xs'" display-text="''"></btn>
+                </span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+    </div>
+</div>

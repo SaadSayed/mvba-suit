@@ -1,0 +1,48 @@
+<form name="dataloadsForm" class="mvba_form">
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'dataloads'" title-1="'Dataloads'"></breadcrumbs>
+
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">File Name: </label>
+            </div>
+            <div class="form-field">
+                {{item.FileName}}
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Tax Year: </label>
+            </div>
+            <div class="form-field">
+                {{item.TaxYear}}
+            </div>
+        </div>
+        <div class="listings" ng-show="item.Changes != undefined && item.Changes != null">
+            <h2>Accounts with changed owners</h2>
+            <div class="pull-right">
+                <input type="checkbox" ng-model="ignoreCaseOnlyDifferences" ng-value="true" ng-init="ignoreCaseOnlyDifferences==true || $routeParams.filter === 'true'"/><label class="no-width left-padding-10">Ignore case/comma-only differences.</label>
+            </div>
+            <table class="table table-bordered table-striped table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th class="align-center">Existing Owner</th>
+                        <th class="align-center">File Owner</th>
+                        <th>Account Numbers</th>
+                        <th class="align-center">Subj Codes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="row in filteredItems = (item.Changes | filter: searchFilter)">
+                        <td class="align-left"><pre>{{row.ExistingOwner}}</pre></td>
+                        <td class="align-left"><pre>{{row.Owner}}</pre></td>
+                        <td>
+                            <span ng-repeat="account in row.AccountNumbers"><a id="viewAccount_{{ account.EnterprisePropertyAccountId }}" href="/#/account/{{ account.EnterprisePropertyAccountId }}/details" target="_blank">{{ account.AccountNumber }}</a> </span>
+                        </td>
+                        <td class="align-center">{{row.SubjurisdictionCode}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+</form>

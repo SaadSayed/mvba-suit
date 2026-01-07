@@ -1,0 +1,99 @@
+<form name="commonBankruptcyAttorneyForm" class="mvba_form">
+    <track-changes item="item"></track-changes>
+    <fieldset>
+        <div class="listings">
+            <breadcrumbs current-page-title="title" link-1="'bankruptcy/'+ item.BankruptcyCaseId" title-1="'Bankruptcy Case'"></breadcrumbs>
+            <div>
+                <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="commonAttorney" class="control-label">Common Attorney: </label>
+                </div>
+                <div class="form-field">
+                    <select id="commonAttorney" ng-options="item.Value for item in item.CommonBankruptcyAttorney.Values track by item.Id" ng-model="item.CommonBankruptcyAttorney.SelectedValue" ng-change="onAttorneyChange()" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="name" class="control-label">Name: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="name" ng-model="item.ContactDetails.Name" class="form-control textbox_400px" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="firmName" class="control-label">Firm Name: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="firmName" ng-model="item.ContactDetails.FirmName" class="form-control textbox_400px" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <phone ng-model="item.ContactDetails.Phone" label="'Phone'" type="'phone'" prefix="''"></phone>
+            <phone ng-model="item.ContactDetails.Fax" label="'Fax'" type="'fax'" prefix="''"></phone>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="email" class="control-label">Email: </label>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="email" ng-model="item.ContactDetails.Email" class="form-control textbox_400px" />
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label for="serviceType" class="control-label">Service Type: </label>
+                </div>
+                <div class="form-field">
+                    <select id="serviceType" ng-options="item.Value for item in item.ServiceType.Values track by item.Key" ng-model="item.ServiceType.SelectedValue" class="form-control">
+                        <option value="">Select</option>
+                    </select>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <address ng-model="item.ContactDetails.Address" label="'Address'" prefix="''"></address>
+            <div class="form-container" show-errors="item.Validation">
+                <div class="form-label">
+                    <label class="control-label">Status: </label>
+                </div>
+                <div class="form-field">
+                    <div class="form-field" ng-model="item.Status.SelectedKey">
+                        <span ng-repeat="status in item.Status.Values" class="right-padding-10">
+                            <span><input type="radio" id="status_{{ status.Key }}" name="status" ng-model="item.Status.SelectedKey" ng-value="status.Key" /><label class="radio-btn-label-right no-width">{{ status.Value }}</label></span>
+                        </span>
+                    </div>
+                    <span class="error-block control-label"></span>
+                </div>
+            </div>
+            <fieldset ng-show="item.Participants.length > 0">
+                <legend>Participants</legend>
+                <div class="form-container">
+                    <span class="selectAll-align"><span class="right-padding-10"><input type="checkbox" select-all="item.Participants.Selected" select-action="participants" /></span></span>
+                    <label class="no-width">Select All Participants</label>
+                </div>
+                <ul id='lstParticipants' class='sortable'>
+                    <li class='ui-state-default' ng-repeat="participant in item.Participants">
+                        <div class='container-text'>
+                            <span class="right-padding-10"><input type='checkbox' id="participants_{{ $index }}" name='participants' ng-model='participant.Selected' value="{{ participant.Id }}" /></span>
+                            <a href="/#/participant/{{ bankruptcyCaseId }}/{{ participant.Id }}/edit" target="_blank">{{ participant.Value }}</a>
+                        </div>
+                    </li>
+                </ul>
+            </fieldset>
+        </div>
+        <div id="buttons" class="buttons">
+            <btn id="'lnkPrevious'" class="'track-alert'" button-type="'previous'" ng-if="item.Id > 0 && item.Previous.Show" display-text="item.Previous.Value" link="'bankruptcyAttorney/'+ item.BankruptcyCaseId + '/' + item.Previous.Id +'/edit'"></btn>
+            <btn ng-show="CanChangeBankruptcies" fn="saveBankruptcyAttorney()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-show="item.Id > 0 && CanChangeBankruptcies" fn="deleteBankruptcyAttorney()" entity-name="'bankruptcy attorney'"></delete-button>
+            <btn ng-show="item.Id > 0 && CanChangeBankruptcies" link="'bankruptcyAttorney/'+item.BankruptcyCaseId + '/new'" button-type="'new'"></btn>
+            <btn button-type="'back'" class="'track-alert'" display-text="'Bankruptcy Case'" link="'bankruptcy/'+ bankruptcyCaseId"></btn>
+            <btn id="'lnkNext'" class="'track-alert'" button-type="'next'" ng-if="item.Id > 0 && item.Next.Show" display-text="item.Next.Value" link="'bankruptcyAttorney/'+ item.BankruptcyCaseId + '/' + item.Next.Id +'/edit'"></btn>
+        </div>
+    </fieldset>
+</form>

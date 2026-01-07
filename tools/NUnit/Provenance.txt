@@ -1,0 +1,7 @@
+NUnit Runner 3.20.1
+
+go to https://nunit.org/download/
+click on NUnit Console (version)
+download latest NUnit.ConsoleRunner.(version).nupkg
+use 7zip to unzip it
+replace the contents of the tools/NUnit folder with the contents of the tools folder in the NUnit.ConsoleRunner package.

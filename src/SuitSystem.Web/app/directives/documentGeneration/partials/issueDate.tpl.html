@@ -1,0 +1,24 @@
+<div>
+    <div class="form-container" show-errors="item.Validation" ng-if="item.HasIssueDate">
+        <div class="form-label">
+            <label class="control-label">Issue Date: </label>
+        </div>
+        <div class="form-field">
+            <select id="issueDay" ng-options="item.Value for item in item.IssueDay.Values track by item.Id" ng-model="item.IssueDay.SelectedValue" class="form-control">
+                <option value>Select</option>
+            </select>
+            <select id="issueMonth" ng-options="item.Value for item in item.IssueMonth.Values track by item.Key" ng-model="item.IssueMonth.SelectedValue" class="form-control">
+                <option value>Select</option>
+            </select>
+            <span style="padding-left: 2px"><input id="issueYear" type="text" class="zip_box form-control" number maxlength="4" ng-model="item.IssueYear" /></span>
+        </div>
+    </div>
+    <div class="form-container" ng-if="item.HasIssueTime">
+        <div class="form-label">
+            <label for="issueTime"class="control-label">Issue Time: </label>
+        </div>
+        <div class="form-field">
+            <input type="text" id="issueTime" ng-model="item.IssueTime" class="form-control textbox_60px" />
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+<fieldset>
+    <breadcrumbs current-page-title="title" link-1="caseType + '/' + caseId" title-1="caseTitle" link-2="tractType +'/'+ caseId + '/' + tractId + '/edit'" title-2="tractTitle" ng-if="tractId !== undefined"></breadcrumbs>
+    <div ng-show="splitTract" class="listings">
+        <div class="page-header">Every selected account will be pulled into its own tract</div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Tract Number: </label>
+            </div>
+            <div class="form-field">
+                <span ng-bind-html="tractNumber"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label class="control-label">Account Number: </label>
+            </div>
+            <div class="form-field">
+                <span ng-bind-html="accountNumber | asRawHtml"></span>
+            </div>
+        </div>
+
+        <div class="list-search-box">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Property Account ..."/>
+        </div>
+        <table class="table table-striped table-condensed table-hover" ng-show="(items | filter: searchFilter).length > 0">
+            <thead>
+                <tr>
+                    <th ng-show="!isDeactivated"><input type="checkbox" select-all="filteredItems.Selected" select-action="propertyAccounts" /></th>
+                    <th class="tablesort-sortable align-left" sort="AccountNumber">Account Number</th>
+                    <th class="tablesort-sortable align-left" sort="GeoNumber">Geo Number</th>
+                    <th class="tablesort-sortable align-left" sort="Jurisdiction">Jurisdiction</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in filteredItems = (items | filter: searchFilter) | orderBy:sort.column:sort.descending" non-angular="true">
+                    <td ng-show="!isDeactivated"><input type='checkbox' name='propertyAccountIds' ng-model='item.Selected' data-id="{{ item.Id }}" ng-change="updateDuplicateAccountNumber(item)" /></td>
+                    <td><a href="/#/{{ propertyAccountType }}/{{caseId}}/{{item.TractId}}/{{item.Id}}/edit" target="_blank">{{ item.AccountNumber }}</a></td>
+                    <td>{{ item.GeoNumber }}</td>
+                    <td>{{ item.JurisdictionName }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div ng-hide="splitTract" class="listings">
+        <div class="list-search-box">
+            <input type="text" ng-model="searchTerm" class="textbox_400px" placeholder="Search Property Account ..."/>
+        </div>
+        <table class="table table-striped table-condensed table-hover" ng-show="(items | filter: searchFilter).length > 0">
+            <thead>
+                <tr>
+                    <th class="tablesort-sortable align-left">Tract Number</th>
+                    <th class="tablesort-sortable align-left">Account Number</th>
+                    <th class="tablesort-sortable align-left">Geo Number</th>
+                    <th class="tablesort-sortable align-left">Jurisdiction</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in filteredItems = (items | filter: searchFilter) | orderBy:sort.column:sort.descending" non-angular="true">
+                    <td><a href="/#/{{ tractType }}/{{caseId}}/{{item.TractId}}/edit" target="_blank"><span class="tractNumbers">{{ item.TractNumber }}</span></a></td>
+                    <td>{{ item.AccountNumber }}</td>
+                    <td>{{ item.GeoNumber }}</td>
+                    <td>{{ item.JurisdictionName }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div id="buttons" class="buttons">
+        <btn ng-show="!isDeactivated && canSplitTract() && selectAction['propertyAccounts']" display-text="'Split Tract'" fn="splitTracts()"></btn>
+        <btn button-type="'back'" id="'btnReturnToTract'" class="'track-alert'" display-text="tractTitle" link="tractType +'/'+ caseId + '/' + tractId + '/edit'"></btn>
+        <btn button-type="'back'" id="'btnReturnToCase'" class="'track-alert'" display-text="caseTitle" link="caseType +'/'+ caseId"></btn>
+    </div>
+</fieldset>

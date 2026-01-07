@@ -1,0 +1,21 @@
+<div>
+    <div class="form-container" ng-if="item.HasSecondaryAttorneyName && !item.HasSecondaryAttorneyDropDown">
+        <div class="form-label">
+            <label class="control-label">Secondary Attorney: </label>
+        </div>
+        <div class="form-field">
+            <span ng-bind="item.SecondaryAttorneyName"></span>
+        </div>
+    </div>
+    <div class="form-container" show-errors="item.Validation" ng-if="item.HasSecondaryAttorneyDropDown">
+        <div class="form-label">
+            <label for="secondaryAttorney" class="control-label">Secondary Attorney: </label>
+        </div>
+        <div class="form-field">
+            <select id="secondaryAttorney" ng-options="item.Value for item in item.SecondaryAttorney.Values track by item.Id" ng-model="item.SecondaryAttorney.SelectedValue" class="form-control">
+                <option value="">Select</option>
+            </select>
+            <span class="error-block control-label"></span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,231 @@
+<form name="saleForm" class="mvba_form">
+    <track-changes item="item" except="['SaleCases']"></track-changes>
+    <fieldset>
+        <breadcrumbs current-page-title="title" link-1="'sales'" title-1="'Sale List'" history-title="'Sale History'" history-link="'saleHistory/'+item.Id+'/edit'"></breadcrumbs>
+        <div>
+            <input type="hidden" id="id" name="id" ng-model="item.Id" data-value="{{ item.Id }}">
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="name" class="control-label">Sale: </label>
+            </div>
+            <div class="form-field">
+                <span id="name" ng-bind="item.Name" ></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation" ng-if="item.WorkingSet.IsInMyWorkingSet">
+            <div class="form-label">
+                <label for="workingSetName" class="control-label">Working Set Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="workingSetName" ng-model="item.WorkingSet.WorkingSetName" class="form-control" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-label">
+                <label for="county" class="control-label">County: </label>
+            </div>
+            <div class="form-field">
+                <span id="county" ng-bind="item.CountyName"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <date-input label="'Sale Date'" input-id="'saleDate'" ng-model="item.SaleDate"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="saleTime" class="control-label">Sale Time: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="saleTime" ng-model="item.SaleTime" class="form-control textbox_100px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="saleLocation" class="control-label">Sale Location: </label>
+            </div>
+            <div class="form-field">
+                <textarea id="saleLocation" ng-model="item.SaleLocation" class="form-control textbox_600px" rows="2"></textarea>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="isOnline" class="control-label">Online Sale: </label>
+            </div>
+            <div class="form-field">
+                <input id="isOnline" type="checkbox" ng-model="item.IsOnline" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="saleOfficer" class="control-label">Sale Officer: </label>
+            </div>
+            <div class="form-field">
+                <select id="saleOfficer" ng-options="item.Value for item in item.SaleOfficer.Values track by item.Id" ng-model="item.SaleOfficer.SelectedValue" ng-change="updateDeputyOfficer()" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="deputySaleOfficer" class="control-label">Deputy Name: </label>
+            </div>
+            <div class="form-field">
+                <input type="text" id="deputySaleOfficer" ng-model="item.DeputySaleOfficer" class="form-control textbox_400px" />
+                <span class="left-padding-10"><input ng-model="item.UseBlankDeputy" type="checkbox" /><label class="left-padding-5 no-width">Blank deputy name</label></span>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label class="control-label">Issue Date: </label>
+            </div>
+            <div class="form-field">
+                <select id="issueDay" ng-options="item.Value for item in item.IssueDay.Values track by item.Id" ng-model="item.IssueDay.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <select id="issueMonth" ng-options="item.Value for item in item.IssueMonth.Values track by item.Key" ng-model="item.IssueMonth.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <input type="text" id="issueYear" ng-model="item.IssueYear" class="form-control textbox_60px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label class="control-label">Return Date: </label>
+            </div>
+            <div class="form-field">
+                <select id="returnDay" ng-options="item.Value for item in item.ReturnDay.Values track by item.Id" ng-model="item.ReturnDay.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <select id="returnMonth" ng-options="item.Value for item in item.ReturnMonth.Values track by item.Key" ng-model="item.ReturnMonth.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <input type="text" id="returnYear" ng-model="item.ReturnYear" class="form-control textbox_60px" />
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <div class="form-label">
+                <label for="newspaper" class="control-label">Newspaper: </label>
+            </div>
+            <div class="form-field">
+                <select id="newspaper" ng-options="item.Value for item in item.Newspaper.Values track by item.Id" ng-model="item.Newspaper.SelectedValue" class="form-control">
+                    <option value="">Select</option>
+                </select>
+                <span class="error-block control-label"></span>
+            </div>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <date-input label="'1st Pub Date'" input-id="'publicationDate1'" ng-model="item.PublicationDate1"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <date-input label="'2nd Pub Date'" input-id="'publicationDate2'" ng-model="item.PublicationDate2"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <div class="form-container" show-errors="item.Validation">
+            <date-input label="'3rd Pub Date'" input-id="'publicationDate3'" ng-model="item.PublicationDate3"></date-input>
+            <span class="error-block control-label"></span>
+        </div>
+        <p>&nbsp;</p>
+        <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+            <div class="panel panel-info">
+                <div class="panel-heading cursor">
+                    <span data-toggle="collapse" data-target="#panelSaleTracts" ng-click="isCollapsed1 = !isCollapsed1"><collapse is-collapsed="!isCollapsed1"></collapse></span>
+                    <h3 class="panel-title panel-title-size"><span data-toggle="collapse" data-target="#panelSaleTracts" ng-click="isCollapsed1 = !isCollapsed1">Tracts</span>
+                        <span class="pull-right right-padding-20">
+                            <span class="right-padding-5">
+                                <span ng-if="item.SaleCases.length > 0">
+                                    <a class="btn btn-default btn-sm" id="lnkSortCases" data-toggle="modal" data-target="#selectSortEntities">Sort Cases</a>
+                                </span>
+                                <btn ng-show="item.CanAddTractsToSale" id="'add_tracts'" link="'saleTracts/'+item.Id+'/add'" button-size="'small'" display-text="'Add Tracts'"></btn>
+                                <btn ng-hide="item.CanAddTractsToSale" link="'saleTracts/'+item.Id+'/add'" button-size="'small'" display-text="'No Tracts to add'"></btn>
+                            </span>
+                            <span>
+                                <btn ng-show="item.CanRemoveTractsFromSale" id="'remove_tracts'" link="'saleTracts/'+item.Id+'/remove'" button-size="'small'" display-text="'Remove Tracts'"></btn>
+                                <btn ng-hide="item.CanRemoveTractsFromSale" link="'saleTracts/'+item.Id+'/remove'" button-size="'small'" display-text="'No Tracts to remove'"></btn>
+                            </span>
+                        </span>
+                    </h3>
+                </div>
+                <div id="panelSaleTracts" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingSaleTracts">
+                    <div class="panel-body">
+                        <div class="panel-padding left-padding-20 right-padding-20">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <span class="pull-right bold right-padding-20" ng-show="item.TractCount > 0">{{ item.TractCount }} tract(s) in the sale</span>
+                                </div>
+                            </div>
+<!--                            <div class="row search-results-select-all" ng-show="item.SaleCases.length > 0">-->
+<!--                                <div class="col-md-1 md-1-quarter-width">-->
+<!--                                    <input id="selectAll_cases" ng-model="selectAll" type="checkbox" select-all="item.SaleCases.Selected" select-action="cases" />-->
+<!--                                </div>-->
+<!--                                <div class="col-md-11">Select cases to generate documents</div>-->
+<!--                            </div>-->
+                            <ul id="lstActiveSaleTracts" class='sortable' ng-show="item.SaleCases.length > 0">
+                                <li data-id="{{ record.Id }}" class='ui-state-default animate-hide' ng-repeat="record in item.SaleCases" style="padding: 10px;">
+                                    <div class="row">
+<!--                                        <div class="col-md-1 md-1-quarter-width">-->
+<!--                                            <input type='checkbox' name='cases' ng-model='record.Selected' data-id="{{ record.Id }}" />-->
+<!--                                        </div>-->
+                                        <div class="col-md-11">
+                                            <a href="/#/suitCase/{{record.Id}}" target="_blank"><span ng-bind-html="::record.CaseDescription | asRawHtml" class="bold"></span><br /></a>
+                                            <div ng-repeat="tract in record.SaleTracts" style="padding: 10px;" class="saleTractStatus">
+                                                <div><a class="editTract" href="/#/saleTract/{{item.Id}}/{{tract.SaleTractId}}/edit"><span ng-bind-html="::tract.AccountNumberWithLegalDescription | asRawHtml" class="bold"></span><br /></a></div>
+                                                <div class="font-red">{{ tract.IsResale }}</div>
+                                                <div class="font-red">{{ tract.SaleSummary }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>&nbsp;</p>
+            <div class="panel panel-info" ng-show="item.WithdrawnTractCount > 0">
+                <div class="panel-heading cursor">
+                    <span data-toggle="collapse" data-target="#panelWithdrawnSaleTracts" ng-click="isCollapsed2 = !isCollapsed2"><collapse is-collapsed="isCollapsed2"></collapse></span>
+                    <h3 class="panel-title panel-title-size"><span data-toggle="collapse" data-target="#panelWithdrawnSaleTracts" ng-click="isCollapsed2 = !isCollapsed2"><span id="withdrawnSaleTractsTitle">Withdrawn Tracts</span></span>
+                    <span class="pull-right right-padding-20">
+                        <btn id="'reactivate_tracts'" link="'saleTracts/'+item.Id+'/reactivate'" button-size="'small'" display-text="'Reactivate Tracts'"></btn>
+                    </span></h3>
+                </div>
+                <div id="panelWithdrawnSaleTracts" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingWithdrawnSaleTracts">
+                    <div class="panel-body">
+                        <div class="panel-padding left-padding-20 right-padding-20">
+                            <div class="pull-right bold right-padding-20 bottom-padding-10" ng-show="item.WithdrawnTractCount > 0">{{ item.WithdrawnTractCount }} tract(s) have been withdrawn</div>
+                            <ul id="lstWithdrawnSaleTracts" class='sortable' ng-show="item.WithdrawnSaleCases.length > 0">
+                                <li data-id="{{ record.Id }}" class='ui-state-default animate-hide' ng-repeat="record in item.WithdrawnSaleCases" style="padding: 10px;">
+                                    <a href="/#/suitCase/{{record.Id}}" target="_blank"><span ng-bind-html="::record.CaseDescription | asRawHtml" class="bold"></span><br /></a>
+                                    <div ng-repeat="tract in record.SaleTracts" style="padding: 10px;">
+                                        <div><a class="editTract" href="/#/saleTract/{{item.Id}}/{{tract.SaleTractId}}/edit"><span ng-bind-html="::tract.AccountNumberWithLegalDescription | asRawHtml" class="bold"></span><br /></a></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="listings"></div>
+        <div id="buttons" class="buttons">
+            <btn selected-items="true" display-text="'Select Documents'" fn="selectSaleDocuments()"></btn>
+            <btn fn="saveSale()" button-type="'save'" class="'track'"></btn>
+            <delete-button ng-if="item.CanBeDeleted" fn="deleteSale()" entity-name="'sale'"></delete-button>
+            <btn fn="addToMyWorkingSets()" entity-name="'sale'" button-type="'new'" display-text="'Add to My Working Sets'" ng-hide="item.WorkingSet.IsInMyWorkingSet"></btn>
+            <delete-button id="'removeFromMyWorkingSets'" fn="removeFromMyWorkingSets()" button-type="'remove'" custom-confirm-message="'Are you sure you want to remove sale from my working set list?'" display-text="'Remove from My Working Sets'" ng-show="item.WorkingSet.IsInMyWorkingSet"></delete-button>
+            <btn button-type="'back'" id="'btnReturnToSales'" class="'track-alert'" display-text="'Sales'" link="'sales'"></btn>
+        </div>
+    </fieldset>
+    <sort-entities entity-id="item.Id" sort-order="item.CaseOrder.SortOrder" url="'/Sale/Order/'" custom-sort-url="'saleCases/' + item.Id + '/edit'"></sort-entities>
+</form>

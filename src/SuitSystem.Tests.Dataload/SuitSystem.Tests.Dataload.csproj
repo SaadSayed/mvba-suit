@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\NUnit.4.3.2\build\NUnit.props" Condition="Exists('..\packages\NUnit.4.3.2\build\NUnit.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{961AF88D-DCC5-45AA-90C9-C523F8DFA6A3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SuitSystem.Tests.Dataload</RootNamespace>
+    <AssemblyName>SuitSystem.Tests.Dataload</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr3.Runtime.3.5.1\lib\net40-client\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="CsvHelper, Version=33.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
+      <HintPath>..\packages\CsvHelper.33.1.0\lib\net48\CsvHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="EtlGate, Version=0.1.0.47, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\EtlGate.0.1.0.47\lib\net48\EtlGate.dll</HintPath>
+    </Reference>
+    <Reference Include="FastReflection, Version=1.1.0.4, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FastReflection.1.1.0.4\lib\net48\FastReflection.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentAssert, Version=1.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentAssert.1.2.0\lib\net48\FluentAssert.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentNHibernate, Version=3.4.0.0, Culture=neutral, PublicKeyToken=8aa435e3cb308880, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentNHibernate.3.4.1\lib\net461\FluentNHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.4.2.13, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.4.2\lib\netstandard2.0\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Iesi.Collections, Version=4.1.0.0, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Iesi.Collections.4.1.1\lib\net462\Iesi.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="JetBrains.Annotations, Version=4242.42.42.42, Culture=neutral, PublicKeyToken=1010a0d8d6380325, processorArchitecture=MSIL">
+      <HintPath>..\packages\JetBrains.Annotations.2024.3.0\lib\net20\JetBrains.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="Lambda2Js.Signed, Version=3.1.4.0, Culture=neutral, PublicKeyToken=9ba16f7edfc48fe6, processorArchitecture=MSIL">
+      <HintPath>..\packages\Lambda2Js.Signed.3.1.4\lib\net40\Lambda2Js.Signed.dll</HintPath>
+    </Reference>
+    <Reference Include="MediatR, Version=9.0.0.0, Culture=neutral, PublicKeyToken=bb9a41a5e8aaa7e2, processorArchitecture=MSIL">
+      <HintPath>..\packages\MediatR.9.0.0\lib\net461\MediatR.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.JsonPatch, Version=10.0.1.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.JsonPatch.10.0.1\lib\net462\Microsoft.AspNetCore.JsonPatch.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.1\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.6.0.0\lib\net462\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="MvbaCore, Version=1.0.0.50, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvbaCore.1.0.0.50\lib\net48\MvbaCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate, Version=5.6.0.0, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <HintPath>..\packages\NHibernate.5.6.0\lib\net48\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="Nito.AsyncEx.Coordination, Version=5.1.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nito.AsyncEx.Coordination.5.1.2\lib\net461\Nito.AsyncEx.Coordination.dll</HintPath>
+    </Reference>
+    <Reference Include="Nito.AsyncEx.Tasks, Version=5.1.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nito.AsyncEx.Tasks.5.1.2\lib\net461\Nito.AsyncEx.Tasks.dll</HintPath>
+    </Reference>
+    <Reference Include="Nito.Collections.Deque, Version=1.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nito.Collections.Deque.1.2.1\lib\net461\Nito.Collections.Deque.dll</HintPath>
+    </Reference>
+    <Reference Include="Nito.Disposables, Version=2.5.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nito.Disposables.2.5.0\lib\net461\Nito.Disposables.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework, Version=4.3.2.0, Culture=neutral, PublicKeyToken=2638cd05610744eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\NUnit.4.3.2\lib\net462\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework.legacy, Version=4.3.2.0, Culture=neutral, PublicKeyToken=2638cd05610744eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\NUnit.4.3.2\lib\net462\nunit.framework.legacy.dll</HintPath>
+    </Reference>
+    <Reference Include="Raven.Client, Version=5.4.213.0, Culture=neutral, PublicKeyToken=37f41c7f99471593, processorArchitecture=MSIL">
+      <HintPath>..\packages\RavenDB.Client.5.4.213\lib\netstandard2.0\Raven.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Remotion.Linq, Version=2.2.0.0, Culture=neutral, PublicKeyToken=fee00910d6e5f53b, processorArchitecture=MSIL">
+      <HintPath>..\packages\Remotion.Linq.2.2.0\lib\net45\Remotion.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="Remotion.Linq.EagerFetching, Version=2.2.0.0, Culture=neutral, PublicKeyToken=fee00910d6e5f53b, processorArchitecture=MSIL">
+      <HintPath>..\packages\Remotion.Linq.EagerFetching.2.2.0\lib\net45\Remotion.Linq.EagerFetching.dll</HintPath>
+    </Reference>
+    <Reference Include="SevenZipSharp, Version=0.64.3890.29348, Culture=neutral, PublicKeyToken=20de82c62b055c88, processorArchitecture=MSIL">
+      <HintPath>..\packages\SevenZipSharp.0.64\lib\SevenZipSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Sparrow, Version=5.4.213.0, Culture=neutral, PublicKeyToken=37f41c7f99471593, processorArchitecture=MSIL">
+      <HintPath>..\packages\RavenDB.Client.5.4.213\lib\netstandard2.0\Sparrow.dll</HintPath>
+    </Reference>
+    <Reference Include="StructureMap, Version=4.7.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\StructureMap.4.7.1\lib\net45\StructureMap.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=10.0.0.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.10.0.1\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq.Async, Version=6.0.0.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Linq.Async.6.0.3\lib\net48\System.Linq.Async.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.1\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.1\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Cng, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Cng.5.0.0\lib\net47\System.Security.Cryptography.Cng.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DatabaseStructureTests.cs" />
+    <Compile Include="DataloadTestBase.cs" />
+    <Compile Include="Dataload\*.cs" />
+    <Compile Include="Properties\*.cs" />
+    <Compile Include="CaseIndexer\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Dataload\ClientData\TrueAutomation\L007C2\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L014\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L014\mapout_L014.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L021\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L021\mapout_L021.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L022\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L022\mapout_L022.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L025AD\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L025AD\mapout_L025AD.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L027AD\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L027AD\mapout_L027AD.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L029AD\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L029AD\mapout_L029AD.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L037AD\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L037AD\mapout_L037AD.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L046\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L046\mapout_L046.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L050\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L050\mapout_L050.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L109AD\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L109AD\mapout_L109AD.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L109\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L109\mapout_L109.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L133S1\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L133S1\mapout_L133S1.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L166\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L166\mapout_L166.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L176S1\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L176S1\mapout_L176S1.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L176\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L176\mapout_L176.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L193S1\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L193S1\mapout_L193S1.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L193S2\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L193S2\mapout_L193S2.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L193\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L193\mapout_L193.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L209AD\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L209AD\mapout_L209AD.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L221AD\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L221AD\mapout_L221AD.expected.txt.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L233S1\coll_dat.7z" />
+    <None Include="Dataload\ClientData\TrueAutomation\L233S1\mapout_L233S1.expected.txt.7z" />
+    <None Include="Dataload\MapoutData\l001_mapout.7z" />
+    <None Include="Dataload\MapoutData\l007c2_mapout.7z" />
+    <None Include="Dataload\MapoutData\l011_mapout.7z" />
+    <None Include="Dataload\MapoutData\l014_mapout.7z" />
+    <None Include="Dataload\MapoutData\l018_mapout.7z" />
+    <None Include="Dataload\MapoutData\l019c2_mapout.7z" />
+    <None Include="Dataload\MapoutData\l021_mapout.7z" />
+    <None Include="Dataload\MapoutData\l022_mapout.7z" />
+    <None Include="Dataload\MapoutData\l025ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l027ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l029ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l030_mapout.7z" />
+    <None Include="Dataload\MapoutData\l037ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l037_mapout.7z" />
+    <None Include="Dataload\MapoutData\l043c3_mapout.7z" />
+    <None Include="Dataload\MapoutData\l043s3_mapout.7z" />
+    <None Include="Dataload\MapoutData\l047_mapout.7z" />
+    <None Include="Dataload\MapoutData\l050_mapout.7z" />
+    <None Include="Dataload\MapoutData\l061_mapout.7z" />
+    <None Include="Dataload\MapoutData\l067ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l067c1_mapout.7z" />
+    <None Include="Dataload\MapoutData\l067s3_mapout.7z" />
+    <None Include="Dataload\MapoutData\l072_mapout.7z" />
+    <None Include="Dataload\MapoutData\l077ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l081_mapout.7z" />
+    <None Include="Dataload\MapoutData\l092s1_mapout.7z" />
+    <None Include="Dataload\MapoutData\l092s2_mapout.7z" />
+    <None Include="Dataload\MapoutData\l092s3_mapout.7z" />
+    <None Include="Dataload\MapoutData\l093ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l094yr_mapout.7z" />
+    <None Include="Dataload\MapoutData\l094_mapout.7z" />
+    <None Include="Dataload\MapoutData\l099s1_mapout.7z" />
+    <None Include="Dataload\MapoutData\l099_mapout.7z" />
+    <None Include="Dataload\MapoutData\l100_mapout.7z" />
+    <None Include="Dataload\MapoutData\l102ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l102_mapout.7z" />
+    <None Include="Dataload\MapoutData\l105_mapout.7z" />
+    <None Include="Dataload\MapoutData\l109ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l109_mapout.7z" />
+    <None Include="Dataload\MapoutData\l118_mapout.7z" />
+    <None Include="Dataload\MapoutData\l133s1_mapout.7z" />
+    <None Include="Dataload\MapoutData\l145c4_mapout.7z" />
+    <None Include="Dataload\MapoutData\l145s2_mapout.7z" />
+    <None Include="Dataload\MapoutData\l145_mapout.7z" />
+    <None Include="Dataload\MapoutData\l157ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l160ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l163_mapout.7z" />
+    <None Include="Dataload\MapoutData\l165ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l166_mapout.7z" />
+    <None Include="Dataload\MapoutData\l176s1_mapout.7z" />
+    <None Include="Dataload\MapoutData\l176_mapout.7z" />
+    <None Include="Dataload\MapoutData\l193s1_mapout.7z" />
+    <None Include="Dataload\MapoutData\l193s2_mapout.7z" />
+    <None Include="Dataload\MapoutData\l193_mapout.7z" />
+    <None Include="Dataload\MapoutData\l195ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l196wd_mapout.7z" />
+    <None Include="Dataload\MapoutData\l200_mapout.7z" />
+    <None Include="Dataload\MapoutData\l209ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l215_mapout.7z" />
+    <None Include="Dataload\MapoutData\l221ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l223ad_mapout.7z" />
+    <None Include="Dataload\MapoutData\l233s1_mapout.7z" />
+    <None Include="Dataload\MapoutData\l241_mapout.7z" />
+    <None Include="Dataload\MapoutData\l244_mapout.7z" />
+    <None Include="Dataload\MapoutData\l246_mapout.7z" />
+    <None Include="Dataload\MapoutData\mapoutL001.7z" />
+    <None Include="Dataload\MapoutData\mapoutL007C2.7z" />
+    <None Include="Dataload\MapoutData\mapoutL011.7z" />
+    <None Include="Dataload\MapoutData\mapoutL014.7z" />
+    <None Include="Dataload\MapoutData\mapoutL018.7z" />
+    <None Include="Dataload\MapoutData\mapoutL019C2.7z" />
+    <None Include="Dataload\MapoutData\mapoutL021.7z" />
+    <None Include="Dataload\MapoutData\mapoutL022.7z" />
+    <None Include="Dataload\MapoutData\mapoutL025AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL027AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL029AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL030.7z" />
+    <None Include="Dataload\MapoutData\mapoutL037.7z" />
+    <None Include="Dataload\MapoutData\mapoutL037AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL043S3.7z" />
+    <None Include="Dataload\MapoutData\mapoutL047.7z" />
+    <None Include="Dataload\MapoutData\mapoutL050.7z" />
+    <None Include="Dataload\MapoutData\mapoutL061.7z" />
+    <None Include="Dataload\MapoutData\mapoutL067AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL067C1.7z" />
+    <None Include="Dataload\MapoutData\mapoutL067S3.7z" />
+    <None Include="Dataload\MapoutData\mapoutL072.7z" />
+    <None Include="Dataload\MapoutData\mapoutL077AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL081.7z" />
+    <None Include="Dataload\MapoutData\mapoutL092S1.7z" />
+    <None Include="Dataload\MapoutData\mapoutL092S2.7z" />
+    <None Include="Dataload\MapoutData\mapoutL092S3.7z" />
+    <None Include="Dataload\MapoutData\mapoutL093AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL094.7z" />
+    <None Include="Dataload\MapoutData\mapoutL094YR.7z" />
+    <None Include="Dataload\MapoutData\mapoutL099S1.7z" />
+    <None Include="Dataload\MapoutData\mapoutL100.7z" />
+    <None Include="Dataload\MapoutData\mapoutL102.7z" />
+    <None Include="Dataload\MapoutData\mapoutL102AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL105.7z" />
+    <None Include="Dataload\MapoutData\mapoutL109.7z" />
+    <None Include="Dataload\MapoutData\mapoutL109AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL118.7z" />
+    <None Include="Dataload\MapoutData\mapoutL133S1.7z" />
+    <None Include="Dataload\MapoutData\mapoutL145.7z" />
+    <None Include="Dataload\MapoutData\mapoutL145C4.7z" />
+    <None Include="Dataload\MapoutData\mapoutL145S2.7z" />
+    <None Include="Dataload\MapoutData\mapoutL157AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL160AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL163.7z" />
+    <None Include="Dataload\MapoutData\mapoutL165AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL166.7z" />
+    <None Include="Dataload\MapoutData\mapoutL176.7z" />
+    <None Include="Dataload\MapoutData\mapoutL176S1.7z" />
+    <None Include="Dataload\MapoutData\mapoutL193.7z" />
+    <None Include="Dataload\MapoutData\mapoutL193S1.7z" />
+    <None Include="Dataload\MapoutData\mapoutL193S2.7z" />
+    <None Include="Dataload\MapoutData\mapoutL195AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL196WD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL200.7z" />
+    <None Include="Dataload\MapoutData\mapoutL209AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL215.7z" />
+    <None Include="Dataload\MapoutData\mapoutL221AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL223AD.7z" />
+    <None Include="Dataload\MapoutData\mapoutL233S1.7z" />
+    <None Include="Dataload\MapoutData\mapoutL241.7z" />
+    <None Include="Dataload\MapoutData\mapoutL244.7z" />
+    <None Include="Dataload\MapoutData\mapoutL246.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL001.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL011.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL019C2.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL021.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL029AD.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL043C3.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL047.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL061.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL067C1.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL067S3.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL077AD.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL081.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL092S2.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL094.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL099.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL102.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL102AD.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL118.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL145.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL145C4.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL145S4.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL157AD.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL160AD.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL166.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL195AD.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL215.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL241.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL244.7z" />
+    <None Include="Dataload\MapoutFiles\mapoutL246.7z" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SuitSystem.Accumail\SuitSystem.Accumail.csproj">
+      <Project>{30c28c2a-a6d0-442a-b91e-940f1bbb1197}</Project>
+      <Name>SuitSystem.Accumail</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SuitSystem.Core\SuitSystem.Core.csproj">
+      <Project>{C5788120-7403-41BA-BB4E-DCB4BEAE497E}</Project>
+      <Name>SuitSystem.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SuitSystem.Tests\SuitSystem.Tests.csproj">
+      <Project>{2F3D66A5-AE66-4A49-AE02-D57B3D0DCCC1}</Project>
+      <Name>SuitSystem.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SuitSystem.Web\SuitSystem.Web.csproj">
+      <Project>{206406a4-8a3b-4221-98f9-f56d3b2a1f37}</Project>
+      <Name>SuitSystem.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Tests.Fakes\Tests.Fakes.csproj">
+      <Project>{6C1B0306-933F-47BC-B613-60FDC7286780}</Project>
+      <Name>Tests.Fakes</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Dataload\ClientData\TrueAutomation\L007C2\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L007C2\mapout_L007C2.expected.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L014\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L021\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L022\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L025AD\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L027AD\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L029AD\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L037AD\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L046\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L050\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L109AD\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L109\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L133S1\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L166\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L176S1\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L176\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L193S1\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L193S2\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L193\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L209AD\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L221AD\coll_tot.txt" />
+    <Content Include="Dataload\ClientData\TrueAutomation\L233S1\coll_tot.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Dataload\ClientData\Gds\L047\" />
+    <Folder Include="Dataload\ClientData\SouthwestData\" />
+    <Folder Include="Dataload\SubstantialListQueries\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\..\tools\ExtraCleanup.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>copy /y "$(SolutionDir)..\lib\7zip\7za.dll" "$(TargetDir)"
+copy /y "$(SolutionDir)..\lib\7zip\7za64.dll" "$(TargetDir)"
+if not exist "$(TargetDir)\Z4DLL64_NET4.x64dll" copy /y "$(SolutionDir)\..\lib\AccumailGoldDotNet\Z4DLL64_NET4.dll"  "$(TargetDir)\Z4DLL64_NET4.x64dll"
+</PostBuildEvent>
+  </PropertyGroup>
+  <Import Project="..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets'))" />
+    <Error Condition="!Exists('..\packages\NUnit.4.3.2\build\NUnit.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\NUnit.4.3.2\build\NUnit.props'))" />
+  </Target>
+</Project>

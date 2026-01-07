@@ -1,0 +1,50 @@
+using System.Diagnostics;
+using System.Linq;
+
+using JetBrains.Annotations;
+
+using MediatR;
+
+using SuitSystem.Core.Domain.NamedConstants;
+using SuitSystem.Core.Models;
+using SuitSystem.Core.Web.Models.JSON;
+
+namespace SuitSystem.Core.Web.Actions.Account.Mediator
+{
+    [UsedImplicitly]
+    public sealed class GetRollbackIndicatorTypesDropDownList : RequestHandler<GetRollbackIndicatorTypesDropDownList.Request, SemanticDropDownListModel>
+    {
+        public static DropDownListItemModel GetItem(RollbackIndicatorType x)
+        {
+            if (x is null)
+            {
+                return new DropDownListItemModel();
+            }
+
+            return new DropDownListItemModel(x.Key, x.Description);
+        }
+
+        protected override SemanticDropDownListModel Handle(Request request)
+        {
+            return new SemanticDropDownListModel
+            {
+                SelectedValue = GetItem(request.Selected),
+                Values = RollbackIndicatorType.GetAll()
+                    .OrderBy(x => x.Description)
+                    .Select(GetItem)
+                    .ToList()
+            };
+        }
+
+        [DebuggerStepThrough]
+        public sealed class Request : IRequest<SemanticDropDownListModel>
+        {
+            public Request(RollbackIndicatorType selected = null)
+            {
+                Selected = selected;
+            }
+
+            public RollbackIndicatorType Selected { get; }
+        }
+    }
+}

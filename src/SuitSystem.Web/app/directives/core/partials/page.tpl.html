@@ -1,0 +1,12 @@
+<div ng-show="show">
+    <div ng-hide="totalCount == undefined || totalCount == -1" class="pull-right header" style="padding-top:10px; padding-right: 50px;">Showing {{currentPageSizeDisplay}} of {{totalCount}} results</div>
+    <nav class="center">
+        <ul class="pagination" ng-hide="totalCount == undefined || totalCount == -1">
+            <li ng-class="{disabled: currentPage == 0}"><a href ng-click="firstPage()" aria-label="First"><span aria-hidden="true"><i class="fa fa-fast-backward" style="color: #2a6496"></i></span></a></li>
+            <li ng-class="{disabled: currentPage == 0}"><a href ng-click="previousPage()" aria-label="Previous"><span aria-hidden="true"><i class="fa fa-backward" style="color: #2a6496"></i></span></a></li>
+            <li ng-repeat="page in pages" ng-class="{active: page == currentPage}" ng-click="getPage(page)"><a href ng-bind="page+1">page+1</a></li>
+            <li ng-class="{disabled: currentPage >= (totalPages - 1)}"><a href ng-click="nextPage()" aria-label="Next"><span aria-hidden="true"><i class="fa fa-forward" style="color: #2a6496"></i></span></a></li>
+            <li ng-class="{disabled: currentPage >= (totalPages - 1)}"><a href ng-click="lastPage()" aria-label="Last"><span aria-hidden="true"><i class="fa fa-fast-forward" style="color: #2a6496"></i></span></a></li>
+        </ul>
+    </nav>
+</div>

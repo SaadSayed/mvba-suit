@@ -1,0 +1,14 @@
+<div class="form-container" show-errors="item.Validation" ng-if="item.HasSignDayMonthYear">
+    <div class="form-label">
+        <label class="control-label">Sign Date: </label>
+    </div>
+    <div class="form-field">
+        <select id="signDay" ng-options="item.Value for item in item.SignDay.Values track by item.Id" ng-model="item.SignDay.SelectedValue" class="form-control">
+            <option value>Select</option>
+        </select>
+        <select id="signMonth" ng-options="item.Value for item in item.SignMonth.Values track by item.Key" ng-model="item.SignMonth.SelectedValue" class="form-control">
+            <option value>Select</option>
+        </select>
+        <span style="padding-left: 2px"><input id="signYear" type="text" class="zip_box form-control" number maxlength="4" ng-model="item.SignYear" /></span>
+    </div>
+</div>

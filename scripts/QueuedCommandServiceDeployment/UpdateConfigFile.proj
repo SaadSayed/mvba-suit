@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="UpdateConfigFile" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildExtensionsPath>$(MSBuildProjectDirectory)</MSBuildExtensionsPath>
+    <MSBuildCommunityTasksPath>$(MSBuildExtensionsPath)\MSBuildCommunityTasks</MSBuildCommunityTasksPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildCommunityTasksPath)\MSBuild.Community.Tasks.Targets" />
+
+  <Target Name="UpdateConfigFile" >
+    <Error Text="You must provide a value for the TargetEnvironment property." Condition="'$(TargetEnvironment)' == ''" />
+    <Error Text="You must provide a value for the TargetQueue property." Condition="'$(TargetQueue)' == ''" />
+    <Error Text="You must provide a value for the TargetServiceName property." Condition="'$(TargetServiceName)' == ''" />
+   
+    <XmlMassUpdate 
+		ContentFile="..\QueuedCommandService.exe.config" 
+		SubstitutionsRoot="/configuration/substitutions/$(TargetEnvironment)" 
+		ContentRoot="/configuration" />
+    <XmlMassUpdate 
+		ContentFile="..\QueuedCommandService.exe.config" 
+		SubstitutionsRoot="/configuration/substitutions/$(TargetQueue)" 
+		ContentRoot="/configuration" />
+    <FileUpdate
+		Files="..\QueuedCommandService.exe.config"
+		Regex="(TargetServiceName\\\&quot; value=\\\&quot;)MvbaQueuedCommand"
+		ReplacementText="$1$(TargetServiceName)" />
+		
+  </Target>
+
+</Project>

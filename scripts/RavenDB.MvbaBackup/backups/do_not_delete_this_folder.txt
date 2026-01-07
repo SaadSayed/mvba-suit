@@ -1,0 +1,4 @@
+This is a temporary work location for our RavenDB backups. Please do not delete it.
+
+We have to have a location where the backups can run because the backup user and the RavenDB user are not the same. If we create this folder on the fly and delete it when we are done, then the backup user will not have permission to delete the work files created after zipping them up. Annoying, yes.
+

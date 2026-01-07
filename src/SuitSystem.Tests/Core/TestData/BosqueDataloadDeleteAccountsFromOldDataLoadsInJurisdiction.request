@@ -1,0 +1,10 @@
+{
+  "$id": "1",
+  "$type": "MvbaCore.ThirdParty.Messaging.MessageRequest, MvbaCore.ThirdParty",
+  "CreatedBy": "system",
+  "Priority": 5010,
+  "SourceSystem": 0,
+  "TaskType": 20,
+  "TimeStamp": "2016-04-18T16:18:01.3939723-05:00",
+  "TypeOfData": "Mvba.Common.Messaging.SuitSystem.Messages.Jurisdiction, Mvba.Common, Version=2.1.0.133, Culture=neutral, PublicKeyToken=null"
+}

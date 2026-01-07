@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <!-- Register a section handler for the log4net section -->
+  <configSections>
+    <section name="log4net" type="System.Configuration.IgnoreSectionHandler" />
+  </configSections>
+  <appSettings>
+    <!-- To enable internal log4net logging specify the following appSettings key -->
+    <!-- <add key="log4net.Internal.Debug" value="true"/> -->
+    <add key="SourceApp" value="MvbaMessageProcessor" />
+    <add key="ServiceName" value="<%=message_processor_service_name%>" />
+    <add key="DisplayName" value="<%=message_processor_display_name%>" />       
+    <add key="RunAsUsername" value="<%=message_processor_username%>" />
+    <add key="RunAsPassword" value="<%=message_processor_password%>"/>
+    <add key="AccumailEnabled" value="<%=accumail_enabled%>"/>
+    <add key="UseLocalAccumail" value="<%=accumail_is_local%>"/>
+    <add key="ShowSql" value="<%=show_sql%>"/>
+    <add key="Environment" value="<%=environment%>"/>
+    <add key="AccuMailDir" value="<%= accumail_acmdata_dir %>" />
+    <add key="AccuMailServiceUrl" value="<%=accumail_service_url%>"/>
+    <add key="Lucene.MaxResults" value="2000" />
+    <add key="WebServerBaseUrl" value="<%=web_server_base_url%>"/>
+    <add key="SuitSystem.DatabaseServerName" value="<%=database_server_name%>"/>
+    <add key="SuitSystem.DatabaseName" value="<%=database_name%>"/>
+      <add key="SuitSystem.MassMailDirectory" value="<%= mass_mail_directory %>" />
+      <add key="SuitSystem.MobileHomeLienDataDirectory" value="<%= mobilehome_lien_data_directory %>" />
+      <add key="SuitSystem.ClientDataloadDirectory" value="Files\Dataload" />
+    <add key="SuitSystem.ClientDataloadArchivePath" value="<%= dataload_archive_path %>" />
+    <add key="DataloadCsvArchiveDir" value="<%= enterprise_dataload_csv_archive_dir%>" />
+    <add key="SuitSystem.CaseIndexWebServiceBaseUrl" value="http://localhost:15432/caseindex" />
+    <add key="SuitSystem.UploadSuitDocumentsDirectory" value="<%= suitfiles_upload_directory %>"/>
+    <add key="ServiceBaseUrl" value="<%=service_base_url%>"/>
+    <add key="EFileTexas.SslKeyFilePath" value="<%= texfile_sslkeyfilepath %>"/>
+    <add key="EFileTexas.SslKeyFilePassword" value="<%= texfile_sslkeyfilepassword %>"/>
+    <add key="EFileTexas.ServiceUserName" value="<%= texfile_serviceusername %>"/>
+    <add key="EFileTexas.ServiceUserPassword" value="<%= texfile_serviceuserpassword %>"/>
+      <add key="USLegalPro.BaseUrl" value="<%= uslegalpro_base_url %>"/>
+      <add key="USLegalPro.ClientToken" value="<%= uslegalpro_client_token %>"/>
+        <add key="USLegalPro.MvbaNfrcUrl" value="<%= uslegalpro_nfrc_url %>"/>
+        <add key="SuitSystem.RavenDb.Url" value="<%= suitsystem_ravendb_url %>"/>
+    <add key="SuitSystem.RavenDb.ClientCertificateFileName" value="<%= iMPACT_ravendb_client_certificate_file_name %>"/>
+    <add key="SuitSystem.RavenDb.DatabaseName" value="<%= iMPACT_ravendb_database%>" />
+    <add key="CheckRavenPropertyAccountsForTaxes" value="<%=check_raven_property_accounts_for_zero_taxes%>"/>
+    <add key="app_base" value="<%= app_base %>" /><!-- e.g. c:\project\mvba-suit or c:\websites -->
+    <add key="SuitSystem.EFilingDelayInSeconds" value="10" />
+    <add key="EFileTexas.EndpointServerSharePath" value="<%= texfile_endpoint_server_share_path %>" />
+    <add key="SuitSystem.PfxCertificatesDir" value="<%= raven_certificates_dir %>" />
+      <add key="Dev.DefaultUserLoginName" value="<%= dev_default_user_login_name %>"/>
+
+        <add key="email_from" value="impact@mvbadevops.com" />
+    <add key="email_to" value="issues@mvbadevops.com" />
+    <add key="email_subject" value="iMPACT Error in Message Processor" />
+    <add key="email_use_ssl" value="true" />
+    <add key="email_smtp_port" value="465" />
+    <add key="email_username" value ="AKIAWUHAJVPQW2V4G56P" />
+	<add key="email_password" value="BKMgylPG165HMFehhv4mwnwbyjpIQxv0GPR964/ihYXk" />
+	<add key="email_smtp_server" value="email-smtp.us-east-1.amazonaws.com" />
+  </appSettings>
+  <!--system.diagnostics>
+  <sources>
+    <source name="System.ServiceModel" switchValue="Information, ActivityTracing, Verbose, Error" propagateActivity="true">
+      <listeners>
+        <add name="xml" />
+      </listeners>
+    </source>
+    <source name="System.ServiceModel.MessageLogging">
+      <listeners>
+        <add name="xml" />
+      </listeners>
+    </source>
+  </sources>
+  <sharedListeners>
+    <add initializeData="trace.svclog" type="System.Diagnostics.XmlWriterTraceListener" name="xml" />
+  </sharedListeners>
+  <trace autoflush="true" />
+  </system.diagnostics-->  
+  
+    <!-- This section contains the log4net configuration settings -->
+    <log4net>
+      <!-- Define some output appenders -->
+      <appender name="RollingLogFileAppender" type="log4net.Appender.RollingFileAppender">
+        <lockingModel type="log4net.Appender.FileAppender+MinimalLock" />
+        <file type="log4net.Util.PatternString" value="..\SuitSystem.Logs\_SuitSystem.MessageProcessor_log_%date{yyyyMMdd}.txt" />
+        <appendToFile value="true" />
+        <rollingStyle value="Date" />
+        <datePattern value="yyyyMMdd" />
+        <staticLogFileName value="true" />
+        <immediateFlush value="true" />
+        <layout type="log4net.Layout.PatternLayout">
+          <conversionPattern value="%date{DATE} %level %property{log4net:HostName} (%file:%line) - %message%newline" />
+        </layout>
+      </appender>
+      <appender name="ConsoleAppender" type="log4net.Appender.ConsoleAppender">
+        <layout type="log4net.Layout.PatternLayout">
+          <conversionPattern value="%date{DATE} %level - %message%newline" />
+        </layout>
+      </appender>
+      <appender name="SmtpAppender" type="log4net.Appender.SmtpAppender">
+        <to value="issues@mvbadevops.com" />
+        <from value="impact@mvbadevops.com" />
+        <subject value="Suit System Message Handler Error in <%=environment%>" />
+        <smtpHost value="email-smtp.us-east-1.amazonaws.com" />
+        <authentication value="Basic" />
+        <port value="465" />
+        <username value="AKIAWUHAJVPQW2V4G56P" />
+        <password value="BKMgylPG165HMFehhv4mwnwbyjpIQxv0GPR964/ihYXk" />
+        <bufferSize value="100" />
+        <EnableSsl value="true" />
+        <lossy value="true" />
+        <evaluator type="log4net.Core.LevelEvaluator">
+          <threshold value="ERROR" />
+        </evaluator>
+        <layout type="log4net.Layout.PatternLayout">
+          <conversionPattern value="%newline%date [%thread] %-5level %logger %property{log4net:HostName} - %message%newline%newline%newline" />
+        </layout>
+        <filter type="log4net.Filter.PropertyFilter">
+          <Key value="log4net:HostName" />
+          <StringToMatch value="WBINFORD" />
+          <AcceptOnMatch value="false" />
+        </filter>
+        <filter type="log4net.Filter.PropertyFilter">
+          <Key value="log4net:HostName" />
+          <StringToMatch value="wbinford-vm" />
+          <AcceptOnMatch value="false" />
+        </filter>
+        <filter type="log4net.Filter.PropertyFilter">
+          <Key value="log4net:HostName" />
+          <StringToMatch value="kcoats" />
+          <AcceptOnMatch value="false" />
+        </filter>
+        <filter type="log4net.Filter.PropertyFilter">
+          <Key value="log4net:HostName" />
+          <StringToMatch value="csheppard" />
+          <AcceptOnMatch value="false" />
+         </filter>
+         <filter type="log4net.Filter.PropertyFilter">
+           <Key value="log4net:HostName" />
+           <StringToMatch value="csheppard-" />
+           <AcceptOnMatch value="false" />
+         </filter>
+         <filter type="log4net.Filter.PropertyFilter">
+           <Key value="log4net:HostName" />
+           <StringToMatch value="mthornton" />
+           <AcceptOnMatch value="false" />
+         </filter>
+         <filter type="log4net.Filter.PropertyFilter">
+           <Key value="log4net:HostName" />
+           <StringToMatch value="mthornton-vs17" />
+           <AcceptOnMatch value="false" />
+         </filter>
+      </appender>
+      <logger name="Logfile.Logger" additivity="false">
+        <level value="WARN" />
+        <appender-ref ref="RollingLogFileAppender" />
+      </logger>
+      <appender name="ChatAeridyAndDevAppender" type="SuitSystem.Core.Service.ChatAeridyAndDevAppender, SuitSystem.Core">
+        <layout type="log4net.Layout.PatternLayout,log4net">
+          <param name="ConversionPattern" value="%m" />
+        </layout>
+      </appender>
+      <appender name="ChatMessageProcessorAppender" type="SuitSystem.Core.Service.ChatMessageProcessorAppender, SuitSystem.Core">
+        <layout type="log4net.Layout.PatternLayout,log4net">
+          <param name="ConversionPattern" value="%m" />
+        </layout>
+      </appender>
+      <appender name="ChatEFileActivityAppender" type="SuitSystem.Core.Service.ChatEFileActivityAppender, SuitSystem.Core">
+        <layout type="log4net.Layout.PatternLayout,log4net">
+          <param name="ConversionPattern" value="%m" />
+        </layout>
+      </appender>
+      <appender name="ChatEFileErrorsAppender" type="SuitSystem.Core.Service.ChatEFileErrorsAppender, SuitSystem.Core">
+        <layout type="log4net.Layout.PatternLayout,log4net">
+          <param name="ConversionPattern" value="%m" />
+        </layout>
+      </appender>
+     <appender name="ChatDeveloperAppender" type="SuitSystem.Core.Service.ChatDeveloperAppender, SuitSystem.Core">
+        <layout type="log4net.Layout.PatternLayout,log4net">
+          <param name="ConversionPattern" value="%m" />
+        </layout>
+      </appender>
+    <appender name="ChatTechnologyAppender" type="SuitSystem.Core.Service.ChatTechnologyAppender, SuitSystem.Core">
+      <layout type="log4net.Layout.PatternLayout,log4net">
+        <param name="ConversionPattern" value="%m" />
+      </layout>
+    </appender>    
+    <appender name="ChatDataLoadsAppender" type="SuitSystem.Core.Service.ChatDataLoadsAppender, SuitSystem.Core">
+      <layout type="log4net.Layout.PatternLayout,log4net">
+        <param name="ConversionPattern" value="%m" />
+      </layout>
+    </appender>    
+    <appender name="ChatImpactMessagesAppender" type="SuitSystem.Core.Service.ChatImpactMessagesAppender, SuitSystem.Core">
+      <layout type="log4net.Layout.PatternLayout,log4net">
+        <param name="ConversionPattern" value="%m" />
+      </layout>
+    </appender>
+      <!-- Setup the root category, add the appenders and set the default level -->
+        <root>
+            <level value="WARN" />
+            <appender-ref ref="RollingLogFileAppender" />
+        </root>
+        <logger name="SuitSystem.MessageProcessor">
+            <level value="INFO" />
+            <appender-ref ref="ConsoleAppender" />
+        </logger>
+        <logger name="Mvba.Common.Xpertdoc">
+            <level value="INFO" />
+            <appender-ref ref="ConsoleAppender" />
+        </logger>
+        <logger name="Mvba.Common.Messaging">
+            <level value="INFO" />
+            <appender-ref ref="ConsoleAppender" />
+        </logger>
+        <logger name="SuitSystem.Core.Messaging">
+            <level value="INFO" />
+            <appender-ref ref="ConsoleAppender" />
+        </logger>
+        <logger name="SuitSystem.CaseIndexWindowsService.Core.CaseIndex">
+            <level value="INFO" />
+            <appender-ref ref="ConsoleAppender" />
+        </logger>
+        <logger name="Chat.AeridyAndDev.Logger">
+          <level value="ERROR" />
+          <appender-ref ref="SmtpAppender" />
+          <appender-ref ref="ChatAeridyAndDevAppender" />
+        </logger>
+      <logger name="Chat.MessageProcessor.Logger">
+          <level value="INFO" />
+          <appender-ref ref="ChatMessageProcessorAppender" />
+      </logger>
+        <logger name="Chat.EFileActivity.Logger">
+          <level value="INFO" />
+          <appender-ref ref="<%= where_to_send_efile_activity_messages %>" />
+          </logger>
+        <logger name="Chat.EFileErrors.Logger">
+          <level value="INFO" />
+          <appender-ref ref="<%= where_to_send_efile_error_messages %>" />
+          </logger>
+        <logger name="Chat.Developer.Logger">
+          <level value="INFO" />
+          <appender-ref ref="ChatDeveloperAppender" />
+        </logger>
+      <logger name="Chat.ImpactMessages.Logger">
+        <level value="INFO" />
+        <appender-ref ref="ChatImpactMessagesAppender" />
+      </logger>
+      <logger name="Chat.Technology.Logger">
+          <level value="INFO" />
+          <appender-ref ref="ChatTechnologyAppender" />
+        </logger>     
+        <logger name="Chat.DataLoads.Logger">
+          <level value="INFO" />
+          <appender-ref ref="ChatDataLoadsAppender" />
+        </logger>
+    </log4net>
+  <system.serviceModel>
+    <!--diagnostics>
+      <messageLogging
+         logEntireMessage="true"
+         logMalformedMessages="false"
+         logMessagesAtServiceLevel="true"
+         logMessagesAtTransportLevel="true"
+         maxMessagesToLog="3000"
+         maxSizeOfMessageToLog="2000000"/>
+    </diagnostics-->
+
+    <bindings>
+      <basicHttpBinding>
+        <binding name="BasicHttpBinding_IEfmUserService" messageEncoding="Mtom" closeTimeout="00:01:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+          <security mode="TransportWithMessageCredential">
+            <message clientCredentialType="Certificate" />
+          </security>
+        </binding>
+        <binding name="BasicHttpBinding_IEfmFirmService" messageEncoding="Mtom" maxReceivedMessageSize="20000000" maxBufferSize="20000000" maxBufferPoolSize="20000000" closeTimeout="00:01:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+          <readerQuotas maxDepth="32" maxArrayLength="200000000" maxStringContentLength="200000000" />
+          <security mode="TransportWithMessageCredential">
+            <message clientCredentialType="Certificate" />
+          </security>
+        </binding>
+        <binding name="BasicHttpBinding_FilingReviewMDEService" messageEncoding="Mtom" closeTimeout="00:01:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+          <security mode="TransportWithMessageCredential">
+            <message clientCredentialType="Certificate" />
+          </security>
+        </binding>
+        <binding name="BasicHttpBinding_CourtRecordMDEService" messageEncoding="Mtom" closeTimeout="00:01:00" maxReceivedMessageSize="20000000" maxBufferSize="20000000" maxBufferPoolSize="20000000" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+          <security mode="TransportWithMessageCredential">
+            <message clientCredentialType="Certificate" />
+          </security>
+        </binding>
+      </basicHttpBinding>
+    </bindings>
+    <client>
+      <endpoint address="<%=service_base_url%>/EFMUserService.svc"
+      binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_IEfmUserService"
+      contract="TexFileUserService.IEfmUserService" name="BasicHttpBinding_IEfmUserService" />
+      <endpoint address="<%=service_base_url%>/EFMFirmService.svc"
+      binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_IEfmFirmService"
+      contract="TexFileFirmService.IEfmFirmService" name="BasicHttpBinding_IEfmFirmService" />
+      <endpoint address="<%=service_base_url%>/FilingReviewMDEPort.svc"
+      binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_FilingReviewMDEService"
+      contract="SpringBoard.FilingReviewMDEPort"
+      name="BasicHttpBinding_FilingReviewMDEService" />
+      <endpoint address="<%=service_base_url%>/CourtRecordMDEPort.svc"
+      binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_CourtRecordMDEService"
+      contract="SpringBoard.CourtRecordMDEPort"
+      name="BasicHttpBinding_CourtRecordMDEService" />
+    </client>
+  </system.serviceModel>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Bcl.AsyncInterfaces" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Threading.Tasks.Extensions" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.2.4.0" newVersion="4.2.4.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Memory" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.5.0" newVersion="4.0.5.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Buffers" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.5.0" newVersion="4.0.5.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.3.0" newVersion="6.0.3.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="NHibernate" publicKeyToken="aa95f207798dfdb4" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-5.6.0.0" newVersion="5.6.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Linq.Async" publicKeyToken="94bc3704cddfc263" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Web.Infrastructure" publicKeyToken="31bf3856ad364e35" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-2.0.0.0" newVersion="2.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Iesi.Collections" publicKeyToken="aa95f207798dfdb4" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.0.0" newVersion="4.1.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Bcl.HashCode" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Collections.Immutable" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.AspNetCore.JsonPatch" publicKeyToken="adb9793829ddae60" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.1.0" newVersion="10.0.1.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="MimeKit" publicKeyToken="bede1c8a46c66814" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.8.0.0" newVersion="4.8.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Formats.Asn1" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.1" newVersion="10.0.0.1" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.1" />
+  </startup>
+</configuration>
